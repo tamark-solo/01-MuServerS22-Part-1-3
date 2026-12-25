@@ -158,9 +158,10 @@ inline int YesNoCancel(HWND owner, const wstring & msg)
 	return Box(owner, msg, L"MuEditor", MB_YESNOCANCEL | MB_ICONQUESTION);
 }
 
-inline bool Confirm(HWND owner, const wstring & msg)
+// yes: Enter responde Sim (o usuario acabou de pedir a acao)
+inline bool Confirm(HWND owner, const wstring & msg, bool yes = false)
 {
-	return Box(owner, msg, L"MuEditor - xác nhận", MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) == IDYES;
+	return Box(owner, msg, L"MuEditor - xác nhận", MB_YESNO | MB_ICONWARNING | (yes ? 0 : MB_DEFBUTTON2)) == IDYES;
 }
 
 // ------------------------------------------------------------------ painel

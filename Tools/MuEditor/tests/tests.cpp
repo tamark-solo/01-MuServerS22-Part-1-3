@@ -112,6 +112,16 @@ static void TestSafety(const fs::path & dir)
 	Row now;
 	demo->One(CHR, L"Character", { { L"Name", L"Heroi" } }, now);
 	CHECK(now == keep);
+
+	// a gravacao so passa se a pergunta for aceita e liberar a escrita
+	int asked = 0;
+	demo->onLocked = [&] { ++asked; return false; };
+	CHECK(demo->NextSerial() == -1 && asked == 1);
+	demo->onLocked = [&] { return true; };		// aceita mas nao libera: continua bloqueado
+	CHECK(demo->NextSerial() == -1);
+	demo->onLocked = [&] { demo->readOnly = false; return true; };
+	CHECK(demo->NextSerial() > 0);
+	demo->onLocked = nullptr;
 	demo->readOnly = false;
 
 	// conta online nao pode ter personagem nem bau alterado

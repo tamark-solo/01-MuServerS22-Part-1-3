@@ -323,7 +323,7 @@ private:
 	bool EditXml(const std::function<bool(wstring &)> & change, const wstring & done)
 	{
 		if (app->src->demo) { app->log.Add(true, L"(chạy thử: file không bị thay đổi) " + done); return true; }
-		if (app->src->readOnly) { app->log.Add(false, L"Đang ở chế độ CHỈ XEM. Bỏ chọn trong trang Kết nối để cho phép ghi."); return false; }
+		if (!app->AllowWrite()) { app->log.Add(false, L"Đang ở chế độ CHỈ XEM: file không bị thay đổi."); return false; }
 		wstring text;
 		if (!ReadUtf8(XmlPath(), text)) { app->log.Add(false, L"Không đọc được " + XmlPath().wstring()); return false; }
 		wstring original = text;

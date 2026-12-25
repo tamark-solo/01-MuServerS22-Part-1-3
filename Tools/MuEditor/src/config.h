@@ -96,7 +96,9 @@ struct Config
 		w(L"SQL", L"PasswordEncryptType", ToStr(passwordType));
 		w(L"SQL", L"PasswordEncryptSalt", passwordSalt);
 		w(L"Editor", L"IGCData", igcData);
-		w(L"Editor", L"ReadOnly", readOnly ? L"1" : L"0");
+		SaveReadOnly();
 	}
+
+	void SaveReadOnly() const { WritePrivateProfileStringW(L"Editor", L"ReadOnly", readOnly ? L"1" : L"0", IniPath().c_str()); }
 };
 }

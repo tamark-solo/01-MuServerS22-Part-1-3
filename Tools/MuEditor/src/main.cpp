@@ -100,10 +100,11 @@ private:
 		c.igcData = Trim(GetText(igc));
 		c.passwordType = ComboSel(type);
 		c.readOnly = Button_GetCheck(readOnly) == BST_CHECKED;
-		if (wasReadOnly && !c.readOnly && !Confirm(app->main, L"Cho phép GHI vào database? Hãy sao lưu SQL Server trước lần sửa đầu tiên."))
+		if (wasReadOnly && !c.readOnly && !Confirm(app->main, L"Cho phép GHI vào database? Hãy sao lưu SQL Server trước lần sửa đầu tiên.", true))
 		{
 			c.readOnly = true;
 			Button_SetCheck(readOnly, BST_CHECKED);
+			app->Notice(L"Bạn đã chọn No: vẫn ở chế độ CHỈ XEM.");
 		}
 		c.SaveConnection();
 	}
@@ -150,6 +151,13 @@ public:
 		}
 		logButton = Button(L"Hiện / ẩn nhật ký", [this] { app.log.Toggle(); });
 		status = Label(L"", true);
+		unlock = Button(L"Bật quyền ghi", [this] { app.AllowWrite(); }, 1);
+		app.refreshHeader = [this]
+		{
+			ShowWindow(unlock, app.src && app.src->readOnly ? SW_SHOW : SW_HIDE);
+			InvalidateRect(hwnd, nullptr, TRUE);
+		};
+		app.refreshHeader();
 
 		app.log.Open(hwnd);
 		app.openItem = [this](const wstring & account, const wstring & character, int slot)
@@ -203,6 +211,7 @@ public:
 		const int side = Side(), top = S(58), bottom = S(26);
 		for (size_t i = 0; i < nav.size(); ++i) Place(nav[i], 0, top + (int)i * S(40), side, S(40));
 		Place(logButton, S(12), r.bottom - S(42), side - S(24), S(28));
+		Place(unlock, r.right - S(556), S(14), S(130), S(30));
 		Place(status, side + S(16), r.bottom - S(21), r.right - side - S(24), S(18));
 		if (current >= 0 && pages[current]->built)
 			pages[current]->Move(side + S(16), top + S(8), r.right - side - S(32), r.bottom - top - bottom - S(12));
@@ -219,7 +228,7 @@ public:
 		Text(dc, L"Season 22  |  IGCN", sub, theme::Muted, theme::res.font);
 		if (current >= 0)
 		{
-			RECT title = { side + S(16), S(10), r.right - S(420), S(48) };
+			RECT title = { side + S(16), S(10), r.right - S(566), S(48) };
 			Text(dc, pages[current]->Title(), title, theme::Text, theme::res.title);
 		}
 		// selo do modo
@@ -275,7 +284,7 @@ private:
 
 	int Side() const { return Client().right < S(1150) ? S(170) : S(200); }
 	std::vector<HWND> nav;
-	HWND logButton{}, status{};
+	HWND logButton{}, status{}, unlock{};
 	int current = -1;
 
 	void LoadData()
@@ -292,7 +301,7 @@ private:
 		for (auto & p : pages) p->Reset();
 		const int keep = current;
 		current = -1;
-		InvalidateRect(hwnd, nullptr, TRUE);
+		app.refreshHeader();
 		Go(keep < 0 || keep == (int)pages.size() - 1 ? 0 : keep);
 	}
 

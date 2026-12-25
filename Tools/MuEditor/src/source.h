@@ -47,6 +47,7 @@ class Source
 {
 public:
 	bool readOnly = true;
+	std::function<bool()> onLocked;		// gravacao pedida em somente leitura: pergunta ao usuario e, se ele aceitar, libera readOnly
 	bool demo = false;
 	fs::path backupDir;
 	wstring error;
@@ -258,7 +259,7 @@ protected:
 
 	bool CanWrite()
 	{
-		if (readOnly) { error = L"Đang ở chế độ CHỈ XEM. Bỏ chọn trong trang Kết nối để cho phép ghi."; return false; }
+		if (readOnly && (!onLocked || !onLocked() || readOnly)) { error = L"Đang ở chế độ CHỈ XEM. Bấm \"Bật quyền ghi\" ở góc trên bên phải."; return false; }
 		return true;
 	}
 

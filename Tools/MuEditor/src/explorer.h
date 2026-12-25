@@ -86,7 +86,7 @@ public:
 	{
 		m_loading = true;
 		items = DecodeItems(blob, slots);
-		dirty = false;
+		dirty = preview = false;
 		grid.Set(&items, warehouse ? ItemGrid::WAREHOUSE : ItemGrid::INVENTORY);
 		panel.Set(nullptr);
 		if (zen) SetText(zen, money.empty() ? L"0" : money);
@@ -195,10 +195,24 @@ private:
 	// em somente leitura o banco nao e tocado: o serial fica 0 e nada pode ser salvo mesmo
 	bool NewSerial(Item & it)
 	{
-		if (app->src->readOnly) { it.setSerial(0); return true; }
+		if (app->src->readOnly) { it.setSerial(0); preview = true; return true; }
 		return app->repo.NewSerial(it);
 	}
 
+public:
+	// antes de salvar: libera a gravacao e da serial aos itens criados em somente leitura
+	bool preview = false;
+	bool Prepare()
+	{
+		if (!preview) return true;
+		if (!app->AllowWrite()) return false;
+		for (Item & it : items)
+			if (!it.empty() && it.serial() == 0 && !app->repo.NewSerial(it)) return false;
+		preview = false;
+		return true;
+	}
+
+private:
 	void AddItem(int slot)
 	{
 		if (items.empty()) return;
@@ -732,12 +746,14 @@ public:
 		inventory.save = [this]
 		{
 			if (charName.empty()) return false;
+			if (!inventory.Prepare()) return false;
 			return app->repo.SaveInventory(accountId, charName, invRow, inventory.items);
 		};
 		warehouse.reload = [this] { LoadWarehouse(); };
 		warehouse.save = [this]
 		{
 			if (accountId.empty()) return false;
+			if (!warehouse.Prepare()) return false;
 			return app->repo.SaveWarehouse(accountId, whRow, whExists, warehouse.items, warehouse.Money());
 		};
 		for (HWND h : { newId, newPass, create }) ShowWindow(h, SW_HIDE);

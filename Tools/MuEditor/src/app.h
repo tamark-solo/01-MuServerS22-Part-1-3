@@ -113,8 +113,24 @@ struct App
 		src->readOnly = cfg.readOnly && !src->demo;
 		src->backupDir = Config::Resolve(cfg.backupDir);
 		if (src->demo) src->backupDir /= L"demo";
+		src->onLocked = [this] { return AllowWrite(); };
 		src->onEvent = [this](bool ok, const wstring & m) { log.Add(ok, m); };
 		src->onSql = [this](const wstring & sql) { log.Sql(sql); };
+	}
+
+	// em somente leitura, pergunta se pode gravar; vale para as proximas gravacoes tambem
+	bool AllowWrite()
+	{
+		if (!src) return false;
+		if (!src->readOnly) return true;
+		if (!Confirm(main, L"MuEditor đang ở chế độ CHỈ XEM.\n\nBật quyền GHI vào database " + cfg.characterDb + L" trên " + cfg.server +
+			L"?\nMỗi lần sửa, dữ liệu cũ được sao lưu trước.\n\nYes = bật và tiếp tục     No = giữ chỉ xem", true)) return false;
+		cfg.readOnly = false;
+		cfg.SaveReadOnly();
+		src->readOnly = false;
+		log.Add(true, L"Đã bật quyền ghi vào " + cfg.server + L" / " + cfg.characterDb, false);
+		if (refreshHeader) refreshHeader();
+		return true;
 	}
 
 	// aviso que nao veio de uma gravacao (ex.: item nao cabe)
