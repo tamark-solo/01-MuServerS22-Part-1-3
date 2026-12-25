@@ -148,3 +148,29 @@ Khớp hoàn toàn: cây kỹ năng bậc 3 (1.052), tùy chọn phụ bậc 4 (
 | Thêm 4 byte | `0x0072D755`, `0x0072D773`, `0x0097D9B8`, `0x00A12536` |
 | Thêm 8 / 16 byte | `0x0085CE45` / `0x0096D430` |
 | `Send` | `0x00AD2F97` |
+
+## Nhiệm vụ class và điểm chỉ số (2026-12-25)
+
+`MuClient/Data/Local/quest.bmd` (không có checksum) là bảng nhiệm vụ class của client: 200 dòng x 1000 byte, XOR `FC CF AB` bắt đầu lại ở mỗi dòng.
+
+| Vị trí | Nội dung |
+| :--- | :--- |
+| 0, 2, 4 | `short` số việc, `short` số điều kiện, `short` NPC |
+| 6 (34) | Tên |
+| 40, mỗi việc 40 byte | +1 loại (1 vật phẩm, 2 quái), +2 nhóm vật phẩm hoặc quái, +4 chỉ số (cộng 256 cho mỗi cấp vật phẩm), +8 `short` số lượng, +12 điều kiện liên kết, +13 16 byte class (DW, DK, ELF, MG, DL, SU, RF, GL, RW, SLA, GC, LW, LM, IK, AC, CR) |
+| 680, mỗi điều kiện 20 byte | +2 nhiệm vụ trước, +4 level nhỏ nhất, +6 level lớn nhất, +12 `int` zen, +16 lời thoại |
+
+So 15 nhiệm vụ với `Data/ClassQuest.xml`: vật phẩm, quái, số lượng, level, zen và nhiệm vụ trước đều khớp. Đã sửa ba ô Rune Wizard mà client không có:
+
+- "The Four Treasures of Mu": hai dòng của Light Wizard và Lemuria Mage cũng đánh dấu Rune Wizard, nên thưởng 10 điểm bị trả 3 lần.
+- "Secret of the 'Dark Stone'" (Combo, thưởng 203): client chỉ có Dark Knight.
+
+Từ nhiệm vụ 7, client ghi bậc class 1/2 còn server ghi 3/4: giữ nguyên, vì điều kiện "nhiệm vụ trước" đã buộc đúng thứ tự. Client không chứa số điểm thưởng; các số dưới đây lấy từ `ClassQuest.xml`, `CalcCharacter.ini` và `QuestInfo.cpp`. Câu "5 / 7 điểm mỗi level" có trong `slide(kor).txt` của `Lang.mpr`, bản tiếng Anh.
+
+| Class, level 1 tới 400 | Lên cấp | Nhiệm vụ | Tổng |
+| :--- | ---: | ---: | ---: |
+| Class thường (5 điểm mỗi level) | 1.995 | 270 | 2.265 |
+| Magic Gladiator, Dark Lord, Rage Fighter (7) | 2.793 | 80 | 2.873 |
+| Grow Lancer (7) | 2.793 | 70 | 2.863 |
+
+270 = 10 + 10 (bậc 2) + 180 ("Hero Status": 1 điểm cho mỗi level sau 220) + 20 + 20 + 30 (bậc 3). Sau level 400: nhiệm vụ bậc 4 cho 100, bậc 5 cho 200; master level không cho điểm (`MasterLevelUpNormalPoint` = 0).
