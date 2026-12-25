@@ -38,9 +38,9 @@
 #define CUSTOMMONSTER_TYPE_EXCLUDE2	626			// dump 10D2AC89
 #define CUSTOMMONSTER_FILE			".\\Data\\Local\\CustomMonster.xdc"	// dump 10E8595C
 #define CUSTOMMONSTER_SOUND_PATH	"Data\\Custom\\Monsters\\Sound\\"	// dump 10E859C8: default of SoundList Path
-#define CUSTOMMONSTER_MIN_TYPE		989			// dump 10D2A7D3: types > 988
-#define CUSTOMMONSTER_MAX_TYPE		2499		// dump 10D2A79A: 989 + 0x5E6
-#define CUSTOMMONSTER_MODEL_BASE	17109		// dump 10D2A7A1: model index = type + 0x42D5
+#define CUSTOMMONSTER_MIN_TYPE		995			// dump 125ED0C1: 0x3E3 (Part 1-1 989; 989..994 are monsters of the main now)
+#define CUSTOMMONSTER_MAX_TYPE		2499		// dump 125ED0C1: 995 + 0x5E0
+#define CUSTOMMONSTER_MODEL_BASE	17107		// dump 125ED0D1: model index = type + 0x42D3 (Part 1-1 0x42D5)
 #define CUSTOMMONSTER_MAX_SOUND		2000		// dump 10D2B693: ID 0..0x7CF
 #define CUSTOMMONSTER_SOUND_BASE	3210		// dump 10D2B6A3: sound index of the main = ID + 0xC8A
 #define CUSTOMMONSTER_SLOT_BASE		3000		// dump 10D2BD4B: Sound S%d keeps ID + 0xBB8
@@ -66,7 +66,7 @@ struct CUSTOMMONSTER_INFO	// 0x1F3 bytes: value of the maps +0x04 / +0x24 (dump 
 	int Sound[10];				// +0x19A Sound S1..S10: ID + 3000, -1 none
 	int SoundAction[10];		// +0x1C2 SoundAction S1..S10 (-1)
 	bool UseSoundAction;		// +0x1EA any SoundAction >= 0
-	int Weapon[2];				// +0x1EB Weapon Slot 0 / 1: Cat * 512 + Index + 0xAE9, -1 none
+	int Weapon[2];				// +0x1EB Weapon Slot 0 / 1: Cat * 512 + Index + 0xAED, -1 none
 };
 
 struct CUSTOMMONSTER_SOUND	// 0x34 bytes, CCustomMonster +0x44 (static constructor 10D14970)

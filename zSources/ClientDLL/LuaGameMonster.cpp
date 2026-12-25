@@ -119,7 +119,7 @@ int CLuaGameScript::MonsterTextureIndex(lua_State* lpLua)
 }
 
 // S22 IGC_dump.dll sub_10D4E950: hand0/1, optional category/index pair.
-// The existing main weapon field stores category*512+index+2793 or WORD(-1).
+// The existing main weapon field stores category*512+index+2797 or WORD(-1).
 int CLuaGameScript::MonsterSetWeapon(lua_State* lpLua)
 {
 	LUA_GAME_MONSTER_VIEW* lpMonster = CLuaGameScript::CheckMonster(lpLua, 1);

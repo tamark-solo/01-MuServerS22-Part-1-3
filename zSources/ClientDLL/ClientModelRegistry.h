@@ -6,7 +6,7 @@
 
 // SDK owner for the original free model-name helpers2D610/2D690/2D7E0.
 // Lookup keys are full path+filename, lowercase, with '/' replaced by '\'.
-// Two maps retain native replacement/collision behavior; IDs below15098 are
+// Two maps retain native replacement/collision behavior; IDs below 15102 are
 // tracked by the OpenModel call hook. This owns names, never main BMD objects.
 class CClientModelRegistry
 {

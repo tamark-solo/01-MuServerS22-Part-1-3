@@ -7,7 +7,7 @@
 // - call 0x16054DC (10D34420): models / textures 0x4C99 panda_pink, 0x4C9A flag_class_inven, 0x4C9B flag_nation_inven.
 // - jmp 0x149B580 (10D34550): item models with the attribute 0x52 / 0x53 use 0x4C9A / 0x4C9B (10D33FA0).
 // - call 0x115B3A6 / 0x115B3AF (10D341E0 / 10D34510): the flag effect of a viewport player (CViewportExt entry,
-//   model flag + 0xAE9) is created in the main scene and rendered; jmp 0x72CCCD (10D34280) frees it.
+//   model flag + 0xAED) is created in the main scene and rendered; jmp 0x72CCCD (10D34280) frees it.
 // - call 0x800A09 / 0x81E94A (10D340F0): flag item raised (durability 0xFE, or +0x70 == 1 for the checks 5 / 0x14).
 // - jmp 0x803D94 / 0x8218B7 / 0x821BFB / 0xFEF791 / 0xFD5D29 (10D34320 / 10D34180 / 10D344C0 / 10D34030 / 10D33FF0):
 //   the main item checks of the flag items (check 0x16 of 0x69C323): use toggles 0xFE / 0xFF, the hero flag of
@@ -20,10 +20,10 @@
 #ifndef FLAGSYSTEM_H
 #define FLAGSYSTEM_H
 
-#define FLAG_MODEL_PANDA			0x4C99		// dump 10D34435
-#define FLAG_MODEL_CLASS			0x4C9A		// dump 10D33FBD: item attribute 0x52
-#define FLAG_MODEL_NATION			0x4C9B		// dump 10D33FD3: item attribute 0x53
-#define FLAG_ITEM_MODEL				0x0AE9		// dump 10D34233: model = item + 0xAE9
+#define FLAG_MODEL_PANDA			0x05BA		// dump 125F9455 (Part 1-1 0x4C99)
+#define FLAG_MODEL_CLASS			0x4C97		// dump 125F8FDD (Part 1-1 0x4C9A): item attribute 0x52
+#define FLAG_MODEL_NATION			0x4C98		// dump 125F8FF3 (Part 1-1 0x4C9B): item attribute 0x53
+#define FLAG_ITEM_MODEL				0x0AED		// dump 125F9253: model = item + 0xAED (Part 1-1 0xAE9)
 #define FLAG_DURABILITY_RAISED		0xFE		// dump 10D34081
 #define FLAG_DURABILITY_LOWERED		0xFF
 

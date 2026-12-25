@@ -5,7 +5,7 @@
 //
 // 400 entries {object index, flag item, flag effect}: the flag item (20 * 512 + byte) of every player comes with the
 // viewport (C2 12, 10D7CA50) and with C1 41:11 (10D79D70); CFlagSystem creates / releases the flag effect of the entry
-// (model = item + 0xAE9) and sets the flag of the hero.
+// (model = item + 0xAED) and sets the flag of the hero.
 // The native C1:14 handler reads header bytes instead of player indices. The SDK
 // deliberately fixes that defect against the paired GS count+index producer.
 #ifndef VIEWPORTEXT_H

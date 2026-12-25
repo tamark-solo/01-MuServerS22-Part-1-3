@@ -132,14 +132,14 @@ static void __declspec(naked) LoadModelsHook()
 	}
 }
 
-// dump 10D34550 (jmp at 0x149B580): model [ebp + 8]; 0x26F5 keeps the main path, the flag items take their model
+// dump 10D34550 (jmp at 0x149B580): model [ebp + 8]; 0x26F9 (dump 125F958C) keeps the main path, the flag items take their model
 static void __declspec(naked) ItemModelHook()
 {
 	__asm
 	{
 		MOV EDX, DWORD PTR SS:[EBP + 8];
 		SUB EDX, FLAG_ITEM_MODEL;
-		CMP DWORD PTR SS:[EBP + 8], 0x26F5;
+		CMP DWORD PTR SS:[EBP + 8], 0x26F9;
 		JNE CHECK;
 		JMP DWORD PTR DS:[g_dwItemModelSame];
 	CHECK:

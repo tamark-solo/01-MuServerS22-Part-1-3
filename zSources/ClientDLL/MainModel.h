@@ -46,9 +46,9 @@ enum OBJECT_KIND : BYTE
 // S22 values, verified at main113A731 and IGC_dump.dll10D681B5.
 enum eMODEL
 {
-	MODEL_PLAYER = 2708,
-	MODEL_SWORD = 2793,	// S5 eMODEL identity, S22 item-model base10D4E9BC.
-	MODEL_LUA_FIRST = 15098,	// Native10D4D692; dynamic slots0..2999, no version remapping.
+	MODEL_PLAYER = 2710,	// dump 125F008F: 0xA96 (Part 1-1 2708)
+	MODEL_SWORD = 2797,	// S5 eMODEL identity, item model base 0xAED (dump 1261353F, Part 1-1 2793)
+	MODEL_LUA_FIRST = 15102,	// dump 12612212: 0x3AFE (Part 1-1 15098); dynamic slots 0..2999
 };
 
 // S5 RenderMesh flag names, direct S22 bits in native84B70. OIL differs

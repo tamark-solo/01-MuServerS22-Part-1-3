@@ -34,7 +34,7 @@ static DWORD g_dwItemE0Next = 0x0115B53A;
 static DWORD g_dwItemE0Case2 = 0x0115B58E;
 static DWORD g_dwItemE0Next2 = 0x0115B59E;
 static DWORD g_dwItemSpecialType = 0x00001A6A;		// item 13 * 512 + 106
-static DWORD g_dwItemSpecialModel = 0x00002553;
+static DWORD g_dwItemSpecialModel = 0x00002557;	// item 0x1A6A + 0xAED (dump data next to 0x1A6A, Part 1-1 0x2553)
 static DWORD g_dwItemSpecialObject = 0x0A857CD4;
 static DWORD g_dwItemSpecialCall = 0x00A6C8A6;
 static DWORD g_dwItemSpecialCase = 0x008EF4B3;
@@ -141,7 +141,7 @@ static void __declspec(naked) ItemE0Case2()
 	}
 }
 
-// dump 10D744D0: item 0x1A6A -> the model 0x2553 path. The dump adds the dword at the absolute address 0x158 (bytes
+// dump 10D744D0: item 0x1A6A -> the model 0x2557 path. The dump adds the dword at the absolute address 0x158 (bytes
 // 03 0D 58 01 00 00, not ecx + 0x158); kept as is.
 static void __declspec(naked) ItemSpecialCase()
 {

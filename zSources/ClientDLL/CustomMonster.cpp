@@ -322,7 +322,7 @@ bool CCustomMonster::Load()
 			unsigned int iCat = Weapon.attribute("Cat").as_int(-1);
 			unsigned int iIndex = Weapon.attribute("Index").as_int(-1);
 
-			Info.Weapon[iSlot] = (iCat <= 20 && iIndex <= 0x1FF) ? (int)(iCat * 512 + iIndex + 0xAE9) : -1;
+			Info.Weapon[iSlot] = (iCat <= 20 && iIndex <= 0x1FF) ? (int)(iCat * 512 + iIndex + 0xAED) : -1;
 		}
 
 		char szName[32];
