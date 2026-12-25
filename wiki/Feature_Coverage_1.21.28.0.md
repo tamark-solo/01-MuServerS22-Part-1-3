@@ -180,6 +180,9 @@ Từ nhiệm vụ 7, client ghi bậc class 1/2 còn server ghi 3/4: giữ nguy�
 `MasteryItemExtOptionSet.txt` trong `Lang.mpr` (bản Hàn gốc ở commit `e71778d78`, không đổi tới nay) là bảng của `Data/Items/Mastery/MasteryWeaponExcellentOption.xml`: `KindA`, nhóm, chỉ số, 6 mã excellent, bonus (255 = không), tỷ lệ và tỷ lệ Luck trên 1.000.000. Ruud Shop dùng bảng này khi `Exc="-10"` (`DrawMasteryExcOption`).
 
 - Client có 19 món, server 28 món. 10 món chung khớp hoàn toàn, tổng tỷ lệ mỗi món đúng 1.000.000. 18 món chỉ có ở server (khiên, vũ khí class mới); 9 món Holyangel chỉ có ở client, Ruud Shop không bán.
-- Vũ khí Bloodangel: 2 dòng 80%, 3 dòng 20%; bonus không có 28%, mỗi mức 1-3 24%; Luck 50%.
+- Vũ khí Bloodangel, theo bảng của client: 2 dòng 80%, 3 dòng 20%; bonus không có 28%, mỗi mức 1-3 24%; Luck 50%.
+- `main.exe` 1.21.28.0 không có chuỗi nào trỏ tới file này, nên bảng chỉ là dữ liệu đi kèm, không chứng minh tỷ lệ Webzen đang dùng. Webzen không công bố tỷ lệ Ruud Shop.
+- Để so sánh, Mysterious Stone cho vũ khí (`MasteryItemChangeOption_Regular.xml`): 3 dòng 0,15%, Luck 4,5%, bonus 30%.
+- **2026-12-26, người dùng chọn khác client:** bonus 36% (mỗi mức 12%), không bonus 64%, cho cả 28 món vũ khí và khiên. Tỷ lệ từng bộ excellent, Luck và Skill giữ nguyên. Trước đó khiên có bonus 88% và vài bộ ghi lặp một mức.
 
 **Lỗi đã sửa:** `GetLargeRand` khởi tạo bằng hằng số `0x1105` nên lặp lại dãy số sau mỗi lần mở server; `rand()` của CRT giữ trạng thái riêng cho từng luồng, mà chỉ luồng chính gọi `srand`. Giờ cả hai dùng một `mt19937` riêng cho mỗi luồng, khởi tạo từ `std::random_device` (`LargeRand.cpp`; `stdafx.h` chuyển mọi `rand()` sang `ServerRand()`). Không đổi tỷ lệ nào.
