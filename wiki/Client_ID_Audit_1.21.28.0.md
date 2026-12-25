@@ -9,7 +9,7 @@ Phân tích tĩnh cộng với log của phiên chơi thử. Các bản sửa `I
 | Hằng số | Cũ | Mới | Bằng chứng (dump) |
 | :--- | :--- | :--- | :--- |
 | `FLAG_ITEM_MODEL`, `MODEL_SWORD`, vũ khí `CustomMonster` | `0xAE9` | `0xAED` | `125EE488`, `125F9253`, `1261353F` |
-| `MODEL_PLAYER` | `0xA94` | `0xA96` | `125E4C4B`, `125F008F`, `125F19AE` |
+| `MODEL_PLAYER`, `SkillValueHook` (`CharacterInfo.cpp`, giá trị theo skill/động tác nhân vật) | `0xA94` | `0xA96` | `125E4C4B`, `125F008F`, `125F19AE` |
 | `MODEL_LUA_FIRST` | `0x3AFA` | `0x3AFE` | `125E98BD`, `125F29AD`, `12612212` |
 | `CUSTOMMONSTER_MODEL_BASE` | `0x42D5` | `0x42D3` | `125ED0D1`, `125F0CB4` |
 | `CUSTOMMONSTER_MIN_TYPE` | 989 | 995 (`0x3E3`) | `125ED0D1` (cùng hàm) |

@@ -111,7 +111,7 @@ static void __declspec(naked) SkillValueHook()
 		JNE STORE;
 		MOV ECX, 2;
 		MOV EDX, DWORD PTR SS:[EBP + 0x0C];
-		CMP DWORD PTR DS:[EDX + 0x5C], 0xA94;
+		CMP DWORD PTR DS:[EDX + 0x5C], 0xA96;	// player model (dump 125E4C4B, Part 1-1 0xA94)
 		JNE STORE;
 		MOVZX EAX, WORD PTR DS:[EDX + 0x2A];
 		CMP EAX, 0x6F;
