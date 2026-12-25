@@ -28,7 +28,7 @@
 
 | Tính năng | Lý do | File |
 | :--- | :--- | :--- |
-| Season Pass | `Enable="1"` nhưng mùa cuối kết thúc 2026-12-03, hôm nay không có mùa nào | `Data/Events/SeasonPass.xml` |
+| Season Pass | **Đã sửa 2026-12-25:** thêm mùa 44–57 theo đúng 14 mốc ngày trong `MUPassInfo.txt` của client (`Lang.mpr`), từ 2026-12-03 đến 2028-02-03. Client đánh số lại từ 1; server giữ số tăng dần vì `IGC_SeasonPass.pass_id` dùng số này để nhận ra mùa mới, và gói trạng thái chỉ gửi ngày kết thúc | `Data/Events/SeasonPass.xml` |
 | Play Time (thưởng thời gian chơi) | `Enable="0"` | `Data/Events/PlayTime.xml` |
 | Illusion Temple League | `Enable="0"` | `Data/Events/IllusionTemple_League/IllusionTemple_League.xml` |
 | Anniversary Event | `Enable="0"`, lịch hết hạn 2024-01-06 | `Data/Events/AnniversaryEvent.xml` |
@@ -88,7 +88,7 @@ Gói không xử lý nhưng ít quan trọng:
 
 1. Thử mua X-Shop trong game, vì phần này vừa sửa.
 2. Bổ sung database: **đã làm**, xem mục E.
-3. Thêm lịch Season Pass mới.
+3. Thêm lịch Season Pass mới: **đã làm**.
 4. Dịch các bảng chữ còn tiếng Hàn và sửa các chỗ lệch ở mục D.
 5. Viết phần thiếu ở mục C: lệnh Castle Siege, kho X-Shop, rồi Speed Server Plus.
 
