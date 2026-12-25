@@ -65,23 +65,23 @@ Gói không xử lý nhưng ít quan trọng:
 | :--- | :--- |
 | Chữ tiếng Hàn trong client | **Đã sửa 2026-12-25:** 17 file `.bmd` và 11 file trong `Lang.mpr` đã chuyển sang tiếng Anh, xem [Client_Text_Tables](Client_Text_Tables_1.21.28.0.md) |
 | 14 bộ đồ cổ (ancient) 50–63: Mahes, Bes, Serket, Apis, Khons, Hapy, Horus, Bragi, Alvis, Frigg, Tyr, Surt, Elune, Magni | **Đã sửa 2026-12-25:** client Hàn để trống; đã đưa lại 14 bộ (`itemsetoption.bmd`) và 49 món (`itemsettype.bmd`), khớp 373 bộ và 1.467 món trong `Data/Items/Ancient/` |
-| Số nguyên liệu ghép Errtel rank 4/5 | Client hiện 3, server đòi 6/9 |
-| Số bình máu mỗi ô | Server 50, client 3 |
+| Số nguyên liệu ghép Errtel rank 4/5 | **Đã sửa 2026-12-25:** 3 như client (trước là 6/9) |
+| Số bình máu mỗi ô | Server 50, client 3. **Cố ý giữ 50:** `user.cpp` cắt chồng vượt mức khi nạp nhân vật, hạ xuống 3 sẽ làm mất bình đang có |
 | Talisman of Ascension I (19,190) | Không có trong `ItemList` của server nên X-Shop không bán |
 | Quái 2499 Pharaoh | Client không có tên |
 | 4 kỹ năng Swell Life | Thời gian hiệu lực khác nhau |
 | 8 cổng dịch chuyển | StartY/EndY bị đảo |
-| Cây kỹ năng bậc 4 (`4ThTreeData.txt` với `SkillTreeData_4th.xml`) | **Chưa sửa.** 2.529/2.610 ô khớp, 81 ô lệch: Dark Knight 6, Magic Gladiator 1, Rage Fighter 34, Slayer 40. Rage Fighter và Slayer của server có nhánh Poison, client có nhánh Bleeding. `C4thSkillTree::GetTree` không thấy kỹ năng thì từ chối cộng điểm. `1071` Death Stab Enhancement trên server đòi `339` cấp 10, kỹ năng không còn trong cây bậc 3; client chỉ đòi `43` |
-| Level tối đa của MU Quest | **Chưa sửa.** 277/484 nhiệm vụ: client 1800, server 1700. Server cho tới level 1800 nên từ 1701 các nhiệm vụ này bị từ chối |
-| Tỉ lệ nâng cấp bông tai và thuộc tính cánh (`PentagramMixNeedSource.xml`) | **Chưa sửa.** Nguyên liệu và zen khớp. `EarringLevelUp` cấp 7–14: client 60%, server 80%. `WingOptionLevelUp`: client giảm từ 50% xuống 30%, server từ 90% xuống 6% |
-| Tùy chọn Harmony (`HarmonyOptionRenewal.xml`) | `RangeVal2` bằng `RangeVal1`, client có giá trị giữa riêng (ví dụ 6/15/29/30, server 6/6/29/30): chỉ ảnh hưởng phân bố giá trị ngẫu nhiên |
-| `formuladata.bmd` | Đã giải mã: đầu file 2 `uint32` (tổng, số nhóm); mỗi nhóm 2 `uint32` XOR riêng (mã, số dòng) rồi các bản ghi 260 byte (`uint32` ID, chuỗi). Lệch: nhóm SkillTree ID 236 (Sword Blow Enhancement 1203), AbilityTree ID 10 (Raining Arrow of Saturation 2044), GuardianItem ID 35/45/55/65/75, CombatPower ID 6 và 4 dòng nhóm Exp |
+| Cây kỹ năng bậc 4 | **Đã sửa 2026-12-25:** 81 ô của Dark Knight, Magic Gladiator, Rage Fighter và Slayer lấy theo `4ThTreeData.txt`; 2.610/2.610 ô khớp. Ô `1002` (DMG Count +1) mới của `1071`, `1113`, `1159`, `1160`, `2061`, `2071` không có trong dump server, nên **suy luận** là thêm đúng 1 lần đánh |
+| Level tối đa của MU Quest | **Đã sửa 2026-12-25:** 277 nhiệm vụ từ 1700 lên 1800 |
+| Tỉ lệ nâng cấp bông tai và thuộc tính cánh | **Đã sửa 2026-12-25:** bông tai 60% mọi cấp, cánh từ 50% xuống 30% |
+| Tùy chọn Harmony | **Đã sửa 2026-12-25:** 33 giá trị `RangeVal2` theo `JewelOfHarmonyOptionName.txt` |
+| `formuladata.bmd` | Đã giải mã: đầu file 2 `uint32` (tổng, số nhóm); mỗi nhóm 2 `uint32` XOR riêng (mã, số dòng) rồi các bản ghi 260 byte (`uint32` ID, chuỗi). **Đã sửa 2026-12-25:** SkillTree 236, AbilityTree 10, GuardianItem 35/45/55/65/75 (client đặt bằng 0). Còn lệch, cố ý giữ: 4 dòng nhóm Exp (khác kiểu tham số trong code server) và CombatPower 6 (client để trống) |
 | `mix.bmd` | Nhỏ hơn bản cũ, chưa giải mã. `questwords.bmd` nhỏ hơn chỉ vì chữ Hàn ngắn hơn: cùng 2.719 ID |
 | Database đang chạy | **Đã bổ sung ngày 2026-12-25** (xem bên dưới). Còn lại: `IGC_BattleCore_Set_RewardInfo` tham chiếu bảng `IGC_BattleCoreReward` không tồn tại; `BattleCore` thiếu các procedure xếp hạng, `OptionData.SwitchModeTime/ScreenRefreshTime` và `IGC_CustomQuestData.SavePoints`, chỉ cần khi chạy `1. DataServer_BattleCore` |
 
 ### Các bảng luật đã so từng giá trị (2026-12-25)
 
-Khớp hoàn toàn: cây kỹ năng bậc 3 (1.052), tùy chọn phụ bậc 4 (128), `SkillRequire`, Confusion Stone, Artifact, thẻ kỹ năng (Ability Card), Errtel/Pentagram, socket, Legendary (tùy chọn và bộ), Guardian/pet mix, đồ gia hạn, đổi voucher, thưởng Season Pass, Speed Server Plus, 484 MU Quest (trừ level tối đa), 186 Guide Quest, 76 điểm warp, Muun (388), StatSpecialize, mức level Blood Castle, Devil Square, Chaos Castle, Doppelganger, Illusion Temple.
+Khớp hoàn toàn: cây kỹ năng bậc 3 (1.052), tùy chọn phụ bậc 4 (128), `SkillRequire`, Confusion Stone, Artifact, thẻ kỹ năng (Ability Card), Errtel/Pentagram, socket, Legendary (tùy chọn và bộ), Guardian/pet mix, đồ gia hạn, đổi voucher, thưởng Season Pass, Speed Server Plus, 484 MU Quest, 186 Guide Quest, 76 điểm warp, Muun (388), StatSpecialize, mức level Blood Castle, Devil Square, Chaos Castle, Doppelganger, Illusion Temple.
 
 ## E. Database đã bổ sung
 

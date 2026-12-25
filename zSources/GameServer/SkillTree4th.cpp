@@ -1678,6 +1678,7 @@ void C4thSkillTree::SkillAngerBlow(int aIndex, CMagicInf * lpMagic, int aTargetI
 
 // 1071 Death Stab (dump 14008AB70): frustrum of 1.5 x (distance + buff 324 / 328 + 1011) towards the target, three passes
 // (the 2nd and 3rd hit each target 1 of 3 times), 3 hits with 1003 (combo: the combo hit)
+// local: the 1.21.28.0 client tree has DMG Count +1 (1002) in place of +2 (1003), taken as one more hit; the dump has no value for it
 void C4thSkillTree::SkillDeathStab(int aIndex, CMagicInf * lpMagic, int aTargetIndex, BOOL bCombo)
 {
 	LPOBJ lpObj = &gObj[aIndex];
@@ -1725,11 +1726,14 @@ void C4thSkillTree::SkillDeathStab(int aIndex, CMagicInf * lpMagic, int aTargetI
 
 			SkillTree4thTrackTarget(tObjNum, aTargetIndex, iFirst);
 
-			if ((int)this->GetSkillEnhanceValue(lpObj, lpMagic->m_Skill, 1003) != 0)
+			int iHits = ((int)this->GetSkillEnhanceValue(lpObj, lpMagic->m_Skill, 1003) != 0) ? 3 :
+				((this->GetSkillEnhanceValue(lpObj, lpMagic->m_Skill, 1002) > 0.0f) ? 2 : 1);
+
+			if (iHits > 1)
 			{
-				for (int i = 0; i < 3; i++)
+				for (int i = 0; i < iHits; i++)
 				{
-					gObjAttack(lpObj, &gObj[tObjNum], lpMagic, FALSE, 1, 0, bCombo != FALSE, bCombo != FALSE ? 0 : i, FALSE, TRUE, 3);
+					gObjAttack(lpObj, &gObj[tObjNum], lpMagic, FALSE, 1, 0, bCombo != FALSE, bCombo != FALSE ? 0 : i, FALSE, TRUE, iHits);
 				}
 			}
 			else
@@ -2393,6 +2397,7 @@ void C4thSkillTree::SkillDragonRoar(int aIndex, CMagicInf * lpMagic, BYTE x, BYT
 }
 
 // 1113 Dark Side, attack proc 61 (dump 14008FCA0): the target within distance + 1009 takes 4 hits with 1003 else 2
+// (local: 3 with 1002 of the 1.21.28.0 tree)
 void C4thSkillTree::SkillDarkSideBarrage(int aIndex, CMagicInf * lpMagic, int aTargetIndex)
 {
 	LPOBJ lpObj = &gObj[aIndex];
@@ -2416,7 +2421,7 @@ void C4thSkillTree::SkillDarkSideBarrage(int aIndex, CMagicInf * lpMagic, int aT
 		return;
 	}
 
-	int iHits = (this->GetSkillEnhanceValue(lpObj, 1113, 1003) > 0.0f) ? 4 : 2;
+	int iHits = (this->GetSkillEnhanceValue(lpObj, 1113, 1003) > 0.0f) ? 4 : ((this->GetSkillEnhanceValue(lpObj, 1113, 1002) > 0.0f) ? 3 : 2);
 
 	for (int i = 0; i < iHits; i++)
 	{
@@ -2804,6 +2809,7 @@ void C4thSkillTree::SkillDeathside(int aIndex, CMagicInf * lpMagic, int aTargetI
 }
 
 // 1159 Bat Flock (dump 140092D80): frustrum 1.5 x 7 towards the target (or the client angle), 2 hits, 5 targets
+// (local: 3 hits with 1002 of the 1.21.28.0 tree)
 void C4thSkillTree::SkillBatFlock(int aIndex, CMagicInf * lpMagic, BYTE TargetPos, int aTargetIndex)
 {
 	LPOBJ lpObj = &gObj[aIndex];
@@ -2817,6 +2823,7 @@ void C4thSkillTree::SkillBatFlock(int aIndex, CMagicInf * lpMagic, BYTE TargetPo
 
 	gObjUseSkill.SkillFrustrum3(aIndex, (float)iAngle, 1.5f, 7.0f, 1.5f, 0);
 
+	int iHits = (this->GetSkillEnhanceValue(lpObj, lpMagic->m_Skill, 1002) > 0.0f) ? 3 : 2;
 	int iFirst = -1;
 	int iCount = 0;
 
@@ -2836,7 +2843,7 @@ void C4thSkillTree::SkillBatFlock(int aIndex, CMagicInf * lpMagic, BYTE TargetPo
 		}
 
 		SkillTree4thTrackTarget(tObjNum, aTargetIndex, iFirst);
-		gObjUseSkill.SkillMultiHit(lpObj, &gObj[tObjNum], lpMagic, 2, 0);
+		gObjUseSkill.SkillMultiHit(lpObj, &gObj[tObjNum], lpMagic, iHits, 0);
 
 		if (++iCount >= 5)
 		{
@@ -2848,7 +2855,7 @@ void C4thSkillTree::SkillBatFlock(int aIndex, CMagicInf * lpMagic, BYTE TargetPo
 }
 
 // 1160 Pierce Attack (dump 140093130): the target and up to min(1012 + 6, 7) in all within distance + 1009 + 1011 of it,
-// 2 hits (4 on a target with the debuff 315), 41:35
+// 2 hits (4 on a target with the debuff 315), 41:35 (local: one more with 1002 of the 1.21.28.0 tree)
 void C4thSkillTree::SkillPierceAttack(int aIndex, CMagicInf * lpMagic, int aTargetIndex)
 {
 	LPOBJ lpObj = &gObj[aIndex];
@@ -2896,13 +2903,14 @@ void C4thSkillTree::SkillPierceAttack(int aIndex, CMagicInf * lpMagic, int aTarg
 		iList[iCount++] = tObjNum;
 	}
 
+	int iMore = (this->GetSkillEnhanceValue(lpObj, lpMagic->m_Skill, 1002) > 0.0f) ? 1 : 0;
 	WORD wTargets[8];
 	int iHit = 0;
 
 	for (int i = 0; i < iCount; i++)
 	{
 		int tObjNum = iList[i];
-		int iHits = (gObjCheckUsedBuffEffect(&gObj[tObjNum], 315) == TRUE) ? 4 : 2;
+		int iHits = ((gObjCheckUsedBuffEffect(&gObj[tObjNum], 315) == TRUE) ? 4 : 2) + iMore;
 
 		wTargets[iHit++] = tObjNum;
 

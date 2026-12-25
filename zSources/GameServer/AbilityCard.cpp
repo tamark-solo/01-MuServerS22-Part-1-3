@@ -2505,7 +2505,8 @@ void CAbilityCard::FusionMonkBarrageJustOneTarget(int aIndex, CMagicInf * lpMagi
 		return;
 	}
 
-	int iHitCount = (this->GetSkillEnhanceValue(lpObj, 2061, 1003) > 0.0f) ? 5 : 3;
+	int iHitCount = (this->GetSkillEnhanceValue(lpObj, 2061, 1003) > 0.0f) ? 5 :
+		((this->GetSkillEnhanceValue(lpObj, 2061, 1002) > 0.0f) ? 4 : 3);	// local: 1002 of the 1.21.28.0 tree, one more hit
 
 	for (int i = 0; i < iHitCount; i++)
 	{
@@ -2601,9 +2602,11 @@ void CAbilityCard::SkillPierceAttack(int aIndex, CMagicInf * lpMagic, int aTarge
 		wTargets[iCount++] = tObjNum;
 	}
 
+	int iMore = (this->GetSkillEnhanceValue(lpObj, lpMagic->m_Skill, 1002) > 0.0f) ? 1 : 0;	// local: 1002 of the 1.21.28.0 tree, one more hit
+
 	for (int i = 0; i < iCount; i++)
 	{
-		gObjUseSkill.SkillMultiHit(lpObj, &gObj[wTargets[i]], lpMagic, (gObjCheckUsedBuffEffect(&gObj[wTargets[i]], BUFFTYPE_BAT_FLOCK) == TRUE) ? 5 : 3, 1);
+		gObjUseSkill.SkillMultiHit(lpObj, &gObj[wTargets[i]], lpMagic, ((gObjCheckUsedBuffEffect(&gObj[wTargets[i]], BUFFTYPE_BAT_FLOCK) == TRUE) ? 5 : 3) + iMore, 1);
 
 		if (i == 0)
 		{
