@@ -67,6 +67,7 @@ public:
 
 	// limites de IGCData\Common.ini; o nivel mostrado no jogo e normal + master
 	int maxNormal = 400, maxMaster = 1400, maxMaster3rd = 400;
+	int levelPoint[16] = { 5, 5, 5, 7, 7, 5, 7, 7, 5, 5, 5, 5, 5, 5, 5, 5 };	// free points per level, by Class >> 4 (CalcCharacter.ini)
 	std::map<int, std::map<int, wstring>> wingOptions;	// KindB -> numero -> rotulo
 
 	// pecas do mesmo set (elmo, armadura, calca, luvas, botas: grupos 7 a 11 com o mesmo indice)
@@ -251,6 +252,9 @@ public:
 		maxNormal = GetPrivateProfileIntW(L"General", L"MaxNormalLevel", 400, ini.c_str());
 		maxMaster = GetPrivateProfileIntW(L"General", L"MaxMasterLevel", 1400, ini.c_str());
 		maxMaster3rd = GetPrivateProfileIntW(L"General", L"MaxMasterLevelFor3rdClass", 400, ini.c_str());
+		const wstring calc = (igc / L"CalcCharacter.ini").wstring();
+		const wchar_t * classes[16] = { L"DW", L"DK", L"ELF", L"MG", L"DL", L"SU", L"RF", L"GL", L"RW", L"SLA", L"GC", L"LW", L"LM", L"IK", L"AC", L"CR" };
+		for (int i = 0; i < 16; ++i) levelPoint[i] = GetPrivateProfileIntW(L"General", (wstring(classes[i]) + L"LevelUpPoint").c_str(), levelPoint[i], calc.c_str());
 		LoadItems(igc / L"Items" / L"ItemList.xml");
 		LoadWings(igc / L"Items" / L"ExcellentOptions.xml");
 		Load380(igc / L"Items" / L"Item380Option.xml");

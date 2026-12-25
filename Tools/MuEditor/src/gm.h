@@ -45,6 +45,10 @@ public:
 		amount = Edit(ES_NUMBER | ES_AUTOHSCROLL);
 		add = Button(L"Cộng", [this] { Coins(1); }, 1);
 		sub = Button(L"Trừ", [this] { Coins(-1); }, 2);
+		hTest = Label(L"NHÂN VẬT TEST", false, theme::res.bold);
+		sTest = Label(L"", false);
+		lTest = Label(L"Cấp một lần: level tối đa kèm điểm, 1,9 tỷ zen, 1 triệu Ruud, 1 triệu WCoin. Giữ nguyên đồ, class và quest.");
+		test = Button(L"Nâng để test", [this] { Prepare(); }, 1);
 		note = Label(L"Mọi thao tác đều sao lưu dữ liệu cũ trước và ghi vào MuEditor.log. Khôi phục ở trang Bảo trì.");
 	}
 
@@ -83,7 +87,11 @@ public:
 		head(hCoin, sCoin);
 		Place(lCoin, 0, y, S(240), S(17)); Place(lAmount, S(262), y, S(130), S(17));
 		Place(coin, 0, y + S(19), S(240), S(200)); Place(amount, S(265), y + S(23), S(110), S(18));
-		Place(add, S(396), y + S(19), S(150), S(27)); Place(sub, S(554), y + S(19), S(150), S(27)); y += S(72);
+		Place(add, S(396), y + S(19), S(150), S(27)); Place(sub, S(554), y + S(19), S(150), S(27)); y += S(76);
+
+		head(hTest, sTest);
+		Place(lTest, 0, y, r.right, S(18)); y += S(24);
+		Place(test, 0, y, S(150), S(27)); y += S(48);
 		Place(note, 0, y, r.right, S(18));
 		Scrollable(y + m_scroll + S(30));
 	}
@@ -103,7 +111,7 @@ public:
 
 private:
 	HWND search{}, find{}, character{}, who{}, hGm{}, sGm{}, lKind{}, kind{}, lGmDays{}, gmDays{}, grant{}, revoke{}, hBan{}, sBan{}, lBanDays{},
-		banDays{}, ban{}, unban{}, hCoin{}, sCoin{}, lCoin{}, coin{}, lAmount{}, amount{}, add{}, sub{}, note{};
+		banDays{}, ban{}, unban{}, hCoin{}, sCoin{}, lCoin{}, coin{}, lAmount{}, amount{}, add{}, sub{}, hTest{}, sTest{}, lTest{}, test{}, note{};
 	wstring account;
 	std::vector<Row> chars;
 
@@ -117,13 +125,17 @@ private:
 	{
 		const bool any = !account.empty() && app->connected(), hasChar = any && !Name().empty();
 		for (HWND h : { ban, unban, add, sub }) EnableWindow(h, any);
-		for (HWND h : { grant, revoke }) EnableWindow(h, hasChar);
-		for (HWND h : { sGm, sBan, sCoin }) SetText(h, L"");
+		for (HWND h : { grant, revoke, test }) EnableWindow(h, hasChar);
+		for (HWND h : { sGm, sBan, sCoin, sTest }) SetText(h, L"");
 		if (!any) { SetText(who, L"Nhập tên nhân vật hoặc tài khoản rồi bấm Tìm."); return; }
 
 		SetText(who, L"Tài khoản " + account + (hasChar ? L"   |   Nhân vật " + Name() : L"   |   chưa có nhân vật") + L"   |   " +
 			(app->repo.IsOnline(account) ? L"ĐANG ONLINE" : L"offline"));
 		SetText(sGm, hasChar ? app->repo.GmStatus(Name()) : L"");
+		Row now;
+		if (hasChar && app->src->One(CHR, L"Character", { { L"Name", Name() } }, now))
+			SetText(sTest, L"Hiện có level " + ToStr(GetInt(now, L"cLevel")) + L", " + ToStr(GetInt(now, L"LevelUpPoint")) + L" điểm chưa cộng, " +
+				ToStr(GetInt(now, L"Money")) + L" zen, " + ToStr(GetInt(now, L"Ruud")) + L" Ruud");
 		SetText(sBan, app->repo.BanStatus(account));
 		Row c;
 		app->src->One(ACC, L"T_InGameShop_Point", { { L"AccountID", account } }, c);
@@ -161,6 +173,14 @@ private:
 	{
 		if (!Confirm(app->main, L"Gỡ khóa tài khoản " + account + L"?")) return;
 		app->repo.UnbanAccount(account);
+		Refresh();
+	}
+
+	void Prepare()
+	{
+		if (!Confirm(app->main, L"Nâng " + Name() + L" lên level " + ToStr(app->data.maxNormal) + L", 1,9 tỷ zen, 1 triệu Ruud và cho tài khoản " + account +
+			L" 1 triệu WCoin?\n\nChỉ số nào đang cao hơn thì giữ nguyên.")) return;
+		app->repo.PrepareTester(account, Name(), app->data.maxNormal, app->data.levelPoint);
 		Refresh();
 	}
 

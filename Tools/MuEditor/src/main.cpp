@@ -84,6 +84,7 @@ private:
 		SetText(salt, c.passwordSalt);
 		SetText(igc, c.igcData);
 		SendMessageW(type, CB_SETCURSEL, c.passwordType, 0);
+		for (HWND f : { salt, type }) EnableWindow(f, !c.passwordFromServer);
 		Button_SetCheck(readOnly, c.readOnly ? BST_CHECKED : BST_UNCHECKED);
 	}
 
@@ -405,6 +406,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR cmd, int)
 			shot(L"skills.png");
 			w.Go(1);
 			w.gm->Find(L"Heroi");
+			Pump(1200);
 			shot(L"gm.png");
 			const wchar_t * names[] = { L"localizar.png", L"entregar.png", L"classes.png", L"castle.png", L"guilds.png", L"banimentos.png",
 				L"online.png", L"tabelas.png", L"manutencao.png", L"conexao.png" };

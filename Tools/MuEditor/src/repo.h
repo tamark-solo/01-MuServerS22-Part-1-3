@@ -327,6 +327,38 @@ public:
 			{ { L"WCoin", L"0" }, { L"GoblinPoint", L"0" } });
 	}
 
+	// a character ready for testing: top normal level with its free points, Zen, Ruud and WCoin. Nothing is ever lowered and the
+	// class, quests, items and master level stay as they are
+	enum { TEST_ZEN = 1900000000, TEST_RUUD = 1000000, TEST_WCOIN = 1000000 };
+
+	// Data\\Scripts\\Misc\\ExpCalc.lua SetExpTable_Normal: the experience that ends the level
+	static long long NormalExp(long long level)
+	{
+		const long long over = level > 255 ? level - 255 : 0;
+		return 10 * level * level * (level + 9) + (over ? 1000 * over * over * (over + 9) : 0);
+	}
+
+	bool PrepareTester(const wstring & account, const wstring & name, int maxLevel, const int (&levelPoint)[16])
+	{
+		if (!GuardOffline(account)) return false;
+		Row c, p;
+		if (!src->One(CHR, L"Character", { { L"Name", name }, { L"AccountID", account } }, c)) return Fail(L"Không tìm thấy nhân vật " + name + L".");
+		Row set;
+		const long long level = GetInt(c, L"cLevel");
+		if (level < maxLevel)
+		{
+			set[L"cLevel"] = ToStr(maxLevel);
+			set[L"Experience"] = ToStr(NormalExp(maxLevel - 1));
+			set[L"LevelUpPoint"] = ToStr(GetInt(c, L"LevelUpPoint") + (maxLevel - level) * levelPoint[(GetInt(c, L"Class") >> 4) & 15]);
+		}
+		if (GetInt(c, L"Money") < TEST_ZEN) set[L"Money"] = ToStr(TEST_ZEN);
+		if (GetInt(c, L"Ruud") < TEST_RUUD) set[L"Ruud"] = ToStr(TEST_RUUD);
+		if (!set.empty() && !SaveCharacter(account, name, set, {}, c)) return false;
+		src->One(ACC, L"T_InGameShop_Point", { { L"AccountID", account } }, p);
+		const long long coins = GetInt(p, L"WCoin");
+		return coins >= TEST_WCOIN || AddCoins(account, false, TEST_WCOIN - coins);
+	}
+
 	// ---------------------------------------------------------- bau
 	bool LoadWarehouse(const wstring & account, Row & row)
 	{

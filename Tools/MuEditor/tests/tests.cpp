@@ -168,6 +168,25 @@ static void TestSafety(const fs::path & dir)
 	q.excellentOnly = true;
 	CHECK(repo.FindItems(q, found) && found.size() == 3);
 
+	// personagem de teste: so sobe, com os pontos da classe; online e recusado
+	{
+		const int points[16] = { 5, 5, 5, 7, 7, 5, 7, 7, 5, 5, 5, 5, 5, 5, 5, 5 };
+		CHECK(Repo::NormalExp(399) == 3822148080LL && Repo::NormalExp(255) == 171666000LL);
+		CHECK(!repo.PrepareTester(L"jogador1", L"Delicia", 400, points));
+		CHECK(!repo.PrepareTester(L"admin", L"NaoExiste", 400, points));
+		CHECK(repo.PrepareTester(L"admin", L"Arqueira", 400, points));
+		Row t, p;
+		demo->One(CHR, L"Character", { { L"Name", L"Arqueira" } }, t);
+		CHECK(GetInt(t, L"cLevel") == 400 && GetInt(t, L"LevelUpPoint") == 397 * 5 && GetInt(t, L"Experience") == 3822148080LL);
+		CHECK(GetInt(t, L"Money") == 1900000000 && GetInt(t, L"Ruud") == 1000000 && GetInt(t, L"Class") == 32);
+		demo->One(ACC, L"T_InGameShop_Point", { { L"AccountID", L"admin" } }, p);
+		CHECK(GetInt(p, L"WCoin") == 1000000 && GetInt(p, L"GoblinPoint") == 320);
+		CHECK(repo.PrepareTester(L"admin", L"Arqueira", 400, points));
+		Row again;
+		demo->One(CHR, L"Character", { { L"Name", L"Arqueira" } }, again);
+		CHECK(again == t);
+	}
+
 	// contas
 	CHECK(!repo.CreateAccount(L"ab", L"123", L""));
 	CHECK(!repo.CreateAccount(L"admin", L"123", L""));

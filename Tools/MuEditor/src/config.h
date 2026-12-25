@@ -16,6 +16,7 @@ struct Config
 	wstring igcData;				// pasta IGCData (nomes de itens, skills, mapas)
 	wstring backupDir = L"backups";
 	bool readOnly = true;
+	bool passwordFromServer = false;	// type and salt are those of the DataServer: an account made with others could never log in
 
 	static fs::path IniPath() { return ExeDir() / L"MuEditor.ini"; }
 
@@ -72,6 +73,8 @@ struct Config
 			accountDb = Read(ds, L"SQL", L"AccountDB", accountDb);
 			passwordType = (int)ToInt(Read(ds, L"JoinServer", L"PasswordEncryptType", L"0"));
 			passwordSalt = Read(ds, L"JoinServer", L"PasswordEncryptSalt", passwordSalt);
+			std::error_code ec;
+			passwordFromServer = fs::exists(ds, ec);
 		}
 
 		// o que estiver preenchido em [SQL] do MuEditor.ini vale por cima
@@ -80,6 +83,7 @@ struct Config
 		pass = Read(ini, L"SQL", L"Pass", pass);
 		characterDb = Read(ini, L"SQL", L"CharacterDB", characterDb);
 		accountDb = Read(ini, L"SQL", L"AccountDB", accountDb);
+		if (passwordFromServer) return;
 		passwordType = (int)ToInt(Read(ini, L"SQL", L"PasswordEncryptType", ToStr(passwordType)));
 		passwordSalt = Read(ini, L"SQL", L"PasswordEncryptSalt", passwordSalt);
 	}
@@ -93,8 +97,16 @@ struct Config
 		w(L"SQL", L"Pass", pass);
 		w(L"SQL", L"CharacterDB", characterDb);
 		w(L"SQL", L"AccountDB", accountDb);
-		w(L"SQL", L"PasswordEncryptType", ToStr(passwordType));
-		w(L"SQL", L"PasswordEncryptSalt", passwordSalt);
+		if (passwordFromServer)	// old copies would only mislead
+		{
+			WritePrivateProfileStringW(L"SQL", L"PasswordEncryptType", nullptr, ini.c_str());
+			WritePrivateProfileStringW(L"SQL", L"PasswordEncryptSalt", nullptr, ini.c_str());
+		}
+		else
+		{
+			w(L"SQL", L"PasswordEncryptType", ToStr(passwordType));
+			w(L"SQL", L"PasswordEncryptSalt", passwordSalt);
+		}
 		w(L"Editor", L"IGCData", igcData);
 		SaveReadOnly();
 	}
