@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+// Shop of the test server (Lorencia, next to the arrival area). Remove its line from ShopList.xml before the server opens to the public.
+// Tab 1: jewels in stacks of 30, Tab 2: mix materials, Tab 3: event tickets, Tab 4: consumables
+// Serial="1": the item gets its own serial from the DataServer
+//
+// STRICTLY NO COMMENTS INSIDE TAGS
+-->
+
+<Shop>
+	<Tab Id="1">
+		<Item Cat="14" Index="13" Level="0" Durability="30" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Jewel of Bless x30 -->
+		<Item Cat="14" Index="14" Level="0" Durability="30" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Jewel of Soul x30 -->
+		<Item Cat="12" Index="15" Level="0" Durability="30" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Jewel of Chaos x30 -->
+		<Item Cat="14" Index="16" Level="0" Durability="30" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Jewel of Life x30 -->
+		<Item Cat="14" Index="22" Level="0" Durability="30" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Jewel of Creation x30 -->
+		<Item Cat="14" Index="31" Level="0" Durability="30" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Jewel of Guardian x30 -->
+		<Item Cat="14" Index="42" Level="0" Durability="30" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Jewel of Harmony x30 -->
+		<Item Cat="14" Index="41" Level="0" Durability="30" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Gemstone x30 -->
+		<Item Cat="14" Index="43" Level="0" Durability="30" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Lower refining stone x30 -->
+		<Item Cat="14" Index="44" Level="0" Durability="30" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Higher refining stone x30 -->
+	</Tab>
+	<Tab Id="2">
+		<Item Cat="13" Index="14" Level="0" Durability="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Loch's Feather -->
+		<Item Cat="13" Index="14" Level="1" Durability="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Crest of Monarch -->
+		<Item Cat="13" Index="53" Level="0" Durability="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Condor Feather -->
+		<Item Cat="13" Index="52" Level="0" Durability="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Condor Flame -->
+		<Item Cat="13" Index="31" Level="0" Durability="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Spirit (Dark Horse) -->
+		<Item Cat="13" Index="31" Level="1" Durability="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Spirit (Dark Raven) -->
+		<Item Cat="12" Index="288" Level="0" Durability="5" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Elemental Rune x5 -->
+	</Tab>
+	<Tab Id="3">
+		<Item Cat="14" Index="19" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Devil's Invitation -->
+		<Item Cat="13" Index="18" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Invisibility Cloak (Blood Castle) -->
+		<Item Cat="13" Index="29" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Armor of Guardsman (Chaos Castle) -->
+		<Item Cat="14" Index="102" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Gaion's Order -->
+		<Item Cat="14" Index="109" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Complete Secromicon -->
+		<Item Cat="14" Index="111" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Mirror of Dimensions -->
+		<Item Cat="14" Index="28" Level="1" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Lost Map +1 (Kalima 1) -->
+		<Item Cat="14" Index="28" Level="2" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Lost Map +2 (Kalima 2) -->
+		<Item Cat="14" Index="28" Level="3" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Lost Map +3 (Kalima 3) -->
+		<Item Cat="14" Index="28" Level="4" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Lost Map +4 (Kalima 4) -->
+		<Item Cat="14" Index="28" Level="5" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Lost Map +5 (Kalima 5) -->
+		<Item Cat="14" Index="28" Level="6" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Lost Map +6 (Kalima 6) -->
+		<Item Cat="14" Index="28" Level="7" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Lost Map +7 (Kalima 7) -->
+	</Tab>
+	<Tab Id="4">
+		<Item Cat="14" Index="3" Level="0" Durability="50" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="0" /> <!-- Large Healing Potion x50 -->
+		<Item Cat="14" Index="6" Level="0" Durability="50" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="0" /> <!-- Large Mana Potion x50 -->
+		<Item Cat="14" Index="39" Level="0" Durability="50" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="0" /> <!-- Complex Potion x50 -->
+		<Item Cat="14" Index="8" Level="0" Durability="50" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="0" /> <!-- Antidote x50 -->
+		<Item Cat="4" Index="15" Level="3" Durability="255" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="0" /> <!-- Arrow +3 -->
+		<Item Cat="4" Index="7" Level="3" Durability="255" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="0" /> <!-- Bolt +3 -->
+		<Item Cat="14" Index="10" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="0" /> <!-- Town Portal Scroll -->
+	</Tab>
+</Shop>
