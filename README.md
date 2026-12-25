@@ -230,7 +230,7 @@ Antes de rodar o servidor em ambiente local ou de produção, revise os seguinte
    - Mantenha `ClientVersion` e `ClientSerial` em `MuServer/Data/Common.ini` (padrão `1.00.00` / `PoweredByIGCN800`) sincronizados com `MuClient/Data/Local/ServerInfo.bmd`.
    - O campo `LangMPRPassword` do `ServerInfo.bmd` deve corresponder à senha usada em `MuClient/Data/Lang.mpr` (caso contrário ocorre erro `EarringAttribute` ao iniciar). Para o `Lang.mpr` oficial da `1.21.28.0`, use a senha padrão do `main.exe` (`3q*#P<8ALZy*soC2&eHwrA^@=`).
 4. **Modo Janela e Resolução do Cliente (`1600x900`):**
-   - Configurado via `MuClient/LauncherOption.if` (UTF-8 com BOM: `DevModeIndex`, `DevModeRDPIndex`, `WindowMode:1`) e registro `HKCU\Software\Webzen\Mu\Config` (`DisplayDeviceModeIndex` e `FullScreenMode = 0` para janela).
+   - Configurado via `MuClient/LauncherOption.if` (UTF-8 com BOM: `DevModeIndex`, `DevModeRDPIndex`, `WindowMode:1` para janela). O `main.exe` só lê esse arquivo; o registro `HKCU\Software\Webzen\Mu\Config` é apenas uma cópia que ele grava ao iniciar. O `Launcher.exe` cria e altera o arquivo.
    - O índice conta só os modos aceitos pelo jogo (ver `wiki/Main_EXE.md`, "Vídeo e opções do launcher"); o `Tools/Launcher` já grava o valor certo.
 5. **Chaves de Script Lua (`MuServer/Data/Plugins/PluginSettings.ini`):** configure `LuaUIScriptKey` e `LuaGameScriptKey` (32 caracteres) com as mesmas chaves usadas para criptografar os `.usc` e `.gsc` do cliente. Em produção, defina `ClientDevMode = 0` e limpe `DevModeAccounts`.
 6. **Regra de XML:** os arquivos XML da suíte IGCN não toleram comentários dentro de tags (`STRICTLY NO COMMENTS INSIDE TAGS`).

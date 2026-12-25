@@ -82,7 +82,7 @@ namespace Launcher
             timer.Tick += async (s, e) => { await Probe(); if (!busy && !ready && serverUp && DateTime.Now > retry) await Check(false); };
             Loaded += async (s, e) =>
             {
-                Screens.Default();
+                try { Screens.Default(root); } catch (Exception) { }
                 ShowScreen();
                 try { File.Delete(Assembly.GetEntryAssembly().Location + ".old"); } catch (Exception) { }
                 timer.Start();
@@ -293,7 +293,7 @@ namespace Launcher
         void ShowScreen()
         {
             int index; bool full, set;
-            Screens.Read(out index, out full, out set);
+            Screens.Read(root, out index, out full, out set);
             var modes = Screens.List();
             ScreenText.Text = index >= 0 && index < modes.Count ? modes[index].Width + " x " + modes[index].Height : "Chưa chọn";
         }
@@ -313,8 +313,12 @@ namespace Launcher
         {
             OpenPage("Cài đặt");
             int index; bool full, set;
-            Screens.Read(out index, out full, out set);
-            Action save = () => { Screens.Write(index, full); ShowScreen(); };
+            Screens.Read(root, out index, out full, out set);
+            Action save = () =>
+            {
+                try { Screens.Write(root, index, full); ShowScreen(); }
+                catch (Exception ex) { ClosePage(null, null); Show("Không lưu được cài đặt màn hình: " + ex.Message, Bad, -2); }
+            };
             Page.Children.Add(Line("Màn hình, có hiệu lực ở lần mở game tiếp theo", 32, Quiet, 16));
             Page.Children.Add(Choices("Kiểu màn hình", new Dictionary<string, int> { { "Cửa sổ", 0 }, { "Toàn màn hình", 1 } }, full ? 1 : 0, 330, v => { full = v == 1; save(); }));
             Page.Children.Add(Choices("Độ phân giải", Screens.List().Select((m, i) => new { m, i }).OrderBy(x => x.m.Width * x.m.Height).Select(x => new KeyValuePair<string, int>(x.m.Width + " x " + x.m.Height, x.i)), index, 236, v => { index = v; save(); }));

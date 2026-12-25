@@ -179,11 +179,11 @@ Confirmados em `MuClient/unpacked_main.exe` apontando para wrappers `.text` que 
 
 | Item | Endereço | Evidência |
 | :--- | :--- | :--- |
-| Leitura de `LauncherOption.if` | perto de `0x00CC9D6E` (UTF-8, `Chave:valor`) | Chaves `DevModeIndex` (objeto `+0x118`), `DevModeRDPIndex` (`+0x11C`), `WindowMode` (`+0x120`, invertido), `ID`. No fim chama sempre a leitura do registro |
-| Leitura do registro | `0x00CC9A9B` | `HKCU\Software\Webzen\Mu\Config`: `DisplayDeviceModeIndex` (`+0x118`), `FullScreenMode` (`+0x120`), `Exe`. Quando existem, valem sobre o arquivo |
-| Lista de modos | `0x00D956F8`, filtro `0x00D954F0` | O índice **não** é o de `EnumDisplaySettingsA`: conta só os modos aceitos, na ordem da enumeração. Aceito = largura >= 800, altura >= 600, 32 bits, tamanho ainda não listado e proporção `w/4*3`, `w/16*9` ou `w/16*10` igual à altura (divisão inteira). Confirmado: índice 0 = 800x600 |
+| Leitura de `LauncherOption.if` | `0x00CC9D12` (UTF-8, `Chave:valor`, pasta atual) | Chaves `DevModeIndex` (objeto `+0x118`), `DevModeRDPIndex` (`+0x11C`), `WindowMode` (`+0x120`, invertido), `ID`. É a única fonte: sem o arquivo valem os zeros do construtor (`0x00CC9A5B`: índice 0, janela). No fim chama a gravação do registro |
+| **Gravação** do registro | `0x00CC9A9B` | `HKCU\Software\Webzen\Mu\Config`: `DisplayDeviceModeIndex` (`+0x118`), `FullScreenMode` (`+0x120`), `Exe`, todos com `RegSetValueExA` (IAT `0x01D5205C`). O jogo não lê esses valores; o que for escrito só no registro é sobrescrito ao iniciar (corrige a nota anterior) |
+| Lista de modos | `0x00D956F8`, filtro `0x00D954F0` | O índice **não** é o de `EnumDisplaySettingsA`: conta só os modos aceitos, na ordem da enumeração. Aceito = largura >= 800, altura >= 600, 32 bits, tamanho ainda não listado e proporção `w/4*3`, `w/16*9` ou `w/16*10` igual à altura (divisão inteira). Confirmado no jogo: arquivo com índice 7 = janela 1600x900, índice 3 = 1280x720 |
 
-O `Tools/Launcher` monta a mesma lista e grava os dois valores do registro.
+O `Tools/Launcher` monta a mesma lista e grava o `LauncherOption.if`.
 
 ---
 

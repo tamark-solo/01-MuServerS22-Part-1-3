@@ -6,7 +6,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
-using Microsoft.Win32;
 
 // launcher.ini next to the program: server=, port=, update=
 class Settings
@@ -35,10 +34,11 @@ class Settings
     }
 }
 
-// the game keeps the screen as an index in its own list of modes (main.exe 1.21.28.0 0x00D956F8 / 0x00D954F0) and reads it from the registry
+// the game keeps the screen as an index in its own list of modes (main.exe 1.21.28.0 0x00D956F8 / 0x00D954F0). At start it reads LauncherOption.if
+// in its folder and copies it to the registry (0x00CC9D12, 0x00CC9A9B): a value written only to the registry is lost
 static class Screens
 {
-    const string Key = @"Software\Webzen\Mu\Config";
+    const string FileName = "LauncherOption.if";
 
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi)]
     struct DevMode
@@ -67,36 +67,43 @@ static class Screens
         }
     }
 
-    public static void Read(out int index, out bool full, out bool set)
+    static Dictionary<string, string> Load(string root)
     {
-        using (var k = Registry.CurrentUser.OpenSubKey(Key))
-        {
-            object a = k == null ? null : k.GetValue("DisplayDeviceModeIndex"), b = k == null ? null : k.GetValue("FullScreenMode");
-            set = a is int && b is int;
-            index = a is int ? (int)a : 0;
-            full = b is int && (int)b != 0;
-        }
+        var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        var path = Path.Combine(root, FileName);
+        if (File.Exists(path)) foreach (var line in File.ReadAllLines(path)) { var p = line.Split(new[] { ':' }, 2); if (p.Length == 2) values[p[0].Trim()] = p[1].Trim(); }
+        return values;
     }
 
-    public static void Write(int index, bool full)
+    public static void Read(string root, out int index, out bool full, out bool set)
     {
-        using (var k = Registry.CurrentUser.CreateSubKey(Key))
-        {
-            k.SetValue("DisplayDeviceModeIndex", index, RegistryValueKind.DWord);
-            k.SetValue("FullScreenMode", full ? 1 : 0, RegistryValueKind.DWord);
-        }
+        var values = Load(root);
+        string a, b;
+        int window = 1;
+        index = 0;
+        set = values.TryGetValue("DevModeIndex", out a) & values.TryGetValue("WindowMode", out b) && int.TryParse(a, out index) & int.TryParse(b, out window);
+        full = set && window == 0;
+    }
+
+    // the other lines of the file stay as they are
+    public static void Write(string root, int index, bool full)
+    {
+        var values = Load(root);
+        values["DevModeIndex"] = values["DevModeRDPIndex"] = index.ToString();
+        values["WindowMode"] = full ? "0" : "1";
+        File.WriteAllLines(Path.Combine(root, FileName), values.Select(v => v.Key + ":" + v.Value), new System.Text.UTF8Encoding(true));
     }
 
     // first start: a window that fits the screen
-    public static void Default()
+    public static void Default(string root)
     {
         int index; bool full, set;
-        Read(out index, out full, out set);
+        Read(root, out index, out full, out set);
         if (set) return;
         var modes = List();
         var area = System.Windows.Forms.Screen.PrimaryScreen.WorkingArea.Size;
         var best = modes.Where(m => m.Width <= area.Width && m.Height + 40 <= area.Height).OrderByDescending(m => (long)m.Width * m.Height).FirstOrDefault();
-        Write(Math.Max(0, modes.IndexOf(best)), false);
+        Write(root, Math.Max(0, modes.IndexOf(best)), false);
     }
 }
 
