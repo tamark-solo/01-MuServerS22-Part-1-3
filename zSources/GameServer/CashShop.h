@@ -60,6 +60,21 @@ struct ITEMSHOP_ITEMLIST
 	BYTE	btRandomItemPackage;
 };
 
+// Local correction: a purchase / gift sent to the DataServer and not answered yet. The dump gives the Goblin Points of the item
+// and the castle tax with the request; they wait here for the success answer
+#define CASHSHOP_PENDING_TIMEOUT	300000	// ms, only drops requests that never got an answer
+
+struct ITEMSHOP_PENDING_PURCHASE
+{
+	char	szAccountID[11];
+	bool	bGift;
+	int		iID2;	// ItemInfo GUID / ID sent to the DataServer (first item of a package): a success answer returns them
+	int		iID3;
+	int		iGoblinPoint;
+	int		iCastleTax;
+	ULONGLONG	ullTick;
+};
+
 struct ITEMSHOP_PACKAGELIST
 {
 	BYTE	Guid;
@@ -354,6 +369,8 @@ public:
 	void CGCashItemGift(LPOBJ lpObj, PMSG_REQ_CASHITEM_GIFT* lpMsg);
 	void GCCashItemGift(LPOBJ lpObj, int ID1, int ID2, int ID3, int Result);
 	void GCCashItemBuyResult(LPOBJ lpObj, BYTE btResult);
+	void AddPendingPurchase(LPOBJ lpObj, bool bGift, int iID2, int iID3, int iGoblinPoint, int iCastleTax);
+	void FinishPendingPurchase(int aIndex, const char * szAccountID, bool bGift, int iID2, int iID3, int iResult);
 	BOOL CGCashInventoryItemCount(LPOBJ lpObj, PMSG_REQ_INGAMESHOP_INVENTORY* lpMsg);
 	void GCCashInventoryItemCount(LPOBJ lpObj, LPBYTE lpRecv);
 	void CGCashInventoryItemUse(LPOBJ lpObj, PMSG_REQ_INGAMESHOP_ITEMUSE* lpMsg);
@@ -383,6 +400,8 @@ private:
 	std::vector<ITEMSHOP_ITEMLIST> VecItemList;	// 20
 	std::vector<ITEMSHOP_PACKAGELIST> VecPackageList;
 	std::vector<GP_PERMONSTER_DATA> VecGpMonster;
+	std::vector<ITEMSHOP_PENDING_PURCHASE> VecPendingPurchase;	// in request order
+	CRITICAL_SECTION critPendingPurchase;	// requests come from the IOCP workers, answers from the DataServer socket
 
 	int	ItemVer1;
 	int ItemVer2;

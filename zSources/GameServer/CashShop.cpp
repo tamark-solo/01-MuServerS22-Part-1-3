@@ -68,12 +68,14 @@ CItemShop::CItemShop()
 	this->VecItemList.clear();
 	this->VecPackageList.clear();
 	this->hGoblinThread = NULL;
+	InitializeCriticalSection(&this->critPendingPurchase);
 	return;
 }
 
 CItemShop::~CItemShop()
 {
 	delete ITEMSHOP_LOG;
+	DeleteCriticalSection(&this->critPendingPurchase);
 	return;
 }
 
@@ -1343,6 +1345,9 @@ void CItemShop::CGCashItemBuy(LPOBJ lpObj, PMSG_REQ_INGAMESHOP_ITEMBUY *lpMsg)
 		return;
 	}
 
+	// castle tax (CashShopGPTax share of the price), paid with the Goblin Points of the item by FinishPendingPurchase
+	int iCastleTax = (int)(Iter->wPrice / 100) * g_ConfigRead.data.cmd.iCashShopGPTax;
+
 	if(Iter->wPackageID > 0)
 	{
 		if(Iter->btRandomItemPackage == TRUE)
@@ -1358,6 +1363,7 @@ void CItemShop::CGCashItemBuy(LPOBJ lpObj, PMSG_REQ_INGAMESHOP_ITEMBUY *lpMsg)
 				return;
 			}
 
+			this->AddPendingPurchase(lpObj, false, GUID, ID, Iter->ItemGoblinPoint, iCastleTax);
 			GDReqInGameShopItemBuy(lpObj->m_Index, 673, GUID, ID,
 				Iter->wPrice, Iter->btCoinType);
 		}
@@ -1402,6 +1408,8 @@ void CItemShop::CGCashItemBuy(LPOBJ lpObj, PMSG_REQ_INGAMESHOP_ITEMBUY *lpMsg)
 			pMsg->h.sizeH = HIBYTE(PacketSize);
 			pMsg->h.sizeL = LOBYTE(PacketSize);
 
+			pItem = (ISHOP_ITEM_PACKAGE *)(cBUFF + sizeof(ISHOP_ITEM_BUY_PACKAGE));
+			this->AddPendingPurchase(lpObj, false, pMsg->Count > 0 ? pItem->ID2 : 0, pMsg->Count > 0 ? pItem->ID3 : 0, Iter->ItemGoblinPoint, iCastleTax);
 			wsDataCli.DataSend((PCHAR)&cBUFF, PacketSize);
 
 			g_Log.Add("[ItemShop] (%s)(%s) Purchase Request: [Package ID: %d] [Items: %d]", lpObj->AccountID, lpObj->Name, Iter->wPackageID, pMsg->Count);
@@ -1414,21 +1422,13 @@ void CItemShop::CGCashItemBuy(LPOBJ lpObj, PMSG_REQ_INGAMESHOP_ITEMBUY *lpMsg)
 		g_Log.Add("[ItemShop] (%s)(%s) Purchase Request: (GUID:%d) (ID:%d) (Price:%d) (CoinType:%d)", lpObj->AccountID, lpObj->Name, Iter->wItemInfoGUID, Iter->wItemInfoID, Iter->wPrice, Iter->btCoinType);
 		ITEMSHOP_LOG->Output("[ItemShop] (%s)(%s) Purchase Request: (GUID:%d) (ID:%d) (Price:%d) (CoinType:%d)", lpObj->AccountID, lpObj->Name, Iter->wItemInfoGUID, Iter->wItemInfoID, Iter->wPrice, Iter->btCoinType);
 	
+		this->AddPendingPurchase(lpObj, false, Iter->wItemInfoGUID, Iter->wItemInfoID, Iter->ItemGoblinPoint, iCastleTax);
 		GDReqInGameShopItemBuy(lpObj->m_Index, 673, Iter->wItemInfoGUID, Iter->wItemInfoID,
 			Iter->wPrice, Iter->btCoinType, Iter2->second.szDescription);	// dump 140315E5E: ItemInfo Description
 	}
 
-	// dump 140315E91: Goblin Points of the item (CoinMng, type 1) and the CashShopGPTax share of the price for the master of
-	// the castle owner guild (DataServer C3:05)
-	if(Iter->ItemGoblinPoint > 0)
-	{
-		cManager.CoinAdd(lpObj->m_Index, 1, Iter->ItemGoblinPoint, "CItemShop::CGCashItemBuy", 0);
-	}
-
-	if (g_ConfigRead.data.cmd.iCashShopGPTax > 0 && g_CastleSiegeSync.GetCastleOwnerMasterAccount()[0] != 0)	// the dump does not check the name
-	{
-		cManager.CoinAddByName(g_CastleSiegeSync.GetCastleOwnerMasterAccount(), 1, (int)(Iter->wPrice / 100) * g_ConfigRead.data.cmd.iCashShopGPTax, "CItemShop::CGCashItemBuy");
-	}
+	// dump 140315E91 gives the Goblin Points and the castle tax here, before the DataServer checks the balance: requests sent
+	// before its answer were all rewarded. Local correction: FinishPendingPurchase gives them with the success answer
 }
 
 void CItemShop::AddCoin(LPOBJ lpObj, char EventType)
@@ -1591,6 +1591,7 @@ void CItemShop::CGCashItemGift(LPOBJ lpObj, PMSG_REQ_CASHITEM_GIFT *lpMsg)
 				return;
 			}
 
+			this->AddPendingPurchase(lpObj, true, GUID, ID, Iter->ItemGoblinPoint, 0);
 			GDReqInGameShopItemGift(lpObj->m_Index, 673, GUID, ID,
 				Iter->wPrice, Iter->btCoinType, lpMsg->szName, lpMsg->szText);
 		}
@@ -1638,6 +1639,8 @@ void CItemShop::CGCashItemGift(LPOBJ lpObj, PMSG_REQ_CASHITEM_GIFT *lpMsg)
 			pMsg->h.sizeH = HIBYTE(PacketSize);
 			pMsg->h.sizeL = LOBYTE(PacketSize);
 
+			pItem = (ISHOP_ITEM_PACKAGE *)(cBUFF + sizeof(ISHOP_ITEM_GIFT_PACKAGE));
+			this->AddPendingPurchase(lpObj, true, pMsg->Count > 0 ? pItem->ID2 : 0, pMsg->Count > 0 ? pItem->ID3 : 0, Iter->ItemGoblinPoint, 0);
 			wsDataCli.DataSend((PCHAR)&cBUFF, PacketSize);
 
 			g_Log.Add("[ItemShop] (%s)(%s) Purchase Request (Gift): [Package ID: %d] [Items: %d] [Target:%s]", lpObj->AccountID, lpObj->Name, Iter->wPackageID, pMsg->Count, lpMsg->szName);
@@ -1651,14 +1654,90 @@ void CItemShop::CGCashItemGift(LPOBJ lpObj, PMSG_REQ_CASHITEM_GIFT *lpMsg)
 		ITEMSHOP_LOG->Output("[ItemShop] (%s)(%s) Purchase Request (Gift): (GUID:%d) (ID:%d) (Price:%d) (CoinType:%d) (Target:%s)", lpObj->AccountID, lpObj->Name, Iter->wItemInfoGUID, Iter->wItemInfoID, Iter->wPrice, Iter->btCoinType, lpMsg->szName);
 	
 
+		this->AddPendingPurchase(lpObj, true, Iter->wItemInfoGUID, Iter->wItemInfoID, Iter->ItemGoblinPoint, 0);
 		GDReqInGameShopItemGift(lpObj->m_Index, 673, Iter->wItemInfoGUID, Iter->wItemInfoID,
 			Iter->wPrice, Iter->btCoinType, lpMsg->szName, lpMsg->szText);
 	}
 
-	// dump 140316B45: Goblin Points of the item (CoinMng, type 1), no CashShopGPTax for the gifts
-	if(Iter->ItemGoblinPoint > 0)
+	// dump 140316B45 gives the Goblin Points here (no CashShopGPTax for the gifts); see the end of CGCashItemBuy
+}
+
+// Local correction: remembers a request until its answer. Call it before sending the request, for every D5 / D6 / D8 request
+// (the Lua purchases too, without reward): a failed answer has no item IDs and is matched by order only
+void CItemShop::AddPendingPurchase(LPOBJ lpObj, bool bGift, int iID2, int iID3, int iGoblinPoint, int iCastleTax)
+{
+	ITEMSHOP_PENDING_PURCHASE Pending = {0};
+
+	memcpy(Pending.szAccountID, lpObj->AccountID, MAX_ACCOUNT_LEN);
+	Pending.bGift = bGift;
+	Pending.iID2 = iID2;
+	Pending.iID3 = iID3;
+	Pending.iGoblinPoint = iGoblinPoint;
+	Pending.iCastleTax = iCastleTax;
+	Pending.ullTick = GetTickCount64();
+
+	EnterCriticalSection(&this->critPendingPurchase);
+
+	// oldest first
+	while (this->VecPendingPurchase.empty() == false && Pending.ullTick - this->VecPendingPurchase.front().ullTick > CASHSHOP_PENDING_TIMEOUT)
 	{
-		cManager.CoinAdd(lpObj->m_Index, 1, Iter->ItemGoblinPoint, "CItemShop::CGCashItemGift", 0);
+		this->VecPendingPurchase.erase(this->VecPendingPurchase.begin());
+	}
+
+	this->VecPendingPurchase.push_back(Pending);
+
+	LeaveCriticalSection(&this->critPendingPurchase);
+}
+
+// Local correction: answer of the DataServer (one queue there, so the answers of an account keep the request order). A success
+// gives the reward of its request once, also when the user has left in the meantime; a failure gives nothing
+void CItemShop::FinishPendingPurchase(int aIndex, const char * szAccountID, bool bGift, int iID2, int iID3, int iResult)
+{
+	ITEMSHOP_PENDING_PURCHASE Pending = {0};
+	bool bFound = false;
+
+	EnterCriticalSection(&this->critPendingPurchase);
+
+	for (std::vector<ITEMSHOP_PENDING_PURCHASE>::iterator It = this->VecPendingPurchase.begin(); It != this->VecPendingPurchase.end(); ++It)
+	{
+		if (It->bGift != bGift || strncmp(It->szAccountID, szAccountID, MAX_ACCOUNT_LEN) != 0)
+		{
+			continue;
+		}
+
+		if (iResult == 1 && (It->iID2 != iID2 || It->iID3 != iID3))
+		{
+			continue;
+		}
+
+		Pending = *It;
+		bFound = true;
+		this->VecPendingPurchase.erase(It);
+		break;
+	}
+
+	LeaveCriticalSection(&this->critPendingPurchase);
+
+	if (bFound == false || iResult != 1)
+	{
+		return;
+	}
+
+	if (Pending.iGoblinPoint > 0)
+	{
+		if (gObjIsAccontConnect(aIndex, Pending.szAccountID))
+		{
+			cManager.CoinAdd(aIndex, 1, Pending.iGoblinPoint, "CItemShop::FinishPendingPurchase", 0);
+		}
+		else
+		{
+			GDReqInGameShopPointAddByAccount(Pending.szAccountID, 1, (float)Pending.iGoblinPoint, "CItemShop::FinishPendingPurchase");
+		}
+	}
+
+	if (Pending.iCastleTax > 0 && g_CastleSiegeSync.GetCastleOwnerMasterAccount()[0] != 0)	// the dump does not check the name
+	{
+		cManager.CoinAddByName(g_CastleSiegeSync.GetCastleOwnerMasterAccount(), 1, Pending.iCastleTax, "CItemShop::FinishPendingPurchase");
 	}
 }
 

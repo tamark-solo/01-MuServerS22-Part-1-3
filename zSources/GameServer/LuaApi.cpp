@@ -3551,6 +3551,7 @@ static int LuaCashShop_ItemBuy(lua_State * L)
 
 	g_Log.Add("[ItemShop][Lua] (%s)(%s) Purchase Request: (GUID:%d) (ID:%d) (Price:%d) (CoinType:%d) %s",
 		lpObj->AccountID, lpObj->Name, iGUID, iID, iPrice, btCoinType, luaL_optstring(L, 6, ""));
+	g_CashShop.AddPendingPurchase(lpObj, false, iGUID, iID, 0, 0);
 	GDReqInGameShopItemBuy(lpObj->m_Index, 673, iGUID, iID, iPrice, btCoinType);
 	return 0;
 }

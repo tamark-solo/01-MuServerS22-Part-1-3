@@ -8188,6 +8188,15 @@ void DGAnsInGameShopItemBuy(LPBYTE lpRecv)
 {
 	ISHOP_ITEM_BUYANS * pItem = (ISHOP_ITEM_BUYANS *)(lpRecv);
 
+	// before GCCashItemBuy, which asks for the new balance
+	g_CashShop.FinishPendingPurchase(pItem->aIndex, pItem->AccountID, false, pItem->ID2, pItem->ID3, pItem->Result);
+
+	// the user may have left and the index may belong to another account
+	if (gObjIsAccontConnect(pItem->aIndex, pItem->AccountID) == FALSE)
+	{
+		return;
+	}
+
 	g_CashShop.GCCashItemBuy(&gObj[pItem->aIndex], pItem->ID1, pItem->ID2, pItem->ID3, pItem->Result);
 }
 
@@ -8265,6 +8274,15 @@ void GDReqInGameShopItemGift(int aIndex, int ID1, int ID2, int ID3, int Price, B
 void DGAnsInGameShopItemGift(LPBYTE lpRecv)
 {
 	ISHOP_ITEM_GIFTANS * pItem = (ISHOP_ITEM_GIFTANS *)(lpRecv);
+
+	// before GCCashItemGift, which asks for the new balance
+	g_CashShop.FinishPendingPurchase(pItem->aIndex, pItem->AccountID, true, pItem->ID2, pItem->ID3, pItem->Result);
+
+	// the user may have left and the index may belong to another account
+	if (gObjIsAccontConnect(pItem->aIndex, pItem->AccountID) == FALSE)
+	{
+		return;
+	}
 
 	g_CashShop.GCCashItemGift(&gObj[pItem->aIndex], pItem->ID1, pItem->ID2, pItem->ID3, pItem->Result);
 }
