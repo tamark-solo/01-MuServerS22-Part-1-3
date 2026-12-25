@@ -1219,6 +1219,13 @@ void CItemShop::GCCashInventoryItemUse(LPOBJ lpObj, int Result, int UniqueCode, 
 				NewOption = g_ItemDropControl.MakeBagExcOption(Iter->second.iItemExc, MAX_CASHSHOP_EXC, iItemCode, Option1, Option2, SocketOption);	// 1404E1890
 			}
 
+			// Local addition: ExcellentOptions.xml has no option for the Fenrir (KindA 5), so Exc is the CItem::GetFenrirType bit:
+			// 0 black, 1 blue, 2 gold (as the client IBSProduct.txt sells the black and the blue one)
+			if (iItemCode == ITEMGET(13,37) && Iter->second.iItemExc[0] >= 0 && Iter->second.iItemExc[0] <= 2)
+			{
+				NewOption = 1 << Iter->second.iItemExc[0];
+			}
+
 			for (int i = 0; i < MAX_CASHSHOP_SOCKET; i++)	// 140315200: SocketInfo replaces the sockets when any is set
 			{
 				if (Iter->second.btItemSocketInfo[i] != 0xFF)
@@ -1270,13 +1277,13 @@ void CItemShop::CGCashItemBuy(LPOBJ lpObj, PMSG_REQ_INGAMESHOP_ITEMBUY *lpMsg)
 	if ( lpObj->Connected !=PLAYER_PLAYING && lpObj->Type != OBJ_USER )
 		return;
 
-	Iter = this->FindItemInList(lpMsg->ItemIndex, lpMsg->ItemSubIndex, lpMsg->ItemOpt, lpMsg->Category);
+	Iter = this->FindItemInList(lpMsg->ItemIndex, lpMsg->ItemOpt, lpMsg->Category);
 
 	if(Iter == this->VecItemList.end())
 	{
 		pMsg.Result = 6;
 		IOCP.DataSend(lpObj->m_Index, (LPBYTE)&pMsg, pMsg.h.size);
-		g_Log.AddC(TColor::Red,  "[ItemShop] WARNING: Trying to buy undefined Item (INDEX:%d SUBINDEX:%d CATEGORY:%d ItemID:%d BUYOPTION:%d", lpMsg->ItemIndex, lpMsg->ItemSubIndex, lpMsg->Category, lpMsg->ItemID, lpMsg->ItemOpt);
+		g_Log.AddC(TColor::Red,  "[ItemShop] WARNING: Trying to buy undefined Item (INDEX:%d CATEGORY:%d BUYOPTION:%d)", lpMsg->ItemIndex, lpMsg->Category, lpMsg->ItemOpt);
 		return;
 	}
 
@@ -1287,7 +1294,7 @@ void CItemShop::CGCashItemBuy(LPOBJ lpObj, PMSG_REQ_INGAMESHOP_ITEMBUY *lpMsg)
 		{
 			pMsg.Result = 6;
 			IOCP.DataSend(lpObj->m_Index, (LPBYTE)&pMsg, pMsg.h.size);
-			g_Log.AddC(TColor::Red,  "[ItemShop] WARNING: Trying to buy undefined Item (ItemInfo) (INDEX:%d SUBINDEX:%d CATEGORY:%d ItemID:%d BUYOPTION:%d", lpMsg->ItemIndex, lpMsg->ItemSubIndex, lpMsg->Category, lpMsg->ItemID, lpMsg->ItemOpt);
+			g_Log.AddC(TColor::Red,  "[ItemShop] WARNING: Trying to buy undefined Item (ItemInfo) (INDEX:%d CATEGORY:%d BUYOPTION:%d)", lpMsg->ItemIndex, lpMsg->Category, lpMsg->ItemOpt);
 			return;
 		}
 	}
@@ -1296,7 +1303,7 @@ void CItemShop::CGCashItemBuy(LPOBJ lpObj, PMSG_REQ_INGAMESHOP_ITEMBUY *lpMsg)
 	{
 		pMsg.Result = 6;
 		IOCP.DataSend(lpObj->m_Index, (LPBYTE)&pMsg, pMsg.h.size);
-		g_Log.Add("[ItemShop] (%s)(%s) Purchase Failed - Item (%d/%d) is not for sale", lpObj->AccountID, lpObj->Name, lpMsg->ItemIndex, lpMsg->ItemSubIndex);
+		g_Log.Add("[ItemShop] (%s)(%s) Purchase Failed - Item (%d/%d) is not for sale", lpObj->AccountID, lpObj->Name, lpMsg->ItemIndex, Iter->wItemSubIndex);
 		return;
 	}
 
@@ -1304,7 +1311,7 @@ void CItemShop::CGCashItemBuy(LPOBJ lpObj, PMSG_REQ_INGAMESHOP_ITEMBUY *lpMsg)
 	{
 		pMsg.Result = 6;
 		IOCP.DataSend(lpObj->m_Index, (LPBYTE)&pMsg, pMsg.h.size);
-		g_Log.Add("[ItemShop] (%s)(%s) Purchase Failed - Item (%d/%d): User does not meet all requirements", lpObj->AccountID, lpObj->Name, lpMsg->ItemIndex, lpMsg->ItemSubIndex);
+		g_Log.Add("[ItemShop] (%s)(%s) Purchase Failed - Item (%d/%d): User does not meet all requirements", lpObj->AccountID, lpObj->Name, lpMsg->ItemIndex, Iter->wItemSubIndex);
 		return;
 	}
 
@@ -1322,7 +1329,7 @@ void CItemShop::CGCashItemBuy(LPOBJ lpObj, PMSG_REQ_INGAMESHOP_ITEMBUY *lpMsg)
 			UserCoin = lpObj->m_PlayerData->m_GoblinPoint;
 			break;
 		default:
-			g_Log.AddC(TColor::Red,  "[ItemShop] ERROR: Unknown Coin Type:%d for Item (%d)(%d)", Iter->btCoinType, lpMsg->ItemIndex, lpMsg->ItemSubIndex);
+			g_Log.AddC(TColor::Red,  "[ItemShop] ERROR: Unknown Coin Type:%d for Item (%d)(%d)", Iter->btCoinType, lpMsg->ItemIndex, Iter->wItemSubIndex);
 			UserCoin = 0;
 			break;
 	}
@@ -1330,7 +1337,7 @@ void CItemShop::CGCashItemBuy(LPOBJ lpObj, PMSG_REQ_INGAMESHOP_ITEMBUY *lpMsg)
 	if(UserCoin < Iter->wPrice)
 	{
 		pMsg.Result = 1;
-		g_Log.Add("[ItemShop] (%s)(%s) Purchase Failed - Item (%d/%d): not enough money to purchase (need:%d/have:%d)", lpObj->AccountID, lpObj->Name, lpMsg->ItemIndex, lpMsg->ItemSubIndex, Iter->wPrice, UserCoin);
+		g_Log.Add("[ItemShop] (%s)(%s) Purchase Failed - Item (%d/%d): not enough money to purchase (need:%d/have:%d)", lpObj->AccountID, lpObj->Name, lpMsg->ItemIndex, Iter->wItemSubIndex, Iter->wPrice, UserCoin);
 		IOCP.DataSend(lpObj->m_Index, (LPBYTE)&pMsg, pMsg.h.size);
 		return;
 	}
@@ -1502,13 +1509,15 @@ void CItemShop::CGCashItemGift(LPOBJ lpObj, PMSG_REQ_CASHITEM_GIFT *lpMsg)
 	if ( lpObj->Connected !=PLAYER_PLAYING && lpObj->Type != OBJ_USER )
 		return;
 
-	Iter = this->FindItemInList(lpMsg->ItemIndex, lpMsg->ItemSubIndex, lpMsg->ItemOpt, lpMsg->Category);
+	lpMsg->szName[MAX_ACCOUNT_LEN] = 0;
+
+	Iter = this->FindItemInList(lpMsg->ItemIndex, lpMsg->ItemOpt, lpMsg->Category);
 
 	if(Iter == this->VecItemList.end()) 
 	{
 		pMsg.Result = 7;
 		IOCP.DataSend(lpObj->m_Index, (LPBYTE)&pMsg, pMsg.h.size);
-		g_Log.AddC(TColor::Red,  "[ItemShop] WARNING: Trying to gift undefined Item (INDEX:%d SUBINDEX:%d CATEGORY:%d ItemID:%d BUYOPTION:%d", lpMsg->ItemIndex, lpMsg->ItemSubIndex, lpMsg->Category, lpMsg->ItemID, lpMsg->ItemOpt);
+		g_Log.AddC(TColor::Red,  "[ItemShop] WARNING: Trying to gift undefined Item (INDEX:%d CATEGORY:%d BUYOPTION:%d)", lpMsg->ItemIndex, lpMsg->Category, lpMsg->ItemOpt);
 		return;
 	}
 
@@ -1520,7 +1529,7 @@ void CItemShop::CGCashItemGift(LPOBJ lpObj, PMSG_REQ_CASHITEM_GIFT *lpMsg)
 		{
 			pMsg.Result = 7;
 			IOCP.DataSend(lpObj->m_Index, (LPBYTE)&pMsg, pMsg.h.size);
-			g_Log.AddC(TColor::Red,  "[ItemShop] WARNING: Trying to gift undefined Item (ItemInfo) (INDEX:%d SUBINDEX:%d CATEGORY:%d ItemID:%d BUYOPTION:%d", lpMsg->ItemIndex, lpMsg->ItemSubIndex, lpMsg->Category, lpMsg->ItemID, lpMsg->ItemOpt);
+			g_Log.AddC(TColor::Red,  "[ItemShop] WARNING: Trying to gift undefined Item (ItemInfo) (INDEX:%d CATEGORY:%d BUYOPTION:%d)", lpMsg->ItemIndex, lpMsg->Category, lpMsg->ItemOpt);
 			return;
 		}
 	}
@@ -1529,7 +1538,7 @@ void CItemShop::CGCashItemGift(LPOBJ lpObj, PMSG_REQ_CASHITEM_GIFT *lpMsg)
 	{
 		pMsg.Result = 7;
 		IOCP.DataSend(lpObj->m_Index, (LPBYTE)&pMsg, pMsg.h.size);
-		g_Log.Add("[ItemShop] (%s)(%s) Purchase Failed (Gift) - Item (%d/%d) cannot be sent as gift", lpObj->AccountID, lpObj->Name, lpMsg->ItemIndex, lpMsg->ItemSubIndex);
+		g_Log.Add("[ItemShop] (%s)(%s) Purchase Failed (Gift) - Item (%d/%d) cannot be sent as gift", lpObj->AccountID, lpObj->Name, lpMsg->ItemIndex, Iter->wItemSubIndex);
 		return;
 	}
 
@@ -1547,7 +1556,7 @@ void CItemShop::CGCashItemGift(LPOBJ lpObj, PMSG_REQ_CASHITEM_GIFT *lpMsg)
 			UserCoin = lpObj->m_PlayerData->m_GoblinPoint;
 			break;
 		default:
-			g_Log.AddC(TColor::Red,  "[ItemShop] ERROR: Unknown Coin Type:%d for Item (%d)(%d)", Iter->btCoinType, lpMsg->ItemIndex, lpMsg->ItemSubIndex);
+			g_Log.AddC(TColor::Red,  "[ItemShop] ERROR: Unknown Coin Type:%d for Item (%d)(%d)", Iter->btCoinType, lpMsg->ItemIndex, Iter->wItemSubIndex);
 			UserCoin = 0.0;
 			break;
 	}
@@ -1555,7 +1564,7 @@ void CItemShop::CGCashItemGift(LPOBJ lpObj, PMSG_REQ_CASHITEM_GIFT *lpMsg)
 	if(UserCoin < Iter->wPrice)
 	{
 		pMsg.Result = 1;
-		g_Log.Add("[ItemShop] (%s)(%s) Purchase Failed (Gift) - Item (%d/%d): not enough money to purchase (need:%d/have:%d)", lpObj->AccountID, lpObj->Name, lpMsg->ItemIndex, lpMsg->ItemSubIndex, Iter->wPrice, UserCoin);
+		g_Log.Add("[ItemShop] (%s)(%s) Purchase Failed (Gift) - Item (%d/%d): not enough money to purchase (need:%d/have:%d)", lpObj->AccountID, lpObj->Name, lpMsg->ItemIndex, Iter->wItemSubIndex, Iter->wPrice, UserCoin);
 		IOCP.DataSend(lpObj->m_Index, (LPBYTE)&pMsg, pMsg.h.size);
 		return;
 	}
@@ -1964,13 +1973,14 @@ bool CItemShop::GetRandomItemFromPackage(int PackageID, int & GUID, int & ID)
 	return true;
 }
 
-std::vector<ITEMSHOP_ITEMLIST>::iterator CItemShop::FindItemInList(int iIndex, int iSubIndex, int iOption, int iCategory)
+// the client does not send iSubIndex (see PMSG_REQ_INGAMESHOP_ITEMBUY): the package number, price number and category identify the row
+std::vector<ITEMSHOP_ITEMLIST>::iterator CItemShop::FindItemInList(int iIndex, int iOption, int iCategory)
 {
 	std::vector<ITEMSHOP_ITEMLIST>::iterator It;
 
 	for(It = this->VecItemList.begin(); It != this->VecItemList.end(); It++)
 	{
-		if(It->wItemIndex == iIndex && It->wItemSubIndex == iSubIndex && It->wItemOptionSelect == iOption && It->ItemCategory == iCategory)
+		if(It->wItemIndex == iIndex && It->wItemOptionSelect == iOption && It->ItemCategory == iCategory)
 		{
 			return It;
 		}

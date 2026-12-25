@@ -155,15 +155,16 @@ struct PMSG_REQ_INGAMESHOP_INVENTORY
 	BYTE InventoryType;
 };
 
+// main.exe 1.21.28.0 0x00ABCF10: no coin type (iSubIndex of CashItem_List.xml) in the request
 struct PMSG_REQ_INGAMESHOP_ITEMBUY
 {
 	PBMSG_HEAD2	h;
-	int ItemIndex;
-	int Category;
-	int ItemOpt;
-	short ItemID;
-	int ItemSubIndex;
+	int ItemIndex;	// 4
+	int Category;	// 8
+	int ItemOpt;	// C: price number, 0 when the package has one price
+	short ItemID;	// 10
 };
+static_assert(sizeof(PMSG_REQ_INGAMESHOP_ITEMBUY) == 18, "PMSG_REQ_INGAMESHOP_ITEMBUY must be 18 bytes");
 
 struct PMSG_ANS_INGAMESHOP_ITEMBUY
 {
@@ -198,19 +199,18 @@ struct PMSG_ANS_INGAMESHOP_ITEMUSE
 #pragma pack ()
 
 #pragma pack (1)
+// main.exe 1.21.28.0 0x00AC467E: no item code and no coin type, the fourth value is always 0
 struct PMSG_REQ_CASHITEM_GIFT
 {
 	PBMSG_HEAD2 h;
-	int ItemIndex;
-	int Category;
-	int ItemOpt;
-	int UNK;
-	short ItemID;
-	int ItemSubIndex;
-	BYTE UNK2;
-	char szName[11];
-	char szText[200];
+	int ItemIndex;	// 4
+	int Category;	// 8
+	int ItemOpt;	// C
+	int UNK;	// 10
+	char szName[11];	// 14
+	char szText[40];	// 1F
 };
+static_assert(sizeof(PMSG_REQ_CASHITEM_GIFT) == 71, "PMSG_REQ_CASHITEM_GIFT must be 71 bytes");
 #pragma pack ()
 #pragma pack ()
 
@@ -386,7 +386,7 @@ public:
 	void AddGPMonster(LPOBJ lpMonsterObj);
 	void Run();
 	bool GetRandomItemFromPackage(int PackageID, int & GUID, int & ID);
-	std::vector<ITEMSHOP_ITEMLIST>::iterator FindItemInList(int iIndex, int iSubIndex, int iOption, int iCategory);
+	std::vector<ITEMSHOP_ITEMLIST>::iterator FindItemInList(int iIndex, int iOption, int iCategory);
 
 private:
 

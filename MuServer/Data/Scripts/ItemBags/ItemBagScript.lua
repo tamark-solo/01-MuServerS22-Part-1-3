@@ -257,6 +257,7 @@ function LoadItemBag() -- Bags Load
 	ItemBag.Add(BAG_INVENTORY, MakeItemID(14,442),0, 'Item_(14,442,0)_Shiny_Earring_Box_(Left)') -- DropFunction /4/
 	ItemBag.Add(BAG_INVENTORY, MakeItemID(14,443),0, 'Item_(14,443,0)_Shiny_Earring_Box_(Right)') -- DropFunction /4/
 	ItemBag.Add(BAG_INVENTORY, MakeItemID(14,445),0, 'Item_(14,445,0)_Box_of_Blessing') -- DropFunction /4/
+	ItemBag.Add(BAG_INVENTORY, MakeItemID(14,446),0, 'Item_(14,446,0)_Ruud_Box_(50000)') -- DropFunction /4/
 	ItemBag.Add(BAG_INVENTORY, MakeItemID(14,447),0, 'Item_(14,447,0)_Ruud_Box_(2000)') -- DropFunction /4/
 	ItemBag.Add(BAG_INVENTORY, MakeItemID(14,448),0, 'Item_(14,448,0)_Ruud_Box_(3000)') -- DropFunction /4/
 	-- ItemBag.Add(BAG_INVENTORY, MakeItemID(14,455),0, 'Item_(14,455,0)_Small_Gift_Box') -- DropFunction /4/

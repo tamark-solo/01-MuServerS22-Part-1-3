@@ -26,17 +26,27 @@ Sau khi nâng cấp client lần sau, chạy lại `Tools/ClientItemTables/resto
 
 Mỗi bản ghi XOR `FC CF AB`. 4 byte cuối file là `GenerateCheckSum2` (`0x006B3ECF`) với khóa `0xE2F1`, tính trên phần bản ghi đã mã hóa, không gồm số dòng. Hàm đọc `item.bmd`: `0x00A43596`; cấp phát theo số dòng trong file, không có giới hạn 4713.
 
-## Mua hàng X-Shop: chưa khớp, chưa sửa
+## Mua hàng X-Shop: đã sửa theo client (chưa thử trong game)
 
-1. **Danh sách.** `CItemShop::FindItemInList` cần đúng `iIndex`, `iSubIndex`, `OptionSelect`, `ShopCategory`. Client có danh mục 12-21, `CashItem_List.xml` có danh mục 27-59: 0/192 gói khớp. Chỉ 37/192 gói có vật phẩm nằm trong `CashItem_Info.xml`. Bản script cũ của client (`35fa90b00`, danh mục 93-267) cũng không khớp.
-2. **Gói tin.** Client không gửi loại tiền, và `IGC.dll` (dump lẫn bản build) không vá các hàm này.
+### Client nhận dạng gói hàng thế nào
 
-| Gói | Hàm client | Client gửi sau header | `GameServer` đọc |
-|---|---|---|---|
-| Mua `D2:03` | `0x00ABCF10` | 3 `int`, `WORD` mã item | thêm `int ItemSubIndex`, nằm ngoài gói |
-| Tặng `D2:04` | `0x00AC467E` | 4 `int`, tên 11 byte, lời nhắn 40 byte | thêm `short`, `int`, `BYTE` trước tên |
+| Mục | Nguồn trong file client | Địa chỉ `main.exe` |
+|---|---|---|
+| `D2:03` mua, 18 byte: `int` mã gói, `int` danh mục, `int` mã giá, `WORD` mã item | `IBSPackage` cột 2, 0, 23, 20 | gửi `0x00ABCF10`, gán trường `0x00ABCD92` |
+| Gói một giá gửi mã giá 0, gói nhiều giá gửi mã giá thật | `IBSPackage` cột 22 (số giá) | `0x00C9682E`, hộp một giá `0x00ABDE8A`, nhiều giá `0x00ABF734` |
+| `D2:04` tặng, 71 byte: 4 `int` (số cuối luôn 0), tên 11 byte, lời nhắn 40 byte | | gửi `0x00AC467E` |
 
-Suy luận: 3 `int` của gói mua là mã gói, danh mục, mã giá (theo tên trường của server); chưa bắt gói thật để xác nhận.
+Client không gửi loại tiền. Cấu trúc gói mua cũ của server đọc thêm `ItemSubIndex` nằm ngoài gói; `CItemShop::FindItemInList` giờ không dùng trường này. Mã gói của client là duy nhất nên không bị nhầm.
+
+### Danh sách bán của server
+
+`Tools/ClientItemTables/build_cash_shop.py` tạo `CashItem_Info.xml`, `CashItem_List.xml`, `CashItem_Package.xml` từ `IBSPackage.txt` và `IBSProduct.txt`. Muốn đổi hàng hoặc giá thì sửa file client rồi chạy lại.
+
+- `Info GUID` = mã sản phẩm, `Info ID` = mã giá (suy luận từ `OptionSelect` = `Info ID` trong danh sách cũ).
+- 363 giá bán của 192 gói. Số lượng vượt giới hạn xếp chồng được giao thành nhiều phần. 10 sản phẩm mới (mã 9001-9010) ở cuối `IBSProduct.txt` để kho X-Shop có tên cho các phần đó.
+- Không bán: Talisman of Ascension I (19,190), vì `ItemList.xml` không có vật phẩm này.
+- Fenrir: `ExcellentOptions.xml` không có dòng cho KindA 5, nên `Exc` 0/1/2 = đen/xanh/vàng được xử lý riêng trong `CashShop.cpp`.
+- Ruud Box (14,446) chưa có nội dung ở server; đã thêm túi 50.000 Ruud theo mô tả của client.
 
 ## Khác biệt còn lại sau khi đổi sang file Webzen
 
