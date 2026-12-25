@@ -1,0 +1,29 @@
+# Đối chiếu exp, đồ rơi, event với Webzen (2026-12-26)
+
+Nguồn chính: `https://muonline.webzen.com/en/gameinfo/guide/detail/<số>`. Không tìm thấy trang nào của Webzen công bố tỷ lệ rơi, nên tỷ lệ chỉ dựa theo bộ server.
+
+## Đã khớp
+- Exp một mình: `FormulaData.xml` nhóm Exp cho đúng 19/22 dòng của bảng "New EXP" (trang 45). `CalcType=0`, `StaticExp=1.0`.
+- Giờ Blood Castle, Devil Square (127), Boss Battle Together (305), ngày Acheron Guardian (143).
+
+## Đã sửa
+| Chỗ | Trước | Sau | Nguồn |
+| :--- | :--- | :--- | :--- |
+| `ExpSystem.xml` PartyRegAddExp 2–5 | 1.3 / 1.6 / 1.9 / 2.2 | 1.02 / 1.03 / 1.04 / 1.05 | trang 45 |
+| `ExpSystem.xml` PartySetAddExp 3–5 | 1.7 / 2.05 / 2.4 | 1.05 / 1.06 / 1.07 | trang 45 |
+| `Events/BonusEvent.xml` | bật, 8 giờ mỗi ngày, +1.5 exp | tắt | không có trong hướng dẫn |
+| `ItemDropRateControl.ini` Luck / Skill / Exc Luck / Exc Skill | 50 / 50 / 50 / 50 | 4 / 6 / 1 / 100 | mặc định trong GameServer gốc (`14043FC35`) |
+| Hộp Kundun của Golden Titan / Lizard King / Tantalos | +1 / +2 / +3 | +2 / +4 / +5 | trang 128 |
+| `MonsterMap_(137)` | mã quái của map 136 | 905–907 | trang 406 |
+| `MonsterMap_(138)` | trống | giáp Apocalypse, mảnh bùa Brilliant | trang 409 |
+| `MonsterMap_(145)` | trống | giáp Imperial, đá Imperial, Temple Guard Soul | trang 423 |
+| Quái Elite map 132, 133, 134, 136, 137 | chỉ có đồ hằng tuần | thêm đồ chung của map, Jewel of Harmony, Garuda's Flame | trang 401, 404, 407 |
+
+Tỷ lệ tự chọn vì không có số gốc: Harmony 50000, Garuda's Flame 5000, Temple Guard Soul 1000 (trên 1000000). Các tỷ lệ còn lại lấy theo map 140 và 144.
+Ability Crystal nằm ở `ItemDrop_Character.xml`; đồ hằng tuần của quái Elite nằm ở `ItemDrop_Realm.xml`.
+
+## Chưa sửa
+- `MonsterMap_(122)`: gán mã quái của Kubera Mine. `MonsterMap_(146)`: trống. Webzen không có trang cho hai map này; nguồn người chơi: `muonlinefanz.com` (Excellent Soul armor) và `muonline.eu/topic/84` (giáp Imperial, đá Imperial, Socket Necklace).
+- Dead Porter (816), map 123–127: không có danh sách đồ.
+- `MonsterMap_(142)` rơi giáp Apocalypse, trang 394 ghi giáp Lightning.
+- Kubera Mine đến Kanturu Underground (123–137): khoảng 1 món Excellent mỗi 12 con, không có số gốc để so.
