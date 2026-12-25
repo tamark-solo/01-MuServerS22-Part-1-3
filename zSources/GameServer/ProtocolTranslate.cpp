@@ -727,6 +727,8 @@ static const PROTOCOL_TRANSLATE_INFO g_ProtocolTranslateS22P13RecvInfo[] =
 	{ 0x3A, 0x3F, 0xB1, 0x08, "C2S_3A_3F_TO_B1_08" },
 	{ 0x3C,   -1, 0x4B,   -1, "C2S_H_3C_TO_4B" },
 	{ 0x3D,   -1, 0xA0,   -1, "C2S_H_3D_TO_A0" },
+	{ 0x3D, 0x01, 0xA0, 0x05, "C2S_3D_01_TO_A0_05" },
+	{ 0x3D, 0x07, 0xA0, 0x03, "C2S_3D_07_TO_A0_03" },
 	{ 0x3E,   -1, 0x54,   -1, "C2S_H_3E_TO_54" },
 	{ 0x3F,   -1, 0x31,   -1, "C2S_H_3F_TO_31" },
 	{ 0x3F, 0x01, 0x31, 0x07, "C2S_3F_01_TO_31_07" },

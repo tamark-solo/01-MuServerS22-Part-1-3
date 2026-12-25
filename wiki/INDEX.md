@@ -39,3 +39,4 @@ Base de conhecimento persistente com endereços, RVAs, structs, offsets, hooks, 
 ## Cross-check report
 
 - [Client/server cross-check (2026-12-23)](Client_Server_CrossCheck_2026-12-23.md)
+- [Kiểm tra opcode ProtocolTranslate với client 1.21.28.0 (2026-12-25)](Opcode_Audit_1.21.28.0.md)
