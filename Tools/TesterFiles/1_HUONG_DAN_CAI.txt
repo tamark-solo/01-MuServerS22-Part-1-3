@@ -1,0 +1,25 @@
+﻿HƯỚNG DẪN CHO TESTER
+
+1. CÀI RADMIN VPN
+   - Tải tại trang chính thức: https://www.radmin-vpn.com
+   - Bấm "Join Network", nhập tên mạng và mật khẩu do chủ server gửi riêng.
+   - Nút tròn phải ở trạng thái ON và thấy máy của chủ server trong danh sách.
+
+2. CÀI VISUAL C++ (chỉ một lần)
+   - Tải từ Microsoft: https://aka.ms/vs/17/release/vc_redist.x86.exe
+   - Phải là bản x86, kể cả khi Windows là 64 bit.
+
+3. CÀI GAME
+   - Giải nén cả thư mục vào ổ còn trống ít nhất 10 GB, ví dụ D:\MuTester.
+   - Đường dẫn nên ngắn, không dấu, không đặt trong Program Files.
+   - Muốn chơi ở chế độ cửa sổ: bấm đúp che_do_cua_so.reg rồi chọn Yes.
+   - Mở main.exe, chọn server Regular, đăng nhập bằng tài khoản được cấp.
+     Gõ tên tài khoản đúng chữ hoa, chữ thường như được cấp.
+
+KHÔNG VÀO ĐƯỢC?
+   - Không thấy server: kiểm tra Radmin VPN đang ON, và hỏi chủ server đã mở máy chưa.
+   - Báo thiếu MSVCP140.dll hoặc VCRUNTIME140.dll: làm lại bước 2, đúng bản x86.
+   - Phần mềm diệt virus báo file game: chụp màn hình gửi chủ server, đừng tắt phần mềm diệt virus.
+   - Game tự tắt: gửi 2 file CrashLog.txt và MuError.log trong thư mục game.
+
+Không gửi client, tên mạng hay mật khẩu cho người khác.

@@ -1,0 +1,17 @@
+﻿MẪU BÁO LỖI (mỗi lỗi một mẫu)
+
+Tên tester / tài khoản / nhân vật:
+Class, level:
+Giờ xảy ra (đúng giờ, phút):
+Map và tọa độ:
+Món đồ / kỹ năng / quái liên quan:
+
+Đã làm gì (từng bước):
+ 1.
+ 2.
+Kết quả mong đợi:
+Kết quả thật:
+Lặp lại được không (mấy lần trên mấy lần thử):
+Mức độ: Không chơi được / Sai kết quả / Hiển thị sai
+
+Gửi kèm: ảnh hoặc video. Nếu game tự tắt, thêm CrashLog.txt và MuError.log.

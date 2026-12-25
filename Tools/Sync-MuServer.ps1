@@ -73,7 +73,10 @@ $localSqlConfigRelPaths = @(
     "7. ChatServer\config.ini"
 )
 # "Name" is the database of the ChatServer; the database names are local because a second set may share the SQL Server
-$localSqlKeys = @("User", "Pass", "Password", "SQLServerName", "Address", "CharacterDB", "AccountDB", "EventDB", "RankingDB", "Name")
+$localSqlKeys = @("User", "Pass", "Password", "SQLServerName", "Address", "CharacterDB", "AccountDB", "EventDB", "RankingDB", "Name",
+    "ChatServerIP", "PasswordEncryptType", "PasswordEncryptSalt", "AutoCreateAccount")
+# public address of this machine (Set-ServerAddress.ps1): the project keeps 127.0.0.1
+$localAddressRelPaths = @("2. ConnectServer\ServerList.xml", "Data\MapServerInfo.xml")
 $sqlPlaceholders = @("DB_USER", "DB_PASSWD", "SQL_INSTANCE\IP", "SQL_INSTANCE")
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
@@ -147,6 +150,32 @@ function Get-NormalizedIniHash {
     }
 }
 
+function Get-AddressText {
+    param([string]$Path, [string]$Address)
+    $raw = [System.Text.Encoding]::GetEncoding(28591)
+    $text = [System.IO.File]::ReadAllText($Path, $raw)
+    return [regex]::Replace($text, '(<Server\b[^>]*?\bIP=")[^"]*(")', { param($m) $m.Groups[1].Value + $Address + $m.Groups[2].Value })
+}
+
+function Get-AddressHash {
+    param([string]$Path)
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        return [System.BitConverter]::ToString($sha.ComputeHash([System.Text.Encoding]::GetEncoding(28591).GetBytes((Get-AddressText $Path "__LOCAL_IP__")))).Replace("-", "")
+    } finally {
+        $sha.Dispose()
+    }
+}
+
+$savedAddresses = @{}
+foreach ($rel in $localAddressRelPaths) {
+    $dst = Join-Path $dstClean $rel
+    if (Test-Path -LiteralPath $dst) {
+        $m = [regex]::Match([System.IO.File]::ReadAllText($dst), '<Server\b[^>]*?\bIP="([^"]*)"')
+        if ($m.Success -and $m.Groups[1].Value -ne "127.0.0.1") { $savedAddresses[$rel] = $m.Groups[1].Value }
+    }
+}
+
 $savedSqlOverrides = @{}
 foreach ($relCfg in $localSqlConfigRelPaths) {
     $dstCfg = Join-Path $dstClean $relCfg
@@ -210,6 +239,12 @@ if (-not $VerifyOnly) {
             Write-Host "  [SQL LOCAL PRESERVADO] $relCfg"
         }
     }
+
+    foreach ($rel in $savedAddresses.Keys) {
+        $dst = Join-Path $dstClean $rel
+        [System.IO.File]::WriteAllText($dst, (Get-AddressText $dst $savedAddresses[$rel]), [System.Text.Encoding]::GetEncoding(28591))
+        Write-Host "  [IP LOCAL PRESERVADO] $rel -> $($savedAddresses[$rel])"
+    }
 }
 
 # Garantir espelhos dos .exe primarios em C:\MuServer
@@ -261,6 +296,9 @@ foreach ($srcFile in $srcFiles) {
     if ($isLocalSql) {
         $srcHash = Get-NormalizedIniHash -Path $srcFile.FullName
         $dstHash = Get-NormalizedIniHash -Path $dstFile
+    } elseif ($localAddressRelPaths -contains $relPath) {
+        $srcHash = Get-AddressHash -Path $srcFile.FullName
+        $dstHash = Get-AddressHash -Path $dstFile
     } else {
         $srcHash = (Get-FileHash -LiteralPath $srcFile.FullName -Algorithm SHA256).Hash
         $dstHash = (Get-FileHash -LiteralPath $dstFile -Algorithm SHA256).Hash

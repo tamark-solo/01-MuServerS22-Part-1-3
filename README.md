@@ -234,3 +234,11 @@ Antes de rodar o servidor em ambiente local ou de produção, revise os seguinte
    - Os índices de `DevModeIndex` seguem a enumeração `EnumDisplaySettingsA` do monitor local (`0x00D956F8` no `unpacked_main.exe 1.21.28.0`).
 5. **Chaves de Script Lua (`MuServer/Data/Plugins/PluginSettings.ini`):** configure `LuaUIScriptKey` e `LuaGameScriptKey` (32 caracteres) com as mesmas chaves usadas para criptografar os `.usc` e `.gsc` do cliente. Em produção, defina `ClientDevMode = 0` e limpe `DevModeAccounts`.
 6. **Regra de XML:** os arquivos XML da suíte IGCN não toleram comentários dentro de tags (`STRICTLY NO COMMENTS INSIDE TAGS`).
+
+### Servidor de teste para poucos jogadores (VPN)
+
+1. `Tools\Backup-Databases.ps1`: backup verificado dos bancos `MuS22_*` em `D:\MuBackup` (mantém 14 dias).
+2. `Tools\Set-ServerAddress.ps1 -Address <IP>`: IP visto pelos jogadores em `C:\MuServer\`; o projeto continua com `127.0.0.1` e `Sync-MuServer.ps1` preserva o IP local.
+3. `Tools\Enable-PasswordHash.ps1` (servidores desligados): converte `memb__pwd` para SHA-256 (`PasswordEncryptType = 3`, salt próprio) e desliga `AutoCreateAccount`. As contas passam a ser criadas no MuEditor.
+4. `Tools\Set-ServerFirewall.ps1` (como administrador): abre as portas do jogo só para `26.0.0.0/8` (Radmin VPN) e bloqueia as portas internas.
+5. `Tools\New-TesterClient.ps1 -Address <IP>`: cliente limpo em `D:\MuTester` (sem `unpacked_main.exe`, `.lua` e logs) com o guia e os formulários de `Tools\TesterFiles`.

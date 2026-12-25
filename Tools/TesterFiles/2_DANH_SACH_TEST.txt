@@ -1,0 +1,30 @@
+﻿DANH SÁCH TEST
+Ghi kết quả từng dòng: ĐẠT / LỖI / CHƯA THỬ. Có lỗi thì điền thêm file 3_MAU_BAO_LOI.txt.
+
+A. CƠ BẢN
+ 1. Tạo nhân vật, vào map, thoát ra vào lại: vị trí, đồ, zen còn nguyên.
+ 2. Đánh quái: số sát thương hiện ra, máu quái giảm, nhận kinh nghiệm.
+ 3. Dùng từng kỹ năng: có hình, có sát thương, mana bị trừ.
+ 4. Chat, lập party, giao dịch giữa hai tester.
+ 5. Đổi map, vào khu chợ (đổi server), quay lại.
+
+B. ĐỒ VÀ GHÉP
+ 6. Bless, Soul thả lên đồ thường; ghép +10 trở lên.
+ 7. Soul trong cửa sổ ghép cho đồ thường: client hiện 60%, có Luck 85%.
+ 8. Tinh chế Gemstone: trừ 50.000 zen.
+ 9. Mở rương Moss: trừ 10 triệu zen.
+
+C. CỬA HÀNG
+10. X-Shop: mua, tặng, dùng món; số WCoin trừ đúng.
+11. Ruud Shop: mua 5 vũ khí, option phải khác nhau. Phần lớn 2 dòng excellent, khoảng 1/5 có 3 dòng.
+12. Season Pass: Gold trước rồi Premium, dùng vé, nhận thưởng, vào lại vẫn còn.
+
+D. NHÂN VẬT
+13. Điểm mỗi level: class thường 5; MG, DL, RF, GL 7.
+14. Nhiệm vụ class bậc 2, bậc 3: nhận đúng điểm, một lần.
+15. Nhân vật bậc 4: Slayer, Rage Fighter, Dark Knight cộng điểm cây kỹ năng.
+16. Giáp Growth, cánh [Bound] với nhân vật dưới level 400.
+
+E. SỰ KIỆN
+17. Blood Castle, Devil Square, Chaos Castle: vào, chơi, nhận thưởng.
+18. Chơi liên tục 1 giờ: có bị văng, giật, treo không.
