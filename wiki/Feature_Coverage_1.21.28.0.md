@@ -85,14 +85,14 @@ Khớp hoàn toàn: cây kỹ năng bậc 3 (1.052), tùy chọn phụ bậc 4 (
 
 ### Rà soát lần 2: vật phẩm, option, set, ghép đồ, sự kiện (2026-12-25)
 
-**Còn lệch, chưa sửa** (so tĩnh giữa file client và file server, chưa thử trong game):
+**Chỗ lệch** (cột Server là giá trị trước khi sửa; so tĩnh giữa file client và file server, chưa thử trong game):
 
 | Mức | Phần | Client 1.21.28.0 | Server | Chỗ sửa |
 | :--- | :--- | :--- | :--- | :--- |
-| Cao | 5 rương Moss (Miracle Box 0-4) | 10.000.000 zen | 1.000.000 zen | `MiracleBoxShop.xml` |
-| Cao | Nâng +1..+9 bằng Jewel of Soul ở cửa sổ ghép (mix 2002-2024) | Đồ thường 60% (85% có Luck), pentagram 60%; excellent/ancient/socket 50% (75%) | Mọi loại 50% (75%) | `EnchantItemMix.cpp` chỉ đọc `UseSoulRate` / `UseSoulWithLuckRate` của `Common.ini` |
-| Cao | Tinh chế Gemstone (mix 33) | 50.000 zen | 0 | `HarmonySystem.ini` `JewelOfHarmonyMixReqMoney` |
-| Cao | Làm Refining Stone (mix 34) | 150.000 zen | 0 | `HarmonySystem.ini` `RefiningStoneMixReqMoney` |
+| **Đã sửa 2026-12-25** | 5 rương Moss (Miracle Box 0-4) | 10.000.000 zen | 1.000.000 zen | `MiracleBoxShop.xml` |
+| **Đã sửa 2026-12-25** | Nâng +1..+9 bằng Jewel of Soul ở cửa sổ ghép (mix 2002-2024) | Đồ thường 60% (85% có Luck), pentagram 60%; excellent/ancient/socket 50% (75%) | Mọi loại 50% (75%) | `ChaosBox.ini` `SoulRate_*`, `SoulAddLuckRate_*` (`EnchantItemMix.cpp`); thả ngọc thẳng lên đồ vẫn theo `UseSoulRate` của `Common.ini` |
+| **Đã sửa 2026-12-25** | Tinh chế Gemstone (mix 33) | 50.000 zen | 0 | `HarmonySystem.ini` `JewelOfHarmonyMixReqMoney` |
+| **Đã sửa 2026-12-25** | Làm Refining Stone (mix 34) | 150.000 zen | 0 | `HarmonySystem.ini` `RefiningStoneMixReqMoney` |
 | Vừa | 8 cánh `[Bound]` (12,438)-(12,445) | Không ghi level yêu cầu | Đòi level 400 | `ItemList.xml` |
 | Vừa | 39 món nhóm 20 (0-38, các lá cờ) | Được giao dịch, bày bán, cất kho | Cấm cả ba | `ItemList.xml` |
 | Vừa | Giáp Growth: 80 món (7..11, 372..387), `CashItemSetOption.txt` | Mỗi món +5 toàn chỉ số, thêm option set "Growth" | Không có file và không thấy code cộng (`ITEM_KIND_B_GROWTH_ARMOR` chỉ dùng trong một danh sách cho phép) | Cần viết code; chưa hộp nào phát các món này |

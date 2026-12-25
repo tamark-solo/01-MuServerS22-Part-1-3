@@ -211,6 +211,8 @@ private:
 	// ChaosBox.ini [PlusItemLevel] / [Common] PlusItemMix15ResultNotice_*: normal, enhanced, socket, pentagram
 	int m_iPlusItemRate[4][6];
 	int m_iPlusItemLuckRate[4];
+	int m_iSoulRate[4];	// SoulRate_* / SoulAddLuckRate_*: Jewel of Soul in the mix window, +0..+8
+	int m_iSoulLuckRate[4];
 	bool m_bPlusItem15Notice[4];
 	// ChaosBox.ini [LegendaryItem]
 	int m_iLegendaryStageUpRate, m_iLegendaryLevelUpRate, m_iLegendaryStageUpEliteRate, m_iLegendaryLevelUpEliteRate;

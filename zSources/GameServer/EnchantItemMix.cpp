@@ -122,6 +122,13 @@ void CEnchantItemMix::LoadConfig()
 		sprintf(szKey, "MixAddLuckRate_%s", s_Category[c]);
 		this->m_iPlusItemLuckRate[c] = GetPrivateProfileInt("PlusItemLevel", szKey, 25, szFile);
 
+		// mix.bmd 1.21.28.0 (2002..2024): 60% normal, 50% excellent / ancient / 380 / socket, +25% luck; 60% pentagram without luck
+		sprintf(szKey, "SoulRate_%s", s_Category[c]);
+		this->m_iSoulRate[c] = GetPrivateProfileInt("PlusItemLevel", szKey, (c == 0 || c == 3) ? 60 : 50, szFile);
+
+		sprintf(szKey, "SoulAddLuckRate_%s", s_Category[c]);
+		this->m_iSoulLuckRate[c] = GetPrivateProfileInt("PlusItemLevel", szKey, (c == 3) ? 0 : 25, szFile);
+
 		sprintf(szKey, "PlusItemMix15ResultNotice_%s", s_Category[c]);
 		this->m_bPlusItem15Notice[c] = GetPrivateProfileInt("Common", szKey, 1, szFile) == 1;	// emulated ReadConfig: default 1 (+0x1A09..0x1A0C)
 	}
@@ -2426,7 +2433,9 @@ void CEnchantItemMix::JewelLevelMix(LPOBJ lpObj, PMSG_REQ_ENCHANT_ITEM_MIX * lpM
 
 	if (bSoul == true)
 	{
-		int iRate = (lpItem->m_Option2 != 0) ? g_ConfigRead.data.common.SoulLuckRate : g_ConfigRead.data.common.SoulNoLuckRate;
+		// the dump uses Common.ini UseSoulRate / UseSoulWithLuckRate here too; the 1.21.28.0 client shows a rate by item category
+		int iCategory = this->GetPlusItemCategory(lpItem);
+		int iRate = this->m_iSoulRate[iCategory] + ((lpItem->m_Option2 != 0) ? this->m_iSoulLuckRate[iCategory] : 0);
 
 		bSuccess = (rand() % 100 + 1) <= iRate;
 	}
