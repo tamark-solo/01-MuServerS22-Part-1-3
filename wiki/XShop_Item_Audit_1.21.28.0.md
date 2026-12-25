@@ -50,6 +50,6 @@ Client không gửi loại tiền. Cấu trúc gói mua cũ của server đọc 
 
 ## Khác biệt còn lại sau khi đổi sang file Webzen
 
-- Các bảng chữ vẫn là tiếng Hàn: `excellentcommonoption`, `excellentwingoption`, `itemsetoptiontext`, `muunoption`, `ruudshopviewinfo`, `skilltooltiptext`, `statoptiontext`, `infotooltiptext`.
+- Các bảng chữ tiếng Hàn: đã chuyển sang tiếng Anh, xem [Client_Text_Tables](Client_Text_Tables_1.21.28.0.md).
 - Đã sửa: `pentagrammixneedsource.bmd` mất 2 dòng `(3,4)`, `(3,5)` (nâng Errtel lên rank 4 và 5); đã trả lại bản `aa45eac9a` vì 58 dòng còn lại giống hệt. Cột số lượng của nguyên liệu 12,151 ở rank 4/5 là 3, còn `PentagramMixNeedSource.xml` cần 6/9: chưa sửa, chưa thử trong game.
 - `mix.bmd`, `questwords.bmd`, `formuladata.bmd` nhỏ hơn bản cũ; chưa giải mã nội dung.

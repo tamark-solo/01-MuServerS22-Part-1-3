@@ -63,14 +63,15 @@ Gói không xử lý nhưng ít quan trọng:
 
 | Chỗ lệch | Chi tiết |
 | :--- | :--- |
-| Chữ tiếng Hàn trong client | Tooltip option excellent, cánh, set, Muun, stat, kỹ năng, cửa hàng Ruud |
+| Chữ tiếng Hàn trong client | **Đã sửa 2026-12-25:** 17 file `.bmd` và 11 file trong `Lang.mpr` đã chuyển sang tiếng Anh, xem [Client_Text_Tables](Client_Text_Tables_1.21.28.0.md) |
+| 14 bộ đồ cổ (ancient) 50–63: Mahes, Bes, Serket, Apis, Khons, Hapy, Horus, Bragi, Alvis, Frigg, Tyr, Surt, Elune, Magni | Server có (`ItemSetOption.xml`, 49 món trong `ItemSetType.xml`), client Hàn để trống trong `itemsetoption.bmd` và `itemsettype.bmd`. Chưa sửa |
 | Số nguyên liệu ghép Errtel rank 4/5 | Client hiện 3, server đòi 6/9 |
 | Số bình máu mỗi ô | Server 50, client 3 |
 | Talisman of Ascension I (19,190) | Không có trong `ItemList` của server nên X-Shop không bán |
 | Quái 2499 Pharaoh | Client không có tên |
 | 4 kỹ năng Swell Life | Thời gian hiệu lực khác nhau |
 | 8 cổng dịch chuyển | StartY/EndY bị đảo |
-| `mix.bmd`, `questwords.bmd`, `formuladata.bmd` | Nhỏ hơn bản cũ, chưa giải mã |
+| `mix.bmd`, `formuladata.bmd` | Nhỏ hơn bản cũ, chưa giải mã. `questwords.bmd` nhỏ hơn chỉ vì chữ Hàn ngắn hơn: cùng 2.719 ID |
 | Database đang chạy | **Đã bổ sung ngày 2026-12-25** (xem bên dưới). Còn lại: `IGC_BattleCore_Set_RewardInfo` tham chiếu bảng `IGC_BattleCoreReward` không tồn tại; `BattleCore` thiếu các procedure xếp hạng, `OptionData.SwitchModeTime/ScreenRefreshTime` và `IGC_CustomQuestData.SavePoints`, chỉ cần khi chạy `1. DataServer_BattleCore` |
 
 ## E. Database đã bổ sung
@@ -89,7 +90,7 @@ Gói không xử lý nhưng ít quan trọng:
 1. Thử mua X-Shop trong game, vì phần này vừa sửa.
 2. Bổ sung database: **đã làm**, xem mục E.
 3. Thêm lịch Season Pass mới: **đã làm**.
-4. Dịch các bảng chữ còn tiếng Hàn và sửa các chỗ lệch ở mục D.
+4. Dịch các bảng chữ còn tiếng Hàn: **đã làm**. Còn lại: sửa các chỗ lệch ở mục D.
 5. Viết phần thiếu ở mục C: lệnh Castle Siege, kho X-Shop, rồi Speed Server Plus.
 
 ## Chưa kiểm tra

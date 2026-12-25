@@ -1,0 +1,1490 @@
+{
+	"serverlist": {
+		"0": [
+			"Maya",
+			"A giant magic stone in the shape of a goddess at the heart of the underground city of Kanturu. People gave it the name Maya."
+		],
+		"1": [
+			"Wigle",
+			"A civilization said to have existed in the ancient days of the MU continent. Historians still argue over whether it was real."
+		],
+		"2": [
+			"Nacal",
+			"The return of sacred glory: the Nacal server."
+		],
+		"3": [
+			"Bar",
+			"A being called the 'Star of Destiny'. It shares its fate with the MU continent and is the first to react when misfortune comes."
+		],
+		"8": [
+			"Duke (NEW)",
+			"The title of Wayne, the Magic Gladiator who gave his life to save the royal family and the Crusaders. The king made him a Duke after his death."
+		],
+		"9": [
+			"Ramu",
+			"Returned once more, carrying on the will of Etramu, the great wizard of the ancient Arka Kingdom."
+		],
+		"24": [
+			"BattleCore",
+			"Server for characters registered for Battle Core. Please register with NPC Erin in Loren Market."
+		],
+		"47": [
+			"BattleCore",
+			"Server for characters registered for Battle Core. Please register with NPC Erin in Loren Market."
+		],
+		"26": [
+			"Speed (Event) 1",
+			"Event server with faster leveling. It is open for a limited time only, and transfers from it are free."
+		],
+		"27": [
+			"Speed (Event) 2",
+			"Event server with faster leveling. It is open for a limited time only, and transfers from it are free."
+		],
+		"28": [
+			"Speed (Event) 3",
+			"Event server with faster leveling. It is open for a limited time only, and transfers from it are free."
+		],
+		"35": [
+			"Speed (Event) 1",
+			"Event server with faster leveling. It is open for a limited time only, and transfers from it are free."
+		],
+		"36": [
+			"Speed (Event) 2",
+			"Event server with faster leveling. It is open for a limited time only, and transfers from it are free."
+		],
+		"37": [
+			"Noria (NEW)",
+			"The kingdom of the fairies, a mysterious race of unknown origin."
+		],
+		"38": [
+			"Gaion",
+			"A Magic Gladiator of common birth from the Kingdom of Lorencia with a genius for the sword. He later led a rebellion and lost his life."
+		],
+		"39": [
+			"Iren",
+			"The last land of peace on the MU continent."
+		],
+		"40": [
+			"Ice",
+			"The eternal frost has finally melted and a new path has opened: the Ice server."
+		],
+		"41": [
+			"Aruan",
+			"Master of the finest skills a bow can show. A life was lost each time an arrow left the string, which earned the name Golden-haired Hades."
+		],
+		"42": [
+			"Lemuria",
+			"The sorceress who destroyed Elve. She later tempted Antonias into reviving Kundun and started the second war of the demon god."
+		],
+		"43": [
+			"Rinea",
+			"Rinea, the expansion of a mysterious world where a new legend will be written."
+		],
+		"44": [
+			"Beta (Blue)",
+			"Internal server for development."
+		]
+	},
+	"lang": {
+		"*": [
+			[
+				"아르카나서고",
+				"Arcana Archive"
+			]
+		],
+		"/GuideQuest.txt": [
+			[
+				"칸투르폐허 다크아이언나이트 잡기",
+				"Kanturu Ruins: Hunt Dark Iron Knights"
+			],
+			[
+				"칸투르폐허 자이언트매머드 잡기",
+				"Kanturu Ruins: Hunt Giant Mammoths"
+			],
+			[
+				"칸투르폐허 아이스자이언트 잡기",
+				"Kanturu Ruins: Hunt Ice Giants"
+			],
+			[
+				"칸투르폐허 맹독고리전갈 잡기",
+				"Kanturu Ruins: Hunt Venomous Chain Scorpions"
+			],
+			[
+				"칸투르폐허 아이언나이트 잡기",
+				"Kanturu Ruins: Hunt Iron Knights"
+			],
+			[
+				"칸투르폐허 스플린터 울프 잡기",
+				"Kanturu Ruins: Hunt Splinter Wolves"
+			],
+			[
+				"칸투르폐허 아이언 라이더 잡기",
+				"Kanturu Ruins: Hunt Iron Riders"
+			],
+			[
+				"칸투르폐허 블레이드 헌터 잡기",
+				"Kanturu Ruins: Hunt Blade Hunters"
+			],
+			[
+				"칸투르폐허 다크자이언트 잡기",
+				"Kanturu Ruins: Hunt Dark Giants"
+			],
+			[
+				"칸투르폐허 다크매머드 잡기",
+				"Kanturu Ruins: Hunt Dark Mammoths"
+			],
+			[
+				"칸투르폐허 다크굴러틴 잡기",
+				"Kanturu Ruins: Hunt Dark Coolutins"
+			],
+			[
+				"칸투르폐허 본스콜피온 잡기",
+				"Kanturu Ruins: Hunt Bone Scorpions"
+			],
+			[
+				"칸투르폐허 아이스워커 잡기",
+				"Kanturu Ruins: Hunt Ice Walkers"
+			],
+			[
+				"칸투르폐허 켄타우로스 잡기",
+				"Kanturu Ruins: Hunt Kentauros"
+			],
+			[
+				"칸투르폐허 제노사이더 잡기",
+				"Kanturu Ruins: Hunt Genociders"
+			],
+			[
+				"칸투르폐허 기간티스 잡기",
+				"Kanturu Ruins: Hunt Gigantis"
+			],
+			[
+				"칸투르폐허 사티로스 잡기",
+				"Kanturu Ruins: Hunt Satyros"
+			],
+			[
+				"칸투르폐허 크립포스 잡기",
+				"Kanturu Ruins: Hunt Crypos"
+			],
+			[
+				"칸투르폐허 크립타 잡기",
+				"Kanturu Ruins: Hunt Cryptas"
+			],
+			[
+				"칸투르폐허 오르커스 잡기",
+				"Kanturu Ruins: Hunt Orcus"
+			],
+			[
+				"칸투르폐허 버서커 잡기",
+				"Kanturu Ruins: Hunt Berserkers"
+			],
+			[
+				"칸투르폐허 굴러틴 잡기",
+				"Kanturu Ruins: Hunt Coolutins"
+			],
+			[
+				"칼루탄 다크아이언나이트 잡기",
+				"Karutan: Hunt Dark Iron Knights"
+			],
+			[
+				"칼루탄 자이언트매머드 잡기",
+				"Karutan: Hunt Giant Mammoths"
+			],
+			[
+				"칼루탄 아이스자이언트 잡기",
+				"Karutan: Hunt Ice Giants"
+			],
+			[
+				"칼루탄 맹독고리전갈 잡기",
+				"Karutan: Hunt Venomous Chain Scorpions"
+			],
+			[
+				"칼루탄 아이언나이트 잡기",
+				"Karutan: Hunt Iron Knights"
+			],
+			[
+				"칼루탄 스플린터 울프 잡기",
+				"Karutan: Hunt Splinter Wolves"
+			],
+			[
+				"칼루탄 아이언 라이더 잡기",
+				"Karutan: Hunt Iron Riders"
+			],
+			[
+				"칼루탄 블레이드 헌터 잡기",
+				"Karutan: Hunt Blade Hunters"
+			],
+			[
+				"칼루탄 다크자이언트 잡기",
+				"Karutan: Hunt Dark Giants"
+			],
+			[
+				"칼루탄 다크매머드 잡기",
+				"Karutan: Hunt Dark Mammoths"
+			],
+			[
+				"칼루탄 다크굴러틴 잡기",
+				"Karutan: Hunt Dark Coolutins"
+			],
+			[
+				"칼루탄 본스콜피온 잡기",
+				"Karutan: Hunt Bone Scorpions"
+			],
+			[
+				"칼루탄 아이스워커 잡기",
+				"Karutan: Hunt Ice Walkers"
+			],
+			[
+				"칼루탄 켄타우로스 잡기",
+				"Karutan: Hunt Kentauros"
+			],
+			[
+				"칼루탄 제노사이더 잡기",
+				"Karutan: Hunt Genociders"
+			],
+			[
+				"칼루탄 기간티스 잡기",
+				"Karutan: Hunt Gigantis"
+			],
+			[
+				"칼루탄 사티로스 잡기",
+				"Karutan: Hunt Satyros"
+			],
+			[
+				"칼루탄 크립포스 잡기",
+				"Karutan: Hunt Crypos"
+			],
+			[
+				"칼루탄 크립타 잡기",
+				"Karutan: Hunt Cryptas"
+			],
+			[
+				"칼루탄 오르커스 잡기",
+				"Karutan: Hunt Orcus"
+			],
+			[
+				"칼루탄 버서커 잡기",
+				"Karutan: Hunt Berserkers"
+			],
+			[
+				"칼루탄 굴러틴 잡기",
+				"Karutan: Hunt Coolutins"
+			],
+			[
+				"라클리온 다크아이언나이트 잡기",
+				"Raklion: Hunt Dark Iron Knights"
+			],
+			[
+				"라클리온 자이언트매머드 잡기",
+				"Raklion: Hunt Giant Mammoths"
+			],
+			[
+				"라클리온 아이스자이언트 잡기",
+				"Raklion: Hunt Ice Giants"
+			],
+			[
+				"라클리온 맹독고리전갈 잡기",
+				"Raklion: Hunt Venomous Chain Scorpions"
+			],
+			[
+				"라클리온 아이언나이트 잡기",
+				"Raklion: Hunt Iron Knights"
+			],
+			[
+				"라클리온 스플린터 울프 잡기",
+				"Raklion: Hunt Splinter Wolves"
+			],
+			[
+				"라클리온 아이언 라이더 잡기",
+				"Raklion: Hunt Iron Riders"
+			],
+			[
+				"라클리온 블레이드 헌터 잡기",
+				"Raklion: Hunt Blade Hunters"
+			],
+			[
+				"라클리온 다크자이언트 잡기",
+				"Raklion: Hunt Dark Giants"
+			],
+			[
+				"라클리온 다크매머드 잡기",
+				"Raklion: Hunt Dark Mammoths"
+			],
+			[
+				"라클리온 다크굴러틴 잡기",
+				"Raklion: Hunt Dark Coolutins"
+			],
+			[
+				"라클리온 본스콜피온 잡기",
+				"Raklion: Hunt Bone Scorpions"
+			],
+			[
+				"라클리온 아이스워커 잡기",
+				"Raklion: Hunt Ice Walkers"
+			],
+			[
+				"라클리온 켄타우로스 잡기",
+				"Raklion: Hunt Kentauros"
+			],
+			[
+				"라클리온 제노사이더 잡기",
+				"Raklion: Hunt Genociders"
+			],
+			[
+				"라클리온 기간티스 잡기",
+				"Raklion: Hunt Gigantis"
+			],
+			[
+				"라클리온 사티로스 잡기",
+				"Raklion: Hunt Satyros"
+			],
+			[
+				"라클리온 크립포스 잡기",
+				"Raklion: Hunt Crypos"
+			],
+			[
+				"라클리온 크립타 잡기",
+				"Raklion: Hunt Cryptas"
+			],
+			[
+				"라클리온 오르커스 잡기",
+				"Raklion: Hunt Orcus"
+			],
+			[
+				"라클리온 버서커 잡기",
+				"Raklion: Hunt Berserkers"
+			],
+			[
+				"라클리온 굴러틴 잡기",
+				"Raklion: Hunt Coolutins"
+			],
+			[
+				"다크아이언나이트 잡기",
+				"Hunt Dark Iron Knights"
+			],
+			[
+				"자이언트매머드 잡기",
+				"Hunt Giant Mammoths"
+			],
+			[
+				"아이스자이언트 잡기",
+				"Hunt Ice Giants"
+			],
+			[
+				"맹독고리전갈 잡기",
+				"Hunt Venomous Chain Scorpions"
+			],
+			[
+				"아이언나이트 잡기",
+				"Hunt Iron Knights"
+			],
+			[
+				"스플린터 울프 잡기",
+				"Hunt Splinter Wolves"
+			],
+			[
+				"아이언 라이더 잡기",
+				"Hunt Iron Riders"
+			],
+			[
+				"블레이드 헌터 잡기",
+				"Hunt Blade Hunters"
+			],
+			[
+				"다크자이언트 잡기",
+				"Hunt Dark Giants"
+			],
+			[
+				"다크매머드 잡기",
+				"Hunt Dark Mammoths"
+			],
+			[
+				"다크굴러틴 잡기",
+				"Hunt Dark Coolutins"
+			],
+			[
+				"본스콜피온 잡기",
+				"Hunt Bone Scorpions"
+			],
+			[
+				"아이스워커 잡기",
+				"Hunt Ice Walkers"
+			],
+			[
+				"켄타우로스 잡기",
+				"Hunt Kentauros"
+			],
+			[
+				"제노사이더 잡기",
+				"Hunt Genociders"
+			],
+			[
+				"기간티스 잡기",
+				"Hunt Gigantis"
+			],
+			[
+				"사티로스 잡기",
+				"Hunt Satyros"
+			],
+			[
+				"크립포스 잡기",
+				"Hunt Crypos"
+			],
+			[
+				"크립타 잡기",
+				"Hunt Cryptas"
+			],
+			[
+				"오르커스 잡기",
+				"Hunt Orcus"
+			],
+			[
+				"버서커 잡기",
+				"Hunt Berserkers"
+			],
+			[
+				"굴러틴 잡기",
+				"Hunt Coolutins"
+			],
+			[
+				"칸투르폐허2 이동",
+				"Move to Kanturu Ruins 2"
+			],
+			[
+				"칸투르폐허 사냥터추천",
+				"Recommended Hunting Ground: Kanturu Ruins "
+			],
+			[
+				"아케론 사냥터추천",
+				"Recommended Hunting Ground: Acheron "
+			],
+			[
+				"칼루탄1 이동",
+				"Move to Karutan 1"
+			],
+			[
+				"아케론 이동",
+				"Move to Acheron"
+			],
+			[
+				"라클리온 이동",
+				"Move to Raklion"
+			],
+			[
+				"170레벨 달성",
+				"Reach Lv. 170"
+			],
+			[
+				"180레벨 달성",
+				"Reach Lv. 180"
+			],
+			[
+				"190레벨 달성",
+				"Reach Lv. 190"
+			],
+			[
+				"200레벨 달성",
+				"Reach Lv. 200"
+			],
+			[
+				"210레벨 달성",
+				"Reach Lv. 210"
+			],
+			[
+				"220레벨 달성",
+				"Reach Lv. 220"
+			],
+			[
+				"230레벨 달성",
+				"Reach Lv. 230"
+			],
+			[
+				"240레벨 달성",
+				"Reach Lv. 240"
+			],
+			[
+				"250레벨 달성",
+				"Reach Lv. 250"
+			],
+			[
+				"260레벨 달성",
+				"Reach Lv. 260"
+			],
+			[
+				"270레벨 달성",
+				"Reach Lv. 270"
+			],
+			[
+				"280레벨 달성",
+				"Reach Lv. 280"
+			],
+			[
+				"290레벨 달성",
+				"Reach Lv. 290"
+			],
+			[
+				"300레벨 달성",
+				"Reach Lv. 300"
+			],
+			[
+				"310레벨 달성",
+				"Reach Lv. 310"
+			],
+			[
+				"320레벨 달성",
+				"Reach Lv. 320"
+			],
+			[
+				"330레벨 달성",
+				"Reach Lv. 330"
+			],
+			[
+				"340레벨 달성",
+				"Reach Lv. 340"
+			],
+			[
+				"350레벨 달성",
+				"Reach Lv. 350"
+			],
+			[
+				"360레벨 달성",
+				"Reach Lv. 360"
+			],
+			[
+				"370레벨 달성",
+				"Reach Lv. 370"
+			],
+			[
+				"380레벨 달성",
+				"Reach Lv. 380"
+			],
+			[
+				"390레벨 달성",
+				"Reach Lv. 390"
+			],
+			[
+				"400레벨 달성",
+				"Reach Lv. 400"
+			],
+			[
+				"2차전직 데비아스 말론 찾기",
+				"2nd Class Change: Find Marlon in Devias "
+			],
+			[
+				"2차전직 로랜시아 말론 찾기",
+				"2nd Class Change: Find Marlon in Lorencia "
+			],
+			[
+				"2차전직 노리아 말론 찾기",
+				"2nd Class Change: Find Marlon in Noria "
+			],
+			[
+				"2차전직 아틀란스 말론 찾기",
+				"2nd Class Change: Find Marlon in Atlans "
+			],
+			[
+				"2차 전직 퀘스트 완료",
+				"Complete the 2nd Class Change Quest"
+			],
+			[
+				"2차전직 퀘스트 완료",
+				"Complete the 2nd Class Change Quest"
+			],
+			[
+				"3차 전직 퀘스트 완료",
+				"Complete the 3rd Class Change Quest"
+			],
+			[
+				"3차전직 퀘스트 완료",
+				"Complete the 3rd Class Change Quest"
+			]
+		],
+		"/GuideQuestString(Kor).txt": [
+			[
+				"칸투르폐허 다크아이언나이트 잡기",
+				"Kanturu Ruins: Hunt Dark Iron Knights"
+			],
+			[
+				"칸투르폐허 자이언트매머드 잡기",
+				"Kanturu Ruins: Hunt Giant Mammoths"
+			],
+			[
+				"칸투르폐허 아이스자이언트 잡기",
+				"Kanturu Ruins: Hunt Ice Giants"
+			],
+			[
+				"칸투르폐허 맹독고리전갈 잡기",
+				"Kanturu Ruins: Hunt Venomous Chain Scorpions"
+			],
+			[
+				"칸투르폐허 아이언나이트 잡기",
+				"Kanturu Ruins: Hunt Iron Knights"
+			],
+			[
+				"칸투르폐허 스플린터 울프 잡기",
+				"Kanturu Ruins: Hunt Splinter Wolves"
+			],
+			[
+				"칸투르폐허 아이언 라이더 잡기",
+				"Kanturu Ruins: Hunt Iron Riders"
+			],
+			[
+				"칸투르폐허 블레이드 헌터 잡기",
+				"Kanturu Ruins: Hunt Blade Hunters"
+			],
+			[
+				"칸투르폐허 다크자이언트 잡기",
+				"Kanturu Ruins: Hunt Dark Giants"
+			],
+			[
+				"칸투르폐허 다크매머드 잡기",
+				"Kanturu Ruins: Hunt Dark Mammoths"
+			],
+			[
+				"칸투르폐허 다크굴러틴 잡기",
+				"Kanturu Ruins: Hunt Dark Coolutins"
+			],
+			[
+				"칸투르폐허 본스콜피온 잡기",
+				"Kanturu Ruins: Hunt Bone Scorpions"
+			],
+			[
+				"칸투르폐허 아이스워커 잡기",
+				"Kanturu Ruins: Hunt Ice Walkers"
+			],
+			[
+				"칸투르폐허 켄타우로스 잡기",
+				"Kanturu Ruins: Hunt Kentauros"
+			],
+			[
+				"칸투르폐허 제노사이더 잡기",
+				"Kanturu Ruins: Hunt Genociders"
+			],
+			[
+				"칸투르폐허 기간티스 잡기",
+				"Kanturu Ruins: Hunt Gigantis"
+			],
+			[
+				"칸투르폐허 사티로스 잡기",
+				"Kanturu Ruins: Hunt Satyros"
+			],
+			[
+				"칸투르폐허 크립포스 잡기",
+				"Kanturu Ruins: Hunt Crypos"
+			],
+			[
+				"칸투르폐허 크립타 잡기",
+				"Kanturu Ruins: Hunt Cryptas"
+			],
+			[
+				"칸투르폐허 오르커스 잡기",
+				"Kanturu Ruins: Hunt Orcus"
+			],
+			[
+				"칸투르폐허 버서커 잡기",
+				"Kanturu Ruins: Hunt Berserkers"
+			],
+			[
+				"칸투르폐허 굴러틴 잡기",
+				"Kanturu Ruins: Hunt Coolutins"
+			],
+			[
+				"칼루탄 다크아이언나이트 잡기",
+				"Karutan: Hunt Dark Iron Knights"
+			],
+			[
+				"칼루탄 자이언트매머드 잡기",
+				"Karutan: Hunt Giant Mammoths"
+			],
+			[
+				"칼루탄 아이스자이언트 잡기",
+				"Karutan: Hunt Ice Giants"
+			],
+			[
+				"칼루탄 맹독고리전갈 잡기",
+				"Karutan: Hunt Venomous Chain Scorpions"
+			],
+			[
+				"칼루탄 아이언나이트 잡기",
+				"Karutan: Hunt Iron Knights"
+			],
+			[
+				"칼루탄 스플린터 울프 잡기",
+				"Karutan: Hunt Splinter Wolves"
+			],
+			[
+				"칼루탄 아이언 라이더 잡기",
+				"Karutan: Hunt Iron Riders"
+			],
+			[
+				"칼루탄 블레이드 헌터 잡기",
+				"Karutan: Hunt Blade Hunters"
+			],
+			[
+				"칼루탄 다크자이언트 잡기",
+				"Karutan: Hunt Dark Giants"
+			],
+			[
+				"칼루탄 다크매머드 잡기",
+				"Karutan: Hunt Dark Mammoths"
+			],
+			[
+				"칼루탄 다크굴러틴 잡기",
+				"Karutan: Hunt Dark Coolutins"
+			],
+			[
+				"칼루탄 본스콜피온 잡기",
+				"Karutan: Hunt Bone Scorpions"
+			],
+			[
+				"칼루탄 아이스워커 잡기",
+				"Karutan: Hunt Ice Walkers"
+			],
+			[
+				"칼루탄 켄타우로스 잡기",
+				"Karutan: Hunt Kentauros"
+			],
+			[
+				"칼루탄 제노사이더 잡기",
+				"Karutan: Hunt Genociders"
+			],
+			[
+				"칼루탄 기간티스 잡기",
+				"Karutan: Hunt Gigantis"
+			],
+			[
+				"칼루탄 사티로스 잡기",
+				"Karutan: Hunt Satyros"
+			],
+			[
+				"칼루탄 크립포스 잡기",
+				"Karutan: Hunt Crypos"
+			],
+			[
+				"칼루탄 크립타 잡기",
+				"Karutan: Hunt Cryptas"
+			],
+			[
+				"칼루탄 오르커스 잡기",
+				"Karutan: Hunt Orcus"
+			],
+			[
+				"칼루탄 버서커 잡기",
+				"Karutan: Hunt Berserkers"
+			],
+			[
+				"칼루탄 굴러틴 잡기",
+				"Karutan: Hunt Coolutins"
+			],
+			[
+				"라클리온 다크아이언나이트 잡기",
+				"Raklion: Hunt Dark Iron Knights"
+			],
+			[
+				"라클리온 자이언트매머드 잡기",
+				"Raklion: Hunt Giant Mammoths"
+			],
+			[
+				"라클리온 아이스자이언트 잡기",
+				"Raklion: Hunt Ice Giants"
+			],
+			[
+				"라클리온 맹독고리전갈 잡기",
+				"Raklion: Hunt Venomous Chain Scorpions"
+			],
+			[
+				"라클리온 아이언나이트 잡기",
+				"Raklion: Hunt Iron Knights"
+			],
+			[
+				"라클리온 스플린터 울프 잡기",
+				"Raklion: Hunt Splinter Wolves"
+			],
+			[
+				"라클리온 아이언 라이더 잡기",
+				"Raklion: Hunt Iron Riders"
+			],
+			[
+				"라클리온 블레이드 헌터 잡기",
+				"Raklion: Hunt Blade Hunters"
+			],
+			[
+				"라클리온 다크자이언트 잡기",
+				"Raklion: Hunt Dark Giants"
+			],
+			[
+				"라클리온 다크매머드 잡기",
+				"Raklion: Hunt Dark Mammoths"
+			],
+			[
+				"라클리온 다크굴러틴 잡기",
+				"Raklion: Hunt Dark Coolutins"
+			],
+			[
+				"라클리온 본스콜피온 잡기",
+				"Raklion: Hunt Bone Scorpions"
+			],
+			[
+				"라클리온 아이스워커 잡기",
+				"Raklion: Hunt Ice Walkers"
+			],
+			[
+				"라클리온 켄타우로스 잡기",
+				"Raklion: Hunt Kentauros"
+			],
+			[
+				"라클리온 제노사이더 잡기",
+				"Raklion: Hunt Genociders"
+			],
+			[
+				"라클리온 기간티스 잡기",
+				"Raklion: Hunt Gigantis"
+			],
+			[
+				"라클리온 사티로스 잡기",
+				"Raklion: Hunt Satyros"
+			],
+			[
+				"라클리온 크립포스 잡기",
+				"Raklion: Hunt Crypos"
+			],
+			[
+				"라클리온 크립타 잡기",
+				"Raklion: Hunt Cryptas"
+			],
+			[
+				"라클리온 오르커스 잡기",
+				"Raklion: Hunt Orcus"
+			],
+			[
+				"라클리온 버서커 잡기",
+				"Raklion: Hunt Berserkers"
+			],
+			[
+				"라클리온 굴러틴 잡기",
+				"Raklion: Hunt Coolutins"
+			],
+			[
+				"다크아이언나이트 잡기",
+				"Hunt Dark Iron Knights"
+			],
+			[
+				"자이언트매머드 잡기",
+				"Hunt Giant Mammoths"
+			],
+			[
+				"아이스자이언트 잡기",
+				"Hunt Ice Giants"
+			],
+			[
+				"맹독고리전갈 잡기",
+				"Hunt Venomous Chain Scorpions"
+			],
+			[
+				"아이언나이트 잡기",
+				"Hunt Iron Knights"
+			],
+			[
+				"스플린터 울프 잡기",
+				"Hunt Splinter Wolves"
+			],
+			[
+				"아이언 라이더 잡기",
+				"Hunt Iron Riders"
+			],
+			[
+				"블레이드 헌터 잡기",
+				"Hunt Blade Hunters"
+			],
+			[
+				"다크자이언트 잡기",
+				"Hunt Dark Giants"
+			],
+			[
+				"다크매머드 잡기",
+				"Hunt Dark Mammoths"
+			],
+			[
+				"다크굴러틴 잡기",
+				"Hunt Dark Coolutins"
+			],
+			[
+				"본스콜피온 잡기",
+				"Hunt Bone Scorpions"
+			],
+			[
+				"아이스워커 잡기",
+				"Hunt Ice Walkers"
+			],
+			[
+				"켄타우로스 잡기",
+				"Hunt Kentauros"
+			],
+			[
+				"제노사이더 잡기",
+				"Hunt Genociders"
+			],
+			[
+				"기간티스 잡기",
+				"Hunt Gigantis"
+			],
+			[
+				"사티로스 잡기",
+				"Hunt Satyros"
+			],
+			[
+				"크립포스 잡기",
+				"Hunt Crypos"
+			],
+			[
+				"크립타 잡기",
+				"Hunt Cryptas"
+			],
+			[
+				"오르커스 잡기",
+				"Hunt Orcus"
+			],
+			[
+				"버서커 잡기",
+				"Hunt Berserkers"
+			],
+			[
+				"굴러틴 잡기",
+				"Hunt Coolutins"
+			],
+			[
+				"칸투르폐허2 이동",
+				"Move to Kanturu Ruins 2"
+			],
+			[
+				"칸투르폐허 사냥터추천",
+				"Recommended Hunting Ground: Kanturu Ruins "
+			],
+			[
+				"아케론 사냥터추천",
+				"Recommended Hunting Ground: Acheron "
+			],
+			[
+				"칼루탄1 이동",
+				"Move to Karutan 1"
+			],
+			[
+				"아케론 이동",
+				"Move to Acheron"
+			],
+			[
+				"라클리온 이동",
+				"Move to Raklion"
+			],
+			[
+				"170레벨 달성",
+				"Reach Lv. 170"
+			],
+			[
+				"180레벨 달성",
+				"Reach Lv. 180"
+			],
+			[
+				"190레벨 달성",
+				"Reach Lv. 190"
+			],
+			[
+				"200레벨 달성",
+				"Reach Lv. 200"
+			],
+			[
+				"210레벨 달성",
+				"Reach Lv. 210"
+			],
+			[
+				"220레벨 달성",
+				"Reach Lv. 220"
+			],
+			[
+				"230레벨 달성",
+				"Reach Lv. 230"
+			],
+			[
+				"240레벨 달성",
+				"Reach Lv. 240"
+			],
+			[
+				"250레벨 달성",
+				"Reach Lv. 250"
+			],
+			[
+				"260레벨 달성",
+				"Reach Lv. 260"
+			],
+			[
+				"270레벨 달성",
+				"Reach Lv. 270"
+			],
+			[
+				"280레벨 달성",
+				"Reach Lv. 280"
+			],
+			[
+				"290레벨 달성",
+				"Reach Lv. 290"
+			],
+			[
+				"300레벨 달성",
+				"Reach Lv. 300"
+			],
+			[
+				"310레벨 달성",
+				"Reach Lv. 310"
+			],
+			[
+				"320레벨 달성",
+				"Reach Lv. 320"
+			],
+			[
+				"330레벨 달성",
+				"Reach Lv. 330"
+			],
+			[
+				"340레벨 달성",
+				"Reach Lv. 340"
+			],
+			[
+				"350레벨 달성",
+				"Reach Lv. 350"
+			],
+			[
+				"360레벨 달성",
+				"Reach Lv. 360"
+			],
+			[
+				"370레벨 달성",
+				"Reach Lv. 370"
+			],
+			[
+				"380레벨 달성",
+				"Reach Lv. 380"
+			],
+			[
+				"390레벨 달성",
+				"Reach Lv. 390"
+			],
+			[
+				"400레벨 달성",
+				"Reach Lv. 400"
+			],
+			[
+				"2차전직 데비아스 말론 찾기",
+				"2nd Class Change: Find Marlon in Devias "
+			],
+			[
+				"2차전직 로랜시아 말론 찾기",
+				"2nd Class Change: Find Marlon in Lorencia "
+			],
+			[
+				"2차전직 노리아 말론 찾기",
+				"2nd Class Change: Find Marlon in Noria "
+			],
+			[
+				"2차전직 아틀란스 말론 찾기",
+				"2nd Class Change: Find Marlon in Atlans "
+			],
+			[
+				"2차 전직 퀘스트 완료",
+				"Complete the 2nd Class Change Quest"
+			],
+			[
+				"2차전직 퀘스트 완료",
+				"Complete the 2nd Class Change Quest"
+			],
+			[
+				"3차 전직 퀘스트 완료",
+				"Complete the 3rd Class Change Quest"
+			],
+			[
+				"3차전직 퀘스트 완료",
+				"Complete the 3rd Class Change Quest"
+			]
+		],
+		"/JPMapSearchInfo.txt": [
+			[
+				"\"데벤테르\"",
+				"\"Debenter\""
+			],
+			[
+				"\"우르크산\"",
+				"\"Uruk Mountain\""
+			],
+			[
+				"\"나르스\"",
+				"\"Nars\""
+			],
+			[
+				"\"페리아\"",
+				"\"Ferea\""
+			],
+			[
+				"\"닉시스호수\"",
+				"\"Nixies Lake\""
+			],
+			[
+				"\"옛 케트호툼\"",
+				"\"Kethotum\""
+			],
+			[
+				"\"깊은던전1층\"",
+				"\"Deep Dungeon 1\""
+			],
+			[
+				"\"깊은던전2층\"",
+				"\"Deep Dungeon 2\""
+			],
+			[
+				"\"깊은던전3층\"",
+				"\"Deep Dungeon 3\""
+			],
+			[
+				"\"깊은던전4층\"",
+				"\"Deep Dungeon 4\""
+			],
+			[
+				"\"깊은던전5층\"",
+				"\"Deep Dungeon 5\""
+			],
+			[
+				"\"어둠의늪\"",
+				"\"Swamp of Darkness\""
+			],
+			[
+				"\"쿠베라광산\"",
+				"\"Kubera Mine\""
+			],
+			[
+				"\"쿠베라광산(폐광)\"",
+				"\"Kubera Mine (Abandoned Mine)\""
+			],
+			[
+				"\"심연1층\"",
+				"\"Abyss of Atlans 1\""
+			],
+			[
+				"\"심연2층\"",
+				"\"Abyss of Atlans 2\""
+			],
+			[
+				"\"심연3층\"",
+				"\"Abyss of Atlans 3\""
+			],
+			[
+				"\"스코치드협곡(하)\"",
+				"\"Scorched Canyon (lower)\""
+			],
+			[
+				"\"스코치드협곡(상)\"",
+				"\"Scorched Canyon (upper)\""
+			],
+			[
+				"\"홍연의이카루스\"",
+				"\"Red Smoke Icarus\""
+			],
+			[
+				"\"아르닐신전\"",
+				"\"Arenil Temple\""
+			],
+			[
+				"\"잿빛의아이다\"",
+				"\"Ashen Aida\""
+			],
+			[
+				"\"불타는 케트호툼\"",
+				"\"Blaze Kethotum\""
+			],
+			[
+				"\"칸투르 지하시설\"",
+				"\"Kanturu Undergrounds\""
+			],
+			[
+				"\"이그니스 화산\"",
+				"\"Ignis Volcano\""
+			]
+		],
+		"/MonsterSoulConversion.txt": [
+			[
+				"쿠베라 광산",
+				"Kubera Mine"
+			],
+			[
+				"카르다마할 지하신전",
+				"Kardamahal Underground Temple"
+			],
+			[
+				"파멸의 늪",
+				"Swamp of Destruction"
+			]
+		],
+		"/Npcname(kor).txt": [
+			[
+				"스펙터나이트(정예)",
+				"(Elite) Specter Knight"
+			],
+			[
+				"스펙터사이드(정예)",
+				"(Elite) Specter Scythe"
+			],
+			[
+				"스펙터소서러(정예)",
+				"(Elite) Specter Sorcerer"
+			],
+			[
+				"스펙터나이트",
+				"Specter Knight"
+			],
+			[
+				"스펙터사이드",
+				"Specter Scythe"
+			],
+			[
+				"스펙터소서러",
+				"Specter Sorcerer"
+			]
+		],
+		"/Relationevent.txt": [
+			[
+				"2021년 10월 26일 정기점검 부터 2022년 1월 6일 정기점검까지 아이템 보상을 받을 수 있습니다.",
+				"Item rewards can be claimed from the maintenance of October 26, 2021 until the maintenance of January 6, 2022."
+			]
+		],
+		"/Skill(kor).txt": [
+			[
+				"\"복수\"",
+				"\"Vengeance\""
+			],
+			[
+				"쉐도우스텝",
+				"Shadow Step"
+			],
+			[
+				"재사용시간감소",
+				"Cooldown Reduction"
+			],
+			[
+				"재사용시간제거",
+				"Cooldown Removal"
+			]
+		],
+		"/Text(kor).txt": [
+			[
+				"3439\t\"명\"",
+				"3439\t\" player(s)\""
+			],
+			[
+				"※ 보관함의#유료 아이템은#구매일로부터 1년간#사용 가능합니다.",
+				"※ Paid items in#the storage can be#used for 1 year from#the purchase date."
+			],
+			[
+				"▷ 보관함의 유료 아이템은, 구매일로 부터 1년간 사용이 가능합니다.",
+				"▷ Paid items in the storage can be used for 1 year from the purchase date."
+			],
+			[
+				"소지품 초기화까지",
+				"Until inventory reset"
+			],
+			[
+				"계정만 접속할 수 있으며, 경험치 상승 등",
+				"Only accounts with it can enter. Increased EXP and"
+			],
+			[
+				"이벤트 제작",
+				"Event Crafting"
+			]
+		]
+	},
+	"corrections": {
+		"questwords": {
+			"167": [
+				[
+					"Level 30",
+					"Level 1"
+				]
+			],
+			"168": [
+				[
+					"Level 50",
+					"Level 10"
+				]
+			],
+			"169": [
+				[
+					"Level 75",
+					"Level 20"
+				]
+			],
+			"171": [
+				[
+					"reach level 50",
+					"reach level 1"
+				]
+			],
+			"2134": [
+				[
+					"defeat 30 Beam",
+					"defeat 100 Beam"
+				]
+			],
+			"2838": [
+				[
+					"defeat 30 Beam",
+					"defeat 100 Beam"
+				]
+			],
+			"3060": [
+				[
+					"down 60 Poison",
+					"down 40 Poison"
+				]
+			],
+			"3814": [
+				[
+					"Defeat 60 Poison",
+					"Defeat 40 Poison"
+				]
+			],
+			"19016": [
+				[
+					"10 Unirias",
+					"5 Unirias"
+				]
+			],
+			"19038": [
+				[
+					"Lost Map Lv. 4",
+					"Lost Map Lv. 5"
+				]
+			],
+			"19808": [
+				[
+					"10 Unirias",
+					"5 Unirias"
+				]
+			],
+			"20091": [
+				[
+					"20 Bloody Slayers and 10 Vicious Bloody Slayers",
+					"1 Zombie Fighter (Hero) and 1 Resurrected Gladiator (Hero)"
+				]
+			],
+			"21019": [
+				[
+					"Eliminate 100 Death",
+					"Eliminate 1000 Death"
+				]
+			]
+		},
+		"masterskilltooltip": {
+			"152": [
+				[
+					"Rank 3 skill",
+					"Rank 2 skill"
+				]
+			],
+			"156": [
+				[
+					"Rank 6 skill",
+					"Rank 5 skill"
+				]
+			],
+			"158": [
+				[
+					"Rank 6 'Weak",
+					"Rank 7 'Weak"
+				]
+			],
+			"160": [
+				[
+					"Rank 5 'blind'",
+					"Rank 8 'Blind'"
+				]
+			],
+			"165": [
+				[
+					"Rank 3 skill",
+					"Rank 4 skill"
+				]
+			],
+			"166": [
+				[
+					"%d/20",
+					"%d/10"
+				],
+				[
+					"Rank 4 skill",
+					"Rank 5 skill"
+				],
+				[
+					"Rank 4 'Berserker Strengthener'",
+					"Rank 5 'Berserker Mastery'"
+				]
+			],
+			"459": [
+				[
+					"Enhanced Death Fire",
+					"Enhanced Death Ice"
+				]
+			],
+			"465": [
+				[
+					"Enhanced Death Ice",
+					"Enhanced Death Fire"
+				]
+			],
+			"295": [
+				[
+					"Rank 8 'Absorb Life'",
+					"Rank 7 'Absorb Life'"
+				]
+			],
+			"306": [
+				[
+					"Rank 8 'Absorb Life'",
+					"Rank 7 'Absorb Life'"
+				]
+			],
+			"315": [
+				[
+					"Rank 8 'Absorb Life'",
+					"Rank 7 'Absorb Life'"
+				]
+			],
+			"325": [
+				[
+					"Rank 8 'Absorb Life'",
+					"Rank 7 'Absorb Life'"
+				]
+			],
+			"335": [
+				[
+					"Rank 8 'Absorb Life'",
+					"Rank 7 'Absorb Life'"
+				]
+			],
+			"342": [
+				[
+					"Rank 8 'Absorb Life'",
+					"Rank 7 'Absorb Life'"
+				]
+			],
+			"349": [
+				[
+					"Rank 8 'Absorb Life'",
+					"Rank 7 'Absorb Life'"
+				]
+			]
+		},
+		"jewelofharmonyoption": {
+			"5": [
+				[
+					"Agility Increase",
+					"Agility Decrease"
+				]
+			]
+		}
+	}
+}
