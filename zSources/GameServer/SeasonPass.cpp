@@ -1639,7 +1639,7 @@ bool CSeasonPassMng::AddPassExp(int aIndex, int iExp, bool bTicket)
 	return bLevelUp;
 }
 
-// dump 140488730: Season Pass ticket of the cash shop; the logs of the user checks, then 34:01 (the tickets are not saved here)
+// dump 140488730: Season Pass ticket of the cash shop; the logs of the user checks, then 34:01 (the dump does not save the tickets here)
 void CSeasonPassMng::AddTickets(int aIndex, int iCount)
 {
 	if (this->IsActive() == false)
@@ -1668,11 +1668,12 @@ void CSeasonPassMng::AddTickets(int aIndex, int iCount)
 
 	g_Log.Add("[SeasonPass][%s][%s] Add Tickets OK [%d -> %d]", gObj[aIndex].AccountID, gObj[aIndex].Name, lpUser->iTicketCount, lpUser->iTicketCount + iCount);
 	lpUser->iTicketCount += iCount;
+	this->GDReqSave(aIndex);	// Local addition: the voucher is deleted at once, the character is only saved on exit or every 10 minutes
 	this->GCSendTicketAdded(aIndex);
 }
 
-// dump 140488890: Gold / Premium pass of the cash shop; the logs of the user checks, the type and 34:0E, nothing else (no buffs, 34:13
-// or save)
+// dump 140488890: Gold / Premium pass of the cash shop; the logs of the user checks, the type and 34:0E, nothing else in the dump (no
+// buffs, 34:13 or save)
 void CSeasonPassMng::SetPassType(int aIndex, BYTE btType)
 {
 	if (this->IsActive() == false)
@@ -1700,6 +1701,7 @@ void CSeasonPassMng::SetPassType(int aIndex, BYTE btType)
 	}
 
 	lpUser->btPassType = btType;
+	this->GDReqSave(aIndex);	// Local addition: same reason as in AddTickets
 	g_Log.Add("[SeasonPass][%s][%s] Update SeasonPass Type -> %s Pass", gObj[aIndex].AccountID, gObj[aIndex].Name,
 		(btType == SEASONPASS_TYPE_GOLD) ? "Gold" : ((btType == SEASONPASS_TYPE_PREMIUM) ? "Premium" : "MU"));
 
