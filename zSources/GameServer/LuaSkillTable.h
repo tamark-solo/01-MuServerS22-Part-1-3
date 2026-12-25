@@ -5,9 +5,9 @@
 
 enum LUA_SKILL_EXTRA_ARG
 {
-	LUA_SKILL_EXTRA_NONE = 0,	// "ul>l" Name(oPlayer, InDamage)
-	LUA_SKILL_EXTRA_BARRAGE = 1,	// "uli>l" Name(oPlayer, InDamage, BarrageCount = RFAttack + 1)
-	LUA_SKILL_EXTRA_TARGET = 2,	// "uli>l" Name(oPlayer, InDamage, TargetNumber = bCombo)
+	LUA_SKILL_EXTRA_NONE = 0,	// "uul>l" Name(oPlayer, oTarget, InDamage)
+	LUA_SKILL_EXTRA_BARRAGE = 1,	// "uuli>l" Name(oPlayer, oTarget, InDamage, BarrageCount = RFAttack + 1)
+	LUA_SKILL_EXTRA_TARGET = 2,	// "uuli>l" Name(oPlayer, oTarget, InDamage, TargetNumber = bCombo)
 };
 
 struct LUA_SKILL_DAMAGE

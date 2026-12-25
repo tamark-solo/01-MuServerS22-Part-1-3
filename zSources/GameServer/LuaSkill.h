@@ -30,7 +30,7 @@ public:
 	// true when "<szName>_<class>" or "<szName>" exists
 	bool HasFunction(int iClass, const char * szName);
 
-	// Call(class, "DeathStab", "ul>l", lpObj, (__int64)Damage, &Damage)
+	// Call(class, "DeathStab", "uul>l", lpObj, lpTargetObj, (__int64)Damage, &Damage)
 	bool Call(int iClass, const char * szName, const char * szSig, ...);
 	// same, false without a log when the script has no such function
 	// function of a skill: SkillList.xml name in CamelCase ("Soul Barrier Strengthener" -> SoulBarrierStrengthener)
@@ -38,15 +38,15 @@ public:
 	const char * GetSkillFunction(int iSkill);
 
 	// Signed QWORD damage references, matching the native core stack locals.
-	// common case of the attack switch: Name(oPlayer, InDamage) -> OutDamage
-	bool CallDamage(OBJECTSTRUCT * lpObj, const char * szName, INT64 & iDamage);
+	// common case of the attack switch: Name(oPlayer, oTarget, InDamage) -> OutDamage (S22 Part 1-3 scripts, see Common.lua)
+	bool CallDamage(OBJECTSTRUCT * lpObj, OBJECTSTRUCT * lpTargetObj, const char * szName, INT64 & iDamage);
 
-	// LuaSkillS22Table.h: damage functions of the dump attack switch ("ul>l", "uli>l" with BarrageCount / TargetNumber)
+	// LuaSkillS22Table.h: damage functions of the dump attack switch ("uul>l", "uuli>l" with BarrageCount / TargetNumber)
 	const LUA_SKILL_DAMAGE * GetDamageFunction(int iSkill);
 	// lpSplashDamage: second output of the Spin Step scripts (dump 14059B070), 0 for the other skills
-	bool CallSkillDamage(OBJECTSTRUCT * lpObj, int iSkill, INT64 & iDamage, int iRFAttack, int iCombo, INT64 * lpSplashDamage = NULL, int iSkillTreeValue = 0);
+	bool CallSkillDamage(OBJECTSTRUCT * lpObj, OBJECTSTRUCT * lpTargetObj, int iSkill, INT64 & iDamage, int iRFAttack, int iCombo, INT64 * lpSplashDamage = NULL, int iSkillTreeValue = 0);
 	// Grow Lancer scripts with the skill tree bonus of the Retaliation / Rage passives (PlayerData+0xAC48 / +0xAC4C)
-	bool CallGrowLancerDamage(OBJECTSTRUCT * lpObj, int iSkill, INT64 & iDamage, int iRFAttack, int iCombo, INT64 * lpSplashDamage);
+	bool CallGrowLancerDamage(OBJECTSTRUCT * lpObj, OBJECTSTRUCT * lpTargetObj, int iSkill, INT64 & iDamage, int iRFAttack, int iCombo, INT64 * lpSplashDamage);
 
 	MULua m_Lua;
 

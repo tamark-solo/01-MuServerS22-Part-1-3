@@ -4021,7 +4021,7 @@ void CMasterLevelSkillTreeSystem::MLS_SkillPartyHealing(int aIndex, int aTargetI
 
 	int iHeal = 0;
 
-	g_LuaSkill.Call(lpObj->Class, "PartyHealingStrengthener", "u>i", lpObj, &iHeal);	// dump 14051892A
+	g_LuaSkill.Call(lpObj->Class, "PartyHealingStrengthener", "uu>i", lpObj, lpObj, &iHeal);	// dump 14051892A
 
 	for ( int i = 0; i < iCount; i++ )
 	{

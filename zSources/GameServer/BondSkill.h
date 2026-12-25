@@ -50,7 +50,7 @@ public:
 	// dump 1406A2FF0: every second from gObjSecondProc
 	void SecondProc(OBJECTSTRUCT * lpObj);
 	// dump 14056BEF4..14056BFB6 (CObjAttack::Attack): Bond_Active (buff 340) / Bond_PartyMember (buff 341)
-	void ApplyDamageBonus(OBJECTSTRUCT * lpObj, INT64 & AttackDamage);
+	void ApplyDamageBonus(OBJECTSTRUCT * lpObj, OBJECTSTRUCT * lpTargetObj, INT64 & AttackDamage);
 
 private:
 	void SetActive(OBJECTSTRUCT * lpObj, int iPartyNumber);		// dump 1406A35D0

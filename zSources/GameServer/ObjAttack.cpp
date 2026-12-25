@@ -796,7 +796,7 @@ BOOL CObjAttack::Attack(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf* lpMagic, int 
 			if (skill == 265 || skill == 564 || skill == 566)
 			{
 				int nSuccessRate = 0, nDecreaseSDRate = 0;
-				g_LuaSkill.Call(lpObj->Class, "DragonSlasher_DecreaseSD", "u>ii", lpObj, &nSuccessRate, &nDecreaseSDRate);
+				g_LuaSkill.Call(lpObj->Class, "DragonSlasher_DecreaseSD", "uu>ii", lpObj, lpTargetObj, &nSuccessRate, &nDecreaseSDRate);
 
 				if (rand() % 100 < nSuccessRate)
 				{
@@ -1227,7 +1227,7 @@ BOOL CObjAttack::Attack(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf* lpMagic, int 
 		{
 			if (AttackDamage > 1)
 			{
-				g_LuaSkill.CallDamage(lpTargetObj, "Defense", AttackDamage); // Defense(oTarget, InDamage) -> OutDamage
+				g_LuaSkill.CallDamage(lpTargetObj, lpObj, "Defense", AttackDamage); // Defense(oPlayer = shield user, oTarget = attacker, InDamage) -> OutDamage
 			}
 		}
 
@@ -1612,11 +1612,11 @@ BOOL CObjAttack::Attack(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf* lpMagic, int 
 
 		if (lpTargetObj->Live)
 		{
-			// S22 Scripts\Skills: Name(oPlayer, InDamage) -> OutDamage (dump GameProtocol::CGBeattackRecv) replaces the
+			// S22 Scripts\Skills: Name(oPlayer, oTarget, InDamage) -> OutDamage (dump GameProtocol::CGBeattackRecv) replaces the
 			// 9.5 per skill bonus; the side effects of the switch stay
 			INT64 iSplashDamage = 0;
 			int iSkillTreeValue = (lpMagic != NULL && g_MasterLevelSkillTreeSystem.CheckMasterLevelSkill(skill) == true) ? (int)g_MasterLevelSkillTreeSystem.GetMasterSkillValue(MagicDamageC.SkillGet(skill), lpMagic->m_Level) : 0; // dump xmm6 (LABEL_906)
-			bool bScriptDamage = g_LuaSkill.CallSkillDamage(lpObj, skill, AttackDamage, RFAttack, bCombo, &iSplashDamage, iSkillTreeValue);
+			bool bScriptDamage = g_LuaSkill.CallSkillDamage(lpObj, lpTargetObj, skill, AttackDamage, RFAttack, bCombo, &iSplashDamage, iSkillTreeValue);
 
 			if ((skill == 274 || skill == 692 || skill == 695 || skill == 1117) && RFAttack + 1 == HitCount) // Magic Pin / Strengthener / Mastery / Enhancement: 281 on the last hit (dump 140566521 / 140568B46, LABEL_1001 shared by 692 / 695 / 1117)
 			{
@@ -1698,7 +1698,7 @@ BOOL CObjAttack::Attack(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf* lpMagic, int 
 				{
 					lpTargetObj->lpAttackObj = lpObj;
 					int DOT = 0, Time = 0;
-					g_LuaSkill.Call(lpObj->Class, "Explosion_Dot", "ul>ii", lpObj, (__int64)AttackDamage, &DOT, &Time);
+					g_LuaSkill.Call(lpObj->Class, "Explosion_Dot", "uul>ii", lpObj, lpTargetObj, (__int64)AttackDamage, &DOT, &Time);
 					gObjAddBuffEffect(lpTargetObj, BUFFTYPE_FIREDOT, EFFECTTYPE_GIVE_DMG_TICK, DOT, 0, 0, Time);
 				}
 				break;
@@ -1708,7 +1708,7 @@ BOOL CObjAttack::Attack(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf* lpMagic, int 
 					{
 						lpTargetObj->lpAttackObj = lpObj;
 						int DOT = 0, Time = 0;
-						g_LuaSkill.Call(lpObj->Class, "Requiem_Dot", "ul>ii", lpObj, (__int64)AttackDamage, &DOT, &Time);
+						g_LuaSkill.Call(lpObj->Class, "Requiem_Dot", "uul>ii", lpObj, lpTargetObj, (__int64)AttackDamage, &DOT, &Time);
 						gObjAddBuffEffect(lpTargetObj, BUFFTYPE_BLOODDOT, EFFECTTYPE_GIVE_DMG_TICK, DOT, 0, 0, Time);
 					}
 				}
@@ -1860,7 +1860,7 @@ BOOL CObjAttack::Attack(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf* lpMagic, int 
 							case 495:
 							{
 								int DebuffRate = 0, DebuffTime = 0;
-								g_LuaSkill.Call(lpObj->Class, "EarthPrison", "u>ii", lpObj, &DebuffRate, &DebuffTime);
+								g_LuaSkill.Call(lpObj->Class, "EarthPrison", "uu>ii", lpObj, lpTargetObj, &DebuffRate, &DebuffTime);
 
 								if (rand() % 100 < DebuffRate)
 								{
@@ -1874,7 +1874,7 @@ BOOL CObjAttack::Attack(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf* lpMagic, int 
 							case 497:
 							{
 								int DebuffRate = 0, DebuffTime = 0;
-								g_LuaSkill.Call(lpObj->Class, "EarthPrisonStrengthener", "u>ii", lpObj, &DebuffRate, &DebuffTime);
+								g_LuaSkill.Call(lpObj->Class, "EarthPrisonStrengthener", "uu>ii", lpObj, lpTargetObj, &DebuffRate, &DebuffTime);
 
 								if (rand() % 100 < DebuffRate)
 								{
@@ -1890,7 +1890,7 @@ BOOL CObjAttack::Attack(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf* lpMagic, int 
 								{
 									lpTargetObj->lpAttackObj = lpObj;
 									int iDotDamage = 0, iDotTime = 0, iDotRate = 100;
-									g_LuaSkill.Call(lpObj->Class, "PoisonArrow_Dot", "ul>iii", lpObj, (__int64)AttackDamage, &iDotDamage, &iDotTime, &iDotRate);
+									g_LuaSkill.Call(lpObj->Class, "PoisonArrow_Dot", "uul>iii", lpObj, lpTargetObj, (__int64)AttackDamage, &iDotDamage, &iDotTime, &iDotRate);
 
 									if (rand() % 100 < iDotRate)
 									{
@@ -1903,7 +1903,7 @@ BOOL CObjAttack::Attack(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf* lpMagic, int 
 								{
 									lpTargetObj->lpAttackObj = lpObj;
 									int iDotDamage = 0, iDotTime = 0, iDotRate = 100;
-									g_LuaSkill.Call(lpObj->Class, "PoisonArrowStrengthener_Dot", "uli>iii", lpObj, (__int64)AttackDamage, (int)fSkillValue, &iDotDamage, &iDotTime, &iDotRate);
+									g_LuaSkill.Call(lpObj->Class, "PoisonArrowStrengthener_Dot", "uuli>iii", lpObj, lpTargetObj, (__int64)AttackDamage, (int)fSkillValue, &iDotDamage, &iDotTime, &iDotRate);
 
 									if (rand() % 100 < iDotRate)
 									{
@@ -2192,7 +2192,7 @@ BOOL CObjAttack::Attack(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf* lpMagic, int 
 				}
 			}
 
-			g_BondSkill.ApplyDamageBonus(lpObj, AttackDamage); // dump 14056BEF4: Bond_Active (buff 340) / Bond_PartyMember (buff 341)
+			g_BondSkill.ApplyDamageBonus(lpObj, lpTargetObj, AttackDamage); // dump 14056BEF4: Bond_Active (buff 340) / Bond_PartyMember (buff 341)
 
 			if (gObjCheckUsedBuffEffect(lpTargetObj, BUFFTYPE_MELEE_DEFENSE_INC) == TRUE && AttackDamage > 0)
 			{
@@ -2696,7 +2696,7 @@ BOOL CObjAttack::Attack(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf* lpMagic, int 
 				if ((skill == 265 || skill == 564 || skill == 566) && ((rand() % 100) < (Energy / 100 + 10)))
 				{
 					int nSuccessRate = 0, nDecreaseSDRate = 0;
-					g_LuaSkill.Call(lpObj->Class, "DragonSlasher_DecreaseSD", "u>ii", lpObj, &nSuccessRate, &nDecreaseSDRate);
+					g_LuaSkill.Call(lpObj->Class, "DragonSlasher_DecreaseSD", "uu>ii", lpObj, lpTargetObj, &nSuccessRate, &nDecreaseSDRate);
 
 					if (rand() % 100 < nSuccessRate)
 					{
@@ -3181,7 +3181,7 @@ BOOL CObjAttack::Attack(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf* lpMagic, int 
 		{
 			INT64 iComboDamage = 0;
 			__int64 i64ComboDamage = 0;
-			g_LuaSkill.Call(lpObj->Class, "Combo", "ul>l", lpObj, (__int64)AttackDamage, &i64ComboDamage); // Combo(oPlayer, InDamage) -> ComboDamage
+			g_LuaSkill.Call(lpObj->Class, "Combo", "uul>l", lpObj, lpTargetObj, (__int64)AttackDamage, &i64ComboDamage); // Combo(oPlayer, oTarget, InDamage) -> ComboDamage
 			iComboDamage = i64ComboDamage;
 
 			// master skill + extended option 24 (dump 14056E8C4)
@@ -3293,7 +3293,7 @@ BOOL CObjAttack::Attack(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf* lpMagic, int 
 			int SkillSuccessRate = 0;
 			int SkillTime = 0;
 
-			g_LuaSkill.Call(lpObj->Class, "BloodHowling", "ud>iii", lpObj, lpTargetObj->Life, &SkillEffect, &SkillSuccessRate, &SkillTime);
+			g_LuaSkill.Call(lpObj->Class, "BloodHowling", "uud>iii", lpObj, lpTargetObj, lpTargetObj->Life, &SkillEffect, &SkillSuccessRate, &SkillTime);
 
 			if (rand() % 100 < SkillSuccessRate)
 			{
@@ -3307,7 +3307,7 @@ BOOL CObjAttack::Attack(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf* lpMagic, int 
 			int SkillSuccessRate = 0;
 			int SkillTime = 0;
 
-			g_LuaSkill.Call(lpObj->Class, "BloodHowlingStrengthener", "ud>iii", lpObj, lpTargetObj->Life, &SkillEffect, &SkillSuccessRate, &SkillTime);
+			g_LuaSkill.Call(lpObj->Class, "BloodHowlingStrengthener", "uud>iii", lpObj, lpTargetObj, lpTargetObj->Life, &SkillEffect, &SkillSuccessRate, &SkillTime);
 
 			SkillSuccessRate += lpObj->m_PlayerData->m_MPSkillOpt.iMpsIncDamageBloodHowling;
 			SkillEffect += lpObj->m_PlayerData->m_MPSkillOpt.iMpsIncDamageBloodHowling;
@@ -3378,7 +3378,7 @@ BOOL CObjAttack::Attack(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf* lpMagic, int 
 					if (skill == 265 || skill == 564 || skill == 566)
 					{
 						int nSuccessRate = 0, nDecreaseSDRate = 0;
-						g_LuaSkill.Call(lpObj->Class, "DragonSlasher_DecreaseSD", "u>ii", lpObj, &nSuccessRate, &nDecreaseSDRate);
+						g_LuaSkill.Call(lpObj->Class, "DragonSlasher_DecreaseSD", "uu>ii", lpObj, lpTargetObj, &nSuccessRate, &nDecreaseSDRate);
 
 						if (rand() % 100 < nSuccessRate)
 						{
@@ -3482,7 +3482,7 @@ BOOL CObjAttack::Attack(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf* lpMagic, int 
 					if (skill == 265 || skill == 564 || skill == 566)
 					{
 						int nSuccessRate = 0, nDecreaseSDRate = 0;
-						g_LuaSkill.Call(lpObj->Class, "DragonSlasher_DecreaseSD", "u>ii", lpObj, &nSuccessRate, &nDecreaseSDRate);
+						g_LuaSkill.Call(lpObj->Class, "DragonSlasher_DecreaseSD", "uu>ii", lpObj, lpTargetObj, &nSuccessRate, &nDecreaseSDRate);
 
 						if (rand() % 100 < nSuccessRate)
 						{
@@ -4043,7 +4043,7 @@ void CObjAttack::RadianceAttack(LPOBJ lpObj, LPOBJ lpTargetObj, bool bSpecialHit
 	{
 		int iRate = 0;
 		int iDuration = 0;
-		g_LuaSkill.Call(lpObj->Class, "Hemorrhage", "u>ii", lpObj, &iRate, &iDuration);
+		g_LuaSkill.Call(lpObj->Class, "Hemorrhage", "uu>ii", lpObj, lpTargetObj, &iRate, &iDuration);
 
 		if (rand() % 100 + 1 <= iRate)
 		{
@@ -4060,7 +4060,7 @@ void CObjAttack::RadianceAttack(LPOBJ lpObj, LPOBJ lpTargetObj, bool bSpecialHit
 	if (iOption == 3 && dwNow - lpObj->m_PlayerData->m_dwBondageTime > (ULONGLONG)(1000 * g_ConfigRead.calc.RadianceBindingCooldown))	// Bondage
 	{
 		int iRate = 0;
-		g_LuaSkill.Call(lpObj->Class, "Bondage", "u>i", lpObj, &iRate);
+		g_LuaSkill.Call(lpObj->Class, "Bondage", "uu>i", lpObj, lpTargetObj, &iRate);
 
 		if (rand() % 100 + 1 <= iRate)
 		{
@@ -4100,7 +4100,7 @@ void CObjAttack::RadianceAttack(LPOBJ lpObj, LPOBJ lpTargetObj, bool bSpecialHit
 	{
 		int iRate = 0;
 		int iDuration = 0;
-		g_LuaSkill.Call(lpObj->Class, "Blindness", "u>ii", lpObj, &iRate, &iDuration);
+		g_LuaSkill.Call(lpObj->Class, "Blindness", "uu>ii", lpObj, lpTargetObj, &iRate, &iDuration);
 
 		if (rand() % 100 + 1 <= iRate)
 		{
@@ -4146,7 +4146,7 @@ void CObjAttack::ElementalParalysis(LPOBJ lpObj, LPOBJ lpTargetObj, int iRadianc
 	}
 	else
 	{
-		g_LuaSkill.Call(lpObj->Class, "Paralysis", "u>i", lpObj, &iRate);
+		g_LuaSkill.Call(lpObj->Class, "Paralysis", "uu>i", lpObj, lpTargetObj, &iRate);
 	}
 
 	if (rand() % iRange + 1 > iRate)	// 1406AFB90(1, range)

@@ -3348,7 +3348,7 @@ void C4thSkillTree::SkillPartyHealing(int aIndex, CMagicInf * lpMagic, int aTarg
 
 	int iHeal = 0;
 
-	g_LuaSkill.Call(lpObj->Class, "PartyHealingEnhancementSkill", "u>i", lpObj, &iHeal);
+	g_LuaSkill.Call(lpObj->Class, "PartyHealingEnhancementSkill", "uu>i", lpObj, lpObj, &iHeal);
 
 	iHeal = (int)((double)iHeal + (double)(this->GetBrandSkillValue(lpObj, lpMagic->m_Skill, 1) * (float)iHeal) / 100.0);
 	iHeal = (int)((float)iHeal + this->GetSkillEnhanceValue(lpObj, lpMagic->m_Skill, lpMagic->m_Skill));

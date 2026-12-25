@@ -58,3 +58,10 @@ Endereços S22 já referenciados diretamente em `GameServer.h`, `GameServer.cpp`
     - C2S secundários (13 validados entre `1.21.17.0` e `1.21.25.0`): adicionados `11` mapeamentos faltantes (`0x10:11 -> 0x83:07`, `0x1B:08 -> 0x97:3B`, `0x1B:09 -> 0x97:34`, `0x30:27 -> 0x02:3B`, `0x30:38 -> 0x02:2A`, `0x3A:08 -> 0xB1:20`, `0x3A:39 -> 0xB1:3E`, `0x3A:3E -> 0xB1:3B`, `0x54:52 -> 0x61:57`, `0x54:73 -> 0x61:02`, `0x54:95 -> 0x61:08`) — fechando `0x3A->0xB1` (`18/18` bijeção fechada) e completando os `18` subcodes mapeados de `0x1B->0x97` (`0x97:0x05` inalterado; `0x00`∈dom / `0x34`∈img porque `0x97:0x00` não existe) — e confirmados inalterados `0x61:07 -> 0x54:07` (`sz=4`) e `0xB1:31 -> 0x3A:31`.
     - Auditoria completa de layouts internos (`1.21.17.0` vs `1.21.25.0`): `731/731` handlers S2C (`188` top-level + `543` sub-handlers nos 45 sistemas multi-subcode), `944/944` sequências `CStreamPacketEngine::Init -> Send` C2S e `63/63` construtores `PacketStruct` (`SetHeadSub`/`memset`) — **0 regressões** de tamanho/layout de struct (`ClientDLL` também confirmado `18/18` contra `IGC_dump.dll` `22.13.0+13`).
 - Para futuras análises em `.exe` do GameServer via REA, utilize esta página ou crie subpáginas em `wiki/GameServer/` seguindo [TEMPLATE.md](TEMPLATE.md).
+
+## Chữ ký hàm `Scripts\Skills` (S22 Part 1-3)
+
+- Từ `6a3d26a1f`, hàm nhận mục tiêu ngay sau người dùng skill: `Name(oPlayer, oTarget, InDamage, ...)`. Quy ước nằm ở đầu `Scripts/Skills/Common.lua`; với `Defense`, `oPlayer` là người đỡ và `oTarget` là người đánh.
+- C++ phải gọi `g_LuaSkill.Call` với chữ ký bắt đầu bằng `uu` cho các hàm này (`uul>l`, `uuli>l`, `uulii>l`). Gọi thiếu mục tiêu gây lỗi `InDamage` nil, hoặc trả về 0/nil khiến sát thương bằng 0.
+- Các hàm không nhận `oTarget`: Burst, Demolish, Dignity, Evasion, Expansion of Wizardry, Fixed Fire, Ignore Defense, Solid Protection, Illusion Avatar.
+- Kiểm tra 2026-12-25 bằng Lua 5.4.8 của dự án (API giả lập): 559/559 hàm sát thương trả về giá trị dương; kiểu gọi cũ chỉ được 34.

@@ -5599,8 +5599,8 @@ int CObjUseSkill::SkillShieldRefill(int aIndex, CMagicInf *lpMagic, int aTargetI
 	{
 		double skill_shield = 0.0; // lpObj->m_PlayerData->Energy / 4 + lpObj->Level;
 
-		// dump 140599477: Recovery(oPlayer) -> SD, fixed function name (not the skill map of the script)
-		g_LuaSkill.Call(lpObj->Class, "Recovery", "u>d", lpObj, &skill_shield);
+		// dump 140599477: Recovery(oPlayer, oTarget) -> SD, fixed function name (not the skill map of the script)
+		g_LuaSkill.Call(lpObj->Class, "Recovery", "uu>d", lpObj, lpTargetObj, &skill_shield);
 
 		lpTargetObj->iShield += skill_shield;
 		if(lpTargetObj->iShield > lpTargetObj->iAddShield + lpTargetObj->iMaxShield)
@@ -7700,21 +7700,21 @@ void CObjUseSkill::SkillReflectionBarrier(int aIndex, CMagicInf * lpMagic, int a
 	switch (lpMagic->m_Skill)
 	{
 		case 244:
-			g_LuaSkill.Call(lpObj->Class, "ReflectionBarrier", "u>idi", lpObj, &iRate, &dPercent, &iDuration);
+			g_LuaSkill.Call(lpObj->Class, "ReflectionBarrier", "uu>idi", lpObj, lpTargetObj, &iRate, &dPercent, &iDuration);
 			break;
 		case 861:
-			g_LuaSkill.Call(lpObj->Class, "ReflectionBarrierStrengthener", "ud>idi", lpObj, dValue, &iRate, &dPercent, &iDuration);
+			g_LuaSkill.Call(lpObj->Class, "ReflectionBarrierStrengthener", "uud>idi", lpObj, lpTargetObj, dValue, &iRate, &dPercent, &iDuration);
 			break;
 		case 862:
 			g_MasterLevelSkillTreeSystem.SetPassiveFromSkill(lpObj, 861, fParent);
-			g_LuaSkill.Call(lpObj->Class, "ReflectionBarrierSkills", "udi>idi", lpObj, (double)fParent, (int)dValue, &iRate, &dPercent, &iDuration);
+			g_LuaSkill.Call(lpObj->Class, "ReflectionBarrierSkills", "uudi>idi", lpObj, lpTargetObj, (double)fParent, (int)dValue, &iRate, &dPercent, &iDuration);
 			break;
 		case 863:
 		{
 			float fStrengthener = 0.0f;
 			g_MasterLevelSkillTreeSystem.SetPassiveFromSkill(lpObj, 861, fStrengthener);
 			g_MasterLevelSkillTreeSystem.SetPassiveFromSkill(lpObj, 862, fParent);
-			g_LuaSkill.Call(lpObj->Class, "ReflectionBarrierMastery", "udi>idi", lpObj, (double)fStrengthener, (int)fParent, &iRate, &dPercent, &iDuration);
+			g_LuaSkill.Call(lpObj->Class, "ReflectionBarrierMastery", "uudi>idi", lpObj, lpTargetObj, (double)fStrengthener, (int)fParent, &iRate, &dPercent, &iDuration);
 			lpTargetObj->m_PlayerData->m_MPSkillOpt.fMpsReflectionBarrierMastery = (float)dValue;	// PlayerData+0xAC9C
 			iBuff = BUFFTYPE_REFLECTION_BARRIER_345;
 			break;
@@ -7967,7 +7967,7 @@ void CObjUseSkill::SkillBeginnerRecovery(int aIndex, CMagicInf * lpMagic, int aT
 	}
 
 	double dValue = 0.0;
-	g_LuaSkill.Call(lpObj->Class, "BeginnerRecovery", "u>d", lpObj, &dValue);
+	g_LuaSkill.Call(lpObj->Class, "BeginnerRecovery", "uu>d", lpObj, lpTargetObj, &dValue);
 
 	lpTargetObj->iShield = (int)min((double)lpTargetObj->iShield + dValue, (double)(lpTargetObj->iMaxShield + lpTargetObj->iAddShield));
 

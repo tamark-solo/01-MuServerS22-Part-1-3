@@ -143,8 +143,8 @@ void CBondSkill::CGReqBondAttack(BYTE * aRecv, int aIndex)
 			int iSkillEffect = 0;
 			int iDuration = 0;
 
-			// dump 140620B7D: Bond_Dot(oPlayer, MagicDamageMin, MagicDamageMax) -> SkillEffect, Duration
-			g_LuaSkill.Call(lpObj->Class, "Bond_Dot", "uii>ii", lpObj, lpObj->m_MagicDamageMin, lpObj->m_MagicDamageMax, &iSkillEffect, &iDuration);
+			// dump 140620B7D: Bond_Dot(oPlayer, oTarget, MagicDamageMin, MagicDamageMax) -> SkillEffect, Duration
+			g_LuaSkill.Call(lpObj->Class, "Bond_Dot", "uuii>ii", lpObj, lpTargetObj, lpObj->m_MagicDamageMin, lpObj->m_MagicDamageMax, &iSkillEffect, &iDuration);
 			gObjAddBuffEffect(lpTargetObj, BUFFTYPE_BOND_MONSTERS, EFFECTTYPE_GIVE_DMG_TICK, iSkillEffect, 0, 0, iDuration);	// dump 140620BB9
 		}
 
@@ -347,14 +347,14 @@ void CBondSkill::CheckPartyMember(LPOBJ lpObj)
 }
 
 // Local extraction of S22 IGC.GameServer_R_dump.exe sub_140561A80, 14056BEF4..14056BFB6; script damage stays signed64.
-void CBondSkill::ApplyDamageBonus(LPOBJ lpObj, INT64 & AttackDamage)
+void CBondSkill::ApplyDamageBonus(LPOBJ lpObj, LPOBJ lpTargetObj, INT64 & AttackDamage)
 {
 	// the dump stores the script output unconditionally (0 when the call fails); the port keeps the damage then
 	if (gObjCheckUsedBuffEffect(lpObj, BUFFTYPE_BOND) == true)	// dump 14056BEF4
 	{
 		__int64 i64Damage = 0;
 
-		if (g_LuaSkill.Call(lpObj->Class, "Bond_Active", "ul>l", lpObj, (__int64)AttackDamage, &i64Damage) == true)	// dump 14056BF42
+		if (g_LuaSkill.Call(lpObj->Class, "Bond_Active", "uul>l", lpObj, lpTargetObj, (__int64)AttackDamage, &i64Damage) == true)	// dump 14056BF42
 		{
 			AttackDamage = i64Damage;
 		}
@@ -364,7 +364,7 @@ void CBondSkill::ApplyDamageBonus(LPOBJ lpObj, INT64 & AttackDamage)
 	{
 		__int64 i64Damage = 0;
 
-		if (g_LuaSkill.Call(lpObj->Class, "Bond_PartyMember", "ul>l", lpObj, (__int64)AttackDamage, &i64Damage) == true)	// dump 14056BFA3
+		if (g_LuaSkill.Call(lpObj->Class, "Bond_PartyMember", "uul>l", lpObj, lpTargetObj, (__int64)AttackDamage, &i64Damage) == true)	// dump 14056BFA3
 		{
 			AttackDamage = i64Damage;
 		}
