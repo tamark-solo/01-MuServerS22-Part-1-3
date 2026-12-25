@@ -1,5 +1,6 @@
-﻿// MU Control: painel para ligar, parar e vigiar os servidores. Fica em C:\MuServer.
-// Nao acessa a internet e nao mexe no registro. Para parar, encerra os processos direto, sem janela de confirmacao.
+﻿// MU Control: painel para ligar, parar e vigiar os servidores. Fica em C:\MuServer. Interface em vietnamita; Setup.cs tem a
+// janela de configuracao e o fechamento limpo.
+// Nao acessa a internet e nao mexe no registro. Para parar, pede aos servidores que salvem e so forca o fechamento se nao responderem.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -52,6 +53,7 @@ class Server : Panel
     public State Status = State.Stopped;
     public Process Proc;
     public DateTime Since;
+    public DateTime StopAsked;                // quando o pedido de fechamento limpo foi enviado
     public bool Wanted;                       // o usuario quer este servidor ligado
     public readonly List<DateTime> Restarts = new List<DateTime>();
     public readonly CheckBox Include = new CheckBox();
@@ -79,8 +81,8 @@ class Server : Panel
         Exe.SetBounds(385, 24, 230, 24);
         Controls.Add(Exe);
 
-        Start = Theme.Button("LIGAR", Theme.Green, 78, 32);
-        Stop = Theme.Button("PARAR", Theme.Red, 78, 32);
+        Start = Theme.Button("MỞ", Theme.Green, 78, 32);
+        Stop = Theme.Button("TẮT", Theme.Red, 78, 32);
         Log = Theme.Button("LOG", Theme.Blue, 62, 32);
         Start.Location = new Point(635, 20);
         Stop.Location = new Point(721, 20);
@@ -141,7 +143,7 @@ class Server : Panel
         using (var b = new SolidBrush(Theme.Text)) g.DrawString(Title, f, b, 84, 13);
         using (var f = new Font("Segoe UI", 8.5f))
         using (var b = new SolidBrush(Status == State.Error ? Theme.Red : Theme.Dim))
-            g.DrawString(info.Length > 0 ? info : "porta " + Port, f, b, 85, 40);
+            g.DrawString(info.Length > 0 ? info : "cổng " + Port, f, b, 85, 40);
         using (var p = new Pen(Theme.Line)) g.DrawRectangle(p, 0, 0, Width - 1, Height - 1);
     }
 }
@@ -155,7 +157,8 @@ class MainForm : Form
     readonly CheckBox autoRestart = new CheckBox();
     readonly Timer timer = new Timer();
     readonly Label sql = new Label();
-    readonly Button startAll, stopAll;
+    readonly Button startAll, stopAll, play, setup;
+    string client = "";                       // main.exe do cliente
     readonly Queue<Server> startQueue = new Queue<Server>();
     readonly Queue<Server> stopQueue = new Queue<Server>();
     Server starting, stopping;
@@ -175,13 +178,20 @@ class MainForm : Form
         Font = new Font("Segoe UI", 9f);
         DoubleBuffered = true;
 
-        startAll = Theme.Button("\u25B6  INICIAR TUDO", Theme.Gold, 170, 44);
-        startAll.Location = new Point(578, 24);
+        startAll = Theme.Button("\u25B6  MỞ SERVER", Theme.Gold, 150, 44);
+        startAll.Location = new Point(618, 24);
         startAll.Font = new Font("Segoe UI", 10.5f, FontStyle.Bold);
-        stopAll = Theme.Button("\u25A0  PARAR TUDO", Theme.Red, 162, 44);
-        stopAll.Location = new Point(762, 24);
+        stopAll = Theme.Button("\u25A0  TẮT SERVER", Theme.Red, 150, 44);
+        stopAll.Location = new Point(774, 24);
         stopAll.Font = startAll.Font;
-        Controls.Add(startAll); Controls.Add(stopAll);
+        setup = Theme.Button("THIẾT LẬP", Theme.Blue, 124, 44);
+        setup.Location = new Point(342, 24);
+        setup.Font = startAll.Font;
+        play = Theme.Button("VÀO GAME", Theme.Green, 140, 44);
+        play.Location = new Point(472, 24);
+        play.Font = startAll.Font;
+        play.Enabled = false;
+        Controls.Add(startAll); Controls.Add(stopAll); Controls.Add(setup); Controls.Add(play);
 
         list.SetBounds(24, 108, 924, 424);
         list.FlowDirection = FlowDirection.TopDown;
@@ -189,7 +199,7 @@ class MainForm : Form
         list.AutoScroll = true;
         Controls.Add(list);
 
-        autoRestart.Text = "Religar sozinho se um servidor cair";
+        autoRestart.Text = "Tự mở lại nếu server bị sập";
         autoRestart.ForeColor = Theme.Text;
         autoRestart.SetBounds(26, 540, 260, 22);
         Controls.Add(autoRestart);
@@ -206,9 +216,10 @@ class MainForm : Form
         console.Font = new Font("Consolas", 9f);
         Controls.Add(console);
 
-        // ordem de inicio: DataServers, ConnectServer, ChatServer (precisa do DataServer), GameServers. Tudo ligado por padrao.
+        // ordem de inicio: DataServers, ConnectServer, ChatServer (precisa do DataServer), GameServers. Ligados por padrao, menos o
+        // BattleCore, que precisa de um banco proprio completo.
         Add("1. DataServer", "DataServer", "IGC.DataServer*.exe", 56970, true);
-        Add("1. DataServer_BattleCore", "DataServer BattleCore", "IGC.DataServer*.exe", 56770, true);
+        Add("1. DataServer_BattleCore", "DataServer BattleCore", "IGC.DataServer*.exe", 56770, false);
         Add("2. ConnectServer", "ConnectServer", "IGC.ConnectServer*.exe", 44405, true);
         Add("7. ChatServer", "ChatServer", "IGC.ChatServer*.exe", 56980, true);
         Add("3. GameServer_Regular", "GameServer Regular", "IGC.GameServer*.exe", 56900, true);
@@ -216,17 +227,19 @@ class MainForm : Form
         Add("5. GameServer_Siege", "GameServer Siege (CS)", "IGC.GameServer*.exe", 56914, true);
         Add("6. GameServer_Market", "GameServer Market", "IGC.GameServer*.exe", 56912, true);
         Add("8. GameServer_Instance", "GameServer Instance", "IGC.GameServer*.exe", 56915, true);
-        Add("9. GameServer_BattleCore", "GameServer BattleCore", "IGC.GameServer*.exe", 56120, true);
+        Add("9. GameServer_BattleCore", "GameServer BattleCore", "IGC.GameServer*.exe", 56120, false);
         AddUnknownFolders();
         Load_();
 
         startAll.Click += (s, e) => StartAll();
         stopAll.Click += (s, e) => StopAll();
+        setup.Click += (s, e) => OpenSetup();
+        play.Click += (s, e) => Play();
         timer.Interval = 1000;
         timer.Tick += (s, e) => Tick();
         timer.Start();
         FormClosing += (s, e) => Save_();
-        Say("Painel aberto em " + root);
+        Say("Đã mở MU Control tại " + root);
         Tick();
     }
 
@@ -250,8 +263,8 @@ class MainForm : Form
     {
         if (!Directory.Exists(Path.Combine(root, folder))) return;
         var s = new Server(root, folder, title, pattern, port, include);
-        s.Start.Click += (o, e) => { s.Wanted = true; s.Restarts.Clear(); Enqueue(s); };
-        s.Stop.Click += (o, e) => { s.Wanted = false; stopQueue.Enqueue(s); };
+        s.Start.Click += (o, e) => { if (CleanStop.IsDataServer(s) && !SqlReady()) return; s.Wanted = true; s.Restarts.Clear(); Enqueue(s); };
+        s.Stop.Click += (o, e) => StopOne(s);
         s.Log.Click += (o, e) => OpenLog(s);
         s.SetState(State.Stopped, "");
         servers.Add(s);
@@ -269,8 +282,50 @@ class MainForm : Form
         if (s != starting && !startQueue.Contains(s) && s.Proc == null) startQueue.Enqueue(s);
     }
 
+    // abre a janela de configuracao; true = o DataServer ja tem os dados do SQL
+    bool SqlReady()
+    {
+        if (!Directory.Exists(Path.Combine(root, "1. DataServer")) || SqlSettings.Load(root).Complete) return true;
+        Say("Chưa có thông tin SQL. Hãy nhập trong THIẾT LẬP.");
+        OpenSetup();
+        return SqlSettings.Load(root).Complete;
+    }
+
+    void OpenSetup()
+    {
+        using (var f = new SetupForm(root))
+            if (f.ShowDialog(this) == DialogResult.OK) Say("Đã lưu thiết lập. Server đang chạy cần mở lại để nhận thay đổi.");
+    }
+
+    // o minimo para entrar no jogo: DataServer, ConnectServer e GameServer Regular
+    bool GameReady()
+    {
+        return new[] { "1. DataServer", "2. ConnectServer", "3. GameServer_Regular" }
+            .All(f => servers.Any(s => s.Folder == f && s.Status == State.Ready));
+    }
+
+    void Play()
+    {
+        if (!File.Exists(client))
+        {
+            using (var d = new OpenFileDialog { Title = "Chọn file main.exe trong thư mục game (MuClient)", Filter = "main.exe|main.exe" })
+            {
+                if (d.ShowDialog(this) != DialogResult.OK) return;
+                client = d.FileName;
+            }
+            Save_();
+        }
+        try
+        {
+            Process.Start(new ProcessStartInfo(client) { WorkingDirectory = Path.GetDirectoryName(client), UseShellExecute = true });
+            Say("Đang mở game. Chọn server Regular.");
+        }
+        catch (Exception ex) { Say("LỖI khi mở game: " + ex.Message); client = ""; }
+    }
+
     void StartAll()
     {
+        if (servers.Any(x => x.Include.Checked && x.Proc == null && CleanStop.IsDataServer(x)) && !SqlReady()) return;
         stopQueue.Clear();
         stopping = null;
         foreach (var s in servers.Where(x => x.Include.Checked))
@@ -285,11 +340,32 @@ class MainForm : Form
     void StopAll()
     {
         var running = servers.Where(x => x.Proc != null).Reverse().ToList();
-        if (running.Count == 0) { Say("Nada ligado."); return; }
+        if (running.Count == 0) { Say("Không có server nào đang chạy."); return; }
         startQueue.Clear();
         starting = null;
         // ordem inversa: GameServers, ConnectServer e por ultimo o DataServer, para salvar os personagens
         foreach (var s in running.OrderByDescending(x => servers.IndexOf(x))) { s.Wanted = false; stopQueue.Enqueue(s); }
+        // todos os GameServers salvam e desconectam ao mesmo tempo; a fila fecha um por um
+        foreach (var s in running.Where(CleanStop.IsGameServer)) AskToStop(s);
+    }
+
+    void StopOne(Server s)
+    {
+        if (CleanStop.IsDataServer(s) && servers.Any(x => CleanStop.IsGameServer(x) && x.Proc != null) &&
+            MessageBox.Show(this, "GameServer vẫn đang chạy. Tắt DataServer lúc này có thể làm mất dữ liệu nhân vật chưa lưu.\n\nVẫn tắt?",
+                "MU Control", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+        s.Wanted = false;
+        if (s != stopping && !stopQueue.Contains(s)) stopQueue.Enqueue(s);
+    }
+
+    // pede o fechamento limpo uma unica vez; false = nao ha como pedir (janela ausente ou sem permissao)
+    bool AskToStop(Server s)
+    {
+        if (s.StopAsked != DateTime.MinValue) return true;
+        if (!CleanStop.Ask(s)) return false;
+        s.StopAsked = DateTime.Now;
+        if (CleanStop.IsGameServer(s)) Say(s.Title + ": đang lưu và ngắt kết nối người chơi...");
+        return true;
     }
 
     static HashSet<int> Listening()
@@ -318,18 +394,19 @@ class MainForm : Form
             if (s.Proc != null && s.Proc.HasExited)
             {
                 s.Proc = null;
+                s.StopAsked = DateTime.MinValue;
                 bool expected = s.Status == State.Stopping || !s.Wanted;
                 if (s == starting) starting = null;
-                if (expected) { s.SetState(State.Stopped, ""); Say(s.Title + " parado."); }
+                if (expected) { s.SetState(State.Stopped, ""); Say(s.Title + " đã tắt."); }
                 else
                 {
-                    s.SetState(State.Error, "fechou sozinho - veja o LOG");
-                    Say("ERRO: " + s.Title + " fechou sozinho.");
+                    s.SetState(State.Error, "tự đóng - xem LOG");
+                    Say("LỖI: " + s.Title + " tự đóng.");
                     s.Restarts.RemoveAll(t => (DateTime.Now - t).TotalMinutes > 10);
                     if (autoRestart.Checked && s.Restarts.Count < 3)
                     {
                         s.Restarts.Add(DateTime.Now);
-                        Say("Religando " + s.Title + " (" + s.Restarts.Count + "/3 em 10 min)...");
+                        Say("Đang mở lại " + s.Title + " (" + s.Restarts.Count + "/3 trong 10 phút)...");
                         Enqueue(s);
                     }
                     else startQueue.Clear();
@@ -344,7 +421,7 @@ class MainForm : Form
                 {
                     s.Proc = found;
                     s.Wanted = true;
-                    s.SetState(State.Starting, "ja estava aberto, conferindo...");
+                    s.SetState(State.Starting, "đã mở từ trước, đang kiểm tra...");
                 }
             }
 
@@ -352,16 +429,17 @@ class MainForm : Form
             {
                 if (ports.Contains(s.Port) || (s.Port == 0 && AliveFor(s, 8)))
                 {
-                    if (s.Status != State.Ready) { s.SetState(State.Ready, ""); Say(s.Title + " pronto (porta " + s.Port + ")."); }
+                    if (s.Status != State.Ready) { s.SetState(State.Ready, ""); Say(s.Title + " sẵn sàng (cổng " + s.Port + ")."); }
                     Describe(s);
                 }
-                else if (s.Status == State.Ready) s.SetState(State.Error, "porta " + s.Port + " fechou");
-                else if (s != starting) s.SetState(s.Status == State.Error ? State.Error : State.Starting, "esperando a porta " + s.Port);
+                else if (s.Status == State.Ready) s.SetState(State.Error, "cổng " + s.Port + " đã đóng");
+                else if (s != starting) s.SetState(s.Status == State.Error ? State.Error : State.Starting, "đang chờ cổng " + s.Port);
             }
         }
 
         DriveStart();
         DriveStop();
+        play.Enabled = GameReady();
         if (tick % 5 == 1) CheckSql();
     }
 
@@ -378,8 +456,8 @@ class MainForm : Form
         {
             s.Proc.Refresh();
             var up = DateTime.Now - s.Proc.StartTime;
-            s.SetState(State.Ready, string.Format("porta {0}  |  PID {1}  |  {2} MB  |  no ar ha {3}{4:00}h{5:00}",
-                s.Port, s.Proc.Id, s.Proc.WorkingSet64 / 1048576, up.Days > 0 ? up.Days + "d " : "", up.Hours, up.Minutes));
+            s.SetState(State.Ready, string.Format("cổng {0}  |  PID {1}  |  {2} MB  |  đã chạy {3}{4:00}h{5:00}",
+                s.Port, s.Proc.Id, s.Proc.WorkingSet64 / 1048576, up.Days > 0 ? up.Days + " ngày " : "", up.Hours, up.Minutes));
         }
         catch (Exception) { }
     }
@@ -394,12 +472,12 @@ class MainForm : Form
                 int seconds = (int)(DateTime.Now - startedAt).TotalSeconds;
                 if (seconds > 180)
                 {
-                    starting.SetState(State.Error, "3 minutos sem abrir a porta - veja o LOG");
-                    Say("ERRO: " + starting.Title + " nao abriu a porta " + starting.Port + ". Parei a fila.");
+                    starting.SetState(State.Error, "quá 3 phút chưa mở cổng - xem LOG");
+                    Say("LỖI: " + starting.Title + " chưa mở được cổng " + starting.Port + ". Đã dừng, không mở tiếp.");
                     starting = null;
                     startQueue.Clear();
                 }
-                else starting.SetState(State.Starting, "iniciando... " + seconds + "s");
+                else starting.SetState(State.Starting, "đang mở... " + seconds + " giây");
             }
             return;
         }
@@ -411,8 +489,8 @@ class MainForm : Form
         var path = s.ExePath;
         if (path == null)
         {
-            s.SetState(State.Error, "nenhum .exe encontrado na pasta");
-            Say("ERRO: sem programa em " + s.Folder);
+            s.SetState(State.Error, "không thấy file .exe trong thư mục");
+            Say("LỖI: không có chương trình trong " + s.Folder);
             startQueue.Clear();
             return;
         }
@@ -426,13 +504,13 @@ class MainForm : Form
             s.Proc = Process.Start(psi);
             starting = s;
             startedAt = DateTime.Now;
-            s.SetState(State.Starting, "iniciando...");
-            Say("Abrindo " + s.Title + " (" + Path.GetFileName(path) + ")");
+            s.SetState(State.Starting, "đang mở...");
+            Say("Đang mở " + s.Title + " (" + Path.GetFileName(path) + ")");
         }
         catch (Exception ex)
         {
             s.SetState(State.Error, ex.Message);
-            Say("ERRO ao abrir " + s.Title + ": " + ex.Message);
+            Say("LỖI khi mở " + s.Title + ": " + ex.Message);
             startQueue.Clear();
         }
     }
@@ -443,12 +521,33 @@ class MainForm : Form
         {
             var s = stopping;
             if (s.Proc == null || s.Proc.HasExited) { stopping = null; return; }   // ja fechou: proximo da fila
-            if ((DateTime.Now - stoppedAt).TotalSeconds < 2) return;
-            // encerra direto, sem janela de confirmacao
-            try { s.Proc.Kill(); Say("Encerrado: " + s.Title); }
-            catch (Exception ex) { Say("Falha ao encerrar " + s.Title + ": " + ex.Message); }
+            var waited = (DateTime.Now - stoppedAt).TotalSeconds;
+            int patience = CleanStop.Patience(s);
+            bool asked = s.StopAsked != DateTime.MinValue;
+            int players = CleanStop.IsGameServer(s) ? CleanStop.Players(s.Port) : 0;
+
+            if (CleanStop.IsGameServer(s))
+            {
+                // sem jogadores ha pelo menos 4 segundos depois do pedido: tudo ja foi enviado ao DataServer
+                if (asked && players > 0 && waited < patience) { s.SetState(State.Stopping, "đang lưu, còn " + players + " kết nối..."); return; }
+                if (asked && (DateTime.Now - s.StopAsked).TotalSeconds < 4) return;
+                if (!asked && players > 0)
+                {
+                    s.SetState(State.Error, "không gửi được lệnh lưu, còn " + players + " kết nối");
+                    Say("LỖI: không gửi được lệnh lưu cho " + s.Title + " nên chưa tắt. Hãy dùng menu Players > Disconnect trong cửa sổ server.");
+                    s.Wanted = true;
+                    stopping = null;
+                    stopQueue.Clear();
+                    return;
+                }
+                if (players > 0) Say("CẢNH BÁO: " + s.Title + " vẫn còn " + players + " kết nối sau " + patience + " giây, buộc phải đóng.");
+            }
+            else if (asked && waited < patience) return;
+            else if (asked) Say("CẢNH BÁO: " + s.Title + " không tự đóng sau " + patience + " giây, buộc phải đóng.");
+
+            try { s.Proc.Kill(); }
+            catch (Exception ex) { Say("Không tắt được " + s.Title + ": " + ex.Message); }
             stopping = null;
-            stoppedAt = DateTime.Now;
             return;
         }
 
@@ -457,8 +556,9 @@ class MainForm : Form
         if (next.Proc == null) return;
         stopping = next;
         stoppedAt = DateTime.Now;
-        next.SetState(State.Stopping, "encerrando...");
-        Say("Encerrando " + next.Title);
+        AskToStop(next);
+        next.SetState(State.Stopping, "đang tắt...");
+        Say("Đang tắt " + next.Title);
     }
 
     void CheckSql()
@@ -467,7 +567,7 @@ class MainForm : Form
         {
             var found = ServiceController.GetServices().Where(x => x.ServiceName == "MSSQLSERVER" || x.ServiceName.StartsWith("MSSQL$")).ToList();
             bool up = found.Any(x => x.Status == ServiceControllerStatus.Running);
-            sql.Text = found.Count == 0 ? "SQL Server: nao instalado" : up ? "\u25CF SQL Server rodando" : "\u25CF SQL Server PARADO";
+            sql.Text = found.Count == 0 ? "SQL Server: chưa cài" : up ? "\u25CF SQL Server đang chạy" : "\u25CF SQL Server ĐANG TẮT";
             sql.ForeColor = up ? Theme.Green : Theme.Red;
         }
         catch (Exception) { sql.Text = ""; }
@@ -482,7 +582,7 @@ class MainForm : Form
             if (Directory.Exists(dir)) files.AddRange(new DirectoryInfo(dir).GetFiles());
         }
         var newest = files.OrderByDescending(f => f.LastWriteTime).FirstOrDefault();
-        if (newest == null) { Say(s.Title + " ainda nao tem log."); return; }
+        if (newest == null) { Say(s.Title + " chưa có log."); return; }
         Process.Start("notepad.exe", "\"" + newest.FullName + "\"");
     }
 
@@ -499,6 +599,7 @@ class MainForm : Form
         {
             var p = line.Split('|');
             if (p[0] == "autorestart") { autoRestart.Checked = p.Length > 1 && p[1] == "1"; continue; }
+            if (p[0] == "client") { client = p.Length > 1 ? p[1] : ""; continue; }
             var s = servers.FirstOrDefault(x => x.Folder == p[0]);
             if (s == null || p.Length < 3) continue;
             if (current) s.Include.Checked = p[1] == "1";
@@ -511,9 +612,10 @@ class MainForm : Form
         var text = new List<string>();
         text.Add("versao|3");
         text.Add("autorestart|" + (autoRestart.Checked ? "1" : "0"));
+        if (client != "") text.Add("client|" + client);
         foreach (var s in servers) text.Add(s.Folder + "|" + (s.Include.Checked ? "1" : "0") + "|" + s.Exe.SelectedItem);
         try { File.WriteAllLines(IniPath, text.ToArray()); }
-        catch (Exception ex) { Say("Nao consegui salvar as opcoes: " + ex.Message); }
+        catch (Exception ex) { Say("Không lưu được tùy chọn: " + ex.Message); }
     }
 
     protected override void OnPaint(PaintEventArgs e)
@@ -527,10 +629,10 @@ class MainForm : Form
         using (var f = new Font("Segoe UI", 22f, FontStyle.Bold))
         using (var b = new SolidBrush(Theme.Gold)) g.DrawString("MU CONTROL", f, b, 20, 16);
         using (var f = new Font("Segoe UI", 9f))
-        using (var b = new SolidBrush(Theme.Dim)) g.DrawString("Season 22  |  marque o que entra no INICIAR TUDO", f, b, 25, 60);
+        using (var b = new SolidBrush(Theme.Dim)) g.DrawString("Season 22  |  tích các server muốn mở", f, b, 25, 60);
         if (servers.Count == 0)
             using (var f = new Font("Segoe UI", 11f))
-            using (var b = new SolidBrush(Theme.Red)) g.DrawString("Coloque este exe dentro de C:\\MuServer, ao lado das pastas dos servidores.", f, b, 30, 130);
+            using (var b = new SolidBrush(Theme.Red)) g.DrawString("Hãy đặt file này trong C:\\MuServer, cạnh các thư mục server.", f, b, 30, 130);
     }
 
     [STAThread]
@@ -539,7 +641,7 @@ class MainForm : Form
         bool first;
         using (new System.Threading.Mutex(true, "MuControlPanel", out first))
         {
-            if (!first) { MessageBox.Show("O MU Control ja esta aberto."); return; }
+            if (!first) { MessageBox.Show("MU Control đang mở rồi."); return; }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Application.Run(new MainForm());
