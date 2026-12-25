@@ -175,6 +175,18 @@ Confirmados em `MuClient/unpacked_main.exe` apontando para wrappers `.text` que 
 
 ---
 
+## Vídeo e opções do launcher — `unpacked_main.exe 1.21.28.0`
+
+| Item | Endereço | Evidência |
+| :--- | :--- | :--- |
+| Leitura de `LauncherOption.if` | perto de `0x00CC9D6E` (UTF-8, `Chave:valor`) | Chaves `DevModeIndex` (objeto `+0x118`), `DevModeRDPIndex` (`+0x11C`), `WindowMode` (`+0x120`, invertido), `ID`. No fim chama sempre a leitura do registro |
+| Leitura do registro | `0x00CC9A9B` | `HKCU\Software\Webzen\Mu\Config`: `DisplayDeviceModeIndex` (`+0x118`), `FullScreenMode` (`+0x120`), `Exe`. Quando existem, valem sobre o arquivo |
+| Lista de modos | `0x00D956F8`, filtro `0x00D954F0` | O índice **não** é o de `EnumDisplaySettingsA`: conta só os modos aceitos, na ordem da enumeração. Aceito = largura >= 800, altura >= 600, 32 bits, tamanho ainda não listado e proporção `w/4*3`, `w/16*9` ou `w/16*10` igual à altura (divisão inteira). Confirmado: índice 0 = 800x600 |
+
+O `Tools/Launcher` monta a mesma lista e grava os dois valores do registro.
+
+---
+
 ## Protocolo ChatServer (Friend Chat Room) — `unpacked_main.exe 1.21.28.0`
 
 | Direção / Opcode | Endereço (VA) | Evidência Estática / Layout | Impacto (`IGC.ChatServer.exe` / `IGC.dll`) |

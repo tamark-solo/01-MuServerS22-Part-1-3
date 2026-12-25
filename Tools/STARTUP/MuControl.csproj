@@ -49,6 +49,7 @@
   <ItemGroup>
     <Compile Include="MuControl.cs" />
     <Compile Include="Setup.cs" />
+    <Compile Include="PatchServer.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="MuControl.ico" />

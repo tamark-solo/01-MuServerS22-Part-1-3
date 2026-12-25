@@ -1,0 +1,28 @@
+﻿HƯỚNG DẪN CHO TESTER
+
+CÀI LẦN ĐẦU
+ 1. Cài Radmin VPN từ trang chính thức: https://www.radmin-vpn.com
+    Bấm "Join Network", nhập tên mạng và mật khẩu do chủ server gửi riêng. Nút tròn phải ở trạng thái ON.
+ 2. Giải nén thư mục MuClient vào ổ còn trống ít nhất 10 GB, đường dẫn ngắn, không dấu, ví dụ D:\MuClient.
+    Không đặt trong Program Files.
+ 3. Mở Launcher.exe. Windows hỏi quyền thì chọn Yes. Muốn mở nhanh thì tạo lối tắt ra màn hình.
+
+MỖI LẦN CHƠI
+ 1. Bật Radmin VPN.
+ 2. Mở Launcher.exe. Có bản mới thì Launcher tự tải, chờ hiện "Đã là bản mới nhất".
+ 3. Bấm VÀO GAME, chọn server Regular, đăng nhập bằng tài khoản được cấp.
+    Gõ tên tài khoản đúng chữ hoa, chữ thường như được cấp.
+ Không mở main.exe trực tiếp, vì sẽ không nhận được bản cập nhật.
+
+CÀI ĐẶT: chọn độ phân giải, cửa sổ hoặc toàn màn hình. Có hiệu lực ở lần mở game sau.
+SỬA FILE: kiểm tra toàn bộ file và tải lại file hỏng. Dùng khi game báo lỗi hoặc thiếu hình.
+
+KHÔNG VÀO ĐƯỢC?
+ - "Radmin VPN chưa bật": bật Radmin VPN và kiểm tra đã vào đúng mạng.
+ - "Server chưa mở": hỏi chủ server.
+ - "Không ghi được ...": tắt game rồi mở lại Launcher.
+ - Windows cảnh báo file lạ khi mở Launcher lần đầu: hỏi chủ server trước khi bấm chạy tiếp.
+ - Phần mềm diệt virus chặn file game: chụp màn hình gửi chủ server, đừng tắt phần mềm diệt virus.
+ - Game tự tắt: gửi CrashLog.txt và MuError.log trong thư mục game.
+
+Không gửi client, tên mạng hay mật khẩu cho người khác.

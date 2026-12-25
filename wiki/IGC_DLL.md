@@ -172,7 +172,7 @@ Varredura de strings `.log`/`.txt`, RTTI (`Console`/`Log`/`Debug`/`Error`/`Trace
 | **`CLuaConsole` (`.\LuaConsole.log`)** | Strings `0x10E66F2C` / `0x10E67044` (xref `0x10D10487`) | Já reconstruído em `LuaConsole.cpp/.h`. |
 | **`CPlayerSkin` (`PlayerSkin.log`)** | String `0x10E6A9F8` (xref `0x10D4A037`) | Já reconstruído em `PlayerSkin.cpp/.h`. |
 | **`PathTrace.log`** | String `0x10E6D144` | `0` xrefs (código morto). |
-| **`DisableDebugConsole`** | String `0x10E6515C` (xref `0x10CFCC42`) | Chave lida em `CConfig::Load` (`[Lua]`). |
+| **`DisableDebugConsole`** | String `0x10E6515C` (xref `0x10CFCC42`) | Chave lida em `CConfig::Load` (`[Lua]`), sem uso no dump. Na DLL compilada, `1` em `config.ini` impede o console e o `IGC_DebugConsole.txt` (`CDllConsole::Init`); o cliente publicado por `Tools/Publish-Client.ps1` usa `1`. |
 
 ---
 

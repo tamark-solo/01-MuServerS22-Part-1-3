@@ -63,6 +63,8 @@ Desktop.ini
 /Tools/MuEditor/bin/
 /Tools/STARTUP/obj/
 /Tools/STARTUP/bin/
+/Tools/Launcher/obj/
+/Tools/Launcher/bin/
 /Part
 MuClient/Data/launcher/Log.txt
 MuClient/IGCLauncherOption.ini

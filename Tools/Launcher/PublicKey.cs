@@ -1,0 +1,5 @@
+// public half of the key of Tools\Publish-Client.ps1
+static class PublicKey
+{
+    public const string Xml = "<RSAKeyValue><Modulus>xjmT5YiLatZbTeoxUclrhSxHFtL1Za+r1nNBZsXYzkbl0+jFV9xzlMGi7KBRbsvHBbKlb5r61zetgbB+wULl62oHkdR3PLUpFJYFVMyfgcw2JCNBrnQf7/kiPieLfAzGRVKoatByQ5iEhlE3XKSKZdJxXpiZs9N9osqUyhF+uibjHM6WONkhX7v8Nc2V6lwBVjkvoUcGJxtU4WuC0BD5g9VXKZEqfJXXz5C1eThNrr5jiUp8C9WbJ2Ky3iGom/tB1ZYNri6YhMU9kWgSNNBnXNFK5LQfhY5NOk/d2AKV97SRfNCs9jSOpE70zD7OFAfWEZkM0BiM2xKks+KYvRNpNuyQSCZzh/yJJMcM+Qs9JhHDmROQIFZx215a5BJqKqxY9JZZpwHqt/b5O9OE+dhwFvl87/zYniD8O+9kqiWV1mmnSElr5zq/V/1mfCu/rnXmwEwSCiTSIMSCsg3L+2cedCpsX0vLw7J3YKj0ihfCcIHv1GIPQgkKwuaFVP1GX1KZ</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>";
+}

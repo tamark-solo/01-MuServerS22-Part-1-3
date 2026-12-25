@@ -144,6 +144,13 @@ void CDllConsole::Init(const char* lpszTitle)
 		return;
 	}
 
+	// Local addition: the dump reads [Lua] DisableDebugConsole without using it. Setup calls Init before the config is loaded, so the
+	// value is read here; without the console Log and SetTitle do nothing and no log file is written
+	if (GetPrivateProfileIntA("Lua", "DisableDebugConsole", 0, ".\\config.ini") != 0)
+	{
+		return;
+	}
+
 #ifdef IGC_DEBUG_CONSOLE
 	this->m_lpConsole = new Console("Main [IGC.dll DEBUG]", 0, 0, DLLCONSOLE_WIDTH, DLLCONSOLE_HEIGHT);
 

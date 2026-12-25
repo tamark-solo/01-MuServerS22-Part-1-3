@@ -1,5 +1,5 @@
 ﻿DANH SÁCH TEST
-Ghi kết quả từng dòng: ĐẠT / LỖI / CHƯA THỬ. Có lỗi thì điền thêm file 3_MAU_BAO_LOI.txt.
+Ghi kết quả từng dòng: ĐẠT / LỖI / CHƯA THỬ. Có lỗi thì điền thêm file MAU_BAO_LOI.txt.
 
 A. CƠ BẢN
  1. Tạo nhân vật, vào map, thoát ra vào lại: vị trí, đồ, zen còn nguyên.

@@ -1,6 +1,6 @@
 ﻿// MU Control: painel para ligar, parar e vigiar os servidores. Fica em C:\MuServer. Interface em vietnamita; Setup.cs tem a
 // janela de configuracao e o fechamento limpo.
-// Nao acessa a internet e nao mexe no registro. Para parar, pede aos servidores que salvem e so forca o fechamento se nao responderem.
+// Nao acessa a internet e nao mexe no registro; so entrega as atualizacoes do cliente na porta 44480 (PatchServer.cs). Para parar, pede aos servidores que salvem e so forca o fechamento se nao responderem.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -157,6 +157,8 @@ class MainForm : Form
     readonly CheckBox autoRestart = new CheckBox();
     readonly Timer timer = new Timer();
     readonly Label sql = new Label();
+    PatchServer patch;                          // client updates for the launcher of the players
+    string patchFolder = "", patchVersion = "";
     readonly Button startAll, stopAll, play, setup;
     string client = "";                       // main.exe do cliente
     readonly Queue<Server> startQueue = new Queue<Server>();
@@ -238,7 +240,7 @@ class MainForm : Form
         timer.Interval = 1000;
         timer.Tick += (s, e) => Tick();
         timer.Start();
-        FormClosing += (s, e) => Save_();
+        FormClosing += (s, e) => { Save_(); if (patch != null) patch.Stop(); };
         Say("Đã mở MU Control tại " + root);
         Tick();
     }
@@ -441,6 +443,33 @@ class MainForm : Form
         DriveStop();
         play.Enabled = GameReady();
         if (tick % 5 == 1) CheckSql();
+        if (tick % 5 == 2) DrivePatch();
+    }
+
+    // PatchFolder.txt is written by Tools\Publish-Client.ps1; without it nothing is opened
+    void DrivePatch()
+    {
+        try
+        {
+            var note = Path.Combine(root, "PatchFolder.txt");
+            var folder = File.Exists(note) ? File.ReadAllText(note).Trim() : "";
+            if (folder != "" && !File.Exists(Path.Combine(folder, "manifest.txt"))) folder = "";
+            if (folder != patchFolder)
+            {
+                if (patch != null) { patch.Stop(); patch = null; }
+                patchFolder = folder; patchVersion = "";
+                if (folder != "")
+                {
+                    var p = new PatchServer(folder, "http://+:" + PatchServer.Port + "/");
+                    p.Start();
+                    patch = p;
+                }
+            }
+            if (patch == null) return;
+            patch.Refresh();
+            if (patch.Version != patchVersion) { patchVersion = patch.Version; Say("Đang phát bản cập nhật " + patchVersion + " cho Launcher (cổng " + PatchServer.Port + ")."); }
+        }
+        catch (Exception ex) { Say("LỖI phát bản cập nhật: " + ex.Message); }
     }
 
     // sem porta para conferir (port 0): considera pronto se o programa continua aberto depois de alguns segundos

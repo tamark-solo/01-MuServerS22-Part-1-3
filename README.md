@@ -231,7 +231,7 @@ Antes de rodar o servidor em ambiente local ou de produção, revise os seguinte
    - O campo `LangMPRPassword` do `ServerInfo.bmd` deve corresponder à senha usada em `MuClient/Data/Lang.mpr` (caso contrário ocorre erro `EarringAttribute` ao iniciar). Para o `Lang.mpr` oficial da `1.21.28.0`, use a senha padrão do `main.exe` (`3q*#P<8ALZy*soC2&eHwrA^@=`).
 4. **Modo Janela e Resolução do Cliente (`1600x900`):**
    - Configurado via `MuClient/LauncherOption.if` (UTF-8 com BOM: `DevModeIndex`, `DevModeRDPIndex`, `WindowMode:1`) e registro `HKCU\Software\Webzen\Mu\Config` (`DisplayDeviceModeIndex` e `FullScreenMode = 0` para janela).
-   - Os índices de `DevModeIndex` seguem a enumeração `EnumDisplaySettingsA` do monitor local (`0x00D956F8` no `unpacked_main.exe 1.21.28.0`).
+   - O índice conta só os modos aceitos pelo jogo (ver `wiki/Main_EXE.md`, "Vídeo e opções do launcher"); o `Tools/Launcher` já grava o valor certo.
 5. **Chaves de Script Lua (`MuServer/Data/Plugins/PluginSettings.ini`):** configure `LuaUIScriptKey` e `LuaGameScriptKey` (32 caracteres) com as mesmas chaves usadas para criptografar os `.usc` e `.gsc` do cliente. Em produção, defina `ClientDevMode = 0` e limpe `DevModeAccounts`.
 6. **Regra de XML:** os arquivos XML da suíte IGCN não toleram comentários dentro de tags (`STRICTLY NO COMMENTS INSIDE TAGS`).
 
@@ -241,4 +241,4 @@ Antes de rodar o servidor em ambiente local ou de produção, revise os seguinte
 2. `Tools\Set-ServerAddress.ps1 -Address <IP>`: IP visto pelos jogadores em `C:\MuServer\`; o projeto continua com `127.0.0.1` e `Sync-MuServer.ps1` preserva o IP local.
 3. `Tools\Enable-PasswordHash.ps1` (servidores desligados): converte `memb__pwd` para SHA-256 (`PasswordEncryptType = 3`, salt próprio) e desliga `AutoCreateAccount`. As contas passam a ser criadas no MuEditor.
 4. `Tools\Set-ServerFirewall.ps1` (como administrador): abre as portas do jogo só para `26.0.0.0/8` (Radmin VPN) e bloqueia as portas internas.
-5. `Tools\New-TesterClient.ps1 -Address <IP>`: cliente limpo em `D:\MuTester` (sem `unpacked_main.exe`, `.lua` e logs) com o guia e os formulários de `Tools\TesterFiles`.
+5. `Tools\Publish-Client.ps1 -News "..."`: publica o cliente em `D:\MuTester\Patch` (sem `unpacked_main.exe`, `.lua`, logs e console de debug), com o `Launcher.exe` e a lista de arquivos assinada; `-Zip` cria o pacote da primeira instalação. O MuControl aberto entrega as atualizações na porta 44480 e o Launcher (`Tools\Launcher`) baixa só o que mudou. A chave de assinatura fica em `%USERPROFILE%\MuLauncherKey` (faça backup, nunca no Git).
