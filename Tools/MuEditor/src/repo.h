@@ -71,7 +71,7 @@ public:
 		{
 			// por nome de personagem
 			if (src->Select(CHR, L"Character", {}, { { L"Name", text } }, L"", 100, t))
-				for (size_t i = 0; i < t.size(); ++i) add(Get(t.row(i), L"AccountID"), L"char " + Get(t.row(i), L"Name"));
+				for (size_t i = 0; i < t.size(); ++i) add(Get(t.row(i), L"AccountID"), L"nhân vật " + Get(t.row(i), L"Name"));
 			// por IP
 			if (src->Select(ACC, L"MEMB_STAT", {}, { { L"IP", text } }, L"", 100, t))
 				for (size_t i = 0; i < t.size(); ++i) add(Get(t.row(i), L"memb___id"), L"IP " + Get(t.row(i), L"IP"));
@@ -102,13 +102,13 @@ public:
 	bool PasswordValue(const wstring & account, const wstring & password, wstring & out)
 	{
 		Clear();
-		if (password.empty() || password.size() > 20) return Fail(L"A senha precisa ter de 1 a 20 caracteres.");
+		if (password.empty() || password.size() > 20) return Fail(L"Mật khẩu phải dài từ 1 đến 20 ký tự.");
 		std::vector<Column> cols;
 		src->Schema(ACC, L"MEMB_INFO", cols);
 		for (const Column & c : cols)
 		{
 			if (_wcsicmp(c.name.c_str(), L"memb__pwd") == 0 && c.isBinary() != (cfg->passwordType == PW_SHA256))
-				return Fail(L"A coluna memb__pwd nao combina com PasswordEncryptType=" + ToStr(cfg->passwordType) + L". Confira o config.ini do DataServer.");
+				return Fail(L"Cột memb__pwd không khớp với PasswordEncryptType=" + ToStr(cfg->passwordType) + L". Hãy kiểm tra config.ini của DataServer.");
 		}
 		const std::string pw = Narrow(password, CP_ACP);
 		switch (cfg->passwordType)
@@ -129,7 +129,7 @@ public:
 			return true;
 		}
 		default:
-			return Fail(L"PasswordEncryptType 1 (WZ_MD5) depende da DLL do SQL: troque a senha pelo site ou pelo SQL.");
+			return Fail(L"PasswordEncryptType 1 (WZ_MD5) cần DLL của SQL: hãy đổi mật khẩu qua website hoặc SQL.");
 		}
 	}
 
@@ -149,9 +149,9 @@ public:
 	bool CreateAccount(const wstring & id, const wstring & password, const wstring & mail)
 	{
 		Clear();
-		if (!ValidName(id, 4, 10)) return Fail(L"Conta: 4 a 10 letras ou numeros.");
+		if (!ValidName(id, 4, 10)) return Fail(L"Tên tài khoản: 4 đến 10 chữ cái hoặc số.");
 		Row exists;
-		if (src->One(ACC, L"MEMB_INFO", { { L"memb___id", id } }, exists)) return Fail(L"Essa conta ja existe.");
+		if (src->One(ACC, L"MEMB_INFO", { { L"memb___id", id } }, exists)) return Fail(L"Tài khoản này đã tồn tại.");
 		wstring value;
 		if (!PasswordValue(id, password, value)) return false;
 		Row r = { { L"memb___id", id }, { L"memb__pwd", value }, { L"memb_name", id }, { L"sno__numb", L"1111111111111" },
@@ -196,7 +196,7 @@ public:
 	{
 		Clear();
 		if (IsOnline(account))
-			return Fail(L"A conta " + account + L" esta ONLINE. O servidor sobrescreveria a alteracao ao sair. Peca para deslogar e tente de novo.");
+			return Fail(L"Tài khoản " + account + L" đang ONLINE. Server sẽ ghi đè thay đổi khi người chơi thoát. Hãy yêu cầu thoát game rồi thử lại.");
 		return true;
 	}
 
@@ -218,6 +218,115 @@ public:
 		return SaveCharacter(account, name, { { L"MagicList", Hex(blob.data(), blob.size(), blob.size()) } }, {}, old);
 	}
 
+	// ---------------------------------------------------------- quick GM actions
+	// character name first, then account name; 'selected' = index of the character that was typed
+	bool FindPlayer(const wstring & text, wstring & account, std::vector<Row> & chars, int & selected)
+	{
+		Clear();
+		selected = 0;
+		Row r;
+		if (src->One(CHR, L"Character", { { L"Name", text } }, r)) account = Get(r, L"AccountID");
+		else if (src->One(ACC, L"MEMB_INFO", { { L"memb___id", text } }, r)) account = Get(r, L"memb___id");
+		else return false;
+		Characters(account, chars);
+		for (size_t i = 0; i < chars.size(); ++i)
+			if (_wcsicmp(Get(chars[i], L"Name").c_str(), text.c_str()) == 0) selected = (int)i;
+		return true;
+	}
+
+	// the server needs both: T_GMSystem (command mask, future Expiry) and Character.CtlCode 8 or 32.
+	// CtlCode 32 is required by /item (GMMng.cpp); the masks are the GM_COMMAND_* bits of GameServer/user.h
+	enum { GM_CTL_HELPER = 8, GM_CTL_FULL = 32, GM_MASK_ALL = 0x3FF, GM_MASK_ITEM_CREATE = 0x20 };
+
+	bool GrantGm(const wstring & account, const wstring & name, bool full, int days)
+	{
+		if (days < 1 || days > 3650) return Fail(L"Thời hạn GM phải từ 1 đến 3650 ngày.");
+		if (!GuardOffline(account)) return false;
+		Row c, old;
+		if (!src->One(CHR, L"Character", { { L"Name", name }, { L"AccountID", account } }, c)) return Fail(L"Không tìm thấy nhân vật " + name + L".");
+		if ((GetInt(c, L"CtlCode") & 3) != 0) return Fail(L"Nhân vật " + name + L" đang bị khóa. Hãy đổi Loại nhân vật về Bình thường trước.");
+		src->One(CHR, L"T_GMSystem", { { L"Name", name } }, old);
+		const Row set = { { L"AuthorityMask", ToStr(full ? GM_MASK_ALL : GM_MASK_ALL & ~GM_MASK_ITEM_CREATE) },
+			{ L"Expiry", TimeStamp(L"%Y-%m-%dT00:00:00", time(nullptr) + (time_t)days * 86400) } };
+		if (!Upsert(CHR, L"T_GMSystem", L"Name", name, set, {}, old, {})) return false;
+		return SaveCharacter(account, name, { { L"CtlCode", ToStr(full ? GM_CTL_FULL : GM_CTL_HELPER) } }, {}, c);
+	}
+
+	bool RevokeGm(const wstring & account, const wstring & name)
+	{
+		if (!GuardOffline(account)) return false;
+		Row c, old;
+		if (!src->One(CHR, L"Character", { { L"Name", name }, { L"AccountID", account } }, c)) return Fail(L"Không tìm thấy nhân vật " + name + L".");
+		const long long ctl = GetInt(c, L"CtlCode");
+		const bool listed = src->One(CHR, L"T_GMSystem", { { L"Name", name } }, old), marked = (ctl & (GM_CTL_HELPER | GM_CTL_FULL)) != 0;
+		if (!listed && !marked) return Fail(name + L" không có quyền GM.");
+		if (listed && !src->Delete(CHR, L"T_GMSystem", { { L"Name", name } })) return false;
+		return !marked || SaveCharacter(account, name, { { L"CtlCode", ToStr(ctl & ~(long long)(GM_CTL_HELPER | GM_CTL_FULL)) } }, {}, c);
+	}
+
+	wstring GmStatus(const wstring & name)
+	{
+		Row c, g;
+		src->One(CHR, L"Character", { { L"Name", name } }, c);
+		const bool listed = src->One(CHR, L"T_GMSystem", { { L"Name", name } }, g);
+		const long long ctl = GetInt(c, L"CtlCode");
+		const bool marked = (ctl & (GM_CTL_HELPER | GM_CTL_FULL)) != 0;
+		if (!listed && !marked) return L"Không phải GM";
+		const wstring until = Get(g, L"Expiry").substr(0, 10);
+		if (!listed || !marked || GetInt(g, L"AuthorityMask") == 0) return L"Thiết lập GM chưa đủ nên chưa có hiệu lực. Hãy cấp lại.";
+		if (until.empty() || until <= TimeStamp(L"%Y-%m-%d")) return L"Quyền GM đã hết hạn ngày " + until;
+		return wstring((ctl & GM_CTL_FULL) ? L"GM toàn quyền" : L"GM hỗ trợ") + L", hết hạn ngày " + until;
+	}
+
+	// login (DataServer/Sprotocol.cpp): BanType 0 = until BanTimeConvert (UTC seconds), BanType 1 = permanent, the time is ignored
+	bool BanAccount(const wstring & account, int days)
+	{
+		Clear();
+		if (days < 0 || days > 3650) return Fail(L"Số ngày khóa phải từ 0 (vĩnh viễn) đến 3650.");
+		Row old;
+		src->One(ACC, L"IGC_AccountBan", { { L"AccountID", account } }, old);
+		const long long until = days == 0 ? 0 : (long long)time(nullptr) + days * 86400LL;
+		return Upsert(ACC, L"IGC_AccountBan", L"AccountID", account,
+			{ { L"BanType", days == 0 ? L"1" : L"0" }, { L"BanTimeConvert", ToStr(until) } }, {}, old, { { L"BanReason", L"1" } });
+	}
+
+	bool UnbanAccount(const wstring & account)
+	{
+		Clear();
+		Row old;
+		if (!src->One(ACC, L"IGC_AccountBan", { { L"AccountID", account } }, old))
+			return Fail(L"Tài khoản " + account + L" không nằm trong danh sách khóa.");
+		return src->Delete(ACC, L"IGC_AccountBan", { { L"AccountID", account } });
+	}
+
+	wstring BanStatus(const wstring & account)
+	{
+		Row b, m;
+		wstring text = L"Không bị khóa";
+		if (src->One(ACC, L"IGC_AccountBan", { { L"AccountID", account } }, b))
+		{
+			const long long until = GetInt(b, L"BanTimeConvert");
+			if (GetInt(b, L"BanType") == 1) text = L"ĐANG BỊ KHÓA VĨNH VIỄN";
+			else if (GetInt(b, L"BanType") == 0 && until > (long long)time(nullptr)) text = L"Đang bị khóa đến " + TimeStamp(L"%d/%m/%Y %H:%M", (time_t)until);
+		}
+		if (src->One(ACC, L"MEMB_INFO", { { L"memb___id", account } }, m) && GetInt(m, L"bloc_code") != 0)
+			text += L"   (trạng thái tài khoản cũng đang là BỊ KHÓA, sửa ở trang Tài khoản)";
+		return text;
+	}
+
+	bool AddCoins(const wstring & account, bool goblin, long long delta)
+	{
+		Clear();
+		const wchar_t * column = goblin ? L"GoblinPoint" : L"WCoin";
+		Row old;
+		src->One(ACC, L"T_InGameShop_Point", { { L"AccountID", account } }, old);
+		const long long now = GetInt(old, column), after = now + delta;
+		if (after < 0) return Fail(L"Không đủ coin để trừ: hiện chỉ có " + ToStr(now) + L".");
+		if (after > 2000000000LL) return Fail(L"Vượt quá giới hạn 2.000.000.000.");
+		return Upsert(ACC, L"T_InGameShop_Point", L"AccountID", account, { { column, ToStr(after) } }, {}, old,
+			{ { L"WCoin", L"0" }, { L"GoblinPoint", L"0" } });
+	}
+
 	// ---------------------------------------------------------- bau
 	bool LoadWarehouse(const wstring & account, Row & row)
 	{
@@ -229,7 +338,7 @@ public:
 	bool SaveWarehouse(const wstring & account, const Row & old, bool exists, const std::vector<Item> & items, const wstring & money)
 	{
 		if (!GuardOffline(account)) return false;
-		if (GetInt(old, L"WHOpen") != 0) return Fail(L"O bau esta marcado como aberto (WHOpen=1). Entre e saia do personagem, ou use a manutencao.");
+		if (GetInt(old, L"WHOpen") != 0) return Fail(L"Kho đang được đánh dấu là mở (WHOpen=1). Hãy vào rồi thoát nhân vật, hoặc dùng trang Bảo trì.");
 		const Bytes blob = EncodeItems(items, FromHex(Get(old, L"Items")));
 		Row set = { { L"Items", Hex(blob.data(), blob.size(), blob.size()) }, { L"Money", money } };
 		if (exists) return src->Update(CHR, L"warehouse", { { L"AccountID", account } }, set, {}, &old);
@@ -243,7 +352,7 @@ public:
 	{
 		Clear();
 		const long long s = src->NextSerial();
-		if (s <= 0) { src->Emit(false, L"Serial de item: " + src->error); return false; }
+		if (s <= 0) { src->Emit(false, L"Serial của item: " + src->error); return false; }
 		item.setSerial((unsigned long long)s);
 		return true;
 	}
@@ -303,9 +412,9 @@ public:
 	bool GiveGremory(const wstring & account, const wstring & name, int storage, const Item & it, int receiveDays, int itemDays)
 	{
 		Clear();
-		if (it.empty()) return Fail(L"Escolha um item.");
+		if (it.empty()) return Fail(L"Hãy chọn một item.");
 		const long long serial = src->NextGremorySerial();
-		if (serial <= 0) { src->Emit(false, L"Serial do GremoryCase: " + src->error); return false; }
+		if (serial <= 0) { src->Emit(false, L"Serial của GremoryCase: " + src->error); return false; }
 		const long long now = (long long)time(nullptr);
 		const long long recvEnd = now + (long long)receiveDays * 86400;
 		const long long itemEnd = itemDays > 0 ? now + (long long)itemDays * 86400 : 0;

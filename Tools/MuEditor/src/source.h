@@ -94,7 +94,7 @@ public:
 		for (const auto & kv : set) cols += (cols.empty() ? L"" : L", ") + kv.first;
 		for (const auto & c : nulls) cols += (cols.empty() ? L"" : L", ") + c;
 		const bool ok = UpdateRows(db, table, where, set, nulls, old);
-		Emit(ok, (ok ? L"Alteracao gravada em " : L"Falha ao alterar ") + Describe(table, where) + L" [" + cols + L"]" + (ok ? L"" : L": " + error));
+		Emit(ok, (ok ? L"Đã lưu thay đổi vào " : L"Không sửa được ") + Describe(table, where) + L" [" + cols + L"]" + (ok ? L"" : L": " + error));
 		return ok;
 	}
 
@@ -120,7 +120,7 @@ private:
 			if (!Select(ACC, L"MEMB_STAT", { { L"memb___id", account }, { L"ConnectStat", L"1" } }, {}, L"", 1, stat)) return false;
 			if (stat.size() != 0)
 			{
-				error = L"A conta " + account + L" esta ONLINE: o servidor sobrescreveria a alteracao. Peca para deslogar.";
+				error = L"Tài khoản " + account + L" đang ONLINE: server sẽ ghi đè thay đổi. Hãy yêu cầu thoát game.";
 				return false;
 			}
 		}
@@ -131,7 +131,7 @@ private:
 		const Row * old)
 	{
 		if (!CanWrite()) return false;
-		if (where.empty()) { error = L"Gravacao sem filtro bloqueada."; return false; }
+		if (where.empty()) { error = L"Đã chặn lệnh ghi không có điều kiện lọc."; return false; }
 		if (!AccountsOffline(db, table, where)) return false;
 		if (!Backup(db, table, where)) return false;
 
@@ -151,7 +151,7 @@ private:
 
 		const long long n = DoUpdate(db, table, guard, set, nulls);
 		if (n < 0) return false;
-		if (n == 0) { error = L"Nada gravado: o registro mudou no banco (ou nao existe). Recarregue e tente de novo."; return false; }
+		if (n == 0) { error = L"Chưa ghi gì: dữ liệu đã thay đổi trong database (hoặc không tồn tại). Hãy tải lại rồi thử lại."; return false; }
 
 		Audit(L"UPDATE", db, table, where, set);
 		return true;
@@ -163,7 +163,7 @@ public:
 		error.clear();
 		const bool ok = CanWrite() && DoInsert(db, table, values);
 		if (ok) Audit(L"INSERT", db, table, {}, values);
-		Emit(ok, ok ? L"Registro incluido em " + table : L"Falha ao incluir em " + table + L": " + error);
+		Emit(ok, ok ? L"Đã thêm dòng vào " + table : L"Không thêm được vào " + table + L": " + error);
 		return ok;
 	}
 
@@ -171,7 +171,7 @@ public:
 	{
 		error.clear();
 		const bool ok = DeleteRows(db, table, where);
-		Emit(ok, (ok ? L"Registro excluido de " : L"Falha ao excluir de ") + Describe(table, where) + (ok ? L"" : L": " + error));
+		Emit(ok, (ok ? L"Đã xóa dòng khỏi " : L"Không xóa được khỏi ") + Describe(table, where) + (ok ? L"" : L": " + error));
 		return ok;
 	}
 
@@ -179,7 +179,7 @@ private:
 	bool DeleteRows(DbId db, const wstring & table, const std::vector<Filter> & where)
 	{
 		if (!CanWrite()) return false;
-		if (where.empty()) { error = L"Exclusao sem filtro bloqueada."; return false; }
+		if (where.empty()) { error = L"Đã chặn lệnh xóa không có điều kiện lọc."; return false; }
 		if (!AccountsOffline(db, table, where)) return false;
 		if (!Backup(db, table, where)) return false;
 		if (DoDelete(db, table, where) < 0) return false;
@@ -193,7 +193,7 @@ public:
 	{
 		if (!CanWrite()) return false;
 		wstring text;
-		if (!ReadUtf8(file, text)) { error = L"Nao foi possivel ler o backup."; return false; }
+		if (!ReadUtf8(file, text)) { error = L"Không đọc được bản sao lưu."; return false; }
 
 		DbId db = CHR;
 		wstring table;
@@ -221,7 +221,7 @@ public:
 		}
 
 		std::vector<Column> cols;
-		if (table.empty() || rows.empty() || !Schema(db, table, cols)) { error = L"Arquivo de backup invalido."; return false; }
+		if (table.empty() || rows.empty() || !Schema(db, table, cols)) { error = L"File sao lưu không hợp lệ."; return false; }
 
 		int done = 0;
 		for (const Row & r : rows)
@@ -247,7 +247,7 @@ public:
 			++done;
 		}
 
-		summary = L"Restauradas " + ToStr(done) + L" linha(s) em " + table + L".";
+		summary = L"Đã khôi phục " + ToStr(done) + L" dòng trong " + table + L".";
 		return true;
 	}
 
@@ -258,7 +258,7 @@ protected:
 
 	bool CanWrite()
 	{
-		if (readOnly) { error = L"Editor em modo SOMENTE LEITURA. Desmarque em Conexao para gravar."; return false; }
+		if (readOnly) { error = L"Đang ở chế độ CHỈ XEM. Bỏ chọn trong trang Kết nối để cho phép ghi."; return false; }
 		return true;
 	}
 
@@ -294,7 +294,7 @@ protected:
 	bool Backup(DbId db, const wstring & table, const std::vector<Filter> & where)
 	{
 		Table t;
-		if (!Select(db, table, where, {}, L"", 2000, t)) { error = L"Backup falhou, nada foi gravado: " + error; return false; }
+		if (!Select(db, table, where, {}, L"", 2000, t)) { error = L"Sao lưu thất bại, chưa ghi gì: " + error; return false; }
 		if (t.size() == 0) return true;
 
 		std::error_code ec;
@@ -319,7 +319,7 @@ protected:
 		static int seq = 0;
 		const fs::path file = backupDir / (TimeStamp(L"%Y%m%d_%H%M%S") + L"_" + ToStr(++seq) + L"_" + table + tag.substr(0, 40) + L".bak.txt");
 
-		if (!WriteUtf8(file, text, false)) { error = L"Nao consegui escrever o backup em " + file.wstring() + L". Nada foi gravado."; return false; }
+		if (!WriteUtf8(file, text, false)) { error = L"Không ghi được bản sao lưu vào " + file.wstring() + L". Chưa ghi gì."; return false; }
 		return true;
 	}
 
@@ -470,7 +470,7 @@ private:
 	{
 		if (!CanWrite()) return -1;
 		Table t;
-		if (!m_db[CHR].Query(sql, {}, &t) || t.size() == 0) { error = L"Falha ao gerar serial: " + m_db[CHR].error(); return -1; }
+		if (!m_db[CHR].Query(sql, {}, &t) || t.size() == 0) { error = L"Không tạo được serial: " + m_db[CHR].error(); return -1; }
 		return ToInt(t.rows[0][0], -1);
 	}
 
@@ -569,7 +569,7 @@ public:
 	{
 		out = Table();
 		auto it = tables.find(Lower(table));
-		if (it == tables.end()) { error = L"Tabela ausente na demonstracao: " + table; return false; }
+		if (it == tables.end()) { error = L"Dữ liệu chạy thử không có bảng: " + table; return false; }
 
 		for (const Column & c : it->second.cols) { out.cols.push_back(c.name); out.binary.push_back(c.isBinary()); }
 

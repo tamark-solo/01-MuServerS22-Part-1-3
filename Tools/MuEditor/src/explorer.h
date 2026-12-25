@@ -22,16 +22,16 @@ public:
 	{
 		app = a;
 		warehouse = isWarehouse;
-		saveBtn = Button(isWarehouse ? L"Salvar bau" : L"Salvar inventario", [this]
+		saveBtn = Button(isWarehouse ? L"Lưu kho" : L"Lưu túi đồ", [this]
 		{
 			// sem o ItemList o editor nao sabe o tamanho dos itens e poderia sobrepor um no outro
-			if (app->data.items.empty()) { app->Notice(L"ItemList.xml nao carregado: gravar inventario e bau fica bloqueado. Confira a pasta IGCData."); return; }
+			if (app->data.items.empty()) { app->Notice(L"Chưa đọc được ItemList.xml nên không cho lưu túi đồ và kho. Hãy kiểm tra thư mục Data của server."); return; }
 			if (save && save()) { dirty = false; if (reload) reload(); }
 			Status();
 		}, 1);
-		undo = Button(L"Descartar", [this] { if (reload) reload(); });
-		add = Button(L"Adicionar item", [this] { AddItem(-1); });
-		sort = Button(L"Reparar tudo", [this]
+		undo = Button(L"Hủy sửa", [this] { if (reload) reload(); });
+		add = Button(L"Thêm item", [this] { AddItem(-1); });
+		sort = Button(L"Sửa hết đồ", [this]
 		{
 			int n = 0;
 			for (Item & it : items)
@@ -42,18 +42,18 @@ public:
 				if (it.durability() < d) { it.setDurability(d); ++n; }
 			}
 			if (n) MarkDirty();
-			Status(ToStr(n) + L" item(ns) reparado(s). Salve para gravar.");
+			Status(ToStr(n) + L" item đã sửa độ bền. Hãy bấm Lưu để ghi lại.");
 		});
-		wipe = Button(L"Esvaziar", [this]
+		wipe = Button(L"Xóa hết", [this]
 		{
-			if (!Confirm(app->main, warehouse ? L"Esvaziar o bau inteiro? (so grava quando clicar em Salvar)" :
-				L"Esvaziar o inventario inteiro, inclusive o equipamento? (so grava quando clicar em Salvar)")) return;
+			if (!Confirm(app->main, warehouse ? L"Xóa hết đồ trong kho? (chỉ ghi lại khi bấm Lưu)" :
+				L"Xóa hết túi đồ, gồm cả đồ đang mặc? (chỉ ghi lại khi bấm Lưu)")) return;
 			for (Item & it : items) it.clear();
 			MarkDirty();
 		}, 2);
 		if (warehouse)
 		{
-			zenLabel = Label(L"Zen do bau");
+			zenLabel = Label(L"Zen trong kho");
 			zen = Edit(ES_NUMBER | ES_AUTOHSCROLL);
 			OnChange(zen, [this] { if (!m_loading) { dirty = true; Status(); } });
 		}
@@ -119,8 +119,8 @@ public:
 			++placed;
 		}
 		if (first >= 0) { grid.Select(first); MarkDirty(); }
-		if (!missing.empty()) app->Notice(L"Sem espaco para:" + missing);
-		Status(L"Kit: " + ToStr(placed) + L" peca(s) colocada(s). Salve para gravar.");
+		if (!missing.empty()) app->Notice(L"Không đủ chỗ cho:" + missing);
+		Status(L"Bộ đồ: " + ToStr(placed) + L" món đã thêm. Hãy bấm Lưu để ghi lại.");
 	}
 
 	// opcoes da peca selecionada -> uma peca de cada parte do set (de preferencia do mesmo lugar: equipado ou guardado)
@@ -145,7 +145,7 @@ public:
 		}
 		if (count == 0) return;
 		MarkDirty();
-		Status(L"Opcoes aplicadas em mais " + ToStr(count) + L" peca(s) do set. Salve para gravar.");
+		Status(L"Đã áp dụng thuộc tính cho thêm " + ToStr(count) + L" món trong bộ. Hãy bấm Lưu để ghi lại.");
 	}
 
 	void Layout() override
@@ -176,7 +176,7 @@ public:
 		int used = 0;
 		for (const Item & it : items)
 			if (!it.empty()) ++used;
-		SetText(status, !message.empty() ? message : ToStr(used) + L" item(ns)" + (dirty ? L"  -  ALTERACOES NAO SALVAS" : L""));
+		SetText(status, !message.empty() ? message : ToStr(used) + L" item" + (dirty ? L"  -  CHƯA LƯU THAY ĐỔI" : L""));
 	}
 
 private:
@@ -205,7 +205,7 @@ private:
 		const bool onEquip = !warehouse && slot >= 0 && (slot < 12 || slot >= 236);
 		const int type = ItemPicker::Pick(app->main, app->data, classBase, onEquip ? slot : -1);
 		if (type < 0) return;
-		const int kit = AskKit(app->main, app->data, type, L"Colocar");
+		const int kit = AskKit(app->main, app->data, type, L"Thêm");
 		if (kit == IDCANCEL) return;
 		if (kit == IDYES)
 		{
@@ -215,7 +215,7 @@ private:
 			{
 				bool busy = false;
 				for (int t : app->data.SetPieces(type)) busy = busy || !items[app->data.Find(t)->slot].empty();
-				if (busy) replace = Confirm(app->main, L"Ja existem pecas equipadas. Substituir pelas do kit?\n\nNao = as novas vao para a bolsa.");
+				if (busy) replace = Confirm(app->main, L"Đang có đồ mặc ở vị trí này. Thay bằng đồ trong bộ?\n\nNo = đồ mới vào túi.");
 			}
 			AddKit(slot, type, equip, replace);
 			return;
@@ -228,7 +228,7 @@ private:
 		if (slot < 0 || !grid.Fits(slot, it, replacing ? slot : -1, &why))
 		{
 			const int other = grid.FreeSlot(it);
-			if (replacing || other < 0) { app->Notice(why.empty() ? L"Sem espaco livre para o item." : why); return; }
+			if (replacing || other < 0) { app->Notice(why.empty() ? L"Không còn chỗ trống cho item." : why); return; }
 			slot = other;
 		}
 		if (!NewSerial(it)) return;
@@ -250,12 +250,12 @@ public:
 	{
 		app = a;
 		info.columns = 4;
-		info.fields = { { L"memb___id", L"Conta", Field::READONLY }, { L"memb_name", L"Nome" }, { L"mail_addr", L"E-mail" },
-			{ L"tel__numb", L"Telefone" },
-			{ L"bloc_code", L"Situacao", Field::COMBO, { { 0, L"Liberada" }, { 1, L"BLOQUEADA" } } },
-			{ L"ctl1_code", L"ctl1_code" }, { L"fpas_ques", L"Pergunta secreta" }, { L"fpas_answ", L"Resposta" } };
+		info.fields = { { L"memb___id", L"Tài khoản", Field::READONLY }, { L"memb_name", L"Tên" }, { L"mail_addr", L"Email" },
+			{ L"tel__numb", L"Điện thoại" },
+			{ L"bloc_code", L"Trạng thái", Field::COMBO, { { 0, L"Hoạt động" }, { 1, L"BỊ KHÓA" } } },
+			{ L"ctl1_code", L"ctl1_code" }, { L"fpas_ques", L"Câu hỏi bí mật" }, { L"fpas_answ", L"Trả lời" } };
 		extra.columns = 6;
-		extra.fields = { { L"WarehouseExpansion", L"Bau expandido", Field::COMBO, { { 0, L"Nao" }, { 1, L"Sim" } } },
+		extra.fields = { { L"WarehouseExpansion", L"Kho mở rộng", Field::COMBO, { { 0, L"Không" }, { 1, L"Có" } } },
 			{ L"MagicGladiator", L"Magic Gladiator", Field::CHECK }, { L"DarkLord", L"Dark Lord", Field::CHECK },
 			{ L"Summoner", L"Summoner", Field::CHECK }, { L"RageFighter", L"Rage Fighter", Field::CHECK },
 			{ L"GrowLancer", L"Grow Lancer", Field::CHECK }, { L"RuneWizard", L"Rune Wizard", Field::CHECK },
@@ -263,27 +263,27 @@ public:
 			{ L"LightWizard", L"Light Wizard", Field::CHECK }, { L"LemuriaMage", L"Lemuria Mage", Field::CHECK },
 			{ L"IllusionKnight", L"Illusion Knight", Field::CHECK }, { L"Alchemist", L"Alchemist", Field::CHECK },
 			{ L"Crusader", L"Crusader", Field::CHECK },
-			{ L"CharacterCreateCountUsed", L"Chars criados hoje", Field::INT, {}, 0, 255 } };
+			{ L"CharacterCreateCountUsed", L"Số nhân vật tạo hôm nay", Field::INT, {}, 0, 255 } };
 		money.columns = 4;
 		money.fields = { { L"WCoin", L"WCoin" }, { L"GoblinPoint", L"Goblin Point" } };
 		vip.columns = 4;
-		vip.fields = { { L"Type", L"VIP tipo (0-4)", Field::INT, {}, 0, 100 }, { L"Date", L"VIP ate (AAAA-MM-DD HH:MM)" } };
+		vip.fields = { { L"Type", L"Loại VIP (0-4)", Field::INT, {}, 0, 100 }, { L"Date", L"VIP đến (NNNN-TT-NN GG:PP)" } };
 
 		status = Label(L"", false, theme::res.bold);
-		h1 = Label(L"DADOS DA CONTA", false, theme::res.bold);
+		h1 = Label(L"THÔNG TIN TÀI KHOẢN", false, theme::res.bold);
 		info.Build(*this);
-		h2 = Label(L"PERSONAGENS / BAU", false, theme::res.bold);
+		h2 = Label(L"NHÂN VẬT / KHO", false, theme::res.bold);
 		extra.Build(*this);
-		h3 = Label(L"MOEDAS E VIP", false, theme::res.bold);
+		h3 = Label(L"COIN VÀ VIP", false, theme::res.bold);
 		money.Build(*this);
 		vip.Build(*this);
-		save = Button(L"Salvar conta", [this] { Save(); }, 1);
-		h4 = Label(L"SENHA", false, theme::res.bold);
-		password = Edit(ES_AUTOHSCROLL, L"Nova senha");
-		setPassword = Button(L"Alterar senha", [this]
+		save = Button(L"Lưu tài khoản", [this] { Save(); }, 1);
+		h4 = Label(L"MẬT KHẨU", false, theme::res.bold);
+		password = Edit(ES_AUTOHSCROLL, L"Mật khẩu mới");
+		setPassword = Button(L"Đổi mật khẩu", [this]
 		{
 			if (account.empty()) return;
-			if (!Confirm(app->main, L"Trocar a senha da conta " + account + L"?")) return;
+			if (!Confirm(app->main, L"Đổi mật khẩu của tài khoản " + account + L"?")) return;
 			if (app->repo.SetPassword(account, Trim(GetText(password)))) SetText(password, L"");
 		});
 	}
@@ -308,9 +308,9 @@ public:
 		money.Load(coins);
 		vip.Load(vips);
 		const bool online = GetInt(stat, L"ConnectStat") != 0;
-		SetText(status, id.empty() ? L"Selecione uma conta na lista." :
-			id + L"   " + OnlineText(online) + (stat.empty() ? L"   (nunca conectou)" :
-			L"   servidor " + Get(stat, L"ServerName") + L"   IP " + Get(stat, L"IP") + L"   ultima conexao " + Get(stat, L"ConnectTM").substr(0, 16)));
+		SetText(status, id.empty() ? L"Hãy chọn một tài khoản trong danh sách." :
+			id + L"   " + OnlineText(online) + (stat.empty() ? L"   (chưa từng đăng nhập)" :
+			L"   server " + Get(stat, L"ServerName") + L"   IP " + Get(stat, L"IP") + L"   đăng nhập lần cuối " + Get(stat, L"ConnectTM").substr(0, 16)));
 	}
 
 	void Layout() override
@@ -375,7 +375,7 @@ private:
 			if (set.count(L"Date")) set[L"Date"] = IsoDate(set[L"Date"]);
 			return app->repo.Upsert(ACC, L"T_VIPList", L"AccountID", account, set, nulls, vips, { { L"Type", L"0" } });
 		});
-		if (!any) app->Notice(L"Nada foi alterado.");
+		if (!any) app->Notice(L"Không có gì thay đổi.");
 		if (ok && any) { Load(account); if (saved) saved(); }
 	}
 };
@@ -394,14 +394,14 @@ public:
 		app = a;
 		status = Label(L"", false, theme::res.bold);
 		form.columns = 5;
-		save = Button(L"Salvar personagem", [this] { Save(); }, 1);
-		unstuck = Button(L"Mover p/ Lorencia", [this] { Set(L"MapNumber", L"0"); Set(L"MapPosX", L"133"); Set(L"MapPosY", L"125"); form.Load(shown); });
-		clearPk = Button(L"Limpar PK", [this] { Set(L"PkCount", L"0"); Set(L"PkLevel", L"3"); Set(L"PkTime", L"0"); form.Load(shown); });
-		h = Label(L"GAME MASTER (tabela T_GMSystem)", false, theme::res.bold);
+		save = Button(L"Lưu nhân vật", [this] { Save(); }, 1);
+		unstuck = Button(L"Đưa về Lorencia", [this] { Set(L"MapNumber", L"0"); Set(L"MapPosX", L"133"); Set(L"MapPosY", L"125"); form.Load(shown); });
+		clearPk = Button(L"Xóa PK", [this] { Set(L"PkCount", L"0"); Set(L"PkLevel", L"3"); Set(L"PkTime", L"0"); form.Load(shown); });
+		h = Label(L"GAME MASTER (bảng T_GMSystem)", false, theme::res.bold);
 		gm.columns = 5;
-		gm.fields = { { L"AuthorityMask", L"AuthorityMask", Field::INT }, { L"Expiry", L"Validade (AAAA-MM-DD)" } };
+		gm.fields = { { L"AuthorityMask", L"AuthorityMask", Field::INT }, { L"Expiry", L"Hạn dùng (NNNN-TT-NN)" } };
 		gm.Build(*this);
-		saveGm = Button(L"Salvar GM", [this]
+		saveGm = Button(L"Lưu GM", [this]
 		{
 			if (name.empty()) return;
 			Row set;
@@ -410,12 +410,12 @@ public:
 			if (!gm.Changes(gmRow, set, nulls, err)) { Error(app->main, err); return; }
 			if (app->repo.Upsert(CHR, L"T_GMSystem", L"Name", name, set, nulls, gmRow, { { L"AuthorityMask", L"0" } })) Load(account, name);
 		});
-		removeGm = Button(L"Remover GM", [this]
+		removeGm = Button(L"Gỡ GM", [this]
 		{
 			if (name.empty() || gmRow.empty()) return;
 			if (app->src->Delete(CHR, L"T_GMSystem", { { L"Name", name } })) Load(account, name);
 		}, 2);
-		hint = Label(L"Para virar GM no jogo: Tipo do personagem = Administrador e uma linha aqui com validade futura.");
+		hint = Label(L"Cách nhanh hơn: dùng trang GM nhanh. GM cần cả loại nhân vật GM lẫn hạn dùng còn hiệu lực ở đây.");
 	}
 
 	void Load(const wstring & acc, const wstring & charName)
@@ -434,8 +434,8 @@ public:
 		shown = row;
 		form.Load(row);
 		gm.Load(gmRow);
-		SetText(status, name.empty() ? L"Selecione um personagem." : name + L"   " + ClassLabel((int)GetInt(row, L"Class")) +
-			L"   nivel no jogo " + ToStr(GetInt(row, L"cLevel") + GetInt(row, L"mLevel")) + L"   conta " + account + (app->repo.IsOnline(account) ? L"   ONLINE (so leitura ate deslogar)" : L""));
+		SetText(status, name.empty() ? L"Hãy chọn một nhân vật." : name + L"   " + ClassLabel((int)GetInt(row, L"Class")) +
+			L"   cấp trong game " + ToStr(GetInt(row, L"cLevel") + GetInt(row, L"mLevel")) + L"   tài khoản " + account + (app->repo.IsOnline(account) ? L"   ONLINE (chỉ xem cho đến khi thoát game)" : L""));
 		Layout();
 	}
 
@@ -482,10 +482,10 @@ private:
 		for (int bit = 1; bit <= 8; bit <<= 1) changes += (code & bit) != 0;
 
 		if (master > 0 && changes < (skip2nd ? 1 : 2))
-			return Confirm(app->main, L"Essa classe ainda nao chegou na 3a, que e quem usa master level. Gravar mesmo assim?");
+			return Confirm(app->main, L"Class này chưa lên bậc 3, là bậc mới dùng master level. Vẫn lưu?");
 		if (master > d.maxMaster3rd && changes < 3)
-			return Confirm(app->main, L"Acima de " + ToStr(d.maxMaster3rd) + L" de master o servidor so evolui quem ja fez a classe seguinte (" +
-				ClassLabel((base << 4) | (skip2nd ? 14 : 7)) + L"). Gravar mesmo assim?");
+			return Confirm(app->main, L"Trên " + ToStr(d.maxMaster3rd) + L" master level, server chỉ cho lên cấp nếu đã chuyển class tiếp theo (" +
+				ClassLabel((base << 4) | (skip2nd ? 14 : 7)) + L"). Vẫn lưu?");
 		return true;
 	}
 
@@ -510,25 +510,25 @@ private:
 		for (const auto & m : app->data.maps) maps.push_back({ m.first, ToStr(m.first) + L" - " + m.second });
 		const long long i32 = INT32_MAX, i64 = INT64_MAX;
 		std::vector<Field> all = {
-			{ L"Name", L"Nome", Field::READONLY }, { L"Class", L"Classe", Field::COMBO, classes }, { L"cLevel", L"Level (pode digitar ate " + ToStr(app->data.maxNormal + app->data.maxMaster) + L")", Field::INT, {}, 1, app->data.maxNormal + app->data.maxMaster },
-			{ L"mLevel", L"Master level (max. " + ToStr(app->data.maxMaster) + L")", Field::INT, {}, 0, app->data.maxMaster }, { L"Experience", L"Experiencia", Field::INT, {}, 0, i64 },
-			{ L"LevelUpPoint", L"Pontos livres", Field::INT, {}, 0, i32 }, { L"mlPoint", L"Pontos master", Field::INT, {}, 0, i32 },
-			{ L"i4thSkillPoint", L"Pontos 4a classe", Field::INT, {}, 0, i32 }, { L"mlExperience", L"Exp. master", Field::INT, {}, 0, i64 },
-			{ L"mlNextExp", L"Prox. exp. master", Field::INT, {}, 0, i64 },
+			{ L"Name", L"Tên", Field::READONLY }, { L"Class", L"Class", Field::COMBO, classes }, { L"cLevel", L"Level (tối đa " + ToStr(app->data.maxNormal + app->data.maxMaster) + L")", Field::INT, {}, 1, app->data.maxNormal + app->data.maxMaster },
+			{ L"mLevel", L"Master level (tối đa " + ToStr(app->data.maxMaster) + L")", Field::INT, {}, 0, app->data.maxMaster }, { L"Experience", L"Kinh nghiệm", Field::INT, {}, 0, i64 },
+			{ L"LevelUpPoint", L"Điểm chưa cộng", Field::INT, {}, 0, i32 }, { L"mlPoint", L"Điểm master", Field::INT, {}, 0, i32 },
+			{ L"i4thSkillPoint", L"Điểm class bậc 4", Field::INT, {}, 0, i32 }, { L"mlExperience", L"Kinh nghiệm master", Field::INT, {}, 0, i64 },
+			{ L"mlNextExp", L"KN master kế tiếp", Field::INT, {}, 0, i64 },
 			{ L"Strength", L"Strength", Field::INT, {}, 0, 65535 }, { L"Dexterity", L"Agility", Field::INT, {}, 0, 65535 },
 			{ L"Vitality", L"Vitality", Field::INT, {}, 0, 65535 }, { L"Energy", L"Energy", Field::INT, {}, 0, 65535 },
 			{ L"Leadership", L"Command", Field::INT, {}, 0, 65535 },
 			{ L"Money", L"Zen", Field::INT, {}, 0, 2000000000 }, { L"Ruud", L"Ruud", Field::INT, {}, 0, i32 },
-			{ L"RESETS", L"Resets", Field::INT, {}, 0, i32 }, { L"GrandResets", L"Grand resets", Field::INT, {}, 0, 255 },
-			{ L"InventoryExpansion", L"Expansoes de inventario", Field::INT, {}, 0, 4 },
-			{ L"MapNumber", L"Mapa", maps.empty() ? Field::INT : Field::COMBO, maps }, { L"MapPosX", L"Posicao X", Field::INT, {}, 0, 255 },
-			{ L"MapPosY", L"Posicao Y", Field::INT, {}, 0, 255 },
-			{ L"CtlCode", L"Tipo do personagem", Field::COMBO, { { 0, L"Normal" }, { 1, L"BLOQUEADO" }, { 2, L"Itens travados" }, { 8, L"Administrador" }, { 32, L"Event GM" } } },
-			{ L"ChatLimitTime", L"Mudo (minutos)", Field::INT, {}, 0, 32767 },
-			{ L"PkCount", L"PK mortes", Field::INT, {}, 0, i32 },
-			{ L"PkLevel", L"PK situacao", Field::COMBO, { { 1, L"Heroi 2" }, { 2, L"Heroi 1" }, { 3, L"Normal" }, { 4, L"Aviso" }, { 5, L"Assassino 1" }, { 6, L"Assassino 2" } } },
-			{ L"PkTime", L"PK tempo", Field::INT, {}, 0, i32 }, { L"FruitAddPoint", L"Frutas (+)", Field::INT, {}, 0, i32 },
-			{ L"FruitDecPoint", L"Frutas (-)", Field::INT, {}, 0, i32 },
+			{ L"RESETS", L"Reset", Field::INT, {}, 0, i32 }, { L"GrandResets", L"Grand resets", Field::INT, {}, 0, 255 },
+			{ L"InventoryExpansion", L"Mở rộng túi đồ", Field::INT, {}, 0, 4 },
+			{ L"MapNumber", L"Bản đồ", maps.empty() ? Field::INT : Field::COMBO, maps }, { L"MapPosX", L"Vị trí X", Field::INT, {}, 0, 255 },
+			{ L"MapPosY", L"Vị trí Y", Field::INT, {}, 0, 255 },
+			{ L"CtlCode", L"Loại nhân vật", Field::COMBO, { { 0, L"Bình thường" }, { 1, L"BỊ KHÓA" }, { 2, L"Khóa vật phẩm" }, { 8, L"GM (mã 8)" }, { 32, L"GM toàn quyền (mã 32)" } } },
+			{ L"ChatLimitTime", L"Cấm chat (phút)", Field::INT, {}, 0, 32767 },
+			{ L"PkCount", L"Số lần PK", Field::INT, {}, 0, i32 },
+			{ L"PkLevel", L"Trạng thái PK", Field::COMBO, { { 1, L"Anh hùng 2" }, { 2, L"Anh hùng 1" }, { 3, L"Bình thường" }, { 4, L"Cảnh cáo" }, { 5, L"Sát nhân 1" }, { 6, L"Sát nhân 2" } } },
+			{ L"PkTime", L"Thời gian PK", Field::INT, {}, 0, i32 }, { L"FruitAddPoint", L"Trái cây (+)", Field::INT, {}, 0, i32 },
+			{ L"FruitDecPoint", L"Trái cây (-)", Field::INT, {}, 0, i32 },
 			{ L"AddStrength", L"Bonus Strength", Field::INT, {}, 0, i32 }, { L"AddDexterity", L"Bonus Agility", Field::INT, {}, 0, i32 },
 			{ L"AddVitality", L"Bonus Vitality", Field::INT, {}, 0, i32 }, { L"AddEnergy", L"Bonus Energy", Field::INT, {}, 0, i32 },
 			{ L"AddLeadership", L"Bonus Command", Field::INT, {}, 0, i32 } };
@@ -547,9 +547,9 @@ private:
 		std::set<wstring> nulls;
 		wstring err;
 		if (!form.Changes(row, set, nulls, err)) { Error(app->main, err); return; }
-		if (set.empty() && nulls.empty()) { app->Notice(L"Nada foi alterado."); return; }
-		if (set.count(L"Class") && !Confirm(app->main, L"Trocar a CLASSE de " + name + L"?\n\nDe:  " +
-			ClassLabel((int)ToInt(Get(row, L"Class"))) + L"\nPara:  " + ClassLabel((int)ToInt(set[L"Class"]))))
+		if (set.empty() && nulls.empty()) { app->Notice(L"Không có gì thay đổi."); return; }
+		if (set.count(L"Class") && !Confirm(app->main, L"Đổi CLASS của " + name + L"?\n\nTừ:  " +
+			ClassLabel((int)ToInt(Get(row, L"Class"))) + L"\nSang:  " + ClassLabel((int)ToInt(set[L"Class"]))))
 			return;
 		if (!Levels(set)) return;
 		if (app->repo.SaveCharacter(account, name, set, nulls, row))
@@ -573,35 +573,35 @@ public:
 	void Build(App * a)
 	{
 		app = a;
-		h1 = Label(L"SKILLS DO PERSONAGEM", false, theme::res.bold);
-		h2 = Label(L"TODAS AS SKILLS (duplo clique adiciona)", false, theme::res.bold);
-		have.Create(hwnd, { { L"ID", 60 }, { L"Skill", 220 }, { L"Nivel", 50 }, { L"Grupo 4th", 70 }, { L"Link", 50 } }, true);
+		h1 = Label(L"SKILL CỦA NHÂN VẬT", false, theme::res.bold);
+		h2 = Label(L"TẤT CẢ SKILL (bấm đúp để thêm)", false, theme::res.bold);
+		have.Create(hwnd, { { L"ID", 60 }, { L"Skill", 220 }, { L"Cấp", 50 }, { L"Nhóm 4th", 70 }, { L"Link", 50 } }, true);
 		all.Create(hwnd, { { L"ID", 60 }, { L"Skill", 260 } }, true);
-		search = Edit(ES_AUTOHSCROLL, L"Buscar skill por nome ou numero");
+		search = Edit(ES_AUTOHSCROLL, L"Tìm skill theo tên hoặc số");
 		OnChange(search, [this] { FillAll(); });
-		levelLabel = Label(L"Nivel:");
+		levelLabel = Label(L"Cấp:");
 		level = Edit(ES_NUMBER | ES_AUTOHSCROLL);
 		SetText(level, L"0");
-		addBtn = Button(L"<< Adicionar", [this] { Add(); });
-		removeBtn = Button(L"Remover selecionadas", [this]
+		addBtn = Button(L"<< Thêm", [this] { Add(); });
+		removeBtn = Button(L"Bỏ skill đã chọn", [this]
 		{
 			std::vector<int> rows;
 			for (int i = -1; (i = ListView_GetNextItem(have.hwnd, i, LVNI_SELECTED)) >= 0;) rows.push_back(i);
 			for (auto it = rows.rbegin(); it != rows.rend(); ++it) magic.erase(magic.begin() + *it);
 			if (!rows.empty()) { dirty = true; Fill(); }
 		}, 2);
-		setLevel = Button(L"Aplicar nivel", [this]
+		setLevel = Button(L"Đặt cấp", [this]
 		{
 			const int lv = std::min<int>(255, (int)ToInt(GetText(level)));
 			for (int i = -1; (i = ListView_GetNextItem(have.hwnd, i, LVNI_SELECTED)) >= 0;) { magic[i].level = lv; dirty = true; }
 			Fill();
 		});
-		saveBtn = Button(L"Salvar skills", [this]
+		saveBtn = Button(L"Lưu skill", [this]
 		{
 			if (name.empty()) return;
 			if (app->repo.SaveMagic(account, name, row, magic)) Load(account, name);
 		}, 1);
-		undo = Button(L"Descartar", [this] { Load(account, name); });
+		undo = Button(L"Hủy sửa", [this] { Load(account, name); });
 		status = Label(L"");
 	}
 
@@ -655,8 +655,8 @@ private:
 		for (const Magic & m : magic)
 			have.Add({ ToStr(m.skill), app->data.SkillName(m.skill), ToStr(m.level),
 				m.group4th == 0xFF ? L"-" : ToStr(m.group4th), m.link4th == 0xFF ? L"-" : ToStr(m.link4th) });
-		SetText(status, ToStr(magic.size()) + L" skills" + (dirty ? L"  -  ALTERACOES NAO SALVAS" : L"") +
-			L"   (o servidor ainda soma as skills padrao da classe no login)");
+		SetText(status, ToStr(magic.size()) + L" skill" + (dirty ? L"  -  CHƯA LƯU THAY ĐỔI" : L"") +
+			L"   (server còn tự thêm skill mặc định của class khi đăng nhập)");
 	}
 
 	void FillAll()
@@ -697,21 +697,21 @@ private:
 class ExplorerPage : public Page
 {
 public:
-	const wchar_t * Title() const override { return L"Contas e personagens"; }
+	const wchar_t * Title() const override { return L"Tài khoản, nhân vật"; }
 
 	void Build() override
 	{
-		search = Edit(ES_AUTOHSCROLL, L"Conta, personagem, e-mail ou IP");
-		find = Button(L"Buscar", [this] { Search(); }, 1);
-		accounts.Create(hwnd, { { L"Conta", 110 }, { L"Status", 60 }, { L"Achou por", 60 } });
-		newAccount = Button(L"+ Nova conta", [this] { NewAccount(); });
-		charsLabel = Label(L"PERSONAGENS", false, theme::res.bold);
-		chars.Create(hwnd, { { L"Nome", 72 }, { L"Classe", 132 }, { L"Nivel", 40 } });
-		newId = Edit(ES_AUTOHSCROLL, L"Conta nova");
-		newPass = Edit(ES_AUTOHSCROLL, L"Senha");
-		create = Button(L"Criar", [this] { Create(); });
+		search = Edit(ES_AUTOHSCROLL, L"Tài khoản, nhân vật, email hoặc IP");
+		find = Button(L"Tìm", [this] { Search(); }, 1);
+		accounts.Create(hwnd, { { L"Tài khoản", 110 }, { L"Online", 60 }, { L"Tìm theo", 60 } });
+		newAccount = Button(L"+ Tài khoản mới", [this] { NewAccount(); });
+		charsLabel = Label(L"NHÂN VẬT", false, theme::res.bold);
+		chars.Create(hwnd, { { L"Tên", 72 }, { L"Class", 132 }, { L"Cấp", 40 } });
+		newId = Edit(ES_AUTOHSCROLL, L"Tên tài khoản");
+		newPass = Edit(ES_AUTOHSCROLL, L"Mật khẩu");
+		create = Button(L"Tạo", [this] { Create(); });
 
-		const wchar_t * names[5] = { L"Conta", L"Personagem", L"Inventario", L"Bau", L"Skills" };
+		const wchar_t * names[5] = { L"Tài khoản", L"Nhân vật", L"Túi đồ", L"Kho đồ", L"Skill" };
 		for (int i = 0; i < 5; ++i) tabs[i] = Button(names[i], [this, i] { Tab(i); });
 
 		const DWORD style = WS_CHILD | WS_CLIPCHILDREN | WS_CLIPSIBLINGS;
@@ -764,7 +764,7 @@ public:
 	bool CanLeave() override
 	{
 		if (!inventory.dirty && !warehouse.dirty && !skills.dirty) return true;
-		if (!Confirm(app->main, L"Existem alteracoes NAO salvas em inventario, bau ou skills. Descartar?")) return false;
+		if (!Confirm(app->main, L"Có thay đổi CHƯA LƯU ở túi đồ, kho hoặc skill. Bỏ các thay đổi này?")) return false;
 		inventory.dirty = warehouse.dirty = skills.dirty = false;
 		return true;
 	}
@@ -839,7 +839,7 @@ public:
 			if (row >= (int)charRows.size()) return;
 			const wstring name = Get(charRows[row], L"Name");
 			if (name == charName) return;
-			if ((inventory.dirty || skills.dirty) && !Confirm(app->main, L"Descartar alteracoes nao salvas de " + charName + L"?")) return;
+			if ((inventory.dirty || skills.dirty) && !Confirm(app->main, L"Bỏ các thay đổi chưa lưu của " + charName + L"?")) return;
 			charName = name;
 			LoadCharacter();
 			if (tab == 0) Tab(1);
@@ -876,7 +876,7 @@ private:
 	void Search()
 	{
 		if (!Ready()) return;
-		if (!app->repo.SearchAccounts(Trim(GetText(search)), found)) { app->Failed(L"Falha na busca."); return; }
+		if (!app->repo.SearchAccounts(Trim(GetText(search)), found)) { app->Failed(L"Tìm kiếm thất bại."); return; }
 		accounts.Clear();
 		for (const AccountRef & a : found)
 			accounts.Add({ a.id, OnlineText(a.online), a.info }, a.online ? theme::Green : theme::Text);

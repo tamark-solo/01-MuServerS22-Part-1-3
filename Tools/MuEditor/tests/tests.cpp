@@ -180,6 +180,59 @@ static void TestSafety(const fs::path & dir)
 	CHECK(IsoDate(L"texto qualquer") == L"texto qualquer");
 }
 
+// quick GM actions: what the server reads at login (T_GMSystem + CtlCode, BanType / BanTimeConvert) and coin limits
+static void TestGm(const fs::path & dir)
+{
+	auto demo = MakeDemo();
+	Config cfg;
+	demo->backupDir = dir;
+	Repo repo;
+	repo.src = demo.get();
+	repo.cfg = &cfg;
+	const wstring acc = L"admin", name = L"Arqueira";
+	Row r;
+
+	demo->readOnly = true;
+	CHECK(!repo.GrantGm(acc, name, true, 30) && !repo.BanAccount(acc, 1) && !repo.AddCoins(acc, false, 5));
+	CHECK(!demo->One(CHR, L"T_GMSystem", { { L"Name", name } }, r));
+	demo->readOnly = false;
+
+	wstring found;
+	std::vector<Row> chars;
+	int selected = -1;
+	CHECK(repo.FindPlayer(L"arqueira", found, chars, selected) && found == acc && Get(chars[selected], L"Name") == name);
+	CHECK(repo.FindPlayer(L"admin", found, chars, selected) && chars.size() == 2 && selected == 0);
+	CHECK(!repo.FindPlayer(L"khongco", found, chars, selected));
+
+	CHECK(!repo.GrantGm(acc, name, true, 0));
+	CHECK(!repo.GrantGm(L"jogador1", L"Delicia", true, 30));	// online
+	CHECK(!repo.GrantGm(L"jogador1", name, true, 30));			// another account's character
+	CHECK(repo.GrantGm(acc, name, true, 30));
+	CHECK(demo->One(CHR, L"T_GMSystem", { { L"Name", name } }, r) && GetInt(r, L"AuthorityMask") == 1023);
+	CHECK(Get(r, L"Expiry").substr(0, 10) == TimeStamp(L"%Y-%m-%d", time(nullptr) + 30 * 86400));
+	CHECK(demo->One(CHR, L"Character", { { L"Name", name } }, r) && GetInt(r, L"CtlCode") == 32);
+	CHECK(repo.GrantGm(acc, name, false, 10));
+	CHECK(demo->One(CHR, L"T_GMSystem", { { L"Name", name } }, r) && GetInt(r, L"AuthorityMask") == 991);
+	CHECK(demo->One(CHR, L"Character", { { L"Name", name } }, r) && GetInt(r, L"CtlCode") == 8);
+	CHECK(repo.RevokeGm(acc, name) && !repo.RevokeGm(acc, name));
+	CHECK(!demo->One(CHR, L"T_GMSystem", { { L"Name", name } }, r));
+	CHECK(demo->One(CHR, L"Character", { { L"Name", name } }, r) && GetInt(r, L"CtlCode") == 0);
+	CHECK(repo.GmStatus(name) == L"Không phải GM");
+
+	const long long now = (long long)time(nullptr);
+	CHECK(repo.BanAccount(acc, 1) && demo->One(ACC, L"IGC_AccountBan", { { L"AccountID", acc } }, r));
+	CHECK(Get(r, L"BanType") == L"0" && std::abs(GetInt(r, L"BanTimeConvert") - now - 86400) < 5);
+	CHECK(repo.BanAccount(acc, 0) && demo->One(ACC, L"IGC_AccountBan", { { L"AccountID", acc } }, r) && Get(r, L"BanType") == L"1");
+	CHECK(!repo.BanAccount(acc, -1));
+	CHECK(repo.UnbanAccount(acc) && !demo->One(ACC, L"IGC_AccountBan", { { L"AccountID", acc } }, r) && !repo.UnbanAccount(acc));
+
+	CHECK(repo.AddCoins(acc, false, 500) && repo.AddCoins(acc, true, -320));
+	CHECK(demo->One(ACC, L"T_InGameShop_Point", { { L"AccountID", acc } }, r) && GetInt(r, L"WCoin") == 15500 && GetInt(r, L"GoblinPoint") == 0);
+	CHECK(!repo.AddCoins(acc, true, -1) && !repo.AddCoins(acc, false, 2000000000LL));
+	CHECK(repo.AddCoins(L"banido", true, 7) && demo->One(ACC, L"T_InGameShop_Point", { { L"AccountID", L"banido" } }, r));
+	CHECK(GetInt(r, L"WCoin") == 0 && GetInt(r, L"GoblinPoint") == 7);
+}
+
 static void TestData(const fs::path & igc)
 {
 	GameData data;
@@ -286,6 +339,7 @@ int wmain(int argc, wchar_t ** argv)
 	TestMagic();
 	TestPasswords();
 	TestSafety(dir);
+	TestGm(dir);
 	TestData(argc > 1 ? fs::path(argv[1]) : ExeDir() / L"..\\..\\..\\VPS_SERVER\\Files\\IGCData");
 	TestCastleXml(argc > 1 ? fs::path(argv[1]) : ExeDir() / L"..\\..\\..\\VPS_SERVER\\Files\\IGCData");
 

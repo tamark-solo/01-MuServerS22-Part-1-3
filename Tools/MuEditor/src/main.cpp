@@ -3,6 +3,7 @@
 //      MuEditor.exe --demo     abre com dados de mentira, sem banco
 #include "common.h"
 #include "castle.h"
+#include "gm.h"
 #include "demo.h"
 #include <objidl.h>
 #include <gdiplus.h>
@@ -18,13 +19,13 @@ class ConnectionPage : public Page
 public:
 	std::function<void()> connect, demo;
 
-	const wchar_t * Title() const override { return L"Conexao"; }
+	const wchar_t * Title() const override { return L"Kết nối"; }
 
 	void Build() override
 	{
-		h = Label(L"BANCO DE DADOS", false, theme::res.bold);
-		const wchar_t * names[8] = { L"Servidor SQL (ex.: (local) ou IP\\INSTANCIA)", L"Usuario (vazio = autenticacao do Windows)", L"Senha",
-			L"Banco dos personagens", L"Banco das contas", L"Sal da senha (SHA256)", L"Pasta IGCData do servidor", L"Criptografia da senha das contas" };
+		h = Label(L"CƠ SỞ DỮ LIỆU", false, theme::res.bold);
+		const wchar_t * names[8] = { L"SQL Server (ví dụ: 127.0.0.1)", L"Tài khoản (để trống = dùng tài khoản Windows)", L"Mật khẩu",
+			L"Database nhân vật", L"Database tài khoản", L"Chuỗi salt mật khẩu (SHA256)", L"Thư mục Data của server", L"Kiểu mã hóa mật khẩu tài khoản" };
 		for (int i = 0; i < 8; ++i) label[i] = Label(names[i]);
 		server = Edit();
 		user = Edit();
@@ -34,11 +35,11 @@ public:
 		salt = Edit();
 		igc = Edit();
 		type = Combo();
-		FillCombo(type, { L"0 - sem criptografia", L"1 - WZ_MD5", L"2 - MD5", L"3 - SHA256" });
-		readOnly = Check(L"Somente leitura (nada e gravado). Desmarque depois de conferir que os itens aparecem certos.");
-		go = Button(L"Salvar e conectar", [this] { Apply(); if (connect) connect(); }, 1);
-		demoBtn = Button(L"Modo demonstracao", [this] { if (demo) demo(); });
-		note = Label(L"Os valores vem do config.ini do DataServer quando ele e encontrado. O que voce mudar aqui fica no MuEditor.ini (a senha fica em texto).");
+		FillCombo(type, { L"0 - không mã hóa", L"1 - WZ_MD5", L"2 - MD5", L"3 - SHA256" });
+		readOnly = Check(L"Chỉ xem (không ghi gì). Bỏ chọn sau khi kiểm tra item hiển thị đúng.");
+		go = Button(L"Lưu và kết nối", [this] { Apply(); if (connect) connect(); }, 1);
+		demoBtn = Button(L"Chạy thử (dữ liệu giả)", [this] { if (demo) demo(); });
+		note = Label(L"Giá trị lấy từ config.ini của DataServer nếu tìm thấy. Phần bạn sửa ở đây lưu trong MuEditor.ini (mật khẩu không mã hóa).");
 		Fill();
 	}
 
@@ -99,7 +100,7 @@ private:
 		c.igcData = Trim(GetText(igc));
 		c.passwordType = ComboSel(type);
 		c.readOnly = Button_GetCheck(readOnly) == BST_CHECKED;
-		if (wasReadOnly && !c.readOnly && !Confirm(app->main, L"Liberar GRAVACAO no banco? Faca um backup do SQL Server antes da primeira alteracao."))
+		if (wasReadOnly && !c.readOnly && !Confirm(app->main, L"Cho phép GHI vào database? Hãy sao lưu SQL Server trước lần sửa đầu tiên."))
 		{
 			c.readOnly = true;
 			Button_SetCheck(readOnly, BST_CHECKED);
@@ -124,20 +125,21 @@ public:
 		DwmSetWindowAttribute(hwnd, 20, &dark, sizeof(dark));
 
 		pages.emplace_back(explorer = new ExplorerPage());
+		pages.emplace_back(gm = new GmPage());
 		pages.emplace_back(new FinderPage());
 		pages.emplace_back(new GremoryPage());
 		pages.emplace_back(new ClassPage());
 		pages.emplace_back(new CastlePage());
-		pages.emplace_back(new TablePage(L"Guilds e Gens", { { CHR, L"Guild", L"Guilds" }, { CHR, L"GuildMember", L"Membros de guild" },
-			{ CHR, L"IGC_Gens", L"Gens" }, { CHR, L"MuCrywolf_DATA", L"Crywolf" }, { CHR, L"MuCastle_NPC", L"Portoes e estatuas do castelo" } }));
-		pages.emplace_back(new TablePage(L"Banimentos, VIP e GM", { { ACC, L"IGC_AccountBan", L"Contas banidas" },
-			{ ACC, L"IGC_MachineID_Banned", L"Computadores (HWID) banidos" }, { CHR, L"IGC_BlockChat", L"Bloqueio de chat" },
-			{ ACC, L"T_VIPList", L"Lista VIP" }, { CHR, L"T_GMSystem", L"Game Masters" } }));
-		pages.emplace_back(new TablePage(L"Online, buffs e loja", { { ACC, L"MEMB_STAT", L"Status online" }, { ACC, L"ConnectionHistory", L"Historico de conexao" },
-			{ CHR, L"IGC_PeriodBuffInfo", L"Buffs com tempo" }, { CHR, L"IGC_PeriodItemInfo", L"Itens com tempo" },
-			{ ACC, L"T_InGameShop_Point", L"Moedas (WCoin / Goblin)" }, { CHR, L"T_InGameShop_Items", L"Itens da loja (cash shop)" },
-			{ CHR, L"IGC_SeasonPass", L"Season Pass" }, { CHR, L"IGC_ResetInfo", L"Resets" } }));
-		pages.emplace_back(new TablePage(L"Todas as tabelas", {}));
+		pages.emplace_back(new TablePage(L"Guild và Gens", { { CHR, L"Guild", L"Guild" }, { CHR, L"GuildMember", L"Thành viên guild" },
+			{ CHR, L"IGC_Gens", L"Gens" }, { CHR, L"MuCrywolf_DATA", L"Crywolf" }, { CHR, L"MuCastle_NPC", L"Cổng và tượng của thành" } }));
+		pages.emplace_back(new TablePage(L"Khóa, VIP và GM", { { ACC, L"IGC_AccountBan", L"Tài khoản bị khóa" },
+			{ ACC, L"IGC_MachineID_Banned", L"Máy bị khóa (HWID)" }, { CHR, L"IGC_BlockChat", L"Cấm chat" },
+			{ ACC, L"T_VIPList", L"Danh sách VIP" }, { CHR, L"T_GMSystem", L"Game Master" } }));
+		pages.emplace_back(new TablePage(L"Online, buff, shop", { { ACC, L"MEMB_STAT", L"Trạng thái online" }, { ACC, L"ConnectionHistory", L"Lịch sử đăng nhập" },
+			{ CHR, L"IGC_PeriodBuffInfo", L"Buff có thời hạn" }, { CHR, L"IGC_PeriodItemInfo", L"Item có thời hạn" },
+			{ ACC, L"T_InGameShop_Point", L"Coin (WCoin / Goblin)" }, { CHR, L"T_InGameShop_Items", L"Item cash shop" },
+			{ CHR, L"IGC_SeasonPass", L"Season Pass" }, { CHR, L"IGC_ResetInfo", L"Reset" } }));
+		pages.emplace_back(new TablePage(L"Tất cả bảng", {}));
 		pages.emplace_back(new MaintenancePage());
 		pages.emplace_back(connection = new ConnectionPage());
 
@@ -146,7 +148,7 @@ public:
 			pages[i]->app = &app;
 			nav.push_back(Button(pages[i]->Title(), [this, i] { Go((int)i); }, 3));
 		}
-		logButton = Button(L"Mostrar / esconder log", [this] { app.log.Toggle(); });
+		logButton = Button(L"Hiện / ẩn nhật ký", [this] { app.log.Toggle(); });
 		status = Label(L"", true);
 
 		app.log.Open(hwnd);
@@ -221,13 +223,13 @@ public:
 			Text(dc, pages[current]->Title(), title, theme::Text, theme::res.title);
 		}
 		// selo do modo
-		wstring badge = L"SEM CONEXAO";
+		wstring badge = L"CHƯA KẾT NỐI";
 		COLORREF color = theme::Red;
 		if (app.src)
 		{
-			if (app.src->demo) { badge = L"DEMONSTRACAO - dados de mentira"; color = theme::Purple; }
-			else if (app.src->readOnly) { badge = L"SOMENTE LEITURA - " + app.cfg.server; color = theme::Blue; }
-			else { badge = L"GRAVANDO EM " + app.cfg.server + L" / " + app.cfg.characterDb; color = theme::Green; }
+			if (app.src->demo) { badge = L"CHẠY THỬ - dữ liệu giả"; color = theme::Purple; }
+			else if (app.src->readOnly) { badge = L"CHỈ XEM - " + app.cfg.server; color = theme::Blue; }
+			else { badge = L"ĐƯỢC GHI VÀO " + app.cfg.server + L" / " + app.cfg.characterDb; color = theme::Green; }
 		}
 		RECT b = { r.right - S(416), S(14), r.right - S(16), S(44) };
 		Fill(dc, b, theme::Card);
@@ -261,6 +263,7 @@ public:
 	HWND Current() const { return current >= 0 ? pages[current]->hwnd : nullptr; }
 
 	ExplorerPage * explorer = nullptr;
+	GmPage * gm = nullptr;
 	ConnectionPage * connection = nullptr;
 
 private:
@@ -275,8 +278,8 @@ private:
 	{
 		app.data.items.clear();
 		app.data.Load(Config::Resolve(app.cfg.igcData.empty() ? L"IGCData" : app.cfg.igcData));
-		SetText(status, ToStr(app.data.items.size()) + L" itens, " + ToStr(app.data.skills.size()) + L" skills e " +
-			ToStr(app.data.maps.size()) + L" mapas lidos de " + app.cfg.igcData);
+		SetText(status, ToStr(app.data.items.size()) + L" item, " + ToStr(app.data.skills.size()) + L" skill và " +
+			ToStr(app.data.maps.size()) + L" bản đồ đọc từ " + app.cfg.igcData);
 		for (const auto & w : app.data.warnings) app.log.Add(false, w);
 	}
 
@@ -297,19 +300,19 @@ private:
 		if (!source->Open(app.cfg))
 		{
 			const wstring why = source->error;
-			app.log.Add(false, L"Conexao falhou: " + why);
+			app.log.Add(false, L"Kết nối thất bại: " + why);
 			Go((int)pages.size() - 1);
 			return;
 		}
 		app.Attach(std::move(source));
-		app.log.Add(true, L"Conectado em " + app.cfg.server + (app.src->readOnly ? L" (somente leitura)" : L" (gravacao liberada)"), false);
+		app.log.Add(true, L"Đã kết nối tới " + app.cfg.server + (app.src->readOnly ? L" (chỉ xem)" : L" (được phép ghi)"), false);
 		Reset();
 	}
 
 	void Demo()
 	{
 		app.Attach(MakeDemo());
-		app.log.Add(true, L"Modo demonstracao ativo: nada e gravado em banco.", false);
+		app.log.Add(true, L"Đang chạy thử: không ghi gì vào database.", false);
 		Reset();
 	}
 };
@@ -387,9 +390,12 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR cmd, int)
 			shot(L"bau.png");
 			w.explorer->Tab(4);
 			shot(L"skills.png");
+			w.Go(1);
+			w.gm->Find(L"Heroi");
+			shot(L"gm.png");
 			const wchar_t * names[] = { L"localizar.png", L"entregar.png", L"classes.png", L"castle.png", L"guilds.png", L"banimentos.png",
 				L"online.png", L"tabelas.png", L"manutencao.png", L"conexao.png" };
-			for (int i = 0; i < 10; ++i) { w.Go(i + 1); shot(names[i]); if (i == 3) { SendMessageW(w.Current(), WM_VSCROLL, SB_PAGEDOWN, 0); shot(L"castle2.png"); SendMessageW(w.Current(), WM_VSCROLL, SB_PAGEDOWN, 0); shot(L"castle3.png"); } }
+			for (int i = 0; i < 10; ++i) { w.Go(i + 2); shot(names[i]); if (i == 3) { SendMessageW(w.Current(), WM_VSCROLL, SB_PAGEDOWN, 0); shot(L"castle2.png"); SendMessageW(w.Current(), WM_VSCROLL, SB_PAGEDOWN, 0); shot(L"castle3.png"); } }
 			// kit de set: equipado e na bolsa, com as opcoes replicadas
 			w.Go(0);
 			w.explorer->Open(L"admin", L"Arqueira", 0);
@@ -431,9 +437,9 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR cmd, int)
 			shot(L"pequeno.png");
 			w.explorer->Tab(3);
 			shot(L"pequeno_bau.png");
-			w.Go(4);
+			w.Go(5);
 			shot(L"pequeno_castle.png");
-			w.app.log.module = L"Personagem";
+			w.app.log.module = L"Nhân vật";
 			w.app.repo.SaveCharacter(L"admin", L"Heroi", { { L"Money", L"2000001" } }, {}, Row{ { L"Money", L"2000000" } });
 			w.app.repo.SaveCharacter(L"jogador1", L"Delicia", { { L"Money", L"1" } }, {}, Row());
 			Pump(400);

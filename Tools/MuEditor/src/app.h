@@ -14,15 +14,15 @@ public:
 	void Open(HWND owner)
 	{
 		back = theme::Card;
-		Create(nullptr, WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME | WS_CLIPCHILDREN, L"Log do MuEditor", WS_EX_TOOLWINDOW | WS_EX_CONTROLPARENT);
+		Create(nullptr, WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME | WS_CLIPCHILDREN, L"Nhật ký MuEditor", WS_EX_TOOLWINDOW | WS_EX_CONTROLPARENT);
 		SetWindowLongPtrW(hwnd, GWLP_HWNDPARENT, (LONG_PTR)owner);
 		BOOL dark = TRUE;
 		DwmSetWindowAttribute(hwnd, 20, &dark, sizeof(dark));
-		list.Create(hwnd, { { L"Hora", 66 }, { L"Modulo", 110 }, { L"Resultado", 70 }, { L"Mensagem", 900 } });
-		criticalOnly = Check(L"Abrir somente quando der erro");
-		writeSql = Check(L"Registrar comandos SQL");
-		clear = Button(L"Limpar", [this] { list.Clear(); });
-		file = Button(L"Abrir arquivo", [] { ShellExecuteW(nullptr, L"open", (ExeDir() / L"MuEditor.log").c_str(), nullptr, nullptr, SW_SHOWNORMAL); });
+		list.Create(hwnd, { { L"Giờ", 66 }, { L"Mục", 110 }, { L"Kết quả", 70 }, { L"Nội dung", 900 } });
+		criticalOnly = Check(L"Chỉ mở khi có lỗi");
+		writeSql = Check(L"Ghi lại lệnh SQL");
+		clear = Button(L"Xóa", [this] { list.Clear(); });
+		file = Button(L"Mở file", [] { ShellExecuteW(nullptr, L"open", (ExeDir() / L"MuEditor.log").c_str(), nullptr, nullptr, SW_SHOWNORMAL); });
 
 		RECT o;
 		GetWindowRect(owner, &o);
@@ -32,8 +32,8 @@ public:
 
 	void Add(bool ok, const wstring & message, bool pop = true)
 	{
-		if (!ok) AuditLog(L"ERRO [" + module + L"] " + message);
-		const int row = list.Add({ TimeStamp(L"%H:%M:%S"), module, ok ? L"OK" : L"ERRO", message }, ok ? theme::Green : theme::Red);
+		if (!ok) AuditLog(L"LỖI [" + module + L"] " + message);
+		const int row = list.Add({ TimeStamp(L"%H:%M:%S"), module, ok ? L"OK" : L"LỖI", message }, ok ? theme::Green : theme::Red);
 		ListView_EnsureVisible(list.hwnd, row, FALSE);
 		if (pop && (!ok || Button_GetCheck(criticalOnly) != BST_CHECKED) && !IsWindowVisible(hwnd))
 			ShowWindow(hwnd, SW_SHOWNOACTIVATE);
@@ -65,7 +65,7 @@ public:
 		{
 			wchar_t text[2048]{};
 			ListView_GetItemText(list.hwnd, row, 3, text, 2048);
-			Info(hwnd, text, L"Detalhe do log");
+			Info(hwnd, text, L"Chi tiết nhật ký");
 		});
 	}
 
@@ -133,7 +133,7 @@ public:
 	bool Ready()
 	{
 		if (app->connected()) return true;
-		Error(app->main, L"Conecte no banco primeiro (menu Conexao).");
+		Error(app->main, L"Hãy kết nối database trước (trang Kết nối).");
 		return false;
 	}
 };

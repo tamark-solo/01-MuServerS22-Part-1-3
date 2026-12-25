@@ -8,31 +8,31 @@ namespace mu
 class FinderPage : public Page
 {
 public:
-	const wchar_t * Title() const override { return L"Localizar itens"; }
+	const wchar_t * Title() const override { return L"Tìm item"; }
 
 	void Build() override
 	{
-		pick = Button(L"Escolher item...", [this]
+		pick = Button(L"Chọn item...", [this]
 		{
 			const int t = ItemPicker::Pick(app->main, app->data);
 			if (t >= 0) { type = t; SetText(chosen, app->data.ItemName(t)); }
 		});
-		any = Button(L"Qualquer", [this] { type = -1; SetText(chosen, L"(qualquer item)"); });
-		chosen = Label(L"(qualquer item)", false, theme::res.bold);
-		lLevel = Label(L"Nivel minimo");
+		any = Button(L"Bất kỳ", [this] { type = -1; SetText(chosen, L"(mọi item)"); });
+		chosen = Label(L"(mọi item)", false, theme::res.bold);
+		lLevel = Label(L"Cấp tối thiểu");
 		level = Combo();
 		std::vector<wstring> levels;
 		for (int i = 0; i <= 15; ++i) levels.push_back(L"+" + ToStr(i));
 		FillCombo(level, levels);
-		exc = Check(L"So excelentes");
-		anc = Check(L"So ancient");
-		serial = Edit(ES_NUMBER | ES_AUTOHSCROLL, L"Serial (opcional)");
-		find = Button(L"Procurar", [this] { Find(); }, 1);
-		dup = Button(L"Procurar duplicados", [this] { Duplicates(); }, 1);
-		status = Label(L"Varre o inventario de todos os personagens e todos os baus.");
-		list.Create(hwnd, { { L"Conta", 100 }, { L"Onde", 110 }, { L"Slot", 50 }, { L"Item", 330 }, { L"Serial", 110 }, { L"Dur.", 50 } });
-		open = Button(L"Abrir no editor", [this] { OpenSelected(); });
-		remove = Button(L"Remover este item", [this] { RemoveSelected(); }, 2);
+		exc = Check(L"Chỉ Excellent");
+		anc = Check(L"Chỉ Ancient");
+		serial = Edit(ES_NUMBER | ES_AUTOHSCROLL, L"Serial (không bắt buộc)");
+		find = Button(L"Tìm", [this] { Find(); }, 1);
+		dup = Button(L"Tìm item trùng", [this] { Duplicates(); }, 1);
+		status = Label(L"Quét túi đồ của mọi nhân vật và mọi kho.");
+		list.Create(hwnd, { { L"Tài khoản", 100 }, { L"Vị trí", 110 }, { L"Slot", 50 }, { L"Item", 330 }, { L"Serial", 110 }, { L"Độ bền", 50 } });
+		open = Button(L"Mở để sửa", [this] { OpenSelected(); });
+		remove = Button(L"Xóa item này", [this] { RemoveSelected(); }, 2);
 	}
 
 	void Reset() override
@@ -88,7 +88,7 @@ private:
 		for (const FoundItem & f : results)
 		{
 			if (duplicates && f.item.serial() != last) { last = f.item.serial(); alt = !alt; }
-			list.Add({ f.account, f.character.empty() ? L"(bau)" : f.character, ToStr(f.slot), ItemSummary(f.item, app->data),
+			list.Add({ f.account, f.character.empty() ? L"(kho)" : f.character, ToStr(f.slot), ItemSummary(f.item, app->data),
 				std::to_wstring(f.item.serial()), ToStr(f.item.durability()) },
 				duplicates ? (alt ? theme::Red : theme::Gold) : ItemColor(f.item, app->data));
 		}
@@ -106,9 +106,9 @@ private:
 		q.serial = _wcstoui64(GetText(serial).c_str(), nullptr, 10);
 		SetCursor(LoadCursorW(nullptr, IDC_WAIT));
 		duplicates = false;
-		if (!app->repo.FindItems(q, results)) app->Failed(L"Falha ao varrer os itens.");
+		if (!app->repo.FindItems(q, results)) app->Failed(L"Quét item thất bại.");
 		Show();
-		SetText(status, ToStr(results.size()) + L" item(ns) encontrado(s)" + (results.size() >= 2000 ? L" (limite de 2000; filtre mais)" : L"") + L".");
+		SetText(status, ToStr(results.size()) + L" item tìm thấy" + (results.size() >= 2000 ? L" (tối đa 2000; hãy lọc thêm)" : L"") + L".");
 	}
 
 	void Duplicates()
@@ -116,12 +116,12 @@ private:
 		if (!Ready()) return;
 		SetCursor(LoadCursorW(nullptr, IDC_WAIT));
 		std::vector<std::vector<FoundItem>> groups;
-		if (!app->repo.FindDuplicates(groups)) app->Failed(L"Falha ao varrer os itens.");
+		if (!app->repo.FindDuplicates(groups)) app->Failed(L"Quét item thất bại.");
 		results.clear();
 		for (const auto & g : groups) results.insert(results.end(), g.begin(), g.end());
 		duplicates = true;
 		Show();
-		SetText(status, groups.empty() ? L"Nenhum serial duplicado." : ToStr(groups.size()) + L" serial(is) duplicado(s) - cada cor e um grupo.");
+		SetText(status, groups.empty() ? L"Không có serial trùng." : ToStr(groups.size()) + L" serial bị trùng - mỗi màu là một nhóm.");
 	}
 
 	void OpenSelected()
@@ -136,8 +136,8 @@ private:
 		const int sel = list.Selected();
 		if (sel < 0 || sel >= (int)results.size()) return;
 		const FoundItem f = results[sel];
-		if (!Confirm(app->main, L"Remover " + ItemSummary(f.item, app->data) + L" da conta " + f.account + L" (" +
-			(f.character.empty() ? L"bau" : f.character) + L", slot " + ToStr(f.slot) + L")?")) return;
+		if (!Confirm(app->main, L"Xóa " + ItemSummary(f.item, app->data) + L" của tài khoản " + f.account + L" (" +
+			(f.character.empty() ? L"kho" : f.character) + L", ô " + ToStr(f.slot) + L")?")) return;
 
 		bool ok = false;
 		if (f.character.empty())
@@ -146,7 +146,7 @@ private:
 			if (app->repo.LoadWarehouse(f.account, row))
 			{
 				std::vector<Item> items = DecodeItems(FromHex(Get(row, L"Items")), WAREHOUSE_SLOTS);
-				if (items[f.slot].raw != f.item.raw) app->Notice(L"O item mudou desde a busca. Procure de novo.");
+				if (items[f.slot].raw != f.item.raw) app->Notice(L"Item đã thay đổi kể từ lúc tìm. Hãy tìm lại.");
 				else
 				{
 					items[f.slot].clear();
@@ -160,7 +160,7 @@ private:
 			if (app->src->One(CHR, L"Character", { { L"Name", f.character } }, row))
 			{
 				std::vector<Item> items = DecodeItems(FromHex(Get(row, L"Inventory")), INVENTORY_SLOTS);
-				if (items[f.slot].raw != f.item.raw) app->Notice(L"O item mudou desde a busca. Procure de novo.");
+				if (items[f.slot].raw != f.item.raw) app->Notice(L"Item đã thay đổi kể từ lúc tìm. Hãy tìm lại.");
 				else
 				{
 					items[f.slot].clear();
@@ -176,29 +176,29 @@ private:
 class GremoryPage : public Page
 {
 public:
-	const wchar_t * Title() const override { return L"Entregar item"; }
+	const wchar_t * Title() const override { return L"Gửi item"; }
 
 	void Build() override
 	{
-		info = Label(L"Entrega pelo GremoryCase. Pode ser feita com o jogador online; o item aparece quando ele voltar a selecao de personagem ou relogar.");
-		lAcc = Label(L"Conta");
+		info = Label(L"Gửi qua GremoryCase, dùng được cả khi người chơi đang online; item hiện ra khi họ quay lại màn chọn nhân vật hoặc đăng nhập lại.");
+		lAcc = Label(L"Tài khoản");
 		account = Edit();
-		load = Button(L"Carregar personagens", [this] { LoadCharacters(); });
-		lChar = Label(L"Personagem");
+		load = Button(L"Tải nhân vật", [this] { LoadCharacters(); });
+		lChar = Label(L"Nhân vật");
 		character = Combo();
-		lStore = Label(L"Guardar em");
+		lStore = Label(L"Gửi vào");
 		storage = Combo();
-		FillCombo(storage, { L"Gremory da conta", L"Gremory do personagem" }, 1);
-		lRecv = Label(L"Prazo para pegar (dias)");
+		FillCombo(storage, { L"Gremory của tài khoản", L"Gremory của nhân vật" }, 1);
+		lRecv = Label(L"Hạn nhận (ngày)");
 		recv = Edit(ES_NUMBER);
 		SetText(recv, L"7");
-		lLife = Label(L"Item temporario (dias, 0 = permanente)");
+		lLife = Label(L"Hạn dùng item (ngày, 0 = vĩnh viễn)");
 		life = Edit(ES_NUMBER);
 		SetText(life, L"0");
-		give = Button(L"ENTREGAR ITEM", [this] { Give(); }, 1);
-		lList = Label(L"ENTREGAS PENDENTES DA CONTA", false, theme::res.bold);
-		list.Create(hwnd, { { L"Indice", 60 }, { L"Personagem", 100 }, { L"Item", 280 }, { L"Recebido", 130 }, { L"Expira", 130 } });
-		del = Button(L"Apagar entrega", [this] { DeletePending(); }, 2);
+		give = Button(L"GỬI ITEM", [this] { Give(); }, 1);
+		lList = Label(L"ITEM ĐANG CHỜ NHẬN", false, theme::res.bold);
+		list.Create(hwnd, { { L"Số", 60 }, { L"Nhân vật", 100 }, { L"Item", 280 }, { L"Đã gửi", 130 }, { L"Hết hạn", 130 } });
+		del = Button(L"Hủy item đã gửi", [this] { DeletePending(); }, 2);
 
 		panel.data = &app->data;
 		panel.Create(hwnd, WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN);
@@ -252,7 +252,7 @@ private:
 		names.clear();
 		for (const Row & c : rows) names.push_back(Get(c, L"Name"));
 		FillCombo(character, names);
-		if (names.empty()) app->Notice(L"Conta sem personagens (ou inexistente).");
+		if (names.empty()) app->Notice(L"Tài khoản không có nhân vật (hoặc không tồn tại).");
 		Pending();
 	}
 
@@ -277,11 +277,11 @@ private:
 	{
 		if (!Ready()) return;
 		const int c = ComboSel(character);
-		if (c < 0 || c >= (int)names.size()) { app->Notice(L"Carregue a conta e escolha o personagem."); return; }
-		if (item.empty()) { app->Notice(L"Escolha o item no painel da direita."); return; }
-		int kit = AskKit(app->main, app->data, item.type(), L"Entregar para " + names[c]);
+		if (c < 0 || c >= (int)names.size()) { app->Notice(L"Hãy tải tài khoản và chọn nhân vật."); return; }
+		if (item.empty()) { app->Notice(L"Hãy chọn item ở khung bên phải."); return; }
+		int kit = AskKit(app->main, app->data, item.type(), L"Gửi cho " + names[c]);
 		if (kit == IDCANCEL) return;
-		if (kit == IDNO && !Confirm(app->main, L"Entregar " + ItemSummary(item, app->data) + L" para " + names[c] + L"?")) return;
+		if (kit == IDNO && !Confirm(app->main, L"Gửi " + ItemSummary(item, app->data) + L" cho " + names[c] + L"?")) return;
 		std::vector<Item> list = { item };
 		if (kit == IDYES)
 			for (int t : app->data.SetPieces(item.type()))
@@ -302,7 +302,7 @@ private:
 	{
 		const int sel = list.Selected();
 		if (sel < 0 || sel >= (int)indexes.size() || indexes[sel].empty()) return;
-		if (!Confirm(app->main, L"Apagar essa entrega pendente?")) return;
+		if (!Confirm(app->main, L"Hủy item đang chờ nhận này?")) return;
 		if (app->src->Delete(CHR, L"IGC_GremoryCase", { { L"GremoryCaseIndex", indexes[sel] } })) Pending();
 	}
 };
@@ -311,24 +311,24 @@ private:
 class ClassPage : public Page
 {
 public:
-	const wchar_t * Title() const override { return L"Classes iniciais"; }
+	const wchar_t * Title() const override { return L"Class khởi đầu"; }
 
 	void Build() override
 	{
-		classes.Create(hwnd, { { L"Classe", 130 } });
+		classes.Create(hwnd, { { L"Class", 130 } });
 		form.columns = 6;
-		form.fields = { { L"Level", L"Level", Field::INT, {}, 1, app->data.maxNormal }, { L"LevelUpPoint", L"Pontos", Field::INT, {}, 0, 32767 },
+		form.fields = { { L"Level", L"Level", Field::INT, {}, 1, app->data.maxNormal }, { L"LevelUpPoint", L"Điểm", Field::INT, {}, 0, 32767 },
 			{ L"Strength", L"Strength", Field::INT, {}, 0, 32767 }, { L"Dexterity", L"Agility", Field::INT, {}, 0, 32767 },
 			{ L"Vitality", L"Vitality", Field::INT, {}, 0, 32767 }, { L"Energy", L"Energy", Field::INT, {}, 0, 32767 },
-			{ L"Leadership", L"Command", Field::INT, {}, 0, 32767 }, { L"Life", L"Vida" }, { L"MaxLife", L"Vida max" },
-			{ L"Mana", L"Mana" }, { L"MaxMana", L"Mana max" }, { L"MapNumber", L"Mapa", Field::INT, {}, 0, 255 } };
+			{ L"Leadership", L"Command", Field::INT, {}, 0, 32767 }, { L"Life", L"Máu" }, { L"MaxLife", L"Máu tối đa" },
+			{ L"Mana", L"Mana" }, { L"MaxMana", L"Mana tối đa" }, { L"MapNumber", L"Bản đồ", Field::INT, {}, 0, 255 } };
 		form.Build(*this);
-		saveForm = Button(L"Salvar atributos", [this] { SaveForm(); }, 1);
-		hint = Label(L"Vale somente para personagens NOVOS.");
+		saveForm = Button(L"Lưu chỉ số", [this] { SaveForm(); }, 1);
+		hint = Label(L"Chỉ áp dụng cho nhân vật tạo MỚI.");
 		items.Create(hwnd, WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN);
 		items.Build(app, false);
-		tabAttr = Button(L"Atributos", [this] { Tab(false); });
-		tabItems = Button(L"Inventario inicial", [this] { Tab(true); });
+		tabAttr = Button(L"Chỉ số", [this] { Tab(false); });
+		tabItems = Button(L"Túi đồ ban đầu", [this] { Tab(true); });
 		items.save = [this]
 		{
 			if (current.empty()) return false;
@@ -382,7 +382,7 @@ public:
 	bool CanLeave() override
 	{
 		if (!items.dirty) return true;
-		if (!Confirm(app->main, L"Descartar alteracoes do inventario inicial?")) return false;
+		if (!Confirm(app->main, L"Bỏ các thay đổi của túi đồ ban đầu?")) return false;
 		items.dirty = false;
 		return true;
 	}
@@ -439,7 +439,7 @@ private:
 		std::set<wstring> nulls;
 		wstring err;
 		if (!form.Changes(row, set, nulls, err)) { Error(app->main, err); return; }
-		if (set.empty() && nulls.empty()) { app->Notice(L"Nada foi alterado."); return; }
+		if (set.empty() && nulls.empty()) { app->Notice(L"Không có gì thay đổi."); return; }
 		if (app->src->Update(CHR, L"DefaultClassType", { { L"Class", current } }, set, nulls, &row)) Load(current);
 	}
 };
@@ -483,16 +483,16 @@ public:
 	void Build() override
 	{
 		combo = Combo();
-		search = Edit(ES_AUTOHSCROLL, L"Buscar");
-		go = Button(L"Buscar", [this] { Reload(); }, 1);
+		search = Edit(ES_AUTOHSCROLL, L"Tìm");
+		go = Button(L"Tìm", [this] { Reload(); }, 1);
 		count = Label(L"");
 		list.Create(hwnd, {});
-		add = Button(L"Novo registro", [this] { NewRow(); });
-		save = Button(L"Salvar", [this] { Save(); }, 1);
-		del = Button(L"Excluir", [this] { DeleteRow(); }, 2);
+		add = Button(L"Thêm dòng", [this] { NewRow(); });
+		save = Button(L"Lưu", [this] { Save(); }, 1);
+		del = Button(L"Xóa", [this] { DeleteRow(); }, 2);
 		OnChange(combo, [this] { SelectTable(); });
 		editor.Create(hwnd, WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN);
-		formArea = Label(L"Selecione um registro para editar. Colunas binarias aparecem em hexadecimal.");
+		formArea = Label(L"Chọn một dòng để sửa. Cột nhị phân hiện dạng hex.");
 	}
 
 	void Activate() override
@@ -556,7 +556,7 @@ public:
 			isNew = false;
 			editor.form.Load(selected);
 			Lock();
-			SetText(formArea, L"Editando " + Current().table + L" (linha " + ToStr(row + 1) + L")");
+			SetText(formArea, L"Đang sửa " + Current().table + L" (dòng " + ToStr(row + 1) + L")");
 		});
 	}
 
@@ -581,7 +581,7 @@ private:
 		editor.Clear();
 		selected.clear();
 		isNew = false;
-		SetText(formArea, L"Selecione um registro para editar. Colunas binarias aparecem em hexadecimal.");
+		SetText(formArea, L"Chọn một dòng để sửa. Cột nhị phân hiện dạng hex.");
 	}
 
 	void SelectTable()
@@ -600,7 +600,7 @@ private:
 		{
 			Field f;
 			f.column = c.name;
-			f.label = c.name + (c.primary ? L"  (chave)" : L"") + L"  :" + c.type;
+			f.label = c.name + (c.primary ? L"  (khóa)" : L"") + L"  :" + c.type;
 			f.kind = c.identity ? Field::READONLY : Field::TEXT;
 			editor.form.fields.push_back(f);
 		}
@@ -629,7 +629,7 @@ private:
 			for (const Column & c : cols)
 				if (!c.isBinary()) any.push_back({ c.name, text });
 		data = Table();
-		if (!app->src->Select(t.db, t.table, {}, any, L"", 500, data)) { app->Failed(L"Falha ao ler " + t.table); return; }
+		if (!app->src->Select(t.db, t.table, {}, any, L"", 500, data)) { app->Failed(L"Không đọc được " + t.table); return; }
 		SendMessageW(list.hwnd, WM_SETREDRAW, FALSE, 0);
 		list.Clear();
 		for (size_t r = 0; r < data.size(); ++r)
@@ -640,7 +640,7 @@ private:
 			list.Add(cells);
 		}
 		SendMessageW(list.hwnd, WM_SETREDRAW, TRUE, 0);
-		SetText(count, ToStr(data.size()) + L" registro(s)" + (data.size() >= 500 ? L" (primeiros 500; use a busca)" : L""));
+		SetText(count, ToStr(data.size()) + L" dòng" + (data.size() >= 500 ? L" (500 dòng đầu; hãy dùng ô tìm)" : L""));
 	}
 
 	void NewRow()
@@ -650,7 +650,7 @@ private:
 		isNew = true;
 		editor.form.Load(selected);
 		Lock();
-		SetText(formArea, L"NOVO registro: preencha e clique em Salvar (vazio = padrao do banco).");
+		SetText(formArea, L"Dòng MỚI: điền rồi bấm Lưu (để trống = giá trị mặc định).");
 	}
 
 	// filtro que identifica a linha: chave primaria; sem chave, todas as colunas comparaveis
@@ -675,8 +675,8 @@ private:
 		Table t;
 		if (!app->src->Select(Current().db, Current().table, where, {}, L"", 2, t)) return false;
 		if (t.size() == 1) return true;
-		app->Notice(t.size() == 0 ? L"O registro nao foi encontrado; recarregue." :
-			L"Essa tabela nao tem chave e ha linhas identicas: edite pelo SQL para nao alterar mais de uma.");
+		app->Notice(t.size() == 0 ? L"Không tìm thấy dòng này; hãy tải lại." :
+			L"Bảng không có khóa và có các dòng giống hệt nhau: hãy sửa bằng SQL để không đổi nhầm nhiều dòng.");
 		return false;
 	}
 
@@ -695,7 +695,7 @@ private:
 			if (app->src->Insert(t.db, t.table, set)) { ClearSelection(); Reload(); }
 			return;
 		}
-		if (set.empty() && nulls.empty()) { app->Notice(L"Nada foi alterado."); return; }
+		if (set.empty() && nulls.empty()) { app->Notice(L"Không có gì thay đổi."); return; }
 		const std::vector<Filter> where = Key();
 		if (!Unique(where)) return;
 		if (app->src->Update(t.db, t.table, where, set, nulls, &selected)) { ClearSelection(); Reload(); }
@@ -705,7 +705,7 @@ private:
 	{
 		const TableRef t = Current();
 		if (t.table.empty() || selected.empty() || isNew) return;
-		if (!Confirm(app->main, L"Excluir o registro selecionado de " + t.table + L"? (um backup e salvo antes)")) return;
+		if (!Confirm(app->main, L"Xóa dòng đã chọn khỏi " + t.table + L"? (có sao lưu trước khi xóa)")) return;
 		const std::vector<Filter> where = Key();
 		if (!Unique(where)) return;
 		if (app->src->Delete(t.db, t.table, where)) { ClearSelection(); Reload(); }
@@ -716,7 +716,7 @@ private:
 		selected.clear();
 		isNew = false;
 		editor.form.Load(selected);
-		SetText(formArea, L"Selecione um registro para editar. Colunas binarias aparecem em hexadecimal.");
+		SetText(formArea, L"Chọn một dòng để sửa. Cột nhị phân hiện dạng hex.");
 	}
 };
 
@@ -724,29 +724,29 @@ private:
 class MaintenancePage : public Page
 {
 public:
-	const wchar_t * Title() const override { return L"Manutencao"; }
+	const wchar_t * Title() const override { return L"Bảo trì"; }
 
 	void Build() override
 	{
-		h1 = Label(L"FERRAMENTAS", false, theme::res.bold);
-		t1 = Label(L"Use apenas com os servidores DESLIGADOS: marca todas as contas como offline.");
-		b1 = Button(L"Liberar contas presas", [this] { Release(L"MEMB_STAT", ACC, L"ConnectStat", L"Marcar TODAS as contas como offline?"); });
-		t2 = Label(L"Destrava baus que ficaram marcados como abertos (WHOpen = 1).");
-		b2 = Button(L"Destravar baus", [this] { Release(L"warehouse", CHR, L"WHOpen", L"Destravar TODOS os baus?"); });
-		t3 = Label(L"Toda alteracao salva um backup antes. Restaurar devolve as linhas como estavam.");
-		b3 = Button(L"Restaurar backup...", [this] { Restore(); }, 1);
-		b4 = Button(L"Abrir pasta de backups", [this]
+		h1 = Label(L"CÔNG CỤ", false, theme::res.bold);
+		t1 = Label(L"Chỉ dùng khi server ĐÃ TẮT: đánh dấu mọi tài khoản là offline.");
+		b1 = Button(L"Gỡ tài khoản bị kẹt", [this] { Release(L"MEMB_STAT", ACC, L"ConnectStat", L"Đánh dấu TẤT CẢ tài khoản là offline?"); });
+		t2 = Label(L"Mở lại các kho bị kẹt ở trạng thái đang mở (WHOpen = 1).");
+		b2 = Button(L"Gỡ kho bị kẹt", [this] { Release(L"warehouse", CHR, L"WHOpen", L"Gỡ kẹt cho TẤT CẢ kho?"); });
+		t3 = Label(L"Mọi thay đổi đều được sao lưu trước. Khôi phục sẽ đưa dữ liệu về như cũ.");
+		b3 = Button(L"Khôi phục...", [this] { Restore(); }, 1);
+		b4 = Button(L"Mở thư mục sao lưu", [this]
 		{
 			std::error_code ec;
 			const fs::path dir = Config::Resolve(app->cfg.backupDir);
 			fs::create_directories(dir, ec);
 			ShellExecuteW(nullptr, L"open", dir.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
 		});
-		t4 = Label(L"Registro de tudo que foi gravado ou recusado.");
-		b5 = Button(L"Abrir MuEditor.log", [] { ShellExecuteW(nullptr, L"open", (ExeDir() / L"MuEditor.log").c_str(), nullptr, nullptr, SW_SHOWNORMAL); });
-		h2 = Label(L"RESUMO DO BANCO", false, theme::res.bold);
-		stats.Create(hwnd, { { L"Informacao", 260 }, { L"Valor", 160 } });
-		refresh = Button(L"Atualizar resumo", [this] { Stats(); });
+		t4 = Label(L"Ghi lại mọi thay đổi đã lưu hoặc bị từ chối.");
+		b5 = Button(L"Mở MuEditor.log", [] { ShellExecuteW(nullptr, L"open", (ExeDir() / L"MuEditor.log").c_str(), nullptr, nullptr, SW_SHOWNORMAL); });
+		h2 = Label(L"TÓM TẮT DATABASE", false, theme::res.bold);
+		stats.Create(hwnd, { { L"Thông tin", 260 }, { L"Giá trị", 160 } });
+		refresh = Button(L"Cập nhật", [this] { Stats(); });
 	}
 
 	void Activate() override
@@ -786,8 +786,8 @@ private:
 		if (!Ready()) return;
 		Table t;
 		app->src->Select(db, table, { { column, L"1" } }, {}, L"", 0, t);
-		if (t.size() == 0) { app->log.Add(true, wstring(L"Nada preso em ") + table + L"."); return; }
-		if (!Confirm(app->main, question + wstring(L"  (") + ToStr(t.size()) + L" registro(s))")) return;
+		if (t.size() == 0) { app->log.Add(true, wstring(L"Không có gì bị kẹt trong ") + table + L"."); return; }
+		if (!Confirm(app->main, question + wstring(L"  (") + ToStr(t.size()) + L" dòng)")) return;
 		if (app->src->Update(db, table, { { column, L"1" } }, { { column, L"0" } }, {}, nullptr)) Stats();
 	}
 
@@ -799,16 +799,16 @@ private:
 		OPENFILENAMEW ofn{};
 		ofn.lStructSize = sizeof(ofn);
 		ofn.hwndOwner = app->main;
-		ofn.lpstrFilter = L"Backups do MuEditor\0*.bak.txt\0";
+		ofn.lpstrFilter = L"Bản sao lưu MuEditor\0*.bak.txt\0";
 		ofn.lpstrFile = file;
 		ofn.nMaxFile = MAX_PATH;
 		ofn.lpstrInitialDir = dir.c_str();
 		ofn.Flags = OFN_FILEMUSTEXIST | OFN_NOCHANGEDIR;
 		if (!GetOpenFileNameW(&ofn)) return;
-		if (!Confirm(app->main, L"Restaurar o backup? Os valores atuais dessas linhas serao substituidos.\nA conta precisa estar offline.")) return;
+		if (!Confirm(app->main, L"Khôi phục bản sao lưu? Giá trị hiện tại của các dòng này sẽ bị thay thế.\nTài khoản phải đang offline.")) return;
 		wstring summary;
 		if (app->src->Restore(file, summary)) app->log.Add(true, summary);
-		else app->log.Add(false, L"Restauracao: " + app->src->error);
+		else app->log.Add(false, L"Khôi phục: " + app->src->error);
 	}
 
 	void Stats()
@@ -820,12 +820,12 @@ private:
 			Table t;
 			if (app->src->Select(db, table, where, {}, L"", 0, t)) stats.Add({ label, ToStr(t.size()) });
 		};
-		count(ACC, L"MEMB_INFO", {}, L"Contas");
-		count(ACC, L"MEMB_STAT", { { L"ConnectStat", L"1" } }, L"Contas online");
-		count(ACC, L"MEMB_INFO", { { L"bloc_code", L"1" } }, L"Contas bloqueadas");
-		count(CHR, L"Character", {}, L"Personagens");
-		count(CHR, L"Guild", {}, L"Guilds");
-		count(CHR, L"IGC_GremoryCase", {}, L"Entregas pendentes no Gremory");
+		count(ACC, L"MEMB_INFO", {}, L"Tài khoản");
+		count(ACC, L"MEMB_STAT", { { L"ConnectStat", L"1" } }, L"Tài khoản online");
+		count(ACC, L"MEMB_INFO", { { L"bloc_code", L"1" } }, L"Tài khoản bị khóa");
+		count(CHR, L"Character", {}, L"Nhân vật");
+		count(CHR, L"Guild", {}, L"Guild");
+		count(CHR, L"IGC_GremoryCase", {}, L"Item chờ nhận ở Gremory");
 	}
 };
 }

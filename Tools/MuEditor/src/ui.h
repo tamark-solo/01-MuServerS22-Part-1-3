@@ -88,7 +88,7 @@ inline void Info(HWND owner, const wstring & msg, const wchar_t * title = L"MuEd
 	MessageBoxW(owner, msg.c_str(), title, MB_OK | icon);
 }
 
-inline void Error(HWND owner, const wstring & msg) { Info(owner, msg, L"MuEditor - erro", MB_ICONERROR); }
+inline void Error(HWND owner, const wstring & msg) { Info(owner, msg, L"MuEditor - lỗi", MB_ICONERROR); }
 
 // IDYES, IDNO ou IDCANCEL
 inline int YesNoCancel(HWND owner, const wstring & msg)
@@ -98,7 +98,7 @@ inline int YesNoCancel(HWND owner, const wstring & msg)
 
 inline bool Confirm(HWND owner, const wstring & msg)
 {
-	return MessageBoxW(owner, msg.c_str(), L"MuEditor - confirmar", MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) == IDYES;
+	return MessageBoxW(owner, msg.c_str(), L"MuEditor - xác nhận", MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) == IDYES;
 }
 
 // ------------------------------------------------------------------ painel
@@ -599,7 +599,7 @@ public:
 				f.control = p.Combo();
 				for (const auto & c : f.choices) SendMessageW(f.control, CB_ADDSTRING, 0, (LPARAM)c.second.c_str());
 			}
-			else if (f.kind == Field::CHECK) f.control = p.Check(L"Sim");
+			else if (f.kind == Field::CHECK) f.control = p.Check(L"Có");
 			else f.control = p.Edit(ES_AUTOHSCROLL | (f.kind == Field::READONLY ? ES_READONLY : 0));
 		}
 	}
@@ -645,7 +645,7 @@ public:
 				SendMessageW(f.control, CB_RESETCONTENT, 0, 0);
 				for (const auto & c : f.choices) SendMessageW(f.control, CB_ADDSTRING, 0, (LPARAM)c.second.c_str());
 				if (sel < 0 && !v.empty())	// valor fora da lista: mantem como esta
-					sel = (int)SendMessageW(f.control, CB_ADDSTRING, 0, (LPARAM)(L"valor " + v).c_str());
+					sel = (int)SendMessageW(f.control, CB_ADDSTRING, 0, (LPARAM)(L"giá trị " + v).c_str());
 				SendMessageW(f.control, CB_SETCURSEL, sel, 0);
 			}
 			else SetText(f.control, v);
@@ -690,7 +690,7 @@ public:
 				const long long n = wcstoll(now.c_str(), &end, 10);
 				if (*end != 0 || n < f.min || n > f.max)
 				{
-					error = f.label + L": valor invalido (" + ToStr(f.min) + L" a " + ToStr(f.max) + L").";
+					error = f.label + L": giá trị không hợp lệ (" + ToStr(f.min) + L" đến " + ToStr(f.max) + L").";
 					return false;
 				}
 			}

@@ -39,12 +39,12 @@ inline std::vector<Named> ClassChoices()
 		const bool skip2nd = base == 3 || base == 4 || base == 6 || base == 7;
 		const int normal[5] = { 0, 1, 3, 7, 15 };
 		const int skip[4] = { 0, 2, 6, 14 };
-		const wchar_t * labelN[5] = { L"1ª", L"2ª", L"3ª", L"4ª", L"5ª" };
-		const wchar_t * labelS[4] = { L"1ª", L"3ª", L"4ª", L"5ª" };
+		const wchar_t * labelN[5] = { L"bậc 1", L"bậc 2", L"bậc 3", L"bậc 4", L"bậc 5" };
+		const wchar_t * labelS[4] = { L"bậc 1", L"bậc 3", L"bậc 4", L"bậc 5" };
 		for (int i = 0; i < (skip2nd ? 4 : 5); ++i)
 		{
 			const int code = (base << 4) | (skip2nd ? skip[i] : normal[i]);
-			out.push_back({ code, wstring(ClassName(base)) + L" - " + (skip2nd ? labelS[i] : labelN[i]) + L" classe" });
+			out.push_back({ code, wstring(ClassName(base)) + L" - " + (skip2nd ? labelS[i] : labelN[i]) });
 		}
 	}
 	return out;
@@ -54,7 +54,7 @@ inline wstring ClassLabel(int code)
 {
 	for (const auto & c : ClassChoices())
 		if (c.id == code) return c.name;
-	return L"Classe " + ToStr(code);
+	return L"Class " + ToStr(code);
 }
 
 class GameData
@@ -209,7 +209,7 @@ public:
 	wstring MapName(int id) const
 	{
 		auto it = maps.find(id);
-		return it == maps.end() ? L"Mapa " + ToStr(id) : it->second;
+		return it == maps.end() ? L"Bản đồ " + ToStr(id) : it->second;
 	}
 
 	// mesma conta do ItemGetDurability do servidor (sem os casos especiais de socket)
@@ -244,7 +244,7 @@ public:
 		std::error_code ec;
 		if (!fs::is_directory(igc, ec))
 		{
-			warnings.push_back(L"Pasta IGCData nao encontrada: os itens aparecem so com o numero.");
+			warnings.push_back(L"Không thấy thư mục Data của server: item chỉ hiện bằng số.");
 			return false;
 		}
 		const wstring ini = (igc / L"Common.ini").wstring();
@@ -267,7 +267,7 @@ private:
 	{
 		const pugi::xml_parse_result r = doc.load_file(p.c_str());
 		if (!r)
-			warnings.push_back(L"Nao foi possivel ler " + p.filename().wstring());
+			warnings.push_back(L"Không đọc được " + p.filename().wstring());
 		return (bool)r;
 	}
 

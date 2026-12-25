@@ -94,7 +94,7 @@ public:
 
 	bool Query(const wstring & sql, const std::vector<Param> & params, Table * result, long long * affected = nullptr, size_t maxRows = 20000)
 	{
-		if (!m_connected) { m_error = L"Sem conexao com o banco."; return false; }
+		if (!m_connected) { m_error = L"Chưa kết nối database."; return false; }
 
 		SQLHSTMT st = nullptr;
 		SQLAllocHandle(SQL_HANDLE_STMT, m_dbc, &st);
@@ -171,7 +171,7 @@ private:
 			if (!all.empty()) all += L"\n";
 			all += wstring((const wchar_t *)state) + L": " + (const wchar_t *)msg;
 		}
-		return all.empty() ? L"Erro ODBC desconhecido." : all;
+		return all.empty() ? L"Lỗi ODBC không rõ." : all;
 	}
 
 	static void Read(SQLHSTMT st, SQLSMALLINT cols, Table & t, size_t maxRows)

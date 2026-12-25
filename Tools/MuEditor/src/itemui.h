@@ -36,9 +36,9 @@ inline int AskKit(HWND owner, const GameData & data, int type, const wstring & a
 {
 	const std::vector<int> pieces = data.SetPieces(type);
 	if (pieces.empty()) return IDNO;
-	wstring msg = data.ItemName(type) + L" faz parte de um set de " + ToStr(pieces.size()) + L" pecas:\n";
+	wstring msg = data.ItemName(type) + L" thuộc một bộ gồm " + ToStr(pieces.size()) + L" món:\n";
 	for (int t : pieces) msg += L"\n    " + data.ItemName(t);
-	return YesNoCancel(owner, msg + L"\n\n" + action + L" o kit inteiro?\n\nSim = kit inteiro     Nao = so a peca escolhida");
+	return YesNoCancel(owner, msg + L"\n\n" + action + L" cả bộ?\n\nYes = cả bộ     No = chỉ món đã chọn");
 }
 
 // ------------------------------------------------------------------ grade
@@ -93,15 +93,15 @@ public:
 			const bool ears = (slot == 237 || slot == 238) && (want == 237 || want == 238);
 			if (i == nullptr || !(want == slot || hands || rings || ears))
 			{
-				if (why) *why = data->ItemName(it.type()) + L" nao pode ser equipado nesse espaco.";
+				if (why) *why = data->ItemName(it.type()) + L" không mặc được ở vị trí này.";
 				return false;
 			}
-			if (slot != ignore && !(*items)[slot].empty()) { if (why) *why = L"Esse espaco de equipamento ja tem item."; return false; }
+			if (slot != ignore && !(*items)[slot].empty()) { if (why) *why = L"Vị trí này đã có đồ."; return false; }
 			return true;
 		}
 
 		const int col = (slot - b->first) % b->cols, row = (slot - b->first) / b->cols;
-		if (col + w > b->cols || row + h > b->rows) { if (why) *why = L"O item nao cabe nessa posicao."; return false; }
+		if (col + w > b->cols || row + h > b->rows) { if (why) *why = L"Item không vừa ở vị trí này."; return false; }
 
 		for (int s = b->first; s < b->first + b->cols * b->rows && s < (int)items->size(); ++s)
 		{
@@ -111,7 +111,7 @@ public:
 			const int oc = (s - b->first) % b->cols, orow = (s - b->first) / b->cols;
 			if (col < oc + ow && oc < col + w && row < orow + oh && orow < row + h)
 			{
-				if (why) *why = L"Ja existe item nessa area: " + data->ItemName((*items)[s].type());
+				if (why) *why = L"Chỗ này đã có item: " + data->ItemName((*items)[s].type());
 				return false;
 			}
 		}
@@ -226,7 +226,7 @@ public:
 	{
 		if (selected < 0 || (*items)[selected].empty()) return;
 		clipboard = (*items)[selected];
-		Say(L"Copiado: " + data->ItemName(clipboard.type()) + L" (a copia recebe serial novo ao colar).");
+		Say(L"Đã chép: " + data->ItemName(clipboard.type()) + L" (bản dán sẽ có serial mới).");
 	}
 
 	// quem cola gera um serial novo (onPaste), para nao clonar item
@@ -237,7 +237,7 @@ public:
 		if (clipboard.empty()) return;
 		Item it = clipboard;
 		if (slot < 0 || !(*items)[slot].empty() || !Fits(slot, it, -1)) slot = FreeSlot(it);
-		if (slot < 0) { Say(L"Sem espaco livre para colar."); return; }
+		if (slot < 0) { Say(L"Không còn chỗ trống để dán."); return; }
 		if (onNewSerial && !onNewSerial(it)) return;
 		(*items)[slot] = it;
 		selected = slot;
@@ -585,15 +585,15 @@ private:
 		HMENU m = CreatePopupMenu();
 		if (empty)
 		{
-			AppendMenuW(m, MF_STRING, 1, L"Adicionar item...");
-			AppendMenuW(m, clipboard.empty() ? MF_GRAYED : MF_STRING, 3, L"Colar\tCtrl+V");
+			AppendMenuW(m, MF_STRING, 1, L"Thêm item...");
+			AppendMenuW(m, clipboard.empty() ? MF_GRAYED : MF_STRING, 3, L"Dán\tCtrl+V");
 		}
 		else
 		{
-			AppendMenuW(m, MF_STRING, 2, L"Copiar\tCtrl+C");
-			AppendMenuW(m, MF_STRING, 5, L"Duplicar (serial novo)");
+			AppendMenuW(m, MF_STRING, 2, L"Chép\tCtrl+C");
+			AppendMenuW(m, MF_STRING, 5, L"Nhân đôi (serial mới)");
 			AppendMenuW(m, MF_SEPARATOR, 0, nullptr);
-			AppendMenuW(m, MF_STRING, 4, L"Excluir\tDel");
+			AppendMenuW(m, MF_STRING, 4, L"Xóa\tDel");
 		}
 		POINT screen = p;
 		ClientToScreen(hwnd, &screen);
@@ -621,9 +621,9 @@ public:
 	void Build()
 	{
 		back = theme::Card;
-		title = Label(L"Nenhum item selecionado", false, theme::res.bold);
+		title = Label(L"Chưa chọn item", false, theme::res.bold);
 		subtitle = Label(L"");
-		setAll = Check(L"Aplicar opcoes no set inteiro");
+		setAll = Check(L"Áp dụng thuộc tính cho cả bộ");
 		OnChange(setAll, [this] { if (SyncSet() && Editable() && onSync) onSync(); });
 		lLevel = Label(L"Level");
 		level = Combo();
@@ -667,19 +667,19 @@ public:
 		for (int i = 0; i < 5; ++i) sock[i] = Combo();
 		lSerial = Label(L"Serial");
 		serial = Edit(ES_AUTOHSCROLL | ES_READONLY);
-		newSerial = Button(L"Novo", [this] { if (onSerial) onSerial(); });
-		lRaw = Label(L"32 bytes (hex) - edicao avancada: cole e clique Aplicar");
+		newSerial = Button(L"Mới", [this] { if (onSerial) onSerial(); });
+		lRaw = Label(L"32 byte (hex) - nâng cao: dán rồi bấm Áp dụng");
 		raw = Edit(ES_AUTOHSCROLL);
 		SendMessageW(raw, WM_SETFONT, (WPARAM)theme::res.mono, TRUE);
-		applyRaw = Button(L"Aplicar", [this]
+		applyRaw = Button(L"Áp dụng", [this]
 		{
 			const Bytes b = FromHex(Trim(GetText(raw)));
-			if (!item || b.size() != ITEM_SIZE) { Info(hwnd, L"Sao 64 caracteres hexadecimais."); return; }
+			if (!item || b.size() != ITEM_SIZE) { Info(hwnd, L"Cần đúng 64 ký tự hex."); return; }
 			std::memcpy(item->raw.data(), b.data(), ITEM_SIZE);
 			Changed();
 		});
-		replace = Button(L"Trocar / adicionar item...", [this] { if (onReplace) onReplace(); }, 1);
-		remove = Button(L"Remover", [this] { if (onRemove) onRemove(); }, 2);
+		replace = Button(L"Đổi / thêm item...", [this] { if (onReplace) onReplace(); }, 1);
+		remove = Button(L"Xóa", [this] { if (onRemove) onRemove(); }, 2);
 
 		OnChange(level, [this] { if (Editable()) { KeepFull([this] { item->setLevel(ComboSel(level)); }); Changed(); } });
 		OnChange(option, [this] { if (Editable()) { item->setOption(ComboSel(option)); Changed(); } });
@@ -733,11 +733,11 @@ public:
 		const bool has = item && !item->empty();
 		const ItemInfo * info = has ? data->Find(item->type()) : nullptr;
 
-		SetText(title, has ? ItemSummary(*item, *data) : item ? L"Espaco vazio" : L"Nenhum item selecionado");
-		SetText(subtitle, !has ? L"Duplo clique num espaco vazio para adicionar." :
+		SetText(title, has ? ItemSummary(*item, *data) : item ? L"Ô trống" : L"Chưa chọn item");
+		SetText(subtitle, !has ? L"Bấm đúp vào ô trống để thêm." :
 			L"Item " + ToStr(item->group()) + L"-" + ToStr(item->index()) +
-			(info ? L"  |  " + ToStr(info->width) + L"x" + ToStr(info->height) + L"  |  dur. maxima " +
-				ToStr(data->MaxDurability(item->type(), item->level(), item->excellent() != 0, item->ancient() != 0)) : L"  |  fora do ItemList.xml"));
+			(info ? L"  |  " + ToStr(info->width) + L"x" + ToStr(info->height) + L"  |  độ bền tối đa " +
+				ToStr(data->MaxDurability(item->type(), item->level(), item->excellent() != 0, item->ancient() != 0)) : L"  |  không có trong ItemList.xml"));
 
 		for (HWND h : { level, option, luck, skill, o380, dur, durMax, ancient, harmony, serial, newSerial }) EnableWindow(h, has);
 		for (HWND h : exc) EnableWindow(h, has);
@@ -880,7 +880,7 @@ private:
 
 	void FillAncient(const ItemInfo * info, int current)
 	{
-		std::vector<wstring> names = { L"Nenhum" };
+		std::vector<wstring> names = { L"Không có" };
 		m_ancient = { 0 };
 		if (info)
 		{
@@ -899,7 +899,7 @@ private:
 		if (std::find(m_ancient.begin(), m_ancient.end(), current) == m_ancient.end())
 		{
 			m_ancient.push_back(current);
-			names.push_back(L"valor " + ToStr(current));
+			names.push_back(L"giá trị " + ToStr(current));
 		}
 		FillCombo(ancient, names, (int)(std::find(m_ancient.begin(), m_ancient.end(), current) - m_ancient.begin()));
 	}
@@ -912,7 +912,7 @@ private:
 		if (std::find(values.begin(), values.end(), current) == values.end())
 		{
 			values.push_back(current);
-			names.push_back(L"valor " + ToStr(current));
+			names.push_back(L"giá trị " + ToStr(current));
 		}
 		const int sel = (int)(std::find(values.begin(), values.end(), current) - values.begin());
 		FillCombo(h, names, sel);
@@ -929,7 +929,7 @@ public:
 	// slot = espaco de equipamento clicado (o seletor ja abre na categoria dele)
 	static int Pick(HWND owner, const GameData & data, int classBase = -1, int slot = -1)
 	{
-		if (data.items.empty()) { Error(owner, L"ItemList.xml nao carregado. Configure a pasta IGCData em Conexao."); return -1; }
+		if (data.items.empty()) { Error(owner, L"Chưa đọc được ItemList.xml. Hãy chọn thư mục Data của server ở trang Kết nối."); return -1; }
 		ItemPicker p;
 		p.Open(owner, data, classBase, slot);
 		EnableWindow(owner, FALSE);
@@ -957,7 +957,7 @@ public:
 		back = theme::Card;
 		RECT o;
 		GetWindowRect(owner, &o);
-		Create(nullptr, WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_CLIPCHILDREN, L"Escolher item", WS_EX_CONTROLPARENT | WS_EX_DLGMODALFRAME);
+		Create(nullptr, WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_CLIPCHILDREN, L"Chọn item", WS_EX_CONTROLPARENT | WS_EX_DLGMODALFRAME);
 		SetWindowLongPtrW(hwnd, GWLP_HWNDPARENT, (LONG_PTR)owner);
 		BOOL dark = TRUE;
 		DwmSetWindowAttribute(hwnd, 20, &dark, sizeof(dark));
@@ -1033,10 +1033,10 @@ private:
 		std::vector<wstring> classes = { L"All classes" };
 		for (int i = 0; i < CLASS_COUNT; ++i) classes.push_back(ClassName(i));
 		FillCombo(cls, classes, classBase + 1);
-		search = Edit(ES_AUTOHSCROLL, L"Buscar pelo nome ou grupo-indice (ex.: 12-15)");
-		list.Create(hwnd, { { L"Nome", 310 }, { L"Item", 70 }, { L"Tamanho", 70 }, { L"Dur.", 50 } });
-		ok = Button(L"Escolher", [this] { Accept(); }, 1);
-		cancel = Button(L"Cancelar", [this] { done = true; });
+		search = Edit(ES_AUTOHSCROLL, L"Tìm theo tên hoặc nhóm-số (ví dụ: 12-15)");
+		list.Create(hwnd, { { L"Tên", 310 }, { L"Item", 70 }, { L"Kích thước", 70 }, { L"Độ bền", 50 } });
+		ok = Button(L"Chọn", [this] { Accept(); }, 1);
+		cancel = Button(L"Hủy", [this] { done = true; });
 		OnChange(section, [this] { Fill(); });
 		OnChange(cls, [this] { Fill(); });
 		OnChange(search, [this] { Fill(); });
