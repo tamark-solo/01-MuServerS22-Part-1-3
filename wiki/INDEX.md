@@ -44,4 +44,5 @@ Base de conhecimento persistente com endereços, RVAs, structs, offsets, hooks, 
 - [`Skill_Mana_Audit_1.21.28.0.md`](Skill_Mana_Audit_1.21.28.0.md): kiểm tra trừ/hồi mana và hệ thống kỹ năng nhân vật với client 1.21.28.0
 - [`XShop_Item_Audit_1.21.28.0.md`](XShop_Item_Audit_1.21.28.0.md): icon X-Shop, định dạng `item.bmd`/`itemtooltip*.bmd`, gói mua `D2:03`
 - [`Feature_Coverage_1.21.28.0.md`](Feature_Coverage_1.21.28.0.md): danh sách tính năng client 1.21.28.0 mà server có đủ, đang tắt, còn thiếu hoặc lệch
+- [`Bao_Cao_Trien_Khai_2026-12-25.md`](Bao_Cao_Trien_Khai_2026-12-25.md): báo cáo việc đã làm, danh sách test và việc còn lại
 - [`Client_Text_Tables_1.21.28.0.md`](Client_Text_Tables_1.21.28.0.md): định dạng, khóa checksum và cách dịch các bảng chữ `.bmd` của client
