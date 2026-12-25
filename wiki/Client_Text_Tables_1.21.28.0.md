@@ -37,7 +37,8 @@ Chữ mã CP949, XOR `FC CF AB`. Checksum là `GenerateCheckSum2` (`main.exe` `0
 
 ## Bộ đồ cổ (ancient)
 
-- `itemsetoption.bmd`, dòng = số bộ. Sau hai tên là 85 `int`: 12 mã option (2 cột cho mỗi mốc 1–6), 12 giá trị, 4 `int` option đặc biệt, 1 `int` chưa rõ nghĩa (8, 3 hoặc 6), 10 mã option đủ bộ, 10 giá trị, rồi phần Legendary. 325 bộ của `ItemSetOption.xml` đều khớp ở các cột đã so (mốc 1–6 và đủ bộ).
+- `itemsetoption.bmd`, dòng = số bộ. Sau hai tên là 85 `int`: 12 mã option (2 cột cho mỗi mốc 1–6), 12 giá trị, 4 `int` option đặc biệt, 1 `int` chưa rõ nghĩa (8, 3 hoặc 6), 10 mã option đủ bộ, 10 giá trị, rồi phần Legendary. 373 bộ và 1.467 món của server đều khớp ở các cột đã so (mốc 1–6, đủ bộ, số bộ của từng món).
+- GameServer đọc `Data/Items/Ancient/ItemSetOption.xml` và `ItemSetType.xml` (`GameMain.cpp`). Hai file cùng tên ngay trong `Data/Items/` là bản cũ (325 bộ, 1.226 món), không được đọc: đừng sửa nhầm.
 - `itemsettype.bmd`: 11.264 dòng x 10 byte, dòng = nhóm x 512 + chỉ số, 4 `short` đầu là số bộ. Khóa checksum `0xE5F1`.
 - Client Hàn không có bộ 50–63. Công cụ trên thêm lại 14 bộ và 49 món, gồm 7 trang sức thuộc nhiều bộ.
 

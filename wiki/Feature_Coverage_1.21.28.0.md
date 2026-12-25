@@ -64,7 +64,7 @@ Gói không xử lý nhưng ít quan trọng:
 | Chỗ lệch | Chi tiết |
 | :--- | :--- |
 | Chữ tiếng Hàn trong client | **Đã sửa 2026-12-25:** 17 file `.bmd` và 11 file trong `Lang.mpr` đã chuyển sang tiếng Anh, xem [Client_Text_Tables](Client_Text_Tables_1.21.28.0.md) |
-| 14 bộ đồ cổ (ancient) 50–63: Mahes, Bes, Serket, Apis, Khons, Hapy, Horus, Bragi, Alvis, Frigg, Tyr, Surt, Elune, Magni | **Đã sửa 2026-12-25:** client Hàn để trống; đã đưa lại 14 bộ (`itemsetoption.bmd`) và 49 món (`itemsettype.bmd`), khớp `ItemSetOption.xml` và `ItemSetType.xml` |
+| 14 bộ đồ cổ (ancient) 50–63: Mahes, Bes, Serket, Apis, Khons, Hapy, Horus, Bragi, Alvis, Frigg, Tyr, Surt, Elune, Magni | **Đã sửa 2026-12-25:** client Hàn để trống; đã đưa lại 14 bộ (`itemsetoption.bmd`) và 49 món (`itemsettype.bmd`), khớp 373 bộ và 1.467 món trong `Data/Items/Ancient/` |
 | Số nguyên liệu ghép Errtel rank 4/5 | Client hiện 3, server đòi 6/9 |
 | Số bình máu mỗi ô | Server 50, client 3 |
 | Talisman of Ascension I (19,190) | Không có trong `ItemList` của server nên X-Shop không bán |
