@@ -8,15 +8,18 @@
 class CIniReader
 {
 public:
-	CIniReader(LPSTR szFile)
+	// bOptional: the file is not part of the suite, its absence is not an error (the caller logs it)
+	CIniReader(LPSTR szFile, bool bOptional = false)
 	{
 		this->m_IniDictionary = iniparser_load(szFile);
 
-		if (this->m_IniDictionary == NULL)
+		if (this->m_IniDictionary == NULL && bOptional == false)
 		{
 			g_Log.AddC(TColor::Red, "[IniReader] cannot load %s file, using defaults", szFile);	// S22 dump 1402A6420 returns -3 silently (no MsgBox)
 		}
 	}
+
+	bool IsLoaded() const { return this->m_IniDictionary != NULL; }
 
 	~CIniReader()
 	{

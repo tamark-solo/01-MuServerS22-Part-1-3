@@ -419,7 +419,12 @@ void CMonsterSetBase::BuildMapMonsterList()
 void CMonsterSetBase::GetPentagramMainAttribute(int TableNum, int* iPentagramMainAtrribute)
 {
 	#if(GAMESERVER_UPDATE>=2201)
-	if (TableNum < 0 || TableNum >= this->m_Count || this->m_Mp == NULL)
+	if (this->m_Count <= 0 || this->m_Mp == NULL)	// server without a spawn table (Arca): the shop NPCs have no position to look up
+	{
+		return;
+	}
+
+	if (TableNum < 0 || TableNum >= this->m_Count)
 	{
 		g_Log.Add("ERROR : %s %d", ".\\MonsterSetBase.cpp", __LINE__);
 		return;

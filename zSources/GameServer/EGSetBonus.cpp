@@ -107,8 +107,13 @@ CEGSetBonus::~CEGSetBonus()
 // crash the dump (idiv), it is taken as 1
 void CEGSetBonus::Load(LPSTR szFile)
 {
-	CIniReader Ini(szFile);
+	CIniReader Ini(szFile, GetFileAttributesA(szFile) == INVALID_FILE_ATTRIBUTES);
 	char szKey[64];
+
+	if (Ini.IsLoaded() == false)
+	{
+		g_Log.Add("[EGSetBonus] optional plugin file not present, plugin off");
+	}
 
 	this->m_bSetBonusEnabled = EGSetBonusReadBool(Ini, "SetBonus", "Enabled", false);
 

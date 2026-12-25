@@ -883,7 +883,7 @@ void CSeasonPassMng::DGAnsLoad(LPBYTE aRecv)
 		lpUser->iPassID = this->m_iCurrentPassID;
 		lpUser->btPassType = SEASONPASS_TYPE_MU;	// dump 1404858AE / 1404858E5: the clear (140483490) leaves 0xFF, the new pass starts at 0
 		lpUser->bLoaded = true;
-		g_Log.Add("[SeasonPass][%s][%s] %s", lpObj->AccountID, lpObj->Name, (lpMsg->btResult == 1) ? "Season Pass ID Is Invalid/Outdated -> Reset" : "No Season Pass Info -> Init");
+		g_Log.Add("[SeasonPass][%s][%s] %s", lpObj->AccountID, lpObj->Name, (lpMsg->btResult == 1) ? "Saved Season Pass is of another season -> new season started" : "No Season Pass Info -> Init");
 	}
 
 	BYTE btStartType = this->GetStartPassType(aIndex);

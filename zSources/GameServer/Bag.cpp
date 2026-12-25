@@ -787,6 +787,14 @@ int CBag::DropBagSections(int aIndex, int iMonsterIndex, int iPartyCount, BAG_GR
 	LPOBJ lpMonsterObj = &gObj[iMonsterIndex];
 	int iDropped = 0;
 
+	// local correction: a bag without items that gives Ruud, coins, Zen or a summon book (the Ruud Boxes) is complete as it is; the
+	// dump logs the error of 1402ECCEF and tells the player "You cannot use this bag" (Lang 539) although the Ruud is given
+	if (this->m_BagData.m_vtSectionDrop.empty() == true && (this->m_BagData.dwRuudGainRate != 0 || this->m_BagData.bAddCoinEnable == true ||
+		this->m_BagData.dwDropMoney != 0 || this->m_BagData.bSummonBookEnable == true))
+	{
+		return 0;
+	}
+
 	for (int iSection = 0; iSection < this->m_BagData.iDropSectionCount; iSection++)
 	{
 		BAG_SECTION_DROP DropSection;
