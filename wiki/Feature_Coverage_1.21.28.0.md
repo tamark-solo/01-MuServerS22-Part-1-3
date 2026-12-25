@@ -71,8 +71,17 @@ Gói không xử lý nhưng ít quan trọng:
 | Quái 2499 Pharaoh | Client không có tên |
 | 4 kỹ năng Swell Life | Thời gian hiệu lực khác nhau |
 | 8 cổng dịch chuyển | StartY/EndY bị đảo |
-| `mix.bmd`, `formuladata.bmd` | Nhỏ hơn bản cũ, chưa giải mã. `questwords.bmd` nhỏ hơn chỉ vì chữ Hàn ngắn hơn: cùng 2.719 ID |
+| Cây kỹ năng bậc 4 (`4ThTreeData.txt` với `SkillTreeData_4th.xml`) | **Chưa sửa.** 2.529/2.610 ô khớp, 81 ô lệch: Dark Knight 6, Magic Gladiator 1, Rage Fighter 34, Slayer 40. Rage Fighter và Slayer của server có nhánh Poison, client có nhánh Bleeding. `C4thSkillTree::GetTree` không thấy kỹ năng thì từ chối cộng điểm. `1071` Death Stab Enhancement trên server đòi `339` cấp 10, kỹ năng không còn trong cây bậc 3; client chỉ đòi `43` |
+| Level tối đa của MU Quest | **Chưa sửa.** 277/484 nhiệm vụ: client 1800, server 1700. Server cho tới level 1800 nên từ 1701 các nhiệm vụ này bị từ chối |
+| Tỉ lệ nâng cấp bông tai và thuộc tính cánh (`PentagramMixNeedSource.xml`) | **Chưa sửa.** Nguyên liệu và zen khớp. `EarringLevelUp` cấp 7–14: client 60%, server 80%. `WingOptionLevelUp`: client giảm từ 50% xuống 30%, server từ 90% xuống 6% |
+| Tùy chọn Harmony (`HarmonyOptionRenewal.xml`) | `RangeVal2` bằng `RangeVal1`, client có giá trị giữa riêng (ví dụ 6/15/29/30, server 6/6/29/30): chỉ ảnh hưởng phân bố giá trị ngẫu nhiên |
+| `formuladata.bmd` | Đã giải mã: đầu file 2 `uint32` (tổng, số nhóm); mỗi nhóm 2 `uint32` XOR riêng (mã, số dòng) rồi các bản ghi 260 byte (`uint32` ID, chuỗi). Lệch: nhóm SkillTree ID 236 (Sword Blow Enhancement 1203), AbilityTree ID 10 (Raining Arrow of Saturation 2044), GuardianItem ID 35/45/55/65/75, CombatPower ID 6 và 4 dòng nhóm Exp |
+| `mix.bmd` | Nhỏ hơn bản cũ, chưa giải mã. `questwords.bmd` nhỏ hơn chỉ vì chữ Hàn ngắn hơn: cùng 2.719 ID |
 | Database đang chạy | **Đã bổ sung ngày 2026-12-25** (xem bên dưới). Còn lại: `IGC_BattleCore_Set_RewardInfo` tham chiếu bảng `IGC_BattleCoreReward` không tồn tại; `BattleCore` thiếu các procedure xếp hạng, `OptionData.SwitchModeTime/ScreenRefreshTime` và `IGC_CustomQuestData.SavePoints`, chỉ cần khi chạy `1. DataServer_BattleCore` |
+
+### Các bảng luật đã so từng giá trị (2026-12-25)
+
+Khớp hoàn toàn: cây kỹ năng bậc 3 (1.052), tùy chọn phụ bậc 4 (128), `SkillRequire`, Confusion Stone, Artifact, thẻ kỹ năng (Ability Card), Errtel/Pentagram, socket, Legendary (tùy chọn và bộ), Guardian/pet mix, đồ gia hạn, đổi voucher, thưởng Season Pass, Speed Server Plus, 484 MU Quest (trừ level tối đa), 186 Guide Quest, 76 điểm warp, Muun (388), StatSpecialize, mức level Blood Castle, Devil Square, Chaos Castle, Doppelganger, Illusion Temple.
 
 ## E. Database đã bổ sung
 
