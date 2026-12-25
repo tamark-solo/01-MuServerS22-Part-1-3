@@ -1,5 +1,7 @@
 """Puts the English texts back in the client tables after a Webzen (Korean) client update.
 
+It also adds the ancient sets that only the reference has (50-63: Mahes, Bes, ...; the server has them).
+
 Only text columns that are Korean in the updated file are replaced, with the text of the same row of a reference file: the ids
 and the numbers stay those of the updated file. serverlist.bmd and Lang.mpr have no reference, their texts are in
 client_texts_en.json, with the corrections of the reference texts whose numbers are not those of the updated file.
@@ -104,6 +106,31 @@ def table(name, ref, cur, corrections):
     return out + (struct.pack("<I", checksum(body, key)) if key else b""), changed, left, formats
 
 
+def ancient(ref, cur):
+    """The ancient sets (itemsetoption.bmd) and their items (itemsettype.bmd, item code -> 4 set numbers) that only the reference has"""
+    names, types = ("itemsetoption.bmd", 468, 0xA2F1), ("itemsettype.bmd", 10, 0xE5F1)
+    out, added = {}, set()
+    for name, size, key in (names, types):
+        for data in (ref[name], cur[name]):
+            if checksum(data[:-4], key) != struct.unpack("<I", data[-4:])[0]:
+                raise SystemExit("%s: bad checksum" % name)
+        old, new = records(ref[name], 0, size, key, True), records(cur[name], 0, size, key, True)
+        rows = 0
+        for i, r in enumerate(old):
+            if name == names[0]:
+                missing = text(r[:64]) and not text(new[i][:64])
+                if missing:
+                    added.add(i)
+            else:
+                sets, now = ({n for n in struct.unpack("<4H", x[:8]) if n} for x in (r, new[i]))
+                missing = now < sets and sets - now <= added	# jewelry can be in several sets
+            if missing:
+                new[i], rows = r, rows + 1
+        body = b"".join(map(xor, new))
+        out[name] = body + struct.pack("<I", checksum(body, key)), rows
+    return out
+
+
 def words(data):
     """questwords.bmd: int id, short size, text; each part XORed from the start"""
     at, rows = 0, []
@@ -151,6 +178,13 @@ def main():
         print("%s: %d texts, %d left, %d with other format codes" % (name, changed, len(left), len(formats)))
         for row in left[:20] + formats[:20]:
             print("   ", *row)
+
+    files = ("itemsetoption.bmd", "itemsettype.bmd")
+    current = {n: pending.get(a.local / n) or (a.local / n).read_bytes() for n in files}
+    for n, (out, rows) in ancient({n: (a.ref / n).read_bytes() for n in files}, current).items():
+        if rows:
+            pending[a.local / n] = out
+        print("%s: %d rows added" % (n, rows))
 
     path = a.local / "item.bmd"		# a name of the reference with a broken apostrophe
     rows = load(path, 708, True)

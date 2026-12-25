@@ -35,6 +35,12 @@ Chữ mã CP949, XOR `FC CF AB`. Checksum là `GenerateCheckSum2` (`main.exe` `0
 - `serverlist.bmd`: `short` nhóm, tên (32), 3 byte, `short` độ dài, rồi chữ. Không có checksum.
 - `masterskilltooltip.bmd` có ID lặp lại, nên phải ghép theo vị trí dòng trước, rồi mới theo ID.
 
+## Bộ đồ cổ (ancient)
+
+- `itemsetoption.bmd`, dòng = số bộ. Sau hai tên là 85 `int`: 12 mã option (2 cột cho mỗi mốc 1–6), 12 giá trị, 4 `int` option đặc biệt, 1 `int` chưa rõ nghĩa (8, 3 hoặc 6), 10 mã option đủ bộ, 10 giá trị, rồi phần Legendary. 325 bộ của `ItemSetOption.xml` đều khớp ở các cột đã so (mốc 1–6 và đủ bộ).
+- `itemsettype.bmd`: 11.264 dòng x 10 byte, dòng = nhóm x 512 + chỉ số, 4 `short` đầu là số bộ. Khóa checksum `0xE5F1`.
+- Client Hàn không có bộ 50–63. Công cụ trên thêm lại 14 bộ và 49 món, gồm 7 trang sức thuộc nhiều bộ.
+
 ## Các file không cần dịch
 
 `skill.bmd`, `movereq.bmd`, `minimap.bmd`, `itemleveltooltip.bmd`, `arcabattlescript.bmd` vẫn có chữ Hàn, nhưng `unpacked_main.exe` không có chuỗi đường dẫn nào tới chúng; `Lang.mpr` có file tương ứng cho bốn file, trừ `minimap.bmd`. `Filter(kor).txt` và `FilterName(kor).txt` là danh sách từ cấm, giữ nguyên.
