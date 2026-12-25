@@ -110,6 +110,29 @@ class SqlSettings
         return new SqlConnectionStringBuilder { DataSource = Server, UserID = User, Password = Password, ConnectTimeout = 6, Pooling = false }.ConnectionString;
     }
 
+    static readonly string[] Classes = { "Dark Wizard", "Dark Knight", "Fairy Elf", "Magic Gladiator", "Dark Lord", "Summoner", "Rage Fighter", "Grow Lancer",
+        "Rune Wizard", "Slayer", "Gun Crusher", "Light Wizard", "Lemuria Mage", "Illusion Knight", "Alchemist", "Crusader" };
+
+    // best 20 characters for the launcher (name|class|level), game masters and blocked ones left out. Only reads; null = no answer
+    public static string Ranking(string root)
+    {
+        try
+        {
+            var settings = Load(root);
+            if (!settings.Complete) return null;
+            var text = new StringBuilder();
+            using (var c = new SqlConnection(new SqlConnectionStringBuilder(settings.ConnectionString()) { InitialCatalog = Ini.Read(MainConfig(root), "SQL", "CharacterDB") }.ConnectionString))
+            {
+                c.Open();
+                using (var q = new SqlCommand("SELECT TOP 20 Name, Class, cLevel + ISNULL(mLevel, 0) FROM dbo.Character WHERE ISNULL(CtlCode, 0) = 0 ORDER BY 3 DESC, Name", c))
+                using (var r = q.ExecuteReader())
+                    while (r.Read()) { int k = Convert.ToInt32(r[1]) >> 4; text.Append(Convert.ToString(r[0]).Trim().Replace("|", "")).Append('|').Append(k < Classes.Length ? Classes[k] : "").Append('|').Append(Convert.ToInt32(r[2])).Append('\n'); }
+            }
+            return text.ToString();
+        }
+        catch (Exception) { return null; }
+    }
+
     // null = everything the Regular realm needs is there; otherwise the reason, in Vietnamese. Only reads.
     public static string Check(string root, string connection)
     {
@@ -339,6 +362,12 @@ static class CleanStop
         if (h == IntPtr.Zero) return false;
         if (IsChatServer(s)) return PostMessage(h, WM_CLOSE, IntPtr.Zero, IntPtr.Zero);
         return PostMessage(h, WM_COMMAND, new IntPtr(IsGameServer(s) ? GS_DISCONNECT_WITHCLOSE : DS_EXIT), IntPtr.Zero);
+    }
+
+    // connections to several GameServers
+    public static int Players(int[] ports)
+    {
+        return IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpConnections().Count(c => ports.Contains(c.LocalEndPoint.Port) && c.State == TcpState.Established);
     }
 
     // players still connected to the port of a GameServer

@@ -1,8 +1,10 @@
 ﻿# Phát hành client cho người chơi: chép MuClient sang thư mục phát, thêm Launcher, lập danh sách file có chữ ký.
 # MuControl phát thư mục này (cổng 44480); Launcher của người chơi tự tải phần thay đổi ở lần mở sau.
-#   -News "..."   dòng tin hiện trong Launcher        -Zip   tạo thêm file zip cho người cài lần đầu
+#   -News "Tiêu đề | Nội dung"   tin hiện trong Launcher    -Kind "Sửa lỗi"   loại tin (mặc định Cập nhật)    -Zip   tạo thêm file zip cho người cài lần đầu
 param(
     [string]$News = "",
+    [ValidateSet("Cập nhật", "Sửa lỗi", "Sự kiện", "Công thành", "Thông báo")]
+    [string]$Kind = "Cập nhật",
     [ValidatePattern('^((\d{1,3}\.){3}\d{1,3})?$')]
     [string]$Address = "",
     [string]$Destination = "D:\MuTester",
@@ -108,7 +110,7 @@ $removed = @($before.Keys | Where-Object { -not $now.ContainsKey($_) })
 if ($News -ne "") {
     $newsFile = Join-Path $patch "news.txt"
     $old = if (Test-Path -LiteralPath $newsFile) { [System.IO.File]::ReadAllText($newsFile) } else { "" }
-    [System.IO.File]::WriteAllText($newsFile, "[$(Get-Date -Format 'dd/MM HH:mm')] $News`r`n`r`n$old", $utf8)
+    [System.IO.File]::WriteAllText($newsFile, "[$(Get-Date -Format 'dd/MM HH:mm')] ($Kind) $News`r`n`r`n$old", $utf8)
 }
 
 if ($changed.Count -eq 0 -and $removed.Count -eq 0) {

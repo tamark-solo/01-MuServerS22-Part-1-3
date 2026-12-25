@@ -159,6 +159,7 @@ class MainForm : Form
     readonly Label sql = new Label();
     PatchServer patch;                          // client updates for the launcher of the players
     string patchFolder = "", patchVersion = "";
+    DateTime rankingTime;
     readonly Button startAll, stopAll, play, setup;
     string client = "";                       // main.exe do cliente
     readonly Queue<Server> startQueue = new Queue<Server>();
@@ -467,6 +468,13 @@ class MainForm : Form
             }
             if (patch == null) return;
             patch.Refresh();
+            if (DateTime.Now > rankingTime)
+            {
+                rankingTime = DateTime.Now.AddSeconds(60);
+                var target = patch;
+                System.Threading.Tasks.Task.Run(() => { var text = SqlSettings.Ranking(root); if (text != null) target.Ranking = text; });
+            }
+            patch.Players = CleanStop.Players(servers.Where(s => CleanStop.IsGameServer(s) && s.Proc != null).Select(s => s.Port).ToArray());
             if (patch.Version != patchVersion) { patchVersion = patch.Version; Say("Đang phát bản cập nhật " + patchVersion + " cho Launcher (cổng " + PatchServer.Port + ")."); }
         }
         catch (Exception ex) { Say("LỖI phát bản cập nhật: " + ex.Message); }

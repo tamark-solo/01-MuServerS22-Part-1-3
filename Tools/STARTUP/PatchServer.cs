@@ -1,6 +1,6 @@
 ﻿// MU Control: gives the client updates to the launcher of the players (HTTP, read only).
 // Folder = first line of PatchFolder.txt next to MuControl.exe, written by Tools\Publish-Client.ps1. Served: manifest.txt, manifest.sig,
-// news.txt and files/<sha256> of the files named in the manifest, nothing else.
+// news.txt, status.txt (number of players), ranking.txt and files/<sha256> of the files named in the manifest, nothing else.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -17,6 +17,8 @@ class PatchServer
     DateTime stamp;
     public string Version = "";
     public long Requests;
+    public volatile int Players = -1;       // answered as status.txt
+    public volatile string Ranking = "";    // answered as ranking.txt: name|class|level
 
     public PatchServer(string folder, string prefix)
     {
@@ -69,6 +71,14 @@ class PatchServer
     {
         Interlocked.Increment(ref Requests);
         var name = c.Request.Url.AbsolutePath.TrimStart('/');
+        if (name == "status.txt" || name == "ranking.txt")
+        {
+            var text = System.Text.Encoding.UTF8.GetBytes(name == "status.txt" ? Players.ToString() : Ranking);
+            c.Response.ContentLength64 = text.Length;
+            c.Response.OutputStream.Write(text, 0, text.Length);
+            c.Response.Close();
+            return;
+        }
         string path = null;
         if (c.Request.HttpMethod == "GET")
         {

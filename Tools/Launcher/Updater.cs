@@ -90,6 +90,20 @@ class Updater
         catch (Exception) { return null; }
     }
 
+    // players in the game, counted by MuControl; -1 = not known
+    public int Players()
+    {
+        try { int n; return int.TryParse(Encoding.ASCII.GetString(Get("status.txt", 3000)).Trim(), out n) ? n : -1; }
+        catch (Exception) { return -1; }
+    }
+
+    // best characters, name | class | level, written by MuControl; null = not available
+    public List<string[]> Ranking()
+    {
+        try { return Encoding.UTF8.GetString(Get("ranking.txt", 5000)).Split('\n').Select(l => l.Trim().Split('|')).Where(p => p.Length == 3).Take(20).ToList(); }
+        catch (Exception) { return null; }
+    }
+
     // the published list, only if it was signed by the owner of the server and is not older than the installed one
     public Manifest Fetch(out byte[] raw)
     {
