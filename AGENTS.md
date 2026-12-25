@@ -1,6 +1,6 @@
 # AGENTS.md — Guia para Agentes de IA
 
-Instruções operacionais e invariantes técnicos para trabalhar no workspace **MU Online Season 22 Part 1-3 (IGC Server Suite)** (`MuServer/` e `MuClient/` atualizados para Part 1-3; `zSources/` e os dumps REA atuais permanecem na base `22.1.1.0` / Part 1-1 pendentes de porting/re-dump).
+Instruções operacionais e invariantes técnicos para trabalhar no workspace **MU Online Season 22 Part 1-3 (IGC Server Suite)** (`MuServer/` e `MuClient/` atualizados para Part 1-3; `zSources/ClientDLL/` já portada para o `main.exe` `1.21.28.0`; os projetos do servidor mantêm a versão interna `22.1.1.0`, e o `GameServer` traduz os opcodes da Part 1-3 em `ProtocolTranslate.cpp`).
 
 ---
 
@@ -9,9 +9,9 @@ Instruções operacionais e invariantes técnicos para trabalhar no workspace **
 - **Stack principal:** C++ (MSVC / Toolset `v143`, Windows SDK `10.0`, `CharacterSet=MultiByte`) + scripts Lua 5.4.8 (servidor) e LuaJIT/Lua 5.1 (cliente) + configurações XML/INI.
 - **Git (3 volumes e fluxo contínuo):** repositório inicializado em branch `main` com `.gitignore` na raiz; sempre revise `git status`, gere commit das alterações validadas e faça `git push origin main` ao finalizar cada tarefa com mudanças no código/documentação/ferramentas (mantendo cada push abaixo do limite de 2 GB e sem commitar logs, caches de IDE, `obj/`/`bin/` temporários ou arquivos de runtime do cliente).
 - **Escopo de buscas (`rg` / `Get-ChildItem`):** ao pesquisar texto/código no repositório, ignore diretórios de assets binários e bibliotecas de terceiros para evitar ruído e estouro de contexto:
-  - Excluir de buscas textuais: `MuClient/Data/` (exceto `MuClient/Data/Custom/Scripts/`), `zSources/Library/` e `zSources/dump/` (binário PE de ~30 MB — não o remova nem o ignore em análises via REA).
+  - Excluir de buscas textuais: `MuClient/Data/` (exceto `MuClient/Data/Custom/Scripts/`), `zSources/Library/` e `zSources/dump/` (binário PE de ~31 MB — não o remova nem o ignore em análises via REA).
 - **Binários de referência, porting e runtime sem código-fonte:**
-  - `zSources/dump/IGC_dump.dll` (dump REA atual base Part 1-1: `22.1.1.0 S` / `T4`, image base `0x10CF0000`) e `MuClient/unpacked_main.exe` (~96,22 MB, dump desempacotado base Part 1-1) são os **binários de referência atuais** usados via **REA** (`reverse-engineer-anything`) para analisar, confirmar e atualizar o código-fonte de `zSources/IGC_DLL.sln` (`zSources/ClientDLL/`). Os binários entregues no pacote S22 Part 1-3 (`MuClient/IGC.dll` `22.13.0+13` e `MuClient/main.exe` `1.21.25.0`) ainda aguardam novo dump e validação cruzada via REA.
+  - `zSources/dump/IGC_dump.dll` (dump REA atual, Part 1-3: `22.13.0+13`, image base `0x12590000`) e `MuClient/unpacked_main.exe` (~96,35 MB, dump desempacotado do `main.exe` `1.21.28.0`, image base `0x00400000`) são os **binários de referência atuais** usados via **REA** (`reverse-engineer-anything`) para analisar, confirmar e atualizar o código-fonte de `zSources/IGC_DLL.sln` (`zSources/ClientDLL/`). Ambos correspondem ao cliente atual (`MuClient/main.exe` `1.21.28.0`); `MuClient/IGC.dll` é a DLL compilada a partir de `zSources/ClientDLL/`, não o binário oficial `22.13.0+13`.
   - `zSources/GameServer/_port/` (`callgraph/`, `tools/`) e `zSources/ClientDLL/_port/` (`tools/`) são artefatos auxiliares de porting/engenharia reversa. Nem eles nem `zSources/dump/IGC_dump.dll` ou `MuClient/unpacked_main.exe` devem ser empacotados/distribuídos no cliente final de produção (`MuClient/` de entrega aos jogadores).
   - `wiki/` é a **base de conhecimento persistente** de todos os `.exe` e `.dll` (endereços, offsets, structs, hooks e evidências REA). Sempre inclua e priorize `wiki/` nas buscas de engenharia reversa, e não a empacote em produção.
   - `MuServer/7. ChatServer/` contém os dados/configurações (`config.ini`, `Data/`); o código-fonte do ChatServer está em `zSources/ChatServer/ChatServer.vcxproj` (gera `C:\MuServer\7. ChatServer\IGC.ChatServer.exe`).
@@ -29,13 +29,13 @@ Instruções operacionais e invariantes técnicos para trabalhar no workspace **
 | **DataServer (x64)** | `zSources/DataServer/` | `DataServer.cpp`, `Config.cpp`, `ProtocolCore.cpp`, `DSprotocol.cpp`, `DSprotocol2.cpp`, `DSprotocolExt*.cpp`, `EDSprotocol.cpp`, `Sprotocol.cpp`, `Fprotocol.cpp`, `Query.cpp` |
 | **ConnectServer** | `zSources/ConnectServer/` | `ConnectServer.cpp`, `protocol.cpp`, `ServerData.cpp`, `Config.cpp`, `IOCP.cpp`, `wsUdp.cpp` |
 | **ClientDLL (Win32)** | `zSources/ClientDLL/` | `dllmain.cpp`, `MainPatch.cpp`, `ProtocolParse.cpp`, `GameProtocol.cpp`, `HookManager.cpp`, `Engine.cpp`, `Config.cpp`, `ServerInfo.cpp`, `LuaManager.cpp`, `LuaGame*.cpp`, `LuaUI*.cpp`, `CustomMap.cpp`, `CustomMonster.cpp` |
-| **Dump / Referência S22** | `zSources/dump/IGC_dump.dll` | Dump REA base Part 1-1 (`22.1.1.0 S`, base `0x10CF0000`) usado com REA para atualizar `zSources/IGC_DLL.sln` (`ClientDLL`) |
-| **Main Desempacotado S22** | `MuClient/unpacked_main.exe` | Dump desempacotado base Part 1-1 (~96,22 MB) usado com REA (pendente re-dump para `main.exe` `1.21.25.0` Part 1-3) |
+| **Dump / Referência S22** | `zSources/dump/IGC_dump.dll` | Dump REA Part 1-3 (`22.13.0+13`, base `0x12590000`) usado com REA para atualizar `zSources/IGC_DLL.sln` (`ClientDLL`) |
+| **Main Desempacotado S22** | `MuClient/unpacked_main.exe` | Dump desempacotado do `main.exe` `1.21.28.0` Part 1-3 (~96,35 MB, base `0x00400000`) usado com REA |
 | **Wiki de Binários (.exe/.dll)** | `wiki/` | `INDEX.md`, `TEMPLATE.md`, `IGC_DLL.md`, `Main_EXE.md`, `GameServer_EXE.md`, `DataServer_EXE.md`, `ConnectServer_EXE.md` — consultar antes do REA e atualizar a cada descoberta |
 | **Configs do Servidor** | `MuServer/` | `1. DataServer/config.ini`, `1. DataServer_BattleCore/config.ini`, `2. ConnectServer/ServerList.xml`, `2. ConnectServer/Config.ini`, `3..9. GameServer_*/GameServer.ini`, `7. ChatServer/config.ini` |
 | **Dados & Scripts Server** | `MuServer/Data/` | `Common.ini`, `MapServerInfo.xml`, `Plugins/PluginSettings.ini`, `Scripts/` (Lua 5.4.8), `Plugins/LuaAPI/` |
 | **Banco de Dados (SQL)** | `Database/` | `00..08_*.sql` + `Install-Databases.ps1` + `README.md` — scripts idempotentes SQL Server 2012+ para `MuOnline`, `Events`, `Ranking`, `BattleCore` e `Me_MuOnline` |
-| **Cliente & Scripts UI/Game** | `MuClient/` | Cliente S22 Part 1-3 (`main.exe` `1.21.25.0`, `IGC.dll` `22.13.0+13`, `Game Launcher.exe` `1.12.1.3`), `config.ini`, `Data/Custom/Scripts/UI/` (`.usc`), `Data/Custom/Scripts/Game/` (`.gsc`) |
+| **Cliente & Scripts UI/Game** | `MuClient/` | Cliente S22 Part 1-3 (`main.exe` `1.21.28.0`, `IGC.dll` compilada de `zSources/ClientDLL/` com referência `22.13.0+13`), `config.ini`, `Data/Custom/Scripts/UI/` (`.usc`), `Data/Custom/Scripts/Game/` (`.gsc`) |
 
 ---
 
@@ -60,7 +60,7 @@ Instruções operacionais e invariantes técnicos para trabalhar no workspace **
 ### Comandos Prontos (PowerShell 5.1)
 
 ```powershell
-# Compilar servidor (Release|x64) -> C:\MuServer\..., copiar dados de MuServer\ e validar SHA-256 + 9 .exe
+# Compilar servidor (Release|x64) -> C:\MuServer\..., copiar dados de MuServer\ e validar SHA-256 + 10 .exe
 powershell -NoProfile -ExecutionPolicy Bypass -File "Tools\Sync-MuServer.ps1" -Build
 
 # Apenas sincronizar alteracoes de MuServer\ -> C:\MuServer\ e verificar integridade
@@ -90,7 +90,7 @@ $msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere
    - Em `zSources/ClientDLL/dllmain.cpp`, `InitThread` aguarda `MAIN_INIT_CHECK` (`0x02099FF8` no `main.exe` `1.21.28.0`; o `#define` em `dllmain.cpp` é a referência canônica) tornar-se `0x32` (após unpack do protetor do `main.exe`) antes de chamar `Setup()`. Não remova esse aguardo nem reordene `Setup()` sem validar os hooks.
 
 2. **Protocolo de Rede Season 22:**
-   - Os opcodes C2S/S2C do Season 22 (base Part 1-1 em `zSources/`, dados/cliente em Part 1-3) foram remapeados em relação à base 9.5 — consulte `zSources/GameServer/ProtocolCodes.h` como referência canônica.
+   - Os opcodes C2S/S2C do Season 22 foram remapeados em relação à base 9.5 — consulte `zSources/GameServer/ProtocolCodes.h` como referência canônica (numeração Part 1-1) e `zSources/GameServer/ProtocolTranslate.cpp` para a tradução de/para os opcodes Part 1-3 do cliente.
    - Qualquer mudança de struct ou opcode de pacote deve ser mantida em paridade estrita (tamanhos, alinhamento/packing e endianness) entre `ClientDLL`, `GameServer`, `DataServer` e `ConnectServer`.
 
 3. **Dois Runtimes Lua Incompatíveis:**
@@ -120,7 +120,7 @@ $msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere
 - **Abordagem summary-first no REA:**
   - Use ferramentas target-free (`inspect_pe_imports`, `inspect_native_exports`, `inspect_pe_load_config`, `inspect_pe_resources`) quando inspeções estruturais de PE bastarem.
   - Para engenharia reversa profunda, abra o binário com `open_binary` em `zSources/dump/IGC_dump.dll` e navegue com `binary_overview`, `list_procedures`, `analyze_function` (paginando facetas via `inspect_analysis_view` com `parent_evidence_id`) e `match_native_functions` / `compare_functions` ao comparar `IGC_dump.dll` com a `IGC.dll` compilada a partir de `zSources/IGC_DLL.sln`.
-- **Rastreabilidade de endereços:** preserve a convenção já adotada em `zSources/ClientDLL/` anotando os endereços do dump (base `0x10D10000`, ex.: `// dump 10D71BD0` ou `// S22 IGC_dump.dll sub_...`) junto às funções, estruturas e hooks atualizados.
+- **Rastreabilidade de endereços:** preserve a convenção já adotada em `zSources/ClientDLL/` anotando os endereços do dump junto às funções, estruturas e hooks atualizados (ex.: `// dump 125F0190 (S22 Part 1-3)` ou `// S22 IGC_dump.dll sub_...`). Anotações novas usam o dump atual `22.13.0+13` (base `0x12590000`). A maioria das existentes (ex.: `// dump 10D71BD0`, base `0x10D10000`) vem do dump anterior `22.1.1.0` e **não** é válida no dump atual: relocalize a função antes de usar o endereço.
 - **Separação de evidências e ABI:** distinga observações estáticas recuperadas do dump (endereços, pseudocódigo, structs, constantes) de inferências ou decisões de reconstrução; mantenha estritamente a ABI `Win32` + `/MD` + `NDEBUG` e valide a compilação de `zSources/ClientDLL/IGC_DLL.vcxproj` com `MSBuild.exe` (`/p:Platform=Win32`) após cada alteração.
 
 ---
