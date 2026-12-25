@@ -32,6 +32,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "Database\Install-Databases.
 6. `08_Seed_DefaultData.sql` (multi-DB, seleciona cada banco via `USE`)
 7. `..\MuServer\Data\Plugins\LuaAPI\SQL Scripts\CoinExchange.sql` e `..\MuServer\Data\Plugins\LuaAPI\SQL Scripts\SkinShop.sql` (executar em `MuOnline`)
 
+## Banco `MuOnline` já existente (schema original da IGC)
+
+Não execute `01..08` sobre um banco original da IGC: esses scripts recriam procedures feitas para o schema desta pasta. Faça backup e aplique somente as adições (re-executáveis, sem remover dados):
+
+1. `09_Upgrade_Existing_MuOnline.sql` em `MuOnline`: `MEMB_INFO.ServerCode`, `sno__numb CHAR(18)` (ambos usados por `AutoCreateAccount`) e `IGC_ChatServer_MessageLog`.
+2. `SkinShop.sql` e `CoinExchange.sql` (`MuServer/Data/Plugins/LuaAPI/SQL Scripts/`) em `MuOnline`.
+3. `10_Grant_BattleCore_Access.sql` em `BattleCore`, com `-v LoginName="<login do DataServer>"`.
+
 ## Observações Importantes
 
 - **`PasswordEncryptType`** em `config.ini`:

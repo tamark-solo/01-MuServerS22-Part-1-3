@@ -71,12 +71,23 @@ Gói không xử lý nhưng ít quan trọng:
 | 4 kỹ năng Swell Life | Thời gian hiệu lực khác nhau |
 | 8 cổng dịch chuyển | StartY/EndY bị đảo |
 | `mix.bmd`, `questwords.bmd`, `formuladata.bmd` | Nhỏ hơn bản cũ, chưa giải mã |
-| Database đang chạy | Thiếu cột `MEMB_INFO.ServerCode` và các procedure `IGC_SkinShop_Load`, `IGC_CoinExchange_LoadDaily`, `IGC_CoinExchange_LoadHistory`, `IGC_ChatServer_MessageLog`; tài khoản SQL của server chưa vào được `BattleCore` |
+| Database đang chạy | **Đã bổ sung ngày 2026-12-25** (xem bên dưới). Còn lại: `IGC_BattleCore_Set_RewardInfo` tham chiếu bảng `IGC_BattleCoreReward` không tồn tại; `BattleCore` thiếu các procedure xếp hạng, `OptionData.SwitchModeTime/ScreenRefreshTime` và `IGC_CustomQuestData.SavePoints`, chỉ cần khi chạy `1. DataServer_BattleCore` |
+
+## E. Database đã bổ sung
+
+| Phần thêm | Vì sao cần | Script |
+| :--- | :--- | :--- |
+| `MEMB_INFO.ServerCode`, `sno__numb` từ `CHAR(13)` lên `CHAR(18)` | Lệnh tự tạo tài khoản (`AutoCreateAccount`, `Sprotocol.cpp:1042`) ghi cả hai | `Database/09_Upgrade_Existing_MuOnline.sql` |
+| Bảng `IGC_ChatServer_MessageLog` | ChatServer ghi và dọn log tin nhắn | `Database/09_Upgrade_Existing_MuOnline.sql` |
+| Bảng và procedure `IGC_SkinShop_*`, `IGC_CoinExchange_*` | Hai cửa sổ Lua Skin Shop và Coin Exchange | `MuServer/Data/Plugins/LuaAPI/SQL Scripts/` |
+| `mu_s22` được đọc, ghi, chạy procedure trong `BattleCore` | Procedure `IGC_BattleCore_*` của `MuOnline` truy cập database này mỗi lần nhân vật vào game | `Database/10_Grant_BattleCore_Access.sql` |
+
+Đã thử từng lệnh bằng tài khoản `mu_s22` trong một giao dịch rồi hoàn tác. Chưa chạy lại server để xem log.
 
 ## Thứ tự đề xuất
 
 1. Thử mua X-Shop trong game, vì phần này vừa sửa.
-2. Bổ sung database: thiếu cột, procedure và quyền vào `BattleCore`.
+2. Bổ sung database: **đã làm**, xem mục E.
 3. Thêm lịch Season Pass mới.
 4. Dịch các bảng chữ còn tiếng Hàn và sửa các chỗ lệch ở mục D.
 5. Viết phần thiếu ở mục C: lệnh Castle Siege, kho X-Shop, rồi Speed Server Plus.

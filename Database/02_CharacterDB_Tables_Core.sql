@@ -748,7 +748,7 @@ BEGIN
         RoomID     INT           NOT NULL CONSTRAINT DF_CSLog_Room DEFAULT (0),
         Sender     VARCHAR(10)   NOT NULL CONSTRAINT DF_CSLog_Sender DEFAULT (''),
         Receiver   VARCHAR(10)   NOT NULL CONSTRAINT DF_CSLog_Recv DEFAULT (''),
-        Message    NVARCHAR(512) NOT NULL CONSTRAINT DF_CSLog_Msg DEFAULT (N''),
+        Message    NVARCHAR(1024) NOT NULL CONSTRAINT DF_CSLog_Msg DEFAULT (N''),
         SentAt     DATETIME      NOT NULL CONSTRAINT DF_CSLog_Date DEFAULT (GETDATE()),
         CONSTRAINT PK_IGC_ChatServer_MessageLog PRIMARY KEY (Id)
     );
