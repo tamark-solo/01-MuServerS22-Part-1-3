@@ -102,6 +102,10 @@
 //#pragma comment(lib, "mpir64.lib")
 
 
+// After the library headers: the CRT rand() repeats its numbers in every thread without srand, see LargeRand.cpp
+int ServerRand();
+#define rand() ServerRand()
+
 //{{AFX_INSERT_LOCATION}}
 // Microsoft Visual C++ will insert additional declarations immediately before the previous line.
 

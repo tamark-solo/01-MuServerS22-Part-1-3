@@ -970,7 +970,6 @@ bool CResetCommand::DoGrandResetNexus(int aIndex)
 	MsgOutput(aIndex, Lang.GetText(gObj[aIndex].m_iLangID,462), lpObj->m_PlayerData->m_iResets);
 
 	// random reward
-	srand((unsigned int)time(NULL));
 
 	int iRandom = rand() % 100;
 	int iChance[NEXUS_REWARD_NOTHING + 1];

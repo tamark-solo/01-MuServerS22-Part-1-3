@@ -108,7 +108,7 @@ Khớp hoàn toàn: cây kỹ năng bậc 3 (1.052), tùy chọn phụ bậc 4 (
 
 **`mix.bmd` đã giải mã:** 88 byte đầu là 22 số `uint32` (số công thức mỗi nhóm, tổng 3.330), sau đó mỗi công thức 928 byte, XOR `FC CF AB` tính lại từ đầu mỗi bản ghi. Theo thứ tự `int32`: `[1]` mã ghép, `[3..5]` mã chữ tên, `[16]` zen, `[17]` số phép tính tỷ lệ, `[82]` tỷ lệ tối đa, `[231]` số nguyên liệu. Nguyên liệu bắt đầu ở byte 348, mỗi cái 72 byte: 2 `uint16` mã vật phẩm từ/đến, rồi `int32` `[6..7]` level, `[14..15]` số lượng. 2.608 công thức của `MasteryItemMix*.xml` khớp tỷ lệ, zen, vật phẩm, số lượng; client ghi đúng một level bông tai cho mỗi tỷ lệ, server nhận từ level đó tới 15. Tỷ lệ +10..+15, cánh, Fenrir, potion SD, vé sự kiện, lõi cánh và zen của mức +1..+15 cũng khớp.
 
-**Chưa so được:** giá bán ở NPC, tỷ lệ mở rương và rơi đồ (client không chứa), `pet.bmd`/`petdata.bmd`, `muunexchange.bmd`, mini game, mê cung (mới xem phần đầu), `MasteryItemExtOptionSet.txt` (chưa rõ server dùng ở đâu).
+**Chưa so được:** giá bán ở NPC, tỷ lệ mở rương và rơi đồ (client không chứa), `pet.bmd`/`petdata.bmd`, `muunexchange.bmd`, mini game, mê cung (mới xem phần đầu).
 
 ## E. Database đã bổ sung
 
@@ -174,3 +174,12 @@ Từ nhiệm vụ 7, client ghi bậc class 1/2 còn server ghi 3/4: giữ nguy�
 | Grow Lancer (7) | 2.793 | 70 | 2.863 |
 
 270 = 10 + 10 (bậc 2) + 180 ("Hero Status": 1 điểm cho mỗi level sau 220) + 20 + 20 + 30 (bậc 3). Sau level 400: nhiệm vụ bậc 4 cho 100, bậc 5 cho 200; master level không cho điểm (`MasterLevelUpNormalPoint` = 0).
+
+## Option vũ khí Ruud và bộ sinh số ngẫu nhiên (2026-12-25)
+
+`MasteryItemExtOptionSet.txt` trong `Lang.mpr` (bản Hàn gốc ở commit `e71778d78`, không đổi tới nay) là bảng của `Data/Items/Mastery/MasteryWeaponExcellentOption.xml`: `KindA`, nhóm, chỉ số, 6 mã excellent, bonus (255 = không), tỷ lệ và tỷ lệ Luck trên 1.000.000. Ruud Shop dùng bảng này khi `Exc="-10"` (`DrawMasteryExcOption`).
+
+- Client có 19 món, server 28 món. 10 món chung khớp hoàn toàn, tổng tỷ lệ mỗi món đúng 1.000.000. 18 món chỉ có ở server (khiên, vũ khí class mới); 9 món Holyangel chỉ có ở client, Ruud Shop không bán.
+- Vũ khí Bloodangel: 2 dòng 80%, 3 dòng 20%; bonus không có 28%, mỗi mức 1-3 24%; Luck 50%.
+
+**Lỗi đã sửa:** `GetLargeRand` khởi tạo bằng hằng số `0x1105` nên lặp lại dãy số sau mỗi lần mở server; `rand()` của CRT giữ trạng thái riêng cho từng luồng, mà chỉ luồng chính gọi `srand`. Giờ cả hai dùng một `mt19937` riêng cho mỗi luồng, khởi tạo từ `std::random_device` (`LargeRand.cpp`; `stdafx.h` chuyển mọi `rand()` sang `ServerRand()`). Không đổi tỷ lệ nào.
