@@ -1,6 +1,7 @@
 // Quick GM actions: GM rights, timed / permanent account ban and coins, all through Repo (backup, log and read-only mode apply).
 #pragma once
 #include "app.h"
+#include "kit.h"
 
 namespace mu
 {
@@ -49,6 +50,8 @@ public:
 		sTest = Label(L"", false);
 		lTest = Label(L"Cấp một lần: level tối đa kèm điểm, 1,9 tỷ zen, 1 triệu Ruud, 1 triệu WCoin. Giữ nguyên đồ, class và quest.");
 		test = Button(L"Nâng để test", [this] { Prepare(); }, 1);
+		lKit = Label(L"Bộ Bloodangel +13 (giáp, vũ khí, cánh) theo class, đưa vào túi đồ. Cần class bậc 3: trong game gõ /classup hai lần rồi cộng điểm.");
+		kit = Button(L"Cấp đồ theo class", [this] { Gear(); }, 1);
 		note = Label(L"Mọi thao tác đều sao lưu dữ liệu cũ trước và ghi vào MuEditor.log. Khôi phục ở trang Bảo trì.");
 	}
 
@@ -91,7 +94,9 @@ public:
 
 		head(hTest, sTest);
 		Place(lTest, 0, y, r.right, S(18)); y += S(24);
-		Place(test, 0, y, S(150), S(27)); y += S(48);
+		Place(test, 0, y, S(150), S(27)); y += S(40);
+		Place(lKit, 0, y, r.right, S(18)); y += S(24);
+		Place(kit, 0, y, S(150), S(27)); y += S(48);
 		Place(note, 0, y, r.right, S(18));
 		Scrollable(y + m_scroll + S(30));
 	}
@@ -111,7 +116,7 @@ public:
 
 private:
 	HWND search{}, find{}, character{}, who{}, hGm{}, sGm{}, lKind{}, kind{}, lGmDays{}, gmDays{}, grant{}, revoke{}, hBan{}, sBan{}, lBanDays{},
-		banDays{}, ban{}, unban{}, hCoin{}, sCoin{}, lCoin{}, coin{}, lAmount{}, amount{}, add{}, sub{}, hTest{}, sTest{}, lTest{}, test{}, note{};
+		banDays{}, ban{}, unban{}, hCoin{}, sCoin{}, lCoin{}, coin{}, lAmount{}, amount{}, add{}, sub{}, hTest{}, sTest{}, lTest{}, test{}, lKit{}, kit{}, note{};
 	wstring account;
 	std::vector<Row> chars;
 
@@ -125,7 +130,7 @@ private:
 	{
 		const bool any = !account.empty() && app->connected(), hasChar = any && !Name().empty();
 		for (HWND h : { ban, unban, add, sub }) EnableWindow(h, any);
-		for (HWND h : { grant, revoke, test }) EnableWindow(h, hasChar);
+		for (HWND h : { grant, revoke, test, kit }) EnableWindow(h, hasChar);
 		for (HWND h : { sGm, sBan, sCoin, sTest }) SetText(h, L"");
 		if (!any) { SetText(who, L"Nhập tên nhân vật hoặc tài khoản rồi bấm Tìm."); return; }
 
@@ -134,7 +139,7 @@ private:
 		SetText(sGm, hasChar ? app->repo.GmStatus(Name()) : L"");
 		Row now;
 		if (hasChar && app->src->One(CHR, L"Character", { { L"Name", Name() } }, now))
-			SetText(sTest, L"Hiện có level " + ToStr(GetInt(now, L"cLevel")) + L", " + ToStr(GetInt(now, L"LevelUpPoint")) + L" điểm chưa cộng, " +
+			SetText(sTest, ClassLabel((int)GetInt(now, L"Class")) + L", level " + ToStr(GetInt(now, L"cLevel")) + L", " + ToStr(GetInt(now, L"LevelUpPoint")) + L" điểm chưa cộng, " +
 				ToStr(GetInt(now, L"Money")) + L" zen, " + ToStr(GetInt(now, L"Ruud")) + L" Ruud");
 		SetText(sBan, app->repo.BanStatus(account));
 		Row c;
@@ -181,6 +186,13 @@ private:
 		if (!Confirm(app->main, L"Nâng " + Name() + L" lên level " + ToStr(app->data.maxNormal) + L", 1,9 tỷ zen, 1 triệu Ruud và cho tài khoản " + account +
 			L" 1 triệu WCoin?\n\nChỉ số nào đang cao hơn thì giữ nguyên.")) return;
 		app->repo.PrepareTester(account, Name(), app->data.maxNormal, app->data.levelPoint);
+		Refresh();
+	}
+
+	void Gear()
+	{
+		if (!Confirm(app->main, L"Đưa bộ Bloodangel +13 đúng class vào túi đồ của " + Name() + L"?\n\nMón nào nhân vật đã có thì không cấp thêm.")) return;
+		GiveKit(app->repo, app->data, account, Name());
 		Refresh();
 	}
 

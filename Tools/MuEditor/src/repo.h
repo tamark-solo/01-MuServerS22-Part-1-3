@@ -31,6 +31,8 @@ public:
 	Source * src = nullptr;
 	const Config * cfg = nullptr;
 
+	bool Fail(const wstring & msg) { m_error = msg; src->Emit(false, msg); return false; }
+
 	const wstring & error() const { return m_error.empty() ? src->error : m_error; }
 
 	// ---------------------------------------------------------- contas
@@ -492,7 +494,6 @@ private:
 	}
 
 	void Clear() { m_error.clear(); src->error.clear(); }
-	bool Fail(const wstring & msg) { m_error = msg; src->Emit(false, msg); return false; }
 	wstring m_error;
 };
 }

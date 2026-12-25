@@ -359,7 +359,7 @@ private:
 				i.width = std::max(1, n.attribute("Width").as_int(1));
 				i.height = std::max(1, n.attribute("Height").as_int(1));
 				i.slot = n.attribute("Slot").as_int(-1);
-				i.durability = n.attribute("Durability").as_int(1);
+				i.durability = n.attribute("Durability").as_int(1) + n.attribute("MagicDurability").as_int();	// staffs, books: like zzzitem.cpp
 				i.maxStack = n.attribute("Overlap").as_int(0);
 				i.kindA = n.attribute("KindA").as_int();
 				i.kindB = n.attribute("KindB").as_int();

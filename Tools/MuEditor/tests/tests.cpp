@@ -2,6 +2,7 @@
 // regras de seguranca e operacoes sobre o banco de demonstracao.
 #include "common.h"
 #include "repo.h"
+#include "kit.h"
 #include "demo.h"
 #include "castlexml.h"
 #include "ui.h"
@@ -273,6 +274,50 @@ static void TestData(const fs::path & igc)
 	CHECK(!data.sockets.empty());
 	CHECK(!data.setNames.empty());
 	CHECK(data.ItemName(5 * 512) == L"Skull Staff");
+
+	// kit de teste: as 16 classes tem o conjunto Bloodangel completo e ele cabe na bolsa vazia
+	for (int c = 0; c < CLASS_COUNT; ++c)
+	{
+		std::vector<Item> kit, bag(INVENTORY_SLOTS);
+		CHECK(MakeKit(data, c << 4 | 3, kit));
+		int sets = 0, wings = 0, hands = 0;
+		bool ok = true;
+		for (const Item & it : kit)
+		{
+			const ItemInfo * i = data.Find(it.type());
+			const bool wing = data.IsWing(it.type());
+			if (wing) ++wings;
+			else if (i->slot <= 1) ++hands;
+			else ++sets;
+			ok = ok && it.level() == 13 && it.luck() && it.option() == (wing ? 0 : 4) && it.excellent() == 0 && it.durability() >= 132 && (wing || i->name.find(L"Blood") != wstring::npos);
+			const int s = FreeBagSlot(data, bag, it, 0);
+			ok = ok && s >= 12 && s < 76;
+			if (s >= 0) bag[s] = it;
+		}
+		CHECK(ok && wings == 1 && hands >= 1 && hands <= 2 && sets >= 4 && sets <= 5);
+	}
+	{
+		auto demo = MakeDemo();
+		const fs::path dir = fs::temp_directory_path() / L"mueditor_kit";
+		demo->backupDir = dir;
+		Config cfg;
+		Repo repo;
+		repo.src = demo.get();
+		repo.cfg = &cfg;
+		CHECK(!GiveKit(repo, data, L"admin", L"Arqueira"));			// somente leitura
+		demo->readOnly = false;
+		CHECK(!GiveKit(repo, data, L"jogador1", L"Delicia"));		// online
+		CHECK(GiveKit(repo, data, L"admin", L"Arqueira"));
+		CHECK(!GiveKit(repo, data, L"admin", L"Arqueira"));		// ja tem tudo
+		Row now;
+		demo->One(CHR, L"Character", { { L"Name", L"Arqueira" } }, now);
+		int count = 0;
+		std::set<uint64_t> serials;
+		for (const Item & it : DecodeItems(FromHex(Get(now, L"Inventory")), INVENTORY_SLOTS)) if (!it.empty()) { ++count; serials.insert(it.serial()); }
+		CHECK(count == 8 && serials.size() == 8 && serials.count(0) == 0);
+		std::error_code ec;
+		fs::remove_all(dir, ec);
+	}
 	CHECK(data.ItemName(14 * 512 + 13) == L"Jewel of Bless");
 	CHECK(data.MapName(0) == L"Lorencia");
 
