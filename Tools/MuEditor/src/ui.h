@@ -83,9 +83,71 @@ inline wstring GetText(HWND h)
 
 inline void SetText(HWND h, const wstring & s) { SetWindowTextW(h, s.c_str()); }
 
+// ------------------------------------------------------------------ posicao das janelas
+// r movido para dentro da area util do monitor mais proximo
+inline RECT OnScreen(RECT r)
+{
+	MONITORINFO m = { sizeof(m) };
+	GetMonitorInfoW(MonitorFromRect(&r, MONITOR_DEFAULTTONEAREST), &m);
+	const int w = r.right - r.left, h = r.bottom - r.top;
+	const int x = std::max<int>(m.rcWork.left, std::min<int>(r.left, m.rcWork.right - w));
+	const int y = std::max<int>(m.rcWork.top, std::min<int>(r.top, m.rcWork.bottom - h));	// o titulo sempre visivel
+	return { x, y, x + w, y + h };
+}
+
+inline void KeepOnScreen(HWND h)
+{
+	RECT r;
+	if (IsIconic(h) || IsZoomed(h) || !GetWindowRect(h, &r)) return;
+	const RECT to = OnScreen(r);
+	if (!EqualRect(&r, &to)) SetWindowPos(h, nullptr, to.left, to.top, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+}
+
+// no centro da janela dona (ou do monitor principal, se ela estiver minimizada), sempre inteira na tela
+inline void CenterOn(HWND h, HWND owner)
+{
+	RECT r, o;
+	if (!GetWindowRect(h, &r)) return;
+	owner = owner ? GetAncestor(owner, GA_ROOT) : nullptr;
+	if (!owner || IsIconic(owner) || !IsWindowVisible(owner) || !GetWindowRect(owner, &o)) SystemParametersInfoW(SPI_GETWORKAREA, 0, &o, 0);
+	o = OnScreen(o);
+	const int w = r.right - r.left, ht = r.bottom - r.top;
+	r.left = (o.left + o.right - w) / 2;
+	r.top = (o.top + o.bottom - ht) / 2;
+	r.right = r.left + w;
+	r.bottom = r.top + ht;
+	r = OnScreen(r);
+	SetWindowPos(h, nullptr, r.left, r.top, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+}
+
+// MessageBoxW no centro da janela dona: o Windows escolhe a posicao sozinho e ela pode ficar fora do alcance do mouse
+inline int Box(HWND owner, const wstring & msg, const wchar_t * title, UINT flags)
+{
+	static thread_local HHOOK hook;
+	static thread_local HWND over;
+	const HHOOK outer = hook;
+	const HWND outerOwner = over;
+	over = owner;
+	hook = SetWindowsHookExW(WH_CBT, [](int code, WPARAM wp, LPARAM lp) -> LRESULT
+	{
+		wchar_t cls[16]{};
+		if (code == HCBT_ACTIVATE && GetClassNameW((HWND)wp, cls, 16) && !wcscmp(cls, L"#32770") && !GetPropW((HWND)wp, L"MuPlaced"))
+		{
+			SetPropW((HWND)wp, L"MuPlaced", (HANDLE)1);		// so uma vez: depois o usuario pode arrastar
+			CenterOn((HWND)wp, over);
+		}
+		return CallNextHookEx(nullptr, code, wp, lp);
+	}, nullptr, GetCurrentThreadId());
+	const int res = MessageBoxW(owner, msg.c_str(), title, flags);
+	if (hook) UnhookWindowsHookEx(hook);
+	hook = outer;
+	over = outerOwner;
+	return res;
+}
+
 inline void Info(HWND owner, const wstring & msg, const wchar_t * title = L"MuEditor", UINT icon = MB_ICONINFORMATION)
 {
-	MessageBoxW(owner, msg.c_str(), title, MB_OK | icon);
+	Box(owner, msg, title, MB_OK | icon);
 }
 
 inline void Error(HWND owner, const wstring & msg) { Info(owner, msg, L"MuEditor - lỗi", MB_ICONERROR); }
@@ -93,12 +155,12 @@ inline void Error(HWND owner, const wstring & msg) { Info(owner, msg, L"MuEditor
 // IDYES, IDNO ou IDCANCEL
 inline int YesNoCancel(HWND owner, const wstring & msg)
 {
-	return MessageBoxW(owner, msg.c_str(), L"MuEditor", MB_YESNOCANCEL | MB_ICONQUESTION);
+	return Box(owner, msg, L"MuEditor", MB_YESNOCANCEL | MB_ICONQUESTION);
 }
 
 inline bool Confirm(HWND owner, const wstring & msg)
 {
-	return MessageBoxW(owner, msg.c_str(), L"MuEditor - xác nhận", MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) == IDYES;
+	return Box(owner, msg, L"MuEditor - xác nhận", MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) == IDYES;
 }
 
 // ------------------------------------------------------------------ painel

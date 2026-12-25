@@ -955,13 +955,12 @@ public:
 	{
 		data = &source;
 		back = theme::Card;
-		RECT o;
-		GetWindowRect(owner, &o);
 		Create(nullptr, WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_CLIPCHILDREN, L"Chọn item", WS_EX_CONTROLPARENT | WS_EX_DLGMODALFRAME);
 		SetWindowLongPtrW(hwnd, GWLP_HWNDPARENT, (LONG_PTR)owner);
 		BOOL dark = TRUE;
 		DwmSetWindowAttribute(hwnd, 20, &dark, sizeof(dark));
-		SetWindowPos(hwnd, nullptr, (o.left + o.right) / 2 - S(290), (o.top + o.bottom) / 2 - S(280), S(580), S(560), SWP_NOZORDER);
+		SetWindowPos(hwnd, nullptr, 0, 0, S(580), S(560), SWP_NOZORDER | SWP_NOMOVE);
+		CenterOn(hwnd, owner);
 		Build(classBase, slot);
 		Show(true);
 	}

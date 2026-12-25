@@ -4,6 +4,7 @@
 #include "repo.h"
 #include "demo.h"
 #include "castlexml.h"
+#include "ui.h"
 #include "pugixml.hpp"
 #include <cstdio>
 
@@ -328,6 +329,45 @@ static void TestCastleXml(const fs::path & igc)
 	CHECK(!castle::Valid(s, bad) && bad == 3);
 }
 
+// caixas de mensagem: centro da janela dona e inteiras na tela, com a dona em qualquer lugar (ate fora da tela)
+static RECT g_box;
+static RECT BoxRect(HWND owner)
+{
+	g_box = {};
+	const UINT_PTR timer = SetTimer(nullptr, 0, 150, [](HWND, UINT, UINT_PTR, DWORD)
+	{
+		if (HWND h = FindWindowW(L"#32770", L"MuEditor teste")) { GetWindowRect(h, &g_box); PostMessageW(h, WM_CLOSE, 0, 0); }
+	});
+	Info(owner, L"teste", L"MuEditor teste");
+	KillTimer(nullptr, timer);
+	return g_box;
+}
+
+static void TestWindows()
+{
+	SetProcessDPIAware();
+	const int left = GetSystemMetrics(SM_XVIRTUALSCREEN), top = GetSystemMetrics(SM_YVIRTUALSCREEN),
+		right = left + GetSystemMetrics(SM_CXVIRTUALSCREEN), bottom = top + GetSystemMetrics(SM_CYVIRTUALSCREEN);
+	const POINT at[] = { { 100, 100 }, { left - 5000, 50 }, { right + 5000, bottom + 5000 }, { right - 60, 100 }, { right - 700, 900 }, { left - 500, top - 300 } };
+	HWND owner = CreateWindowExW(WS_EX_TOOLWINDOW, L"STATIC", L"", WS_POPUP, 0, 0, 600, 400, nullptr, nullptr, nullptr, nullptr);
+	ShowWindow(owner, SW_SHOWNOACTIVATE);
+	for (const POINT & p : at)
+	{
+		SetWindowPos(owner, nullptr, p.x, p.y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+		const RECT r = BoxRect(owner), in = OnScreen(r), full = { p.x, p.y, p.x + 600, p.y + 400 }, o = OnScreen(full);
+		CHECK(r.right > r.left && EqualRect(&r, &in));
+		CHECK(abs((r.left + r.right) - (o.left + o.right)) <= 2 && abs((r.top + r.bottom) - (o.top + o.bottom)) <= 2);
+		printf("dona %ld,%ld -> caixa %ld,%ld %ldx%ld\n", p.x, p.y, r.left, r.top, r.right - r.left, r.bottom - r.top);
+	}
+	ShowWindow(owner, SW_MINIMIZE);
+	RECT r = BoxRect(owner), in = OnScreen(r);
+	CHECK(r.right > r.left && EqualRect(&r, &in));
+	r = BoxRect(nullptr);
+	in = OnScreen(r);
+	CHECK(r.right > r.left && EqualRect(&r, &in));
+	DestroyWindow(owner);
+}
+
 int wmain(int argc, wchar_t ** argv)
 {
 	const fs::path dir = fs::temp_directory_path() / L"MuEditorTests";
@@ -335,6 +375,7 @@ int wmain(int argc, wchar_t ** argv)
 	fs::remove_all(dir, ec);
 	fs::create_directories(dir, ec);
 
+	TestWindows();
 	TestItems();
 	TestMagic();
 	TestPasswords();

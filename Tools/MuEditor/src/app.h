@@ -27,6 +27,7 @@ public:
 		RECT o;
 		GetWindowRect(owner, &o);
 		SetWindowPos(hwnd, nullptr, o.right - S(640), o.bottom - S(270), S(624), S(250), SWP_NOZORDER | SWP_NOACTIVATE);
+		KeepOnScreen(hwnd);
 		Layout();
 	}
 
@@ -36,7 +37,10 @@ public:
 		const int row = list.Add({ TimeStamp(L"%H:%M:%S"), module, ok ? L"OK" : L"LỖI", message }, ok ? theme::Green : theme::Red);
 		ListView_EnsureVisible(list.hwnd, row, FALSE);
 		if (pop && (!ok || Button_GetCheck(criticalOnly) != BST_CHECKED) && !IsWindowVisible(hwnd))
+		{
+			KeepOnScreen(hwnd);
 			ShowWindow(hwnd, SW_SHOWNOACTIVATE);
+		}
 	}
 
 	void Sql(const wstring & sql)
@@ -46,7 +50,11 @@ public:
 		AuditLog(L"SQL " + sql);
 	}
 
-	void Toggle() { ShowWindow(hwnd, IsWindowVisible(hwnd) ? SW_HIDE : SW_SHOW); }
+	void Toggle()
+	{
+		KeepOnScreen(hwnd);
+		ShowWindow(hwnd, IsWindowVisible(hwnd) ? SW_HIDE : SW_SHOW);
+	}
 
 	void Layout() override
 	{

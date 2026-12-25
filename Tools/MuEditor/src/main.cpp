@@ -253,6 +253,10 @@ public:
 			m->ptMinTrackSize = { std::min(S(1024), GetSystemMetrics(SM_CXSCREEN)), std::min(S(660), GetSystemMetrics(SM_CYSCREEN) - S(60)) };
 			return 0;
 		}
+		case WM_DISPLAYCHANGE:		// monitor desligado ou resolucao trocada
+			KeepOnScreen(hwnd);
+			KeepOnScreen(app.log.hwnd);
+			break;
 		case WM_DESTROY:
 			PostQuitMessage(0);
 			return 0;
