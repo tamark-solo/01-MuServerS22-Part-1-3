@@ -22,6 +22,18 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "Database\Install-Databases.
 powershell -NoProfile -ExecutionPolicy Bypass -File "Database\Install-Databases.ps1" -ServerInstance "localhost" -User "sa" -Password "SUA_SENHA"
 ```
 
+### Outro conjunto de bancos no mesmo SQL Server
+
+`-Prefix` cria os 5 bancos com outro nome (ex.: `MuS22_MuOnline`), sem tocar em um `MuOnline` de outro servidor:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File "Database\Install-Databases.ps1" -ServerInstance ".\SQLEXPRESS" -Prefix "MuS22_"
+```
+
+Depois ajuste `CharacterDB`, `AccountDB`, `EventDB`, `RankingDB` (DataServer) e `Name` (ChatServer) nos `config.ini` de `C:\MuServer\`; `Tools\Sync-MuServer.ps1` preserva esses valores locais.
+
+`Database\New-ServerLogin.ps1` cria o login SQL desse conjunto (pergunta a senha), dá `db_owner` nos 5 bancos e grava usuário, senha e instância nos `config.ini` de `C:\MuServer\`. Execute em um terminal, como administrador do SQL Server.
+
 ## Ordem Manual no SSMS
 
 1. `00_CreateDatabases.sql` (executar em `master`)

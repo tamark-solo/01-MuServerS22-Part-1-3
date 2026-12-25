@@ -72,7 +72,8 @@ $localSqlConfigRelPaths = @(
     "1. DataServer_BattleCore\config.ini",
     "7. ChatServer\config.ini"
 )
-$localSqlKeys = @("User", "Pass", "Password", "SQLServerName", "Address")
+# "Name" is the database of the ChatServer; the database names are local because a second set may share the SQL Server
+$localSqlKeys = @("User", "Pass", "Password", "SQLServerName", "Address", "CharacterDB", "AccountDB", "EventDB", "RankingDB", "Name")
 $sqlPlaceholders = @("DB_USER", "DB_PASSWD", "SQL_INSTANCE\IP", "SQL_INSTANCE")
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
