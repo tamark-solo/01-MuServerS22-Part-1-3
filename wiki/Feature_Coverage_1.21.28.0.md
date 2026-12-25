@@ -76,12 +76,39 @@ Gói không xử lý nhưng ít quan trọng:
 | Tỉ lệ nâng cấp bông tai và thuộc tính cánh | **Đã sửa 2026-12-25:** bông tai 60% mọi cấp, cánh từ 50% xuống 30% |
 | Tùy chọn Harmony | **Đã sửa 2026-12-25:** 33 giá trị `RangeVal2` theo `JewelOfHarmonyOptionName.txt` |
 | `formuladata.bmd` | Đã giải mã: đầu file 2 `uint32` (tổng, số nhóm); mỗi nhóm 2 `uint32` XOR riêng (mã, số dòng) rồi các bản ghi 260 byte (`uint32` ID, chuỗi). **Đã sửa 2026-12-25:** SkillTree 236, AbilityTree 10, GuardianItem 35/45/55/65/75 (client đặt bằng 0). Còn lệch, cố ý giữ: 4 dòng nhóm Exp (khác kiểu tham số trong code server) và CombatPower 6 (client để trống) |
-| `mix.bmd` | Nhỏ hơn bản cũ, chưa giải mã. `questwords.bmd` nhỏ hơn chỉ vì chữ Hàn ngắn hơn: cùng 2.719 ID |
+| `mix.bmd` | **Đã giải mã 2026-12-25**, xem "Rà soát lần 2" bên dưới. `questwords.bmd` nhỏ hơn chỉ vì chữ Hàn ngắn hơn: cùng 2.719 ID |
 | Database đang chạy | **Đã bổ sung ngày 2026-12-25** (xem bên dưới). Còn lại: `IGC_BattleCore_Set_RewardInfo` tham chiếu bảng `IGC_BattleCoreReward` không tồn tại; `BattleCore` thiếu các procedure xếp hạng, `OptionData.SwitchModeTime/ScreenRefreshTime` và `IGC_CustomQuestData.SavePoints`, chỉ cần khi chạy `1. DataServer_BattleCore` |
 
 ### Các bảng luật đã so từng giá trị (2026-12-25)
 
 Khớp hoàn toàn: cây kỹ năng bậc 3 (1.052), tùy chọn phụ bậc 4 (128), `SkillRequire`, Confusion Stone, Artifact, thẻ kỹ năng (Ability Card), Errtel/Pentagram, socket, Legendary (tùy chọn và bộ), Guardian/pet mix, đồ gia hạn, đổi voucher, thưởng Season Pass, Speed Server Plus, 484 MU Quest, 186 Guide Quest, 76 điểm warp, Muun (388), StatSpecialize, mức level Blood Castle, Devil Square, Chaos Castle, Doppelganger, Illusion Temple.
+
+### Rà soát lần 2: vật phẩm, option, set, ghép đồ, sự kiện (2026-12-25)
+
+**Còn lệch, chưa sửa** (so tĩnh giữa file client và file server, chưa thử trong game):
+
+| Mức | Phần | Client 1.21.28.0 | Server | Chỗ sửa |
+| :--- | :--- | :--- | :--- | :--- |
+| Cao | 5 rương Moss (Miracle Box 0-4) | 10.000.000 zen | 1.000.000 zen | `MiracleBoxShop.xml` |
+| Cao | Nâng +1..+9 bằng Jewel of Soul ở cửa sổ ghép (mix 2002-2024) | Đồ thường 60% (85% có Luck), pentagram 60%; excellent/ancient/socket 50% (75%) | Mọi loại 50% (75%) | `EnchantItemMix.cpp` chỉ đọc `UseSoulRate` / `UseSoulWithLuckRate` của `Common.ini` |
+| Cao | Tinh chế Gemstone (mix 33) | 50.000 zen | 0 | `HarmonySystem.ini` `JewelOfHarmonyMixReqMoney` |
+| Cao | Làm Refining Stone (mix 34) | 150.000 zen | 0 | `HarmonySystem.ini` `RefiningStoneMixReqMoney` |
+| Vừa | 8 cánh `[Bound]` (12,438)-(12,445) | Không ghi level yêu cầu | Đòi level 400 | `ItemList.xml` |
+| Vừa | 39 món nhóm 20 (0-38, các lá cờ) | Được giao dịch, bày bán, cất kho | Cấm cả ba | `ItemList.xml` |
+| Vừa | Giáp Growth: 80 món (7..11, 372..387), `CashItemSetOption.txt` | Mỗi món +5 toàn chỉ số, thêm option set "Growth" | Không có file và không thấy code cộng (`ITEM_KIND_B_GROWTH_ARMOR` chỉ dùng trong một danh sách cho phép) | Cần viết code; chưa hộp nào phát các món này |
+| Thấp | Bông tai đời 9, option Skill Damage | 33 | 32 | `EarringAttribute.xml` |
+| Thấp | Khiên Lancer Legendary, option rơi | Số 0 (38,66%), không có số 4 | Số 4 (11,46%), số 0 (27,2%) | `LegendaryItemChangeOption_*.xml`; có thể là lỗi của file client |
+| Thấp | Miracle Coin Box, Moss Bow Box | Có Bless of Light (Greater) (14,224) | Thiếu món đó; Bow Box có thêm (4,42), (4,43) | `MiracleBoxShop.xml` |
+| Thấp | Ghép 5 Lackluster Box / Luxurious Box (mix 58) | Có công thức (tối đa 90% / 80%) | `CHAOS_TYPE` không có mã 58 | `ChaosBox.cpp` |
+| Thấp | Hunting Record | 63 map, loại 32 quái | Thêm map 114, loại 40 quái | `HuntingRecord.xml` |
+| Thấp | Buff 443 (Confusion Stone) `EffectType` | 339 | 399 | `BuffEffectManager.xml` |
+| Thấp | Nhẫn Panda (13,77), (13,78), Unicorn (13,106), Ring of Block (13,174) | Không có level yêu cầu | 1 / 1 / 28 / 86 | `ItemList.xml` |
+
+**Khớp:** chỉ số, class, kích thước của 4.974 vật phẩm; 203 món Ruud Shop (giá); excellent (21) và cánh (28; option Zen chỉ khác mã phép tính 2/1, cùng giá trị 30); socket (30 option, 30 bonus; client có thêm bonus 30-39 lặp lại giá trị cũ); Harmony đá cũ; option 380 (40 món); muun (78); buff (428/429); 373 set (`itemsetoption.bmd`) và bảng gán set; tỷ lệ option Legendary của vũ khí và khiên thường; bông tai (18 liên kết, 9 cặp); Wing Core; thời hạn đồ cash; Monster Soul; Arca Booty (client dùng gói ngọc, server dùng chồng ngọc).
+
+**`mix.bmd` đã giải mã:** 88 byte đầu là 22 số `uint32` (số công thức mỗi nhóm, tổng 3.330), sau đó mỗi công thức 928 byte, XOR `FC CF AB` tính lại từ đầu mỗi bản ghi. Theo thứ tự `int32`: `[1]` mã ghép, `[3..5]` mã chữ tên, `[16]` zen, `[17]` số phép tính tỷ lệ, `[82]` tỷ lệ tối đa, `[231]` số nguyên liệu. Nguyên liệu bắt đầu ở byte 348, mỗi cái 72 byte: 2 `uint16` mã vật phẩm từ/đến, rồi `int32` `[6..7]` level, `[14..15]` số lượng. 2.608 công thức của `MasteryItemMix*.xml` khớp tỷ lệ, zen, vật phẩm, số lượng; client ghi đúng một level bông tai cho mỗi tỷ lệ, server nhận từ level đó tới 15. Tỷ lệ +10..+15, cánh, Fenrir, potion SD, vé sự kiện, lõi cánh và zen của mức +1..+15 cũng khớp.
+
+**Chưa so được:** giá bán ở NPC, tỷ lệ mở rương và rơi đồ (client không chứa), `pet.bmd`/`petdata.bmd`, `muunexchange.bmd`, mini game, mê cung (mới xem phần đầu), `MasteryItemExtOptionSet.txt` (chưa rõ server dùng ở đâu).
 
 ## E. Database đã bổ sung
 
