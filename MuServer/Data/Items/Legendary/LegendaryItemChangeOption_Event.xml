@@ -353,10 +353,10 @@
 	<LancerShields MaxExcOption="3">
 		<OptionRand>
 			<CommonItem> <!-- Maximum 100 entries -->
-				<Option Exc1="4" Exc2="-1" Set="1" Luck="0" LegendaryBonusOption="-1" Rate="45600" />
-				<Option Exc1="4" Exc2="-1" Set="1" Luck="0" LegendaryBonusOption="1" Rate="9600" />
-				<Option Exc1="4" Exc2="-1" Set="1" Luck="0" LegendaryBonusOption="2" Rate="6000" />
-				<Option Exc1="4" Exc2="-1" Set="1" Luck="0" LegendaryBonusOption="3" Rate="3060" />	
+				<Option Exc1="0" Exc2="-1" Set="1" Luck="0" LegendaryBonusOption="-1" Rate="45600" />
+				<Option Exc1="0" Exc2="-1" Set="1" Luck="0" LegendaryBonusOption="1" Rate="9600" />
+				<Option Exc1="0" Exc2="-1" Set="1" Luck="0" LegendaryBonusOption="2" Rate="6000" />
+				<Option Exc1="0" Exc2="-1" Set="1" Luck="0" LegendaryBonusOption="3" Rate="3060" />	
 				<Option Exc1="2" Exc2="-1" Set="1" Luck="0" LegendaryBonusOption="-1" Rate="20400" />
 				<Option Exc1="2" Exc2="-1" Set="1" Luck="0" LegendaryBonusOption="1" Rate="4260" />
 				<Option Exc1="2" Exc2="-1" Set="1" Luck="0" LegendaryBonusOption="2" Rate="2820" />
@@ -373,14 +373,14 @@
 				<Option Exc1="3" Exc2="-1" Set="1" Luck="0" LegendaryBonusOption="1" Rate="22980" />
 				<Option Exc1="3" Exc2="-1" Set="1" Luck="0" LegendaryBonusOption="2" Rate="15000" />
 				<Option Exc1="3" Exc2="-1" Set="1" Luck="0" LegendaryBonusOption="3" Rate="7800" />
-				<Option Exc1="4" Exc2="2" Set="1" Luck="0" LegendaryBonusOption="-1" Rate="840" />
-				<Option Exc1="4" Exc2="2" Set="1" Luck="0" LegendaryBonusOption="1" Rate="180" />
-				<Option Exc1="4" Exc2="2" Set="1" Luck="0" LegendaryBonusOption="2" Rate="120" />
-				<Option Exc1="4" Exc2="2" Set="1" Luck="0" LegendaryBonusOption="3" Rate="60" />
-				<Option Exc1="4" Exc2="-1" Set="1" Luck="1" LegendaryBonusOption="-1" Rate="3150" />
-				<Option Exc1="4" Exc2="-1" Set="1" Luck="1" LegendaryBonusOption="1" Rate="675" />
-				<Option Exc1="4" Exc2="-1" Set="1" Luck="1" LegendaryBonusOption="2" Rate="450" />
-				<Option Exc1="4" Exc2="-1" Set="1" Luck="1" LegendaryBonusOption="3" Rate="225" />	
+				<Option Exc1="0" Exc2="2" Set="1" Luck="0" LegendaryBonusOption="-1" Rate="840" />
+				<Option Exc1="0" Exc2="2" Set="1" Luck="0" LegendaryBonusOption="1" Rate="180" />
+				<Option Exc1="0" Exc2="2" Set="1" Luck="0" LegendaryBonusOption="2" Rate="120" />
+				<Option Exc1="0" Exc2="2" Set="1" Luck="0" LegendaryBonusOption="3" Rate="60" />
+				<Option Exc1="0" Exc2="-1" Set="1" Luck="1" LegendaryBonusOption="-1" Rate="3150" />
+				<Option Exc1="0" Exc2="-1" Set="1" Luck="1" LegendaryBonusOption="1" Rate="675" />
+				<Option Exc1="0" Exc2="-1" Set="1" Luck="1" LegendaryBonusOption="2" Rate="450" />
+				<Option Exc1="0" Exc2="-1" Set="1" Luck="1" LegendaryBonusOption="3" Rate="225" />	
 				<Option Exc1="2" Exc2="-1" Set="1" Luck="1" LegendaryBonusOption="-1" Rate="1260" />
 				<Option Exc1="2" Exc2="-1" Set="1" Luck="1" LegendaryBonusOption="1" Rate="270" />
 				<Option Exc1="2" Exc2="-1" Set="1" Luck="1" LegendaryBonusOption="2" Rate="180" />
@@ -397,14 +397,14 @@
 				<Option Exc1="3" Exc2="-1" Set="1" Luck="1" LegendaryBonusOption="1" Rate="1755" />
 				<Option Exc1="3" Exc2="-1" Set="1" Luck="1" LegendaryBonusOption="2" Rate="1170" />
 				<Option Exc1="3" Exc2="-1" Set="1" Luck="1" LegendaryBonusOption="3" Rate="585" />
-				<Option Exc1="4" Exc2="2" Set="1" Luck="1" LegendaryBonusOption="-1" Rate="840" />
-				<Option Exc1="4" Exc2="2" Set="1" Luck="1" LegendaryBonusOption="1" Rate="180" />
-				<Option Exc1="4" Exc2="2" Set="1" Luck="1" LegendaryBonusOption="2" Rate="120" />
-				<Option Exc1="4" Exc2="2" Set="1" Luck="1" LegendaryBonusOption="3" Rate="60" />
-				<Option Exc1="4" Exc2="-1" Set="2" Luck="0" LegendaryBonusOption="-1" Rate="30400" />
-				<Option Exc1="4" Exc2="-1" Set="2" Luck="0" LegendaryBonusOption="1" Rate="6400" />
-				<Option Exc1="4" Exc2="-1" Set="2" Luck="0" LegendaryBonusOption="2" Rate="4000" />
-				<Option Exc1="4" Exc2="-1" Set="2" Luck="0" LegendaryBonusOption="3" Rate="2040" />	
+				<Option Exc1="0" Exc2="2" Set="1" Luck="1" LegendaryBonusOption="-1" Rate="840" />
+				<Option Exc1="0" Exc2="2" Set="1" Luck="1" LegendaryBonusOption="1" Rate="180" />
+				<Option Exc1="0" Exc2="2" Set="1" Luck="1" LegendaryBonusOption="2" Rate="120" />
+				<Option Exc1="0" Exc2="2" Set="1" Luck="1" LegendaryBonusOption="3" Rate="60" />
+				<Option Exc1="0" Exc2="-1" Set="2" Luck="0" LegendaryBonusOption="-1" Rate="30400" />
+				<Option Exc1="0" Exc2="-1" Set="2" Luck="0" LegendaryBonusOption="1" Rate="6400" />
+				<Option Exc1="0" Exc2="-1" Set="2" Luck="0" LegendaryBonusOption="2" Rate="4000" />
+				<Option Exc1="0" Exc2="-1" Set="2" Luck="0" LegendaryBonusOption="3" Rate="2040" />	
 				<Option Exc1="2" Exc2="-1" Set="2" Luck="0" LegendaryBonusOption="-1" Rate="13600" />
 				<Option Exc1="2" Exc2="-1" Set="2" Luck="0" LegendaryBonusOption="1" Rate="2840" />
 				<Option Exc1="2" Exc2="-1" Set="2" Luck="0" LegendaryBonusOption="2" Rate="1880" />
@@ -421,14 +421,14 @@
 				<Option Exc1="3" Exc2="-1" Set="2" Luck="0" LegendaryBonusOption="1" Rate="15320" />
 				<Option Exc1="3" Exc2="-1" Set="2" Luck="0" LegendaryBonusOption="2" Rate="10000" />
 				<Option Exc1="3" Exc2="-1" Set="2" Luck="0" LegendaryBonusOption="3" Rate="5200" />
-				<Option Exc1="4" Exc2="2" Set="2" Luck="0" LegendaryBonusOption="-1" Rate="560" />
-				<Option Exc1="4" Exc2="2" Set="2" Luck="0" LegendaryBonusOption="1" Rate="120" />
-				<Option Exc1="4" Exc2="2" Set="2" Luck="0" LegendaryBonusOption="2" Rate="80" />
-				<Option Exc1="4" Exc2="2" Set="2" Luck="0" LegendaryBonusOption="3" Rate="40" />
-				<Option Exc1="4" Exc2="-1" Set="2" Luck="1" LegendaryBonusOption="-1" Rate="2100" />
-				<Option Exc1="4" Exc2="-1" Set="2" Luck="1" LegendaryBonusOption="1" Rate="450" />
-				<Option Exc1="4" Exc2="-1" Set="2" Luck="1" LegendaryBonusOption="2" Rate="300" />
-				<Option Exc1="4" Exc2="-1" Set="2" Luck="1" LegendaryBonusOption="3" Rate="150" />	
+				<Option Exc1="0" Exc2="2" Set="2" Luck="0" LegendaryBonusOption="-1" Rate="560" />
+				<Option Exc1="0" Exc2="2" Set="2" Luck="0" LegendaryBonusOption="1" Rate="120" />
+				<Option Exc1="0" Exc2="2" Set="2" Luck="0" LegendaryBonusOption="2" Rate="80" />
+				<Option Exc1="0" Exc2="2" Set="2" Luck="0" LegendaryBonusOption="3" Rate="40" />
+				<Option Exc1="0" Exc2="-1" Set="2" Luck="1" LegendaryBonusOption="-1" Rate="2100" />
+				<Option Exc1="0" Exc2="-1" Set="2" Luck="1" LegendaryBonusOption="1" Rate="450" />
+				<Option Exc1="0" Exc2="-1" Set="2" Luck="1" LegendaryBonusOption="2" Rate="300" />
+				<Option Exc1="0" Exc2="-1" Set="2" Luck="1" LegendaryBonusOption="3" Rate="150" />	
 				<Option Exc1="2" Exc2="-1" Set="2" Luck="1" LegendaryBonusOption="-1" Rate="840" />
 				<Option Exc1="2" Exc2="-1" Set="2" Luck="1" LegendaryBonusOption="1" Rate="180" />
 				<Option Exc1="2" Exc2="-1" Set="2" Luck="1" LegendaryBonusOption="2" Rate="120" />
@@ -445,10 +445,10 @@
 				<Option Exc1="3" Exc2="-1" Set="2" Luck="1" LegendaryBonusOption="1" Rate="1170" />
 				<Option Exc1="3" Exc2="-1" Set="2" Luck="1" LegendaryBonusOption="2" Rate="780" />
 				<Option Exc1="3" Exc2="-1" Set="2" Luck="1" LegendaryBonusOption="3" Rate="390" />
-				<Option Exc1="4" Exc2="2" Set="2" Luck="1" LegendaryBonusOption="-1" Rate="560" />
-				<Option Exc1="4" Exc2="2" Set="2" Luck="1" LegendaryBonusOption="1" Rate="120" />
-				<Option Exc1="4" Exc2="2" Set="2" Luck="1" LegendaryBonusOption="2" Rate="80" />
-				<Option Exc1="4" Exc2="2" Set="2" Luck="1" LegendaryBonusOption="3" Rate="40" />	
+				<Option Exc1="0" Exc2="2" Set="2" Luck="1" LegendaryBonusOption="-1" Rate="560" />
+				<Option Exc1="0" Exc2="2" Set="2" Luck="1" LegendaryBonusOption="1" Rate="120" />
+				<Option Exc1="0" Exc2="2" Set="2" Luck="1" LegendaryBonusOption="2" Rate="80" />
+				<Option Exc1="0" Exc2="2" Set="2" Luck="1" LegendaryBonusOption="3" Rate="40" />	
 			</CommonItem>
 			<PeriodItem> <!-- Maximum 100 entries -->
 			</PeriodItem>

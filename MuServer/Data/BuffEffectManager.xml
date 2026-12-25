@@ -465,7 +465,7 @@
 		<Buff Index="436" EffectType="337" ItemType="-1" ItemIndex="-1" Type="0" NoticeType="1" ClearType="1" BuffOutputValue="0" Name="Battle Glory" Description="Increases attack and combat power." />
 		<Buff Index="437" EffectType="337" ItemType="-1" ItemIndex="-1" Type="0" NoticeType="1" ClearType="1" BuffOutputValue="0" Name="Battle Glory Enhancement" Description="Increases attack and combat power." />
 		<Buff Index="442" EffectType="230" ItemType="20" ItemIndex="256" Type="0" NoticeType="0" ClearType="1" BuffOutputValue="0" Name="(Bound) Fire Divine Spirit" Description="(Bound) Summons the Fire Divine Spirit." />
-		<Buff Index="443" EffectType="399" ItemType="-1" ItemIndex="-1" Type="0" NoticeType="0" ClearType="1" BuffOutputValue="0" Name="Confusion Stone" Description="" />
+		<Buff Index="443" EffectType="339" ItemType="-1" ItemIndex="-1" Type="0" NoticeType="0" ClearType="1" BuffOutputValue="0" Name="Confusion Stone" Description="" />
 		<Buff Index="444" EffectType="338" ItemType="12" ItemIndex="53" Type="0" NoticeType="0" ClearType="1" BuffOutputValue="0" Name="Taurus" Description="Guardian mount item" />
 		<Buff Index="445" EffectType="338" ItemType="12" ItemIndex="54" Type="0" NoticeType="0" ClearType="1" BuffOutputValue="0" Name="Taurus (Rare)" Description="Guardian mount item" />
 		<Buff Index="446" EffectType="340" ItemType="-1" ItemIndex="-1" Type="1" NoticeType="0" ClearType="1" BuffOutputValue="0" Name="Special Phrase" Description="Defense is decreased." />

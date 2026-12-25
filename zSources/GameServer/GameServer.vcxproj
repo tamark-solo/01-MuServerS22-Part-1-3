@@ -737,6 +737,7 @@ copy /Y "$(TargetPath)" "C:\MuServer\9. GameServer_BattleCore\$(TargetFileName)"
     <ClCompile Include="AbilityCard.cpp" />
     <ClCompile Include="LegendaryItem.cpp" />
     <ClCompile Include="MasteryItem.cpp" />
+    <ClCompile Include="GrowthArmor.cpp" />
     <ClCompile Include="ArtifactSystem.cpp" />
     <ClCompile Include="BondSkill.cpp" />
     <ClCompile Include="BossBattleEvent.cpp" />
@@ -1126,6 +1127,7 @@ copy /Y "$(TargetPath)" "C:\MuServer\9. GameServer_BattleCore\$(TargetFileName)"
     <ClInclude Include="AbilityCard.h" />
     <ClInclude Include="LegendaryItem.h" />
     <ClInclude Include="MasteryItem.h" />
+    <ClInclude Include="GrowthArmor.h" />
     <ClInclude Include="ArtifactSystem.h" />
     <ClInclude Include="BondSkill.h" />
     <ClInclude Include="BossBattleEvent.h" />

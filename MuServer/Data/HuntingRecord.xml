@@ -61,7 +61,6 @@
 		<Map Index="36" Name="Kalima7" />
 		<Map Index="34" Name="Crywolf" />
 		<Map Index="31" Name="Land of Trials" />
-		<Map Index="114" Name="labyrinth of Dimension" />
 		<Map Index="115" Name="labyrinth of Dimension" />
 		<Map Index="116" Name="Deep Dungeon 1" />
 		<Map Index="117" Name="Deep Dungeon 2" />
@@ -127,13 +126,5 @@
 		<Monster Index="740" Name="White Monkey" />
 		<Monster Index="741" Name="Purple Monkey" />
 		<Monster Index="742" Name="Red Monkey" />
-		<Monster Index="759" Name="Green Rooster" />
-		<Monster Index="760" Name="White Rooster" />
-		<Monster Index="761" Name="Purple Rooster" />
-		<Monster Index="762" Name="Red Rooster" />
-		<Monster Index="795" Name="Puppy (Green)" />
-		<Monster Index="796" Name="Puppy (White)" />
-		<Monster Index="797" Name="Puppy (Purple)" />
-		<Monster Index="798" Name="Puppy (Yellow)" />
 	</MonstersExcluded>
 </HuntingRecord>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+// ### GrowthArmorSet ### the values of CashItemSetOption.txt of the client (Lang.mpr), keep both equal
+//
+// ItemList::Item: armor of the growth set, AllStats is added to every stat for each worn part
+// SetOption::Option: Count = worn parts that activate the option, 0 = the full set of the class (FullCount)
+//	Type:
+//		~ 0: Max HP Increase
+//		~ 1: Defense Increase
+//		~ 2: Attack/Magic/Curse Power Increase
+//		~ 3: Excellent Damage Rate Increase, percent
+//		~ 4: Critical Damage Rate Increase, percent
+//		~ 5: Excellent Damage Increase
+//		~ 6: Critical Damage Increase
+//		~ 7: Double Damage Rate, percent
+//
+// STRICTLY NO COMMENTS INSIDE TAGS
+-->
+<GrowthArmorSet>
+	<SetOption>
+		<Option Count="2" Type="0" Value="50" />
+		<Option Count="3" Type="2" Value="25" />
+		<Option Count="4" Type="1" Value="30" />
+		<Option Count="0" Type="7" Value="10" />
+		<Option Count="0" Type="3" Value="15" />
+		<Option Count="0" Type="4" Value="15" />
+		<Option Count="0" Type="5" Value="20" />
+		<Option Count="0" Type="6" Value="20" />
+	</SetOption>
+	<FullCount>
+		<Class Index="0" Count="5" Name="DarkWizard" />
+		<Class Index="1" Count="5" Name="DarkKnight" />
+		<Class Index="2" Count="5" Name="FairyElf" />
+		<Class Index="3" Count="4" Name="MagicGladiator" />
+		<Class Index="4" Count="5" Name="DarkLord" />
+		<Class Index="5" Count="5" Name="Summoner" />
+		<Class Index="6" Count="4" Name="RageFighter" />
+		<Class Index="7" Count="5" Name="GrowLancer" />
+		<Class Index="8" Count="5" Name="RuneWizard" />
+		<Class Index="9" Count="5" Name="Slayer" />
+		<Class Index="10" Count="5" Name="GunCrusher" />
+		<Class Index="11" Count="5" Name="LightWizard" />
+		<Class Index="12" Count="5" Name="LemuriaMage" />
+		<Class Index="13" Count="5" Name="IllusionKnight" />
+		<Class Index="14" Count="5" Name="Alchemist" />
+		<Class Index="15" Count="5" Name="Crusader" />
+	</FullCount>
+	<ItemList>
+		<Item Cat="7" Index="372" AllStats="5" Name="Black Dragon Helmet" />
+		<Item Cat="7" Index="373" AllStats="5" Name="Grand Soul Helmet" />
+		<Item Cat="7" Index="374" AllStats="5" Name="Holy Spirit Helmet" />
+		<Item Cat="7" Index="376" AllStats="5" Name="Dark Breezen Mask" />
+		<Item Cat="7" Index="377" AllStats="5" Name="Demonic Helmet" />
+		<Item Cat="7" Index="378" AllStats="5" Name="Piercing Grove Helmet" />
+		<Item Cat="7" Index="379" AllStats="5" Name="Saint Helmet" />
+		<Item Cat="7" Index="380" AllStats="5" Name="Kenaz Hood" />
+		<Item Cat="7" Index="381" AllStats="5" Name="Nightwing Helmet" />
+		<Item Cat="7" Index="382" AllStats="5" Name="Stormwing Gunner Helmet" />
+		<Item Cat="7" Index="383" AllStats="5" Name="Magic Flare Helmet" />
+		<Item Cat="7" Index="384" AllStats="5" Name="Noble Pixie Helmet" />
+		<Item Cat="7" Index="385" AllStats="5" Name="Black Origin Helmet" />
+		<Item Cat="7" Index="386" AllStats="5" Name="Radiant Helmet" />
+		<Item Cat="7" Index="387" AllStats="5" Name="Solid Helmet" />
+		<Item Cat="8" Index="372" AllStats="5" Name="Black Dragon Armor" />
+		<Item Cat="8" Index="373" AllStats="5" Name="Grand Soul Armor" />
+		<Item Cat="8" Index="374" AllStats="5" Name="Holy Spirit Armor" />
+		<Item Cat="8" Index="375" AllStats="5" Name="Thunderhawk Armor" />
+		<Item Cat="8" Index="376" AllStats="5" Name="Dark Breezen Armor" />
+		<Item Cat="8" Index="377" AllStats="5" Name="Demonic Armor" />
+		<Item Cat="8" Index="378" AllStats="5" Name="Piercing Grove Armor" />
+		<Item Cat="8" Index="379" AllStats="5" Name="Saint Armor" />
+		<Item Cat="8" Index="380" AllStats="5" Name="Kenaz Armor" />
+		<Item Cat="8" Index="381" AllStats="5" Name="Nightwing Armor" />
+		<Item Cat="8" Index="382" AllStats="5" Name="Stormwing Gunner Armor" />
+		<Item Cat="8" Index="383" AllStats="5" Name="Magic Flare Armor" />
+		<Item Cat="8" Index="384" AllStats="5" Name="Noble Pixie Armor" />
+		<Item Cat="8" Index="385" AllStats="5" Name="Black Origin Armor" />
+		<Item Cat="8" Index="386" AllStats="5" Name="Radiant Armor" />
+		<Item Cat="8" Index="387" AllStats="5" Name="Solid Armor" />
+		<Item Cat="9" Index="372" AllStats="5" Name="Black Dragon Pants" />
+		<Item Cat="9" Index="373" AllStats="5" Name="Grand Soul Pants" />
+		<Item Cat="9" Index="374" AllStats="5" Name="Holy Spirit Pants" />
+		<Item Cat="9" Index="375" AllStats="5" Name="Thunderhawk Pants" />
+		<Item Cat="9" Index="376" AllStats="5" Name="Dark Breezen Pants" />
+		<Item Cat="9" Index="377" AllStats="5" Name="Demonic Pants" />
+		<Item Cat="9" Index="378" AllStats="5" Name="Piercing Grove Pants" />
+		<Item Cat="9" Index="379" AllStats="5" Name="Saint Pants" />
+		<Item Cat="9" Index="380" AllStats="5" Name="Kenaz Pants" />
+		<Item Cat="9" Index="381" AllStats="5" Name="Nightwing Pants" />
+		<Item Cat="9" Index="382" AllStats="5" Name="Stormwing Gunner Pants" />
+		<Item Cat="9" Index="383" AllStats="5" Name="Magic Flare Pants" />
+		<Item Cat="9" Index="384" AllStats="5" Name="Noble Pixie Pants" />
+		<Item Cat="9" Index="385" AllStats="5" Name="Black Origin Pants" />
+		<Item Cat="9" Index="386" AllStats="5" Name="Radiant Pants" />
+		<Item Cat="9" Index="387" AllStats="5" Name="Solid Pants" />
+		<Item Cat="10" Index="372" AllStats="5" Name="Black Dragon Gloves" />
+		<Item Cat="10" Index="373" AllStats="5" Name="Grand Soul Gloves" />
+		<Item Cat="10" Index="374" AllStats="5" Name="Holy Spirit Gloves" />
+		<Item Cat="10" Index="375" AllStats="5" Name="Thunderhawk Gloves" />
+		<Item Cat="10" Index="376" AllStats="5" Name="Dark Breezen Gloves" />
+		<Item Cat="10" Index="377" AllStats="5" Name="Demonic Gloves" />
+		<Item Cat="10" Index="379" AllStats="5" Name="Saint Gloves" />
+		<Item Cat="10" Index="380" AllStats="5" Name="Kenaz Gloves" />
+		<Item Cat="10" Index="381" AllStats="5" Name="Nightwing Gloves" />
+		<Item Cat="10" Index="382" AllStats="5" Name="Stormwing Gunner Gloves" />
+		<Item Cat="10" Index="383" AllStats="5" Name="Magic Flare Gloves" />
+		<Item Cat="10" Index="384" AllStats="5" Name="Noble Pixie Gloves" />
+		<Item Cat="10" Index="385" AllStats="5" Name="Black Origin Gloves" />
+		<Item Cat="10" Index="386" AllStats="5" Name="Radiant Gloves" />
+		<Item Cat="10" Index="387" AllStats="5" Name="Solid Gloves" />
+		<Item Cat="11" Index="372" AllStats="5" Name="Black Dragon Boots" />
+		<Item Cat="11" Index="373" AllStats="5" Name="Grand Soul Boots" />
+		<Item Cat="11" Index="374" AllStats="5" Name="Holy Spirit Boots" />
+		<Item Cat="11" Index="375" AllStats="5" Name="Thunderhawk Boots" />
+		<Item Cat="11" Index="376" AllStats="5" Name="Dark Breezen Boots" />
+		<Item Cat="11" Index="377" AllStats="5" Name="Demonic Boots" />
+		<Item Cat="11" Index="378" AllStats="5" Name="Piercing Grove Boots" />
+		<Item Cat="11" Index="379" AllStats="5" Name="Saint Boots" />
+		<Item Cat="11" Index="380" AllStats="5" Name="Kenaz Boots" />
+		<Item Cat="11" Index="381" AllStats="5" Name="Nightwing Boots" />
+		<Item Cat="11" Index="382" AllStats="5" Name="Stormwing Gunner Boots" />
+		<Item Cat="11" Index="383" AllStats="5" Name="Magic Flare Boots" />
+		<Item Cat="11" Index="384" AllStats="5" Name="Noble Pixie Boots" />
+		<Item Cat="11" Index="385" AllStats="5" Name="Black Origin Boots" />
+		<Item Cat="11" Index="386" AllStats="5" Name="Radiant Boots" />
+		<Item Cat="11" Index="387" AllStats="5" Name="Solid Boots" />
+	</ItemList>
+</GrowthArmorSet>

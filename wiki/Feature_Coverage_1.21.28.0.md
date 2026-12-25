@@ -93,16 +93,16 @@ Khớp hoàn toàn: cây kỹ năng bậc 3 (1.052), tùy chọn phụ bậc 4 (
 | **Đã sửa 2026-12-25** | Nâng +1..+9 bằng Jewel of Soul ở cửa sổ ghép (mix 2002-2024) | Đồ thường 60% (85% có Luck), pentagram 60%; excellent/ancient/socket 50% (75%) | Mọi loại 50% (75%) | `ChaosBox.ini` `SoulRate_*`, `SoulAddLuckRate_*` (`EnchantItemMix.cpp`); thả ngọc thẳng lên đồ vẫn theo `UseSoulRate` của `Common.ini` |
 | **Đã sửa 2026-12-25** | Tinh chế Gemstone (mix 33) | 50.000 zen | 0 | `HarmonySystem.ini` `JewelOfHarmonyMixReqMoney` |
 | **Đã sửa 2026-12-25** | Làm Refining Stone (mix 34) | 150.000 zen | 0 | `HarmonySystem.ini` `RefiningStoneMixReqMoney` |
-| Vừa | 8 cánh `[Bound]` (12,438)-(12,445) | Không ghi level yêu cầu | Đòi level 400 | `ItemList.xml` |
-| Vừa | 39 món nhóm 20 (0-38, các lá cờ) | Được giao dịch, bày bán, cất kho | Cấm cả ba | `ItemList.xml` |
-| Vừa | Giáp Growth: 80 món (7..11, 372..387), `CashItemSetOption.txt` | Mỗi món +5 toàn chỉ số, thêm option set "Growth" | Không có file và không thấy code cộng (`ITEM_KIND_B_GROWTH_ARMOR` chỉ dùng trong một danh sách cho phép) | Cần viết code; chưa hộp nào phát các món này |
-| Thấp | Bông tai đời 9, option Skill Damage | 33 | 32 | `EarringAttribute.xml` |
-| Thấp | Khiên Lancer Legendary, option rơi | Số 0 (38,66%), không có số 4 | Số 4 (11,46%), số 0 (27,2%) | `LegendaryItemChangeOption_*.xml`; có thể là lỗi của file client |
-| Thấp | Miracle Coin Box, Moss Bow Box | Có Bless of Light (Greater) (14,224) | Thiếu món đó; Bow Box có thêm (4,42), (4,43) | `MiracleBoxShop.xml` |
-| Thấp | Ghép 5 Lackluster Box / Luxurious Box (mix 58) | Có công thức (tối đa 90% / 80%) | `CHAOS_TYPE` không có mã 58 | `ChaosBox.cpp` |
-| Thấp | Hunting Record | 63 map, loại 32 quái | Thêm map 114, loại 40 quái | `HuntingRecord.xml` |
-| Thấp | Buff 443 (Confusion Stone) `EffectType` | 339 | 399 | `BuffEffectManager.xml` |
-| Thấp | Nhẫn Panda (13,77), (13,78), Unicorn (13,106), Ring of Block (13,174) | Không có level yêu cầu | 1 / 1 / 28 / 86 | `ItemList.xml` |
+| **Đã sửa 2026-12-25** | 8 cánh `[Bound]` (12,438)-(12,445) | Không ghi level yêu cầu | Đòi level 400 | `ItemList.xml` |
+| **Đã sửa 2026-12-25** | 39 món nhóm 20 (0-38, các lá cờ) | Được giao dịch, bày bán, cất kho | Cấm cả ba | `ItemList.xml` |
+| **Đã sửa 2026-12-25** | Giáp Growth: 78 món (7..11, 372..387), `CashItemSetOption.txt` | Mỗi món +5 toàn chỉ số, thêm option set "Growth" | Không có file và không thấy code cộng (`ITEM_KIND_B_GROWTH_ARMOR` chỉ dùng trong một danh sách cho phép) | `GrowthArmor.cpp`, `Items/GrowthArmorSet.xml`: 2 món HP +50, 3 món sức đánh/phép/nguyền +25, 4 món phòng thủ +30, đủ bộ (MG, RF 4 món; còn lại 5) double 10%, exc 15%, crit 15%, sát thương exc/crit +20. Dump server không có code này; phòng thủ qua cùng công thức set (tính một nửa). Chưa hộp nào phát các món này |
+| **Đã sửa 2026-12-25** | Bông tai đời 9, option Skill Damage | 33 | 32 | `EarringAttribute.xml` |
+| **Đã sửa 2026-12-25** | Khiên Lancer Legendary, option rơi | Số 0 (38,66%), không có số 4 | Số 4 (11,46%), số 0 (27,2%) | `LegendaryItemChangeOption_*.xml`; có thể là lỗi của file client |
+| **Đã sửa 2026-12-25** | Miracle Coin Box, Moss Bow Box | Có Bless of Light (Greater) (14,224) | Thiếu món đó; Bow Box có thêm (4,42), (4,43) | `MiracleBoxShop.xml`: thêm (14,224), `Rate=400` là **suy luận** từ rương Moss khác. Giữ (4,42), (4,43) vì client gọi rương là "Bow Box / Magic Gun Box" |
+| Thấp | Ghép 5 Lackluster Box / Luxurious Box (mix 58) | Có công thức (tối đa 90% / 80%) | `CHAOS_TYPE` không có mã 58 | **Chưa làm:** client không có tên cho công thức (chữ 3958 trống), không nơi nào ghi vật phẩm nhận được |
+| **Đã sửa 2026-12-25** | Hunting Record | 63 map, loại 32 quái | Thêm map 114, loại 40 quái | `HuntingRecord.xml` |
+| **Đã sửa 2026-12-25** | Buff 443 (Confusion Stone) `EffectType` | 339 | 399 | `BuffEffectManager.xml` |
+| **Đã sửa 2026-12-25** | Nhẫn Panda (13,77), (13,78), Unicorn (13,106), Ring of Block (13,174) | Không có level yêu cầu | 1 / 1 / 28 / 86 | `ItemList.xml` |
 
 **Khớp:** chỉ số, class, kích thước của 4.974 vật phẩm; 203 món Ruud Shop (giá); excellent (21) và cánh (28; option Zen chỉ khác mã phép tính 2/1, cùng giá trị 30); socket (30 option, 30 bonus; client có thêm bonus 30-39 lặp lại giá trị cũ); Harmony đá cũ; option 380 (40 món); muun (78); buff (428/429); 373 set (`itemsetoption.bmd`) và bảng gán set; tỷ lệ option Legendary của vũ khí và khiên thường; bông tai (18 liên kết, 9 cặp); Wing Core; thời hạn đồ cash; Monster Soul; Arca Booty (client dùng gói ngọc, server dùng chồng ngọc).
 

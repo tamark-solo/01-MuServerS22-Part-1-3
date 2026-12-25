@@ -23,6 +23,7 @@
 #include "HarmonyOptionRenewal.h"
 #include "CollectItemCount.h"
 #include "MasteryItem.h"
+#include "GrowthArmor.h"
 #include "LegendaryItem.h"
 #include "AbilityCard.h"
 #include "ArtifactSystem.h"
@@ -1128,6 +1129,7 @@ void ReadCommonServerInfo()
 	gSetItemOption.LoadTypeInfo(g_ConfigRead.GetPath("\\Items\\Ancient\\ItemSetType.xml"));
 	g_LegendaryItem.Load();
 	g_MasteryItem.Load();
+	g_GrowthArmor.Load(g_ConfigRead.GetPath("\\Items\\GrowthArmorSet.xml"));
 
 	g_SocketOptionSystem.LoadOptionScript(g_ConfigRead.GetPath("\\Items\\Sockets\\SocketOption.xml"));
 	g_SocketItemMix.LoadSocketItemUpgrade(g_ConfigRead.GetPath("\\Items\\Sockets\\SocketItem_Upgrade.xml"));

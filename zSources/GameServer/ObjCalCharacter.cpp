@@ -12,6 +12,7 @@
 #include "SkillTree4th.h"
 #include "ObjUseSkill.h"
 #include "MasteryItem.h"
+#include "GrowthArmor.h"
 #include "LegendaryItem.h"
 #include "FormulaData.h"
 #include "ObjCalCharacter.h"
@@ -251,6 +252,7 @@ void CObjCalCharacter::CalcCharacter(int aIndex)
 		g_HarmonyOptionRenewal.CalcCharacter(lpObj, true); // dump 140343450: stat options of the harmony
 		this->CalcSetItemStat(lpObj);
 		this->CalcSetItemOption(lpObj);
+		g_GrowthArmor.CalcOption(lpObj);	// not in the dump: the values of the 1.21.28.0 client
 		g_SocketOptionSystem.SetApplySocketEffect(lpObj, true); // dump 14057C863: stat phase, earth seeds (sub_1404E5860)
 		g_MasterLevelSkillTreeSystem.SetItemMLPassiveSkill(lpObj, lpRight->GetDetailItemType());
 		g_MasterLevelSkillTreeSystem.SetItemMLPassiveSkill(lpObj, lpLeft->GetDetailItemType());
