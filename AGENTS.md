@@ -87,7 +87,7 @@ $msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere
 
 1. **ABI da `ClientDLL` (`IGC.dll` ↔ `main.exe`):**
    - Nunca mude `IGC_DLL.vcxproj` para `/MDd` ou `_DEBUG`. O `main.exe` passa `std::string` em layout Release pelos hooks; `Debug|Win32` mantém `/MD` e `NDEBUG` propositalmente para compatibilidade binária.
-   - Em `zSources/ClientDLL/dllmain.cpp`, `InitThread` aguarda `MAIN_INIT_CHECK` (`0x0205DFEC`) tornar-se `0x32` (após unpack do protetor do `main.exe`) antes de chamar `Setup()`. Não remova esse aguardo nem reordene `Setup()` sem validar os hooks.
+   - Em `zSources/ClientDLL/dllmain.cpp`, `InitThread` aguarda `MAIN_INIT_CHECK` (`0x02099FF8` no `main.exe` `1.21.28.0`; o `#define` em `dllmain.cpp` é a referência canônica) tornar-se `0x32` (após unpack do protetor do `main.exe`) antes de chamar `Setup()`. Não remova esse aguardo nem reordene `Setup()` sem validar os hooks.
 
 2. **Protocolo de Rede Season 22:**
    - Os opcodes C2S/S2C do Season 22 (base Part 1-1 em `zSources/`, dados/cliente em Part 1-3) foram remapeados em relação à base 9.5 — consulte `zSources/GameServer/ProtocolCodes.h` como referência canônica.

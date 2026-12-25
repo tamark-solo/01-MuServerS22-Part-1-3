@@ -33,7 +33,7 @@ Fonte confirmada em `zSources/ClientDLL/dllmain.cpp`:
 | `0x10D71D80` | `0x61D80` | `DllMain` | `dllmain.cpp` | `Confirmado (Código C++)` | Chamada por `dllmain_dispatch` (`0x10E4294B`) após init da CRT; chama `Init()` no `DLL_PROCESS_ATTACH` |
 | `0x10E4294B` | `0x13294B` | `dllmain_dispatch` | CRT / dump | `Confirmado (Código C++)` | Dispatcher CRT que invoca `DllMain` |
 | `0x10D71B70` *(atual `0x10D53560`)* | `0x63560` | `Init()` (export `?Init@@YAHXZ`) | `dllmain.cpp` | `Observado (REA/Dump)` | `ev_e2849399...`: `g_Config.Load` (`0x10CFC5D0` / `0x10EDC710`), `gLanguage.Init` (`0x10D257B0` / `0x10F7C310`), `gFontLoader.CheckFont` (`0x10D955A0` / `0x10FC4A98`) |
-| `0x10D71D20` | `0x61D20` | `InitThread` | `dllmain.cpp` | `Confirmado (Código C++)` | Aguarda `0x0205DFEC == 0x32` (`MAIN_INIT_CHECK` no `main.exe` após unpack) e chama `Setup()` |
+| `0x10D71D20` | `0x61D20` | `InitThread` | `dllmain.cpp` | `Confirmado (Código C++)` | Aguarda `0x02099FF8 == 0x32` (`MAIN_INIT_CHECK` no `main.exe` `1.21.28.0` após unpack; era `0x0205DFEC` na base `1.21.17.0`) e chama `Setup()` |
 | `0x10D71BD0` *(atual `0x10D535C0`)* | `0x635C0` | `Setup()` | `dllmain.cpp` | `Observado (REA/Dump)` | No `IGC_dump.dll` atual inicializa **34** subsistemas (inclui `ChatExt` em #11 `0x10D4EDC0` e `PlayerSkin` em #34 `0x10D49970`) |
 
 ### Chamadas de `Init()` (`0x10D71B70`)
