@@ -1110,8 +1110,19 @@ void CItemShop::GCCashInventoryItemUse(LPOBJ lpObj, int Result, int UniqueCode, 
 			if (g_SeasonPassMng.GetCurrentPassID() == -1 || lpObj->m_PlayerData->m_SeasonPass.btPassType != btNewType - 1)
 			{
 				GDReqInGameShopItemRollbackUse(lpObj->m_Index, UniqueCode, AuthCode);
-				pMsg.result = CS_USE_ITEM_CANNOT_USE;
+
+				// Local change: the dump answers CS_USE_ITEM_CANNOT_USE, which the client shows as "check available storage space"
+				bool bActive = g_SeasonPassMng.GetCurrentPassID() != -1;
+				BYTE btPassType = lpObj->m_PlayerData->m_SeasonPass.btPassType;
+
+				if (bActive == true && btPassType == SEASONPASS_TYPE_MU)	// Premium Pass without the Gold Pass
+				{
+					MsgOutput(lpObj->m_Index, "Use a Gold Pass Voucher first, the Premium Pass is an upgrade of the Gold Pass.");
+				}
+
+				pMsg.result = (bActive == true && btPassType >= btNewType && btPassType <= SEASONPASS_TYPE_PREMIUM) ? CS_USE_ITEM_ALREADY_USING : CS_USE_ITEM_CANNOT_USE_SELECTED;
 				IOCP.DataSend(lpObj->m_Index, (LPBYTE)&pMsg, pMsg.h.size);
+				g_Log.Add("[ItemShop] [%s][%s] Using Item Failed: Season Pass type %d does not allow it (%d/%d) (Code:%d) (Auth:%d)", lpObj->AccountID, lpObj->Name, btPassType, ID2, ID3, UniqueCode, AuthCode);
 				return;
 			}
 

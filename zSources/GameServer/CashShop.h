@@ -342,7 +342,9 @@ enum CASH_SHOP_ITEM_USE_RESULT
 	CS_USE_ITEM_NOT_EXISTS = 0x01,
 	CS_USE_ITEM_CANNOT_USE = 0x02,
 	CS_USE_ITEM_TICKET_ERROR = 0x03,
-	CS_USE_ITEM_INTERNAL_ERROR = 0x04
+	CS_USE_ITEM_INTERNAL_ERROR = 0x04,
+	CS_USE_ITEM_ALREADY_USING = 0x07,	// main.exe 1.21.28.0: "You are already using the item."
+	CS_USE_ITEM_CANNOT_USE_SELECTED = 0x16	// main.exe 1.21.28.0: "Cannot use the selected item."
 };
 
 class CItemShop
