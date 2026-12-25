@@ -1416,6 +1416,12 @@ void GameProtocol::ProtocolCore(BYTE protoNum, unsigned char * aRecv, int aLen, 
 				}
 			}
 			break;
+		case C2S_EVENT_MU_MOBILE:		// legitimate client packets without a feature here: the default would disconnect the player
+		case C2S_GAMEGUARD_DATA:
+		case C2S_EVENTCHIP_MUTONUM_ACK:
+		case C2S_RESET_CHARACTER_POINT:
+		case C2S_CLIENT_DATA_SAVE:
+			break;
 		default:
 			g_Log.AddC(TColor::Red, "error-L2 : account:%s name:%s HEAD:%x (%s,%d) State:%d",
 				lpObj->AccountID, lpObj->Name, protoNum, __FILE__, __LINE__, lpObj->Connected);

@@ -139,6 +139,13 @@ enum C2S_HEADCODE
 	C2S_GENS_ARCA					= 0xF8,	// same
 	C2S_CUSTOM_FA					= 0xFA,	// same (+ new IGC custom subcodes)
 	C2S_PLATFORM_HANDSHAKE			= 0xFB,	// new (dump 14027FCC0)
+
+	// sent by the client main but without a feature in this server: ProtocolCore ignores them (its default disconnects)
+	C2S_EVENT_MU_MOBILE				= 0x7F,	// client 7F:02, alarm icon of the window winEventMUMobile (main 1.21.28.0 0x009C44EE)
+	C2S_GAMEGUARD_DATA				= 0xC7,	// client C2:CB, data of the GameGuard callback (0x007F5414, message 0x3FB)
+	C2S_EVENTCHIP_MUTONUM_ACK		= 0xEC,	// client C5, automatic answer to the S2C 0x96 of EGRecvRegMutoNum (0x01043943)
+	C2S_RESET_CHARACTER_POINT		= 0xF2,	// client F2:00, CResetCharacterPointMsgBox (0x00C7DC6E), opened by the talk result 0x19 (never sent here)
+	C2S_CLIENT_DATA_SAVE			= 0xFD,	// client C2:FD:00, 255 bytes, only after a S2C FD loaded them (0x009F76BF)
 };
 
 // ---------------------------------------------------------------
