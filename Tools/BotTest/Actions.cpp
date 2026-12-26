@@ -519,6 +519,12 @@ void CBot::Hunt(int iMsec)
 		this->Hold();
 		this->StayAlive();
 
+		if (this->NeedsAmmo() && GetTickCount() - dwStart > 5000)	// the last arrow is gone: the next hunt begins at the shop
+		{
+			this->Wait(1000);
+			break;
+		}
+
 		// the nearest monster this character can beat
 		VIEW_OBJECT* lpTarget = NULL;
 
@@ -1268,6 +1274,12 @@ void CBot::FightPlayer()
 	int iPk = this->m_iPkLevel;
 	int iDeaths = lpOther->m_iDeaths;
 	int iMyDeaths = this->m_iDeaths;
+
+	if (this->m_bDead || lpOther->m_bDead)
+	{
+		return;
+	}
+
 	int iFirstLife = lpOther->m_iLife;
 	bool bHurt = false;
 	int iHits = 0;
@@ -1490,7 +1502,7 @@ void CBot::Relog()
 
 void CBot::PutOnItems()
 {
-	for (int iTry = 0; iTry < 4; iTry++)
+	for (int iTry = 0; iTry < 4 && this->m_bDead == false; iTry++)
 	{
 		int iPos = -1;
 
@@ -1506,6 +1518,11 @@ void CBot::PutOnItems()
 			int iSlot = g_World.m_Items[iType].iSlot;
 
 			if ((iType == ITEMGET(4, 7) || iType == ITEMGET(4, 15)) && (this->m_Bag.count(0) == 0 || AmmoOf(this->m_Bag[0].iType) != iType))
+			{
+				continue;
+			}
+
+			if (iType / 512 == 6 && this->m_Bag.count(0) != 0 && AmmoOf(this->m_Bag[0].iType) != 0)	// the other hand of a bow is for its arrows
 			{
 				continue;
 			}
@@ -1540,6 +1557,11 @@ void CBot::PutOnItems()
 		{
 			this->m_Bag.erase(iPos);
 			this->m_Bag[iSlot] = Item;
+		}
+
+		if (iResult != 0 && this->m_bDead)	// killed in the middle
+		{
+			return;
 		}
 
 		if (this->Check("Mặc đồ", iResult == 0, g_World.ItemName(Item.iType) + " +" + std::to_string(Item.iLevel) + " từ ô " + std::to_string(iPos) + " vào ô " + std::to_string(iSlot) + ", kết quả " + std::to_string(iResult) +
