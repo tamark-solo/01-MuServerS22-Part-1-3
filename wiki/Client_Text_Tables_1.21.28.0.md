@@ -51,3 +51,9 @@ Chữ mã CP949, XOR `FC CF AB`. Checksum là `GenerateCheckSum2` (`main.exe` `0
 - 13 câu nhiệm vụ trong `questwords.bmd` và 15 dòng trong `masterskilltooltip.bmd` có số liệu hoặc tên kỹ năng khác client mới: sửa theo client.
 - `jewelofharmonyoption.bmd`: "Required Agility Increase" thành "Decrease".
 - `serverlist.bmd`: bản cũ mang tên và trang web của một server khác, nên dịch từ bản Hàn thay vì khôi phục.
+
+## Tên bản đồ và tên quái (2026-12-26)
+
+- `Lang.mpr` `/movereq(kor).txt`: cột 2 là tên hiện trong bảng di chuyển, cột 3 là tên tiếng Anh của Webzen. Bản dịch cũ ghi cột 2 lệch dòng (Lorencia thành "Noria"); đã viết lại theo bản tiếng Hàn gốc trong commit `e71778d78`. Các cột số giữ nguyên và khớp `Warps/MoveReq.xml`, 77 điểm trên server đều tới đúng map.
+- `/Npcname(kor).txt`: ID của 895 quái đều có trên server, không lệch. 25 tên dịch nhầm đã sửa (13, 38, 50, 58, 59, 67, 82, 290-294, 352, 781, 782 và vài tên khác). `MonsterList.xml` nhận lại tên của 434-440 theo client.
+- File còn vài byte tiếng Hàn cũ: sửa theo byte (latin-1), không giải mã UTF-8 cả file.
