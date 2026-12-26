@@ -2562,12 +2562,13 @@ bool gObjSetCharacter(LPBYTE lpdata, int aIndex)
 
 	if (lpObj->Level < 6)
 	{
-		if (lpObj->Class == 2)
+		// the start maps of DefaultClassType: the 9.5 code only knew the Elf and the Summoner and sent the newer classes to Lorencia
+		if (lpObj->Class == CLASS_ELF || lpObj->Class == CLASS_RUNEWIZARD || lpObj->Class == CLASS_LEMURIAMAGE)
 		{
 			lpObj->MapNumber = MAP_INDEX_NORIA;
 			MapC[lpObj->MapNumber].GetMapPos(lpObj->MapNumber, lpObj->X, lpObj->Y);
 		}
-		else if (lpObj->Class == 5)
+		else if (lpObj->Class == CLASS_SUMMONER || lpObj->Class == CLASS_GUNCRUSHER || lpObj->Class == CLASS_ALCHEMIST)
 		{
 			short sX;
 			short sY;

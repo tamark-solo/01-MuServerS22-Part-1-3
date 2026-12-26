@@ -132,3 +132,14 @@ Chạy thật trên server thử, 16 class, chỉ số thấp và rất cao:
 - **NPC cổng event:** Messenger of Archangel 233 (Devias) dùng chung cửa Blood Castle với 719, dump không có. Charon 237 (Noria) và 233 xem trạng thái event của cả nhóm server (`CEventMapPoint::IsEventStateOpen`).
 - **Rà NPC:** bấm thử 191 vị trí NPC trên 6 loại server. Không có NPC nào thiếu tên ở client hay chồng lên nhau. Đã bỏ 6 Lumen ở map 114 vì đứng trong tường.
 - **Không trả lời, giống bản gốc:** Mirage 385 / 722, Mait 643, Spirit Nixie 748, cây anh đào 451 và 6 vật thể Crywolf 204–209.
+
+## NPC riêng cho từng class (2026-12-26)
+
+Thay cho phần đồ và sách skill thêm vào Hanzo, Pasi, Gillard, Lala, Rhea, Marce ở mục "Đồ khởi đầu trong shop NPC"; các shop đó đã trả về hàng cũ, Lala giữ thêm thuốc và tên.
+
+- **16 NPC**, mỗi class một NPC ở map bắt đầu của class (`DefaultClassType`): Lorencia 10, Noria 3 (Elf, Rune Wizard, Lemuria Mage), Elbeland 3 (Summoner, Gun Crusher, Alchemist). File `Shops/NPC(n)_Class_<Class>.xml`.
+- **Tab 1** giáp hai hoặc ba bộ đầu, vũ khí, thuốc. **Tab 2** sách skill class bậc 1. **Tab 3** sách skill bậc 2 và 3.
+- **Không bán:** sách có trong Ruud Shop; Orb of Impale (skill 47 không tồn tại); Mysterious Bead.
+- **Tên:** client lấy tên trên đầu NPC theo mã NPC nên vẫn là tên cũ (Gillard, Bolo...). Tên class hiện trên bản đồ (`Map/MiniMap.xml`, gói `E7:03`) và trong câu nói của NPC (`SpeakTexts`).
+- **Map bắt đầu:** `gObjSetCharacter` đưa nhân vật dưới level 6 về Lorencia trừ Elf và Summoner (code 9.5). Nay Rune Wizard, Lemuria Mage về Noria; Gun Crusher, Alchemist về Elbeland, đúng `DefaultClassType`.
+- **Scroll of Nova (15,18)** chỉ học được sau nhiệm vụ class số 2 (`GetQuestState(2) == 2`).

@@ -124,6 +124,23 @@
 		<Shop NPCIndex="686" MapNumber="79"	PosX="58" PosY="63" Dir="2" VipType="-1" GMShop="0" BattleCore="1" FileName="NPC(686)_Sophia_(repair)_B.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
 		<Shop NPCIndex="687" MapNumber="79"	PosX="62" PosY="42" Dir="3" VipType="-1" GMShop="0" BattleCore="1" FileName="NPC(687)_Bolo_(repair)_B.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
 		<Shop NPCIndex="688" MapNumber="79"	PosX="43" PosY="46" Dir="3" VipType="-1" GMShop="0" BattleCore="1" FileName="NPC(688)_Christine_B.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
+	<!-- One NPC for each class on the map it starts on: first gear, early and advanced skills -->
+		<Shop NPCIndex="891" MapNumber="0" PosX="131" PosY="119" Dir="3" VipType="-1" GMShop="0" FileName="NPC(891)_Class_Dark_Wizard.xml" SpeakTexts="7" SpeakInterval="12000" RandomText="0" />
+		<Shop NPCIndex="578" MapNumber="0" PosX="131" PosY="122" Dir="3" VipType="-1" GMShop="0" FileName="NPC(578)_Class_Dark_Knight.xml" SpeakTexts="8" SpeakInterval="12000" RandomText="0" />
+		<Shop NPCIndex="246" MapNumber="0" PosX="131" PosY="125" Dir="3" VipType="-1" GMShop="0" FileName="NPC(246)_Class_Magic_Gladiator.xml" SpeakTexts="9" SpeakInterval="12000" RandomText="0" />
+		<Shop NPCIndex="583" MapNumber="0" PosX="131" PosY="128" Dir="3" VipType="-1" GMShop="0" FileName="NPC(583)_Class_Dark_Lord.xml" SpeakTexts="10" SpeakInterval="12000" RandomText="0" />
+		<Shop NPCIndex="231" MapNumber="0" PosX="131" PosY="132" Dir="3" VipType="-1" GMShop="0" FileName="NPC(231)_Class_Rage_Fighter.xml" SpeakTexts="11" SpeakInterval="12000" RandomText="0" />
+		<Shop NPCIndex="577" MapNumber="0" PosX="134" PosY="136" Dir="1" VipType="-1" GMShop="0" FileName="NPC(577)_Class_Grow_Lancer.xml" SpeakTexts="12" SpeakInterval="12000" RandomText="0" />
+		<Shop NPCIndex="545" MapNumber="0" PosX="138" PosY="136" Dir="1" VipType="-1" GMShop="0" FileName="NPC(545)_Class_Slayer.xml" SpeakTexts="13" SpeakInterval="12000" RandomText="0" />
+		<Shop NPCIndex="417" MapNumber="0" PosX="142" PosY="136" Dir="1" VipType="-1" GMShop="0" FileName="NPC(417)_Class_Light_Wizard.xml" SpeakTexts="14" SpeakInterval="12000" RandomText="0" />
+		<Shop NPCIndex="416" MapNumber="0" PosX="146" PosY="136" Dir="1" VipType="-1" GMShop="0" FileName="NPC(416)_Class_Illusion_Knight.xml" SpeakTexts="15" SpeakInterval="12000" RandomText="0" />
+		<Shop NPCIndex="248" MapNumber="0" PosX="150" PosY="136" Dir="1" VipType="-1" GMShop="0" FileName="NPC(248)_Class_Crusader.xml" SpeakTexts="16" SpeakInterval="12000" RandomText="0" />
+		<Shop NPCIndex="415" MapNumber="3" PosX="172" PosY="119" Dir="1" VipType="-1" GMShop="0" FileName="NPC(415)_Class_Fairy_Elf.xml" SpeakTexts="17" SpeakInterval="12000" RandomText="0" />
+		<Shop NPCIndex="417" MapNumber="3" PosX="176" PosY="119" Dir="1" VipType="-1" GMShop="0" FileName="NPC(417)_Class_Rune_Wizard.xml" SpeakTexts="18" SpeakInterval="12000" RandomText="0" />
+		<Shop NPCIndex="891" MapNumber="3" PosX="180" PosY="119" Dir="1" VipType="-1" GMShop="0" FileName="NPC(891)_Class_Lemuria_Mage.xml" SpeakTexts="19" SpeakInterval="12000" RandomText="0" />
+		<Shop NPCIndex="577" MapNumber="51" PosX="47" PosY="221" Dir="3" VipType="-1" GMShop="0" FileName="NPC(577)_Class_Summoner.xml" SpeakTexts="20" SpeakInterval="12000" RandomText="0" />
+		<Shop NPCIndex="578" MapNumber="51" PosX="47" PosY="224" Dir="3" VipType="-1" GMShop="0" FileName="NPC(578)_Class_Gun_Crusher.xml" SpeakTexts="21" SpeakInterval="12000" RandomText="0" />
+		<Shop NPCIndex="891" MapNumber="51" PosX="47" PosY="227" Dir="3" VipType="-1" GMShop="0" FileName="NPC(891)_Class_Alchemist.xml" SpeakTexts="22" SpeakInterval="12000" RandomText="0" />
 	<!-- /huntshop command, no NPC -->
 		<Shop NPCIndex="-1" MapNumber="0" PosX="0" PosY="0" Dir="0" VipType="-1" GMShop="0" GuildMaster="0" BattleCore="0" FileName="NPC(239)_Arena_Guard.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
 	</ShopList>
@@ -136,5 +153,21 @@
 		<Text ID="4" Text="You bloody bastard! Let me show you what I have for you." />
 		<Text ID="5" Text="Like my items? I like your money!" />
 		<Text ID="6" Text="Shop test: ngoc x30, ve event, nguyen lieu, mo rong tui" />
+		<Text ID="7" Text="Dark Wizard: do khoi dau va sach skill" />
+		<Text ID="8" Text="Dark Knight: do khoi dau va sach skill" />
+		<Text ID="9" Text="Magic Gladiator: do khoi dau va sach skill" />
+		<Text ID="10" Text="Dark Lord: do khoi dau va sach skill" />
+		<Text ID="11" Text="Rage Fighter: do khoi dau va sach skill" />
+		<Text ID="12" Text="Grow Lancer: do khoi dau va sach skill" />
+		<Text ID="13" Text="Slayer: do khoi dau va sach skill" />
+		<Text ID="14" Text="Light Wizard: do khoi dau va sach skill" />
+		<Text ID="15" Text="Illusion Knight: do khoi dau va sach skill" />
+		<Text ID="16" Text="Crusader: do khoi dau va sach skill" />
+		<Text ID="17" Text="Fairy Elf: do khoi dau va sach skill" />
+		<Text ID="18" Text="Rune Wizard: do khoi dau va sach skill" />
+		<Text ID="19" Text="Lemuria Mage: do khoi dau va sach skill" />
+		<Text ID="20" Text="Summoner: do khoi dau va sach skill" />
+		<Text ID="21" Text="Gun Crusher: do khoi dau va sach skill" />
+		<Text ID="22" Text="Alchemist: do khoi dau va sach skill" />
 	</TextList>
 </Shops>

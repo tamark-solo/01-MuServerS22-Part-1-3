@@ -335,6 +335,23 @@
 		<Tag Id="7" MapNumber="62" NPCIndex="473" X="232" Y="13" DisplayType="4" SyncType="2" Name="Donner" />
 		<Tag Id="8" MapNumber="62" NPCIndex="474" X="216" Y="19" DisplayType="4" SyncType="2" Name="Vixen" />
 		<Tag Id="9" MapNumber="62" NPCIndex="475" X="193" Y="27" DisplayType="4" SyncType="2" Name="Blitzen" />
+	<!-- Class shops (ShopList.xml) -->
+		<Tag Id="21" MapNumber="0" NPCIndex="891" X="131" Y="119" DisplayType="4" SyncType="1" Name="Shop Dark Wizard" />
+		<Tag Id="22" MapNumber="0" NPCIndex="578" X="131" Y="122" DisplayType="4" SyncType="1" Name="Shop Dark Knight" />
+		<Tag Id="23" MapNumber="0" NPCIndex="246" X="131" Y="125" DisplayType="4" SyncType="1" Name="Shop Magic Gladiator" />
+		<Tag Id="24" MapNumber="0" NPCIndex="583" X="131" Y="128" DisplayType="4" SyncType="1" Name="Shop Dark Lord" />
+		<Tag Id="25" MapNumber="0" NPCIndex="231" X="131" Y="132" DisplayType="4" SyncType="1" Name="Shop Rage Fighter" />
+		<Tag Id="26" MapNumber="0" NPCIndex="577" X="134" Y="136" DisplayType="4" SyncType="1" Name="Shop Grow Lancer" />
+		<Tag Id="27" MapNumber="0" NPCIndex="545" X="138" Y="136" DisplayType="4" SyncType="1" Name="Shop Slayer" />
+		<Tag Id="28" MapNumber="0" NPCIndex="417" X="142" Y="136" DisplayType="4" SyncType="1" Name="Shop Light Wizard" />
+		<Tag Id="29" MapNumber="0" NPCIndex="416" X="146" Y="136" DisplayType="4" SyncType="1" Name="Shop Illusion Knight" />
+		<Tag Id="30" MapNumber="0" NPCIndex="248" X="150" Y="136" DisplayType="4" SyncType="1" Name="Shop Crusader" />
+		<Tag Id="14" MapNumber="3" NPCIndex="415" X="172" Y="119" DisplayType="4" SyncType="1" Name="Shop Fairy Elf" />
+		<Tag Id="15" MapNumber="3" NPCIndex="417" X="176" Y="119" DisplayType="4" SyncType="1" Name="Shop Rune Wizard" />
+		<Tag Id="16" MapNumber="3" NPCIndex="891" X="180" Y="119" DisplayType="4" SyncType="1" Name="Shop Lemuria Mage" />
+		<Tag Id="18" MapNumber="51" NPCIndex="577" X="47" Y="221" DisplayType="4" SyncType="1" Name="Shop Summoner" />
+		<Tag Id="19" MapNumber="51" NPCIndex="578" X="47" Y="224" DisplayType="4" SyncType="1" Name="Shop Gun Crusher" />
+		<Tag Id="20" MapNumber="51" NPCIndex="891" X="47" Y="227" DisplayType="4" SyncType="1" Name="Shop Alchemist" />
 	</TypeOne>	
 	<TypeTwo>
 	<!-- Lorencia -->
