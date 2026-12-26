@@ -2,6 +2,7 @@
 <!--
 // Shop of the test server (Lorencia, next to the arrival area). Remove its line from ShopList.xml before the server opens to the public.
 // Tab 1: jewels in stacks of 30, Tab 2: mix materials, Tab 3: event tickets, Tab 4: consumables
+// Tab 5: class boxes made by Tools/build_tester_boxes.py (the gear goes to the Gremory Case), Ancient Hero's Soul for the sealed Ruud sets
 // Serial="1": the item gets its own serial from the DataServer
 //
 // STRICTLY NO COMMENTS INSIDE TAGS
@@ -28,6 +29,32 @@
 		<Item Cat="13" Index="31" Level="0" Durability="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Spirit (Dark Horse) -->
 		<Item Cat="13" Index="31" Level="1" Durability="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Spirit (Dark Raven) -->
 		<Item Cat="12" Index="288" Level="0" Durability="5" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Elemental Rune x5 -->
+		<Item Cat="13" Index="466" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Garuda's Flame -->
+		<Item Cat="13" Index="467" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Garuda's Feather -->
+		<Item Cat="13" Index="468" Level="0" Durability="10" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Golden Sentence -->
+		<Item Cat="14" Index="342" Level="0" Durability="10" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Steel of Heaven -->
+		<Item Cat="14" Index="399" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- (Hero) Bloodangel Spirit -->
+		<Item Cat="14" Index="386" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Darkangel Anvil -->
+		<Item Cat="14" Index="389" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Holyangel Spirit -->
+		<Item Cat="14" Index="416" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Holyangel Anvil -->
+		<Item Cat="14" Index="415" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Awakening -->
+		<Item Cat="14" Index="450" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Soul Moru -->
+		<Item Cat="14" Index="494" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Ancestral Spirit -->
+		<Item Cat="14" Index="495" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Blue Eye Anvil -->
+		<Item Cat="14" Index="449" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Cold Marriage -->
+		<Item Cat="14" Index="502" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Silver Heart Anvil -->
+		<Item Cat="14" Index="501" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Manticore Soul -->
+		<Item Cat="12" Index="82" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Manticore Anvil -->
+		<Item Cat="12" Index="81" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Brilliant Soul -->
+		<Item Cat="12" Index="86" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Brilliant Anvil -->
+		<Item Cat="12" Index="85" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Soul of Apocalypse -->
+		<Item Cat="12" Index="92" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Apocalypse Anvil -->
+		<Item Cat="12" Index="96" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Lightning Soul -->
+		<Item Cat="12" Index="97" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Lightning Anvil -->
+		<Item Cat="20" Index="263" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Soul of the Temple Guard -->
+		<Item Cat="20" Index="262" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Temple Guard Moru -->
+		<Item Cat="20" Index="307" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Imperial Soul -->
+		<Item Cat="20" Index="306" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Imperial Anvil -->
 	</Tab>
 	<Tab Id="3">
 		<Item Cat="14" Index="19" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Devil's Invitation -->
@@ -53,5 +80,15 @@
 		<Item Cat="4" Index="7" Level="3" Durability="255" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="0" /> <!-- Bolt +3 -->
 		<Item Cat="14" Index="10" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="0" /> <!-- Town Portal Scroll -->
 		<Item Cat="14" Index="224" Level="0" Durability="10" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Bless of Light (Greater) x10 -->
+	</Tab>
+	<Tab Id="5">
+		<Item Cat="20" Index="72" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- [TEST] Gear Lv 1 -->
+		<Item Cat="20" Index="73" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- [TEST] Gear Lv 400 -->
+		<Item Cat="20" Index="74" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- [TEST] Gear Lv 800 -->
+		<Item Cat="20" Index="75" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- [TEST] Gear Lv 1200 -->
+		<Item Cat="20" Index="76" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- [TEST] Gear Lv 1600 -->
+		<Item Cat="14" Index="385" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- [TEST] Accessory Box -->
+		<Item Cat="20" Index="86" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- [TEST] Skill Book Box -->
+		<Item Cat="13" Index="407" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Ancient Hero's Soul -->
 	</Tab>
 </Shop>

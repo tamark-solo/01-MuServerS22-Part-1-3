@@ -149,4 +149,15 @@
 		<RewardBuffs />
 		<Reward Zen="0" Ruud="0" />
 	</Command>
+	<!-- test server only, remove both before the server opens to the public -->
+	<Command Id="4" Tag="/zen" SpecialFunction="0" UseCount="0" UseCountLimitType="1" SuccessMessage=" +100,000,000 ZEN" SuccessMessageRGB="255;55;128" FailMessage=" /zen failed" FailMessageRGB="255;0;0" FireworksOnSuccess="0" MinReset="0" MinLevel="0" MaxLevel="9999" MinVipType="-1" CoinType="1" CoinValue="0">
+		<RewardItems />
+		<RewardBuffs />
+		<Reward Zen="100000000" Ruud="0" />
+	</Command>
+	<Command Id="5" Tag="/ruud" SpecialFunction="0" UseCount="0" UseCountLimitType="1" SuccessMessage=" +1,000,000 RUUD" SuccessMessageRGB="255;55;128" FailMessage=" /ruud failed" FailMessageRGB="255;0;0" FireworksOnSuccess="0" MinReset="0" MinLevel="0" MaxLevel="9999" MinVipType="-1" CoinType="1" CoinValue="0">
+		<RewardItems />
+		<RewardBuffs />
+		<Reward Zen="0" Ruud="1000000" />
+	</Command>
 </LimitedUseCommand>

@@ -12,15 +12,254 @@
 -->
 
 <ItemBag>
-<BagConfig Name="Item_(20,72,0)_Blood_Angel_Armor_Box_(1)" ItemRate="10000" SetItemRate="0" SetItemCount="1" MasterySetItemInclude="0" MoneyDrop="1000" IsPentagramForBeginnersDrop="0" PartyDropRate="0" PartyOneDropOnly="0" PartyShareType="0" BagUseEffect="-1" BagUseRate="10000" />
+<BagConfig Name="Item_(20,72,0)_Blood_Angel_Armor_Box_(1)" ItemRate="10000" SetItemRate="0" SetItemCount="1" MasterySetItemInclude="0" MoneyDrop="0" IsPentagramForBeginnersDrop="0" PartyDropRate="0" PartyOneDropOnly="0" PartyShareType="0" BagUseEffect="-1" BagUseType="2" GCStorageType="2" GCRewardType="17" BagUseRate="10000" />
 <SummonBook Enable="0" DropRate="0" ItemCat="0" ItemIndex="0" />
 <AddCoin Enable="0" CoinType="0" CoinValue="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" />
 <Ruud GainRate="0" MinValue="0" MaxValue="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" />
 
 <DropSection UseMode="-1" DisplayName="Section 1">
-	<DropAllow DW="1" DK="1" ELF="1" MG="1" DL="1" SU="1" RF="1" GL="1" RW="1" SLA="1" GC="1" LW="1" LM="1" IK="1" AC="1" CR="1" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
-		<Drop Rate="10000" Type="0" Count="1">
-			<Item Cat="12" Index="15" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" />
+	<DropAllow DW="1" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="373" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Grand Soul Helmet -->
+			<Item Cat="8" Index="373" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Grand Soul Armor -->
+			<Item Cat="9" Index="373" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Grand Soul Pants -->
+			<Item Cat="10" Index="373" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Grand Soul Gloves -->
+			<Item Cat="11" Index="373" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Grand Soul Boots -->
+			<Item Cat="5" Index="3" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Thunder Staff -->
+			<Item Cat="12" Index="29" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Growth -->
+			<Item Cat="13" Index="21" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Fire -->
+			<Item Cat="13" Index="23" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Wind -->
+			<Item Cat="13" Index="13" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Fire -->
+			<Item Cat="13" Index="12" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Lighting -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="1" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="372" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Black Dragon Helmet -->
+			<Item Cat="8" Index="372" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Black Dragon Armor -->
+			<Item Cat="9" Index="372" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Black Dragon Pants -->
+			<Item Cat="10" Index="372" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Black Dragon Gloves -->
+			<Item Cat="11" Index="372" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Black Dragon Boots -->
+			<Item Cat="2" Index="2" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Flail -->
+			<Item Cat="2" Index="2" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Flail -->
+			<Item Cat="12" Index="29" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Growth -->
+			<Item Cat="13" Index="21" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Fire -->
+			<Item Cat="13" Index="23" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Wind -->
+			<Item Cat="13" Index="13" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Fire -->
+			<Item Cat="13" Index="12" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Lighting -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="1" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="374" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Holy Spirit Helmet -->
+			<Item Cat="8" Index="374" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Holy Spirit Armor -->
+			<Item Cat="9" Index="374" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Holy Spirit Pants -->
+			<Item Cat="10" Index="374" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Holy Spirit Gloves -->
+			<Item Cat="11" Index="374" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Holy Spirit Boots -->
+			<Item Cat="4" Index="2" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Elven Bow -->
+			<Item Cat="4" Index="15" ItemMinLevel="3" ItemMaxLevel="3" Durability="255" Skill="1" Luck="1" Option="4" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Arrow -->
+			<Item Cat="12" Index="29" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Growth -->
+			<Item Cat="13" Index="21" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Fire -->
+			<Item Cat="13" Index="23" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Wind -->
+			<Item Cat="13" Index="13" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Fire -->
+			<Item Cat="13" Index="12" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Lighting -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="1" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="8" Index="375" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Thunderhawk Armor -->
+			<Item Cat="9" Index="375" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Thunderhawk Pants -->
+			<Item Cat="10" Index="375" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Thunderhawk Gloves -->
+			<Item Cat="11" Index="375" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Thunderhawk Boots -->
+			<Item Cat="5" Index="3" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Thunder Staff -->
+			<Item Cat="2" Index="2" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Flail -->
+			<Item Cat="12" Index="29" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Growth -->
+			<Item Cat="13" Index="21" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Fire -->
+			<Item Cat="13" Index="23" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Wind -->
+			<Item Cat="13" Index="13" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Fire -->
+			<Item Cat="13" Index="12" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Lighting -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="1" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="376" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Dark Breezen Mask -->
+			<Item Cat="8" Index="376" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Dark Breezen Armor -->
+			<Item Cat="9" Index="376" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Dark Breezen Pants -->
+			<Item Cat="10" Index="376" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Dark Breezen Gloves -->
+			<Item Cat="11" Index="376" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Dark Breezen Boots -->
+			<Item Cat="2" Index="2" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Flail -->
+			<Item Cat="12" Index="29" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Growth -->
+			<Item Cat="13" Index="21" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Fire -->
+			<Item Cat="13" Index="23" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Wind -->
+			<Item Cat="13" Index="13" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Fire -->
+			<Item Cat="13" Index="12" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Lighting -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="1" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="377" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Demonic Helmet -->
+			<Item Cat="8" Index="377" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Demonic Armor -->
+			<Item Cat="9" Index="377" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Demonic Pants -->
+			<Item Cat="10" Index="377" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Demonic Gloves -->
+			<Item Cat="11" Index="377" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Demonic Boots -->
+			<Item Cat="5" Index="16" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Red Wing Stick -->
+			<Item Cat="12" Index="29" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Growth -->
+			<Item Cat="13" Index="21" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Fire -->
+			<Item Cat="13" Index="23" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Wind -->
+			<Item Cat="13" Index="13" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Fire -->
+			<Item Cat="13" Index="12" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Lighting -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="1" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="378" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Piercing Grove Helmet -->
+			<Item Cat="8" Index="378" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Piercing Grove Armor -->
+			<Item Cat="9" Index="378" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Piercing Grove Pants -->
+			<Item Cat="11" Index="378" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Piercing Grove Boots -->
+			<Item Cat="2" Index="2" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Flail -->
+			<Item Cat="2" Index="2" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Flail -->
+			<Item Cat="12" Index="29" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Growth -->
+			<Item Cat="13" Index="21" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Fire -->
+			<Item Cat="13" Index="23" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Wind -->
+			<Item Cat="13" Index="13" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Fire -->
+			<Item Cat="13" Index="12" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Lighting -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="1" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="379" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Saint Helmet -->
+			<Item Cat="8" Index="379" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Saint Armor -->
+			<Item Cat="9" Index="379" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Saint Pants -->
+			<Item Cat="10" Index="379" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Saint Gloves -->
+			<Item Cat="11" Index="379" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Saint Boots -->
+			<Item Cat="3" Index="13" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Lapid Lance -->
+			<Item Cat="12" Index="29" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Growth -->
+			<Item Cat="13" Index="21" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Fire -->
+			<Item Cat="13" Index="23" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Wind -->
+			<Item Cat="13" Index="13" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Fire -->
+			<Item Cat="13" Index="12" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Lighting -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="1" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="380" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Kenaz Hood -->
+			<Item Cat="8" Index="380" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Kenaz Armor -->
+			<Item Cat="9" Index="380" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Kenaz Pants -->
+			<Item Cat="10" Index="380" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Kenaz Gloves -->
+			<Item Cat="11" Index="380" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Kenaz Boots -->
+			<Item Cat="2" Index="28" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Elemental Rune Mace -->
+			<Item Cat="12" Index="29" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Growth -->
+			<Item Cat="13" Index="21" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Fire -->
+			<Item Cat="13" Index="23" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Wind -->
+			<Item Cat="13" Index="13" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Fire -->
+			<Item Cat="13" Index="12" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Lighting -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="1" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="381" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Nightwing Helmet -->
+			<Item Cat="8" Index="381" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Nightwing Armor -->
+			<Item Cat="9" Index="381" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Nightwing Pants -->
+			<Item Cat="10" Index="381" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Nightwing Gloves -->
+			<Item Cat="11" Index="381" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Nightwing Boots -->
+			<Item Cat="0" Index="3" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Katana -->
+			<Item Cat="0" Index="3" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Katana -->
+			<Item Cat="12" Index="29" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Growth -->
+			<Item Cat="13" Index="21" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Fire -->
+			<Item Cat="13" Index="23" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Wind -->
+			<Item Cat="13" Index="13" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Fire -->
+			<Item Cat="13" Index="12" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Lighting -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="1" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="382" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Stormwing Gunner Helmet -->
+			<Item Cat="8" Index="382" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Stormwing Gunner Armor -->
+			<Item Cat="9" Index="382" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Stormwing Gunner Pants -->
+			<Item Cat="10" Index="382" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Stormwing Gunner Gloves -->
+			<Item Cat="11" Index="382" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Stormwing Gunner Boots -->
+			<Item Cat="4" Index="42" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Entropy Gun -->
+			<Item Cat="4" Index="42" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Entropy Gun -->
+			<Item Cat="12" Index="29" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Growth -->
+			<Item Cat="13" Index="21" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Fire -->
+			<Item Cat="13" Index="23" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Wind -->
+			<Item Cat="13" Index="13" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Fire -->
+			<Item Cat="13" Index="12" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Lighting -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="1" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="383" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Magic Flare Helmet -->
+			<Item Cat="8" Index="383" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Magic Flare Armor -->
+			<Item Cat="9" Index="383" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Magic Flare Pants -->
+			<Item Cat="10" Index="383" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Magic Flare Gloves -->
+			<Item Cat="11" Index="383" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Magic Flare Boots -->
+			<Item Cat="5" Index="3" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Thunder Staff -->
+			<Item Cat="12" Index="29" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Growth -->
+			<Item Cat="13" Index="21" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Fire -->
+			<Item Cat="13" Index="23" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Wind -->
+			<Item Cat="13" Index="13" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Fire -->
+			<Item Cat="13" Index="12" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Lighting -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="1" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="384" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Noble Pixie Helmet -->
+			<Item Cat="8" Index="384" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Noble Pixie Armor -->
+			<Item Cat="9" Index="384" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Noble Pixie Pants -->
+			<Item Cat="10" Index="384" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Noble Pixie Gloves -->
+			<Item Cat="11" Index="384" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Noble Pixie Boots -->
+			<Item Cat="5" Index="82" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Myotis Orb -->
+			<Item Cat="12" Index="29" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Growth -->
+			<Item Cat="13" Index="21" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Fire -->
+			<Item Cat="13" Index="23" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Wind -->
+			<Item Cat="13" Index="13" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Fire -->
+			<Item Cat="13" Index="12" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Lighting -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="1" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="385" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Black Origin Helmet -->
+			<Item Cat="8" Index="385" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Black Origin Armor -->
+			<Item Cat="9" Index="385" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Black Origin Pants -->
+			<Item Cat="10" Index="385" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Black Origin Gloves -->
+			<Item Cat="11" Index="385" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Black Origin Boots -->
+			<Item Cat="0" Index="101" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Silver Blade -->
+			<Item Cat="12" Index="29" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Growth -->
+			<Item Cat="13" Index="21" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Fire -->
+			<Item Cat="13" Index="23" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Wind -->
+			<Item Cat="13" Index="13" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Fire -->
+			<Item Cat="13" Index="12" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Lighting -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="1" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="386" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Radiant Helmet -->
+			<Item Cat="8" Index="386" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Radiant Armor -->
+			<Item Cat="9" Index="386" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Radiant Pants -->
+			<Item Cat="10" Index="386" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Radiant Gloves -->
+			<Item Cat="11" Index="386" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Radiant Boots -->
+			<Item Cat="5" Index="110" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Benito Aitwand -->
+			<Item Cat="12" Index="29" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Growth -->
+			<Item Cat="13" Index="21" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Fire -->
+			<Item Cat="13" Index="23" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Wind -->
+			<Item Cat="13" Index="13" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Fire -->
+			<Item Cat="13" Index="12" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Lighting -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="1" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="387" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Solid Helmet -->
+			<Item Cat="8" Index="387" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Solid Armor -->
+			<Item Cat="9" Index="387" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Solid Pants -->
+			<Item Cat="10" Index="387" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Solid Gloves -->
+			<Item Cat="11" Index="387" ItemMinLevel="9" ItemMaxLevel="9" Skill="0" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Solid Boots -->
+			<Item Cat="2" Index="55" ItemMinLevel="9" ItemMaxLevel="9" Skill="1" Luck="1" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Considered Hammer -->
+			<Item Cat="12" Index="29" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Growth -->
+			<Item Cat="13" Index="21" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Fire -->
+			<Item Cat="13" Index="23" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Ring of Wind -->
+			<Item Cat="13" Index="13" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Fire -->
+			<Item Cat="13" Index="12" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="4" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Pendant of Lighting -->
 		</Drop>
 	</DropAllow>
 </DropSection>

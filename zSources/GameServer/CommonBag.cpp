@@ -8,6 +8,7 @@
 #include "LuaBag.h"
 #include "MapClass.h"
 #include "GameMain.h"
+#include "GremoryCase.h"
 
 CCommonBag::CCommonBag()
 {
@@ -60,11 +61,24 @@ bool CCommonBag::UseBag(int aIndex, int iParam2, int iPartyCount)
 	}
 
 	LPOBJ lpObj = &gObj[aIndex];
-	int iResult = this->DropBagPreItems(aIndex, lpObj->X, lpObj->Y, iPartyCount, NULL);
+
+	// server addition: BagUseType 2 also for the boxes used from the inventory, a whole set of gear does not fit into the bag
+	BAG_GREMORY_INFO Gremory;
+	BAG_GREMORY_INFO * lpGremory = NULL;
+
+	if (this->m_bInventoryBag == true && this->m_BagData.iBagUseType == 2)
+	{
+		Gremory.btStorageType = (BYTE)((this->m_BagData.iGCStorageType == 1) ? 1 : 2);
+		Gremory.btRewardSource = (BYTE)((this->m_BagData.iGCRewardType >= 1 && this->m_BagData.iGCRewardType <= 100) ? this->m_BagData.iGCRewardType : 17);
+		Gremory.iExpireDays = g_GremoryCase.GetRewardExpiryTime(Gremory.btRewardSource);
+		lpGremory = &Gremory;
+	}
+
+	int iResult = this->DropBagPreItems(aIndex, lpObj->X, lpObj->Y, iPartyCount, lpGremory);
 
 	if (iResult == 0)
 	{
-		if (this->DropBagSections(aIndex, aIndex, iPartyCount, NULL, true, true) > 0)
+		if (this->DropBagSections(aIndex, aIndex, iPartyCount, lpGremory, true, true) > 0)
 		{
 			iResult = 1;
 		}

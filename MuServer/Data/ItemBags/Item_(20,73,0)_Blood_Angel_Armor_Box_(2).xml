@@ -12,15 +12,216 @@
 -->
 
 <ItemBag>
-<BagConfig Name="Item_(20,73,0)_Blood_Angel_Armor_Box_(2)" ItemRate="10000" SetItemRate="0" SetItemCount="1" MasterySetItemInclude="0" MoneyDrop="1000" IsPentagramForBeginnersDrop="0" PartyDropRate="0" PartyOneDropOnly="0" PartyShareType="0" BagUseEffect="-1" BagUseRate="10000" />
+<BagConfig Name="Item_(20,73,0)_Blood_Angel_Armor_Box_(2)" ItemRate="10000" SetItemRate="0" SetItemCount="1" MasterySetItemInclude="0" MoneyDrop="0" IsPentagramForBeginnersDrop="0" PartyDropRate="0" PartyOneDropOnly="0" PartyShareType="0" BagUseEffect="-1" BagUseType="2" GCStorageType="2" GCRewardType="17" BagUseRate="10000" />
 <SummonBook Enable="0" DropRate="0" ItemCat="0" ItemIndex="0" />
 <AddCoin Enable="0" CoinType="0" CoinValue="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" />
 <Ruud GainRate="0" MinValue="0" MaxValue="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" />
 
 <DropSection UseMode="-1" DisplayName="Section 1">
-	<DropAllow DW="1" DK="1" ELF="1" MG="1" DL="1" SU="1" RF="1" GL="1" RW="1" SLA="1" GC="1" LW="1" LM="1" IK="1" AC="1" CR="1" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
-		<Drop Rate="10000" Type="0" Count="1">
-			<Item Cat="12" Index="15" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" />
+	<DropAllow DW="1" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="99" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Wizard Helm -->
+			<Item Cat="8" Index="99" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Wizard Armor -->
+			<Item Cat="9" Index="99" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Wizard Pants -->
+			<Item Cat="10" Index="99" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Wizard Gloves -->
+			<Item Cat="11" Index="99" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Wizard Boots -->
+			<Item Cat="5" Index="41" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Staff -->
+			<Item Cat="12" Index="37" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Eternal -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="1" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="98" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Knight Helm -->
+			<Item Cat="7" Index="200" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Knight Helm (Conviction) -->
+			<Item Cat="8" Index="98" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Knight Armor -->
+			<Item Cat="8" Index="200" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Knight Armor (Conviction) -->
+			<Item Cat="9" Index="98" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Knight Pants -->
+			<Item Cat="9" Index="200" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Knight Pants (Conviction) -->
+			<Item Cat="10" Index="98" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Knight Gloves -->
+			<Item Cat="10" Index="200" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Knight Gloves (Conviction) -->
+			<Item Cat="11" Index="98" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Knight Boots -->
+			<Item Cat="11" Index="200" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Knight Boots (Conviction) -->
+			<Item Cat="0" Index="42" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Sword -->
+			<Item Cat="0" Index="42" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Sword -->
+			<Item Cat="6" Index="44" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Shield -->
+			<Item Cat="12" Index="36" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Storm -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="1" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="100" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Elf Helm (A) -->
+			<Item Cat="7" Index="158" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Elf Helm (B) -->
+			<Item Cat="8" Index="100" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Elf Armor (A) -->
+			<Item Cat="8" Index="158" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Elf Armor (B) -->
+			<Item Cat="9" Index="100" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Elf Pants (A) -->
+			<Item Cat="9" Index="158" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Elf Pants (B) -->
+			<Item Cat="10" Index="100" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Elf Gloves (A) -->
+			<Item Cat="10" Index="158" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Elf Gloves (B) -->
+			<Item Cat="11" Index="100" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Elf Boots (A) -->
+			<Item Cat="11" Index="158" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Elf Boots (B) -->
+			<Item Cat="4" Index="28" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Bow -->
+			<Item Cat="4" Index="34" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Quiver -->
+			<Item Cat="6" Index="34" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Fairy Shield -->
+			<Item Cat="12" Index="38" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Illusion -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="1" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="8" Index="102" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Magic Armor (A) -->
+			<Item Cat="8" Index="161" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Magic Armor (B) -->
+			<Item Cat="9" Index="102" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Magic Pants (A) -->
+			<Item Cat="9" Index="161" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Magic Pants (B) -->
+			<Item Cat="10" Index="102" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Magic Gloves (A) -->
+			<Item Cat="10" Index="161" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Magic Gloves (B) -->
+			<Item Cat="11" Index="102" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Magic Boots (A) -->
+			<Item Cat="11" Index="161" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Magic Boots (B) -->
+			<Item Cat="0" Index="44" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Magic Sword -->
+			<Item Cat="0" Index="44" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Magic Sword -->
+			<Item Cat="0" Index="89" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Magic Two-Handed Sword -->
+			<Item Cat="5" Index="169" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Magic Staff -->
+			<Item Cat="12" Index="39" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Ruin -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="1" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="103" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Lord Helm -->
+			<Item Cat="8" Index="103" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Lord Armor -->
+			<Item Cat="9" Index="103" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Lord Pants -->
+			<Item Cat="10" Index="103" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Lord Gloves -->
+			<Item Cat="11" Index="103" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Lord Boots -->
+			<Item Cat="2" Index="22" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Scepter -->
+			<Item Cat="6" Index="70" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Lord Shield -->
+			<Item Cat="12" Index="40" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Cape of Emperor -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="1" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="101" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Summoner Helm -->
+			<Item Cat="8" Index="101" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Summoner Armor -->
+			<Item Cat="9" Index="101" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Summoner Pants -->
+			<Item Cat="10" Index="101" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Summoner Gloves -->
+			<Item Cat="11" Index="101" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Summoner Boots -->
+			<Item Cat="5" Index="43" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Stick -->
+			<Item Cat="5" Index="57" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Book of Bloodangel -->
+			<Item Cat="12" Index="43" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Dimension -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="1" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="104" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Fighter Helm -->
+			<Item Cat="8" Index="104" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Fighter Armor -->
+			<Item Cat="9" Index="104" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Fighter Pants -->
+			<Item Cat="11" Index="104" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Fighter Boots -->
+			<Item Cat="0" Index="46" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Claws -->
+			<Item Cat="0" Index="46" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Claws -->
+			<Item Cat="12" Index="50" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Cape of Overrule -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="1" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="105" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Lancer Helm -->
+			<Item Cat="8" Index="105" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Lancer Armor -->
+			<Item Cat="9" Index="105" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Lancer Pants -->
+			<Item Cat="10" Index="105" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Lancer Gloves -->
+			<Item Cat="11" Index="105" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Lancer Boots -->
+			<Item Cat="3" Index="19" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Lance -->
+			<Item Cat="6" Index="60" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Lancer Shield -->
+			<Item Cat="12" Index="270" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Cloak of Transcendence -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="1" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="122" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Runist Helm -->
+			<Item Cat="8" Index="122" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Runist Armor -->
+			<Item Cat="9" Index="122" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Runist Pants -->
+			<Item Cat="10" Index="122" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Runist Glove -->
+			<Item Cat="11" Index="122" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Runist Boots -->
+			<Item Cat="2" Index="32" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Runic Mace -->
+			<Item Cat="6" Index="87" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Rune Wizard Shield -->
+			<Item Cat="12" Index="467" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Disillusion -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="1" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="180" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Slayer Helm -->
+			<Item Cat="8" Index="180" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Slayer Armor -->
+			<Item Cat="9" Index="180" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Slayer Pants -->
+			<Item Cat="10" Index="180" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Slayer Gloves -->
+			<Item Cat="11" Index="180" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Slayer Boots -->
+			<Item Cat="0" Index="71" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Short Sword -->
+			<Item Cat="0" Index="71" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Short Sword -->
+			<Item Cat="12" Index="472" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Silence -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="1" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="212" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Gun Crusher Helmet -->
+			<Item Cat="8" Index="212" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Gun Crusher Armor -->
+			<Item Cat="9" Index="212" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Gun Crusher Pants -->
+			<Item Cat="10" Index="212" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Gun Crusher Gloves -->
+			<Item Cat="11" Index="212" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Gun Crusher Boots -->
+			<Item Cat="4" Index="48" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Magic Gun -->
+			<Item Cat="4" Index="48" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Magic Gun -->
+			<Item Cat="12" Index="489" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Hit -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="1" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="241" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Light Wizard Helmet -->
+			<Item Cat="8" Index="241" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Light Wizard Armor -->
+			<Item Cat="9" Index="241" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Light Wizard Pants -->
+			<Item Cat="10" Index="241" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Light Wizard Gloves -->
+			<Item Cat="11" Index="241" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Light Wizard Boots -->
+			<Item Cat="5" Index="41" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Bloodangel Staff -->
+			<Item Cat="5" Index="73" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Magic Book -->
+			<Item Cat="12" Index="158" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Cloak of Brilliance -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="1" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="259" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Mage Helmet -->
+			<Item Cat="8" Index="259" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Mage Armor -->
+			<Item Cat="9" Index="259" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Mage Pants -->
+			<Item Cat="10" Index="259" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Mage Gloves -->
+			<Item Cat="11" Index="259" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Mage Boots -->
+			<Item Cat="5" Index="86" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Orb -->
+			<Item Cat="6" Index="120" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Mage Shield -->
+			<Item Cat="12" Index="27" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Eternal Wings -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="1" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="306" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Illusion Knight Helmet -->
+			<Item Cat="8" Index="306" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Illusion Knight Armor -->
+			<Item Cat="9" Index="306" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Illusion Knight Pants -->
+			<Item Cat="10" Index="306" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Illusion Knight Gloves -->
+			<Item Cat="11" Index="306" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Illusion Knight Boots -->
+			<Item Cat="0" Index="105" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Blade -->
+			<Item Cat="12" Index="176" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Cloak of Death -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="1" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="341" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Alchemist Helmet -->
+			<Item Cat="8" Index="341" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Alchemist Armor -->
+			<Item Cat="9" Index="341" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Alchemist Pants -->
+			<Item Cat="10" Index="341" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Alchemist Gloves -->
+			<Item Cat="11" Index="341" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Alchemist Boots -->
+			<Item Cat="5" Index="114" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Wand -->
+			<Item Cat="5" Index="133" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Elixir -->
+			<Item Cat="12" Index="194" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Guardian -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="1" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="395" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Crusader Helmet -->
+			<Item Cat="8" Index="395" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Crusader Armor -->
+			<Item Cat="9" Index="395" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Crusader Pants -->
+			<Item Cat="10" Index="395" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Crusader Gloves -->
+			<Item Cat="11" Index="395" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Crusader Boots -->
+			<Item Cat="2" Index="60" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Hammer -->
+			<Item Cat="6" Index="102" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Blood Angel Crusader Shield -->
+			<Item Cat="21" Index="1" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Cloak of Aspiration -->
 		</Drop>
 	</DropAllow>
 </DropSection>

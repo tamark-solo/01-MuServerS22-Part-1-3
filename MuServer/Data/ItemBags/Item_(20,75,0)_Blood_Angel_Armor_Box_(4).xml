@@ -12,15 +12,216 @@
 -->
 
 <ItemBag>
-<BagConfig Name="Item_(20,75,0)_Blood_Angel_Armor_Box_(4)" ItemRate="10000" SetItemRate="0" SetItemCount="1" MasterySetItemInclude="0" MoneyDrop="1000" IsPentagramForBeginnersDrop="0" PartyDropRate="0" PartyOneDropOnly="0" PartyShareType="0" BagUseEffect="-1" BagUseRate="10000" />
+<BagConfig Name="Item_(20,75,0)_Blood_Angel_Armor_Box_(4)" ItemRate="10000" SetItemRate="0" SetItemCount="1" MasterySetItemInclude="0" MoneyDrop="0" IsPentagramForBeginnersDrop="0" PartyDropRate="0" PartyOneDropOnly="0" PartyShareType="0" BagUseEffect="-1" BagUseType="2" GCStorageType="2" GCRewardType="17" BagUseRate="10000" />
 <SummonBook Enable="0" DropRate="0" ItemCat="0" ItemIndex="0" />
 <AddCoin Enable="0" CoinType="0" CoinValue="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" />
 <Ruud GainRate="0" MinValue="0" MaxValue="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" />
 
 <DropSection UseMode="-1" DisplayName="Section 1">
-	<DropAllow DW="1" DK="1" ELF="1" MG="1" DL="1" SU="1" RF="1" GL="1" RW="1" SLA="1" GC="1" LW="1" LM="1" IK="1" AC="1" CR="1" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
-		<Drop Rate="10000" Type="0" Count="1">
-			<Item Cat="12" Index="15" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" />
+	<DropAllow DW="1" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="222" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Wizard Helmet -->
+			<Item Cat="8" Index="222" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Wizard Armor -->
+			<Item Cat="9" Index="222" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Wizard Pants -->
+			<Item Cat="10" Index="222" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Wizard Gloves -->
+			<Item Cat="11" Index="222" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Wizard Boots -->
+			<Item Cat="5" Index="95" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Staff -->
+			<Item Cat="12" Index="180" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="1" Option="0" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Integrity -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="1" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="221" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Knight Helm -->
+			<Item Cat="7" Index="233" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Knight Helm (Conviction) -->
+			<Item Cat="8" Index="221" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Knight Armor -->
+			<Item Cat="8" Index="233" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Knight Armor (Conviction) -->
+			<Item Cat="9" Index="221" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Knight Pants -->
+			<Item Cat="9" Index="233" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Knight Pants (Conviction) -->
+			<Item Cat="10" Index="221" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Knight Gloves -->
+			<Item Cat="10" Index="233" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Knight Gloves (Conviction) -->
+			<Item Cat="11" Index="221" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Knight Boots -->
+			<Item Cat="11" Index="233" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Knight Boots (Conviction) -->
+			<Item Cat="0" Index="85" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Sword -->
+			<Item Cat="0" Index="85" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Sword -->
+			<Item Cat="6" Index="50" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Shield -->
+			<Item Cat="12" Index="181" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="1" Option="0" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Destruction -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="1" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="223" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Elf Helmet -->
+			<Item Cat="7" Index="229" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Elf Helmet -->
+			<Item Cat="8" Index="223" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Elf Armor -->
+			<Item Cat="8" Index="229" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Elf Armor -->
+			<Item Cat="9" Index="223" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Elf Pants -->
+			<Item Cat="9" Index="229" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Elf Pants -->
+			<Item Cat="10" Index="223" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Elf Gloves -->
+			<Item Cat="10" Index="229" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Elf Gloves -->
+			<Item Cat="11" Index="223" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Elf Boots -->
+			<Item Cat="11" Index="229" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Elf Boots -->
+			<Item Cat="4" Index="58" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Bow -->
+			<Item Cat="4" Index="59" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Quiver -->
+			<Item Cat="6" Index="56" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Fairy Shield -->
+			<Item Cat="12" Index="182" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="1" Option="0" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Fantasy -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="1" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="8" Index="225" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Magic Armor -->
+			<Item Cat="8" Index="230" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Magic Armor -->
+			<Item Cat="9" Index="225" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Magic Pants -->
+			<Item Cat="9" Index="230" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Magic Pants -->
+			<Item Cat="10" Index="225" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Magic Gloves -->
+			<Item Cat="10" Index="230" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Magic Gloves -->
+			<Item Cat="11" Index="225" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Magic Boots -->
+			<Item Cat="11" Index="230" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Magic Boots -->
+			<Item Cat="0" Index="86" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Magic Sword -->
+			<Item Cat="0" Index="86" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Magic Sword -->
+			<Item Cat="0" Index="95" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Magic Two-Handed Sword -->
+			<Item Cat="5" Index="175" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Magic Staff -->
+			<Item Cat="12" Index="183" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="1" Option="0" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Punishment -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="1" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="226" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Lord Helmet -->
+			<Item Cat="8" Index="226" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Lord Armor -->
+			<Item Cat="9" Index="226" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Lord Pants -->
+			<Item Cat="10" Index="226" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Lord Gloves -->
+			<Item Cat="11" Index="226" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Lord Boots -->
+			<Item Cat="2" Index="44" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Scepter -->
+			<Item Cat="6" Index="76" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Lord Shield -->
+			<Item Cat="12" Index="184" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="1" Option="0" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Cloak of Yeongdo -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="1" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="224" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Summoner Helmet -->
+			<Item Cat="8" Index="224" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Summoner Armor -->
+			<Item Cat="9" Index="224" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Summoner Pants -->
+			<Item Cat="10" Index="224" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Summoner Gloves -->
+			<Item Cat="11" Index="224" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Summoner Boots -->
+			<Item Cat="5" Index="96" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Stick -->
+			<Item Cat="5" Index="97" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Book -->
+			<Item Cat="12" Index="185" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="1" Option="0" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Barrier -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="1" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="227" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Fighter Helmet -->
+			<Item Cat="8" Index="227" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Fighter Armor -->
+			<Item Cat="9" Index="227" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Fighter Pants -->
+			<Item Cat="11" Index="227" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Fighter Boots -->
+			<Item Cat="0" Index="87" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Claw -->
+			<Item Cat="0" Index="87" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Claw -->
+			<Item Cat="12" Index="186" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="1" Option="0" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Cloak of Oath -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="1" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="228" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Lancer Helmet -->
+			<Item Cat="8" Index="228" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Lancer Armor -->
+			<Item Cat="9" Index="228" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Lancer Pants -->
+			<Item Cat="10" Index="228" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Lancer Gloves -->
+			<Item Cat="11" Index="228" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Lancer Boots -->
+			<Item Cat="3" Index="31" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Lance -->
+			<Item Cat="6" Index="66" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Lancer Shield -->
+			<Item Cat="12" Index="187" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="1" Option="0" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Cloak of Discipline -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="1" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="231" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Rune Wizard Helm -->
+			<Item Cat="8" Index="231" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Rune Wizard Armor -->
+			<Item Cat="9" Index="231" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Rune Wizard Pants -->
+			<Item Cat="10" Index="231" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Rune Wizard Gloves -->
+			<Item Cat="11" Index="231" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Rune Wizard Boots -->
+			<Item Cat="2" Index="45" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Rune Mace -->
+			<Item Cat="6" Index="93" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Rune Wizard Shield -->
+			<Item Cat="12" Index="188" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="1" Option="0" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Inevitability -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="1" GC="0" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="232" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Slayer Helmet -->
+			<Item Cat="8" Index="232" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Slayer Armor -->
+			<Item Cat="9" Index="232" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Slayer Pants -->
+			<Item Cat="10" Index="232" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Slayer Gloves -->
+			<Item Cat="11" Index="232" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Slayer Boots -->
+			<Item Cat="0" Index="88" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Short Sword -->
+			<Item Cat="0" Index="88" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Short Sword -->
+			<Item Cat="12" Index="189" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="1" Option="0" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Eyes -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="1" LW="0" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="234" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Gun Crusher Helmet -->
+			<Item Cat="8" Index="234" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Gun Crusher Armor -->
+			<Item Cat="9" Index="234" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Gun Crusher Pants -->
+			<Item Cat="10" Index="234" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Gun Crusher Gloves -->
+			<Item Cat="11" Index="234" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Gun Crusher Boots -->
+			<Item Cat="4" Index="54" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Magic Gun -->
+			<Item Cat="4" Index="54" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Magic Gun -->
+			<Item Cat="12" Index="190" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="1" Option="0" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Crimson Wings -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="1" LM="0" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="247" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Light Wizard Helmet -->
+			<Item Cat="8" Index="247" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Light Wizard Armor -->
+			<Item Cat="9" Index="247" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Light Wizard Pants -->
+			<Item Cat="10" Index="247" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Light Wizard Gloves -->
+			<Item Cat="11" Index="247" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Light Wizard Boots -->
+			<Item Cat="5" Index="79" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Magic Book -->
+			<Item Cat="5" Index="95" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Staff -->
+			<Item Cat="12" Index="191" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="1" Option="0" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Cloak of Movie -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="1" IK="0" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="265" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Mage Helmet -->
+			<Item Cat="8" Index="265" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Mage Armor -->
+			<Item Cat="9" Index="265" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Mage Pants -->
+			<Item Cat="10" Index="265" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Mage Gloves -->
+			<Item Cat="11" Index="265" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Mage Boots -->
+			<Item Cat="5" Index="92" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Orb -->
+			<Item Cat="6" Index="126" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Mage Shield -->
+			<Item Cat="12" Index="192" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="1" Option="0" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Eternity -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="1" AC="0" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="312" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Illusion Knight Helmet -->
+			<Item Cat="8" Index="312" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Illusion Knight Armor -->
+			<Item Cat="9" Index="312" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Illusion Knight Pants -->
+			<Item Cat="10" Index="312" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Illusion Knight Gloves -->
+			<Item Cat="11" Index="312" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Illusion Knight Boots -->
+			<Item Cat="0" Index="111" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Blade -->
+			<Item Cat="12" Index="193" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="1" Option="0" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Cloak of Innocence -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="1" CR="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="347" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Alchemist Helmet -->
+			<Item Cat="8" Index="347" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Alchemist Armor -->
+			<Item Cat="9" Index="347" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Alchemist Pants -->
+			<Item Cat="10" Index="347" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Alchemist Gloves -->
+			<Item Cat="11" Index="347" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Alchemist Boots -->
+			<Item Cat="5" Index="120" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Wand -->
+			<Item Cat="5" Index="139" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Elixir -->
+			<Item Cat="12" Index="198" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="1" Option="0" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Wings of Wisdom -->
+		</Drop>
+	</DropAllow>
+	<DropAllow DW="0" DK="0" ELF="0" MG="0" DL="0" SU="0" RF="0" GL="0" RW="0" SLA="0" GC="0" LW="0" LM="0" IK="0" AC="0" CR="1" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">
+		<Drop Rate="10000" Type="1" Count="1">
+			<Item Cat="7" Index="401" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Crusader Helm -->
+			<Item Cat="8" Index="401" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Crusader Armor -->
+			<Item Cat="9" Index="401" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Crusader Pants -->
+			<Item Cat="10" Index="401" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Crusader Gloves -->
+			<Item Cat="11" Index="401" ItemMinLevel="13" ItemMaxLevel="13" Skill="0" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Crusader Boots -->
+			<Item Cat="2" Index="66" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Hammer -->
+			<Item Cat="6" Index="108" ItemMinLevel="13" ItemMaxLevel="13" Skill="1" Luck="1" Option="4" Exc="-3;3" SetItem="1" SocketCount="0" ElementalItem="0" /> <!-- Manticore Crusader Shield -->
+			<Item Cat="21" Index="5" ItemMinLevel="0" ItemMaxLevel="0" Skill="0" Luck="1" Option="0" Exc="-3;2" SetItem="0" SocketCount="0" ElementalItem="0" /> <!-- Cloak of Radiance -->
 		</Drop>
 	</DropAllow>
 </DropSection>
