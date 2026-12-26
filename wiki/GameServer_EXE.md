@@ -133,11 +133,20 @@ Chạy thật trên server thử, 16 class, chỉ số thấp và rất cao:
 - **Rà NPC:** bấm thử 191 vị trí NPC trên 6 loại server. Không có NPC nào thiếu tên ở client hay chồng lên nhau. Đã bỏ 6 Lumen ở map 114 vì đứng trong tường.
 - **Không trả lời, giống bản gốc:** Mirage 385 / 722, Mait 643, Spirit Nixie 748, cây anh đào 451 và 6 vật thể Crywolf 204–209.
 
-## Rà tỷ lệ đồ excellent và đồ boss (2026-12-26, chỉ kiểm tra, chưa sửa)
+## Đồ excellent và đồ boss (2026-12-26)
+
+**Đã sửa** (số liệu trước khi sửa ở phần dưới):
+
+- **Quái thường:** các dòng `Exc` khác `-1` trong `EachMonsterMapDrop` của 38 map (0-4, 7, 8, 10, 24-29, 31, 33, 34, 36-38, 41, 51, 56, 57, 63, 80, 81, 91, 95, 100, 110, 112, 113, 116-120) được nhân lên để mỗi quái có tổng `Rate` 1.198, tức 0,1 % mỗi lần giết (1.198 / 1.000.000 x 2.000 / 2.396). 229 loại quái. Quái đã cao hơn mức này, và quái vốn không có dòng excellent (level thấp, boss Acheron, Debenter), giữ nguyên. Devil Square, Blood Castle và map cao cấp giữ nguyên.
+- **Boss:** Erohim, Dark Elf, Balgass, Medusa `ItemRate` 10000; Medusa thêm một nhóm 15 món excellent và 15 món đồ thần, `Rate` 6000 (sửa cả `Monster_` và `Event_Monster_`); Selupan thêm (14,390) `Rate` 1200; Death King đổi (8,5) thành (5,8).
+- **Thử trên server riêng:** 11 loại quái, 200.000 lượt mỗi loại: 0,09-0,12 %. Boss 4.000 lượt: Erohim, Dark Elf, Balgass, Medusa 100 % ra đồ (excellent 23 %, 64 %, 56 %; Medusa 16 % excellent và 16 % đồ thần, 66 % ngọc); Selupan 9 % vé Nix.
+- **Khi đếm đồ excellent:** option số 6 trở lên nằm ở `SocketOption[0..2]`, không ở `NewOption` (nhất là giáp KindA 15). Chỉ đếm `NewOption` sẽ thiếu tới một nửa.
+
+**Trước khi sửa:**
 
 - **Client không quyết định tỷ lệ.** `Lang.mpr` `EventmapAndBossSetup.txt` nhóm 1 chỉ ghi loại phần thưởng hiển thị của 9 boss (Lang 6612-6622, 6230, 6641); tên boss suy ra từ vé và phần thưởng: Kundun, Medusa, Nightmare, Selupan, Lord Silvester, Core Magriffy, Lord of Ferea, Nix, God of Darkness. Guide của Webzen không công bố phần trăm.
 - **Quái thường, đồ excellent:** 0,01-0,02 % mỗi quái ở gần hết các map tới level 300 (đo 200.000 lượt: Death Knight 0,013 %, Hell Maine 0,012 %, Bloody Orc 0,010 %); Devil Square 0,04-0,17 %, Blood Castle 0,4-1 %, map 122-137 và 142 khoảng 7-8 %, map 138, 140, 141, 143-146 khoảng 0,75 %, map 147 không có.
-- **Boss, giết thử 4.000 lần mỗi con:** Gorgon, Ice Queen, Balrog, Hydra, Death King, Zaikan 70-90 % được một món excellent; Kundun 100 % có đồ, 56 % kèm đồ thần, 27 % kèm excellent; Nightmare 50 %, Maya 42 %, Selupan 26 % excellent; God of Darkness 41 % có đồ, 16 % excellent.
+- **Boss, giết thử 4.000 lần mỗi con:** Gorgon, Ice Queen, Balrog, Hydra, Death King, Zaikan 70-90 % được một món excellent; Kundun 100 % có đồ, 56 % kèm đồ thần, 27 % kèm excellent; Nightmare 50 %, Maya 42 %, Selupan 26 % excellent; God of Darkness 41 % có đồ, gần như đều là excellent.
 - **`ItemRate` 1000 (10 %):** Erohim, Dark Elf, Balgass, Medusa: 90 % số lần chỉ được zen. Medusa ra đồ excellent hoặc thần 0,05 %.
 - **Sai mã đồ:** `Monster_(55)_Death_King.xml` ghi `Cat="8" Index="5"` (Leather Armor), chú thích là Staff of Destruction (5,8). Đối chiếu mã và chú thích của mọi túi đồ: chỉ có một chỗ này.
 - **Selupan:** client ghi có Nixie's spirit fragment (14,390, vé vào khu Nix, `NixiesLake.cpp`). Món đó chỉ nằm trong `Monster_459_Selupan.xml`, còn `ItemBagScript.lua` nạp `Monster_(459)_Selupan.xml`.
