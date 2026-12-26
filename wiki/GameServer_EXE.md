@@ -90,3 +90,14 @@ Dựng một bản GameServer thử (bản sao riêng, không nối DataServer) 
 - **Đồ nhóm 16 trở lên không di chuyển được** (cờ, ngọc `(20,500)`-`(20,508)`, Moru, hộp): `BufferItemtoConvert3` (`zzzitem.cpp`) bỏ bit 0 của byte 5, là bit 13 của mã đồ. Main đóng gói bit này tại `0x0082688A`. Log server ghi `Item information does not match. 816 / 2816`. Đã thêm `DBI_GET_TYPE_BIT13`. Thử: 4.974/4.974 món di chuyển được. Thử thêm đúng các món đang bán, kèm level và option (NPC 1.582, X-Shop 337): cả 1.919 món di chuyển được trong túi, kể cả khi mở shop, X-Shop hoặc kho. Bản cũ từ chối 141 món X-Shop và 67 món NPC. Kho vẫn từ chối 167 món `StoreWarehouse="0"` và 30 món có hạn, đúng luật.
 - **Cả pack ngọc biến mất trên màn hình tới khi vào lại**: xem `Main_EXE.md`, gói một món. Server phải gửi lại món nguồn bằng `GCInventoryItemOneSend(pos)` trước món đích. Đã sửa cho ngọc tùy chỉnh, đá tinh luyện `(14,43)`/`(14,44)` và `JewelUpgradeSystem`.
 - **Devil Square chỉ mở cửa 1 phút**: `DevilSquare_Classic.xml` `ToOpen` 1 -> 5. Giờ bắt đầu không đổi. Blood Castle đã là 5 phút (biểu tượng tắt 30 giây trước khi bắt đầu, log 09:05:01 -> 09:09:31).
+
+## Kiểm tra AG và SD (2026-12-26)
+
+Chạy thật trên server thử, 16 class, chỉ số thấp và rất cao:
+
+- **AG tối đa** = `CalcAbilityGauge` trong `Scripts/Character/CalcCharacter.lua`, đúng cả 32 trường hợp. Client không tự tính, chỉ nhận từ server.
+- **SD tối đa** = tổng chỉ số x `ConstA` / 10 + level² / `ConstB` + thủ. Summoner dùng `ConstB` 40, các class khác 30. Đúng cả 32 trường hợp.
+- **Hồi AG** mỗi 3 giây: 5 % cho Dark Knight và Gun Crusher, 3 % cho class khác, cộng 2 (khu an toàn 5). SD tự hồi ngoài khu an toàn chỉ khi có option 380 (`ShieldAutoRefillOnSafeZoneOnly = 1`).
+- **Skill:** 970 skill của `Skill(kor).txt` trong `Lang.mpr` trùng `SkillList.xml` về mana, AG, level, sát thương, tầm, thời gian chờ. Server có thêm 336, 339, 342. Mọi skill trừ đúng AG và bị từ chối khi thiếu 1 AG.
+
+Đã sửa: `BuffEffect.cpp` cắt mana và AG về `WORD` khi buff đổi; trái cây giảm điểm gửi AG tối đa thiếu `AddBP`; `CalcCharacter` hạ mana và AG hiện có khi mức tối đa giảm (dump chỉ hạ HP và SD).

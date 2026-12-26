@@ -693,7 +693,7 @@ void CNewPVP::ReFill(OBJECTSTRUCT &obj)
 		obj.Mana = obj.MaxMana + obj.AddMana;
 	}
 
-	GSProtocol.GCManaSend(obj.m_Index, (WORD)obj.Mana, 0xFF, 0, (WORD)obj.BP);
+	GSProtocol.GCManaSend(obj.m_Index, obj.Mana, 0xFF, 0, obj.BP);
 
 	if (m_bReFillLife == true)
 	{

@@ -2218,6 +2218,15 @@ void CObjCalCharacter::CalcCharacter(int aIndex)
 	g_StatSpec.SendOptionList(lpObj); // dump 140584F53, before the max life
 	GSProtocol.GCReFillSend(lpObj->m_Index, iTotalMaxLife, 0xFE, 0, iTotalMaxShield);
 	GSProtocol.GCManaSend(lpObj->m_Index, iTotalMaxMana, 0xFE, 0, lpObj->MaxBP + lpObj->AddBP);
+
+	// not in the dump: life and SD are cut to a lower maximum above, mana and AG stayed over it until they were spent
+	if (lpObj->Mana > (lpObj->MaxMana + lpObj->AddMana) || lpObj->BP > (lpObj->MaxBP + lpObj->AddBP))
+	{
+		lpObj->Mana = min(lpObj->Mana, lpObj->MaxMana + lpObj->AddMana);
+		lpObj->BP = min(lpObj->BP, lpObj->MaxBP + lpObj->AddBP);
+		GSProtocol.GCManaSend(lpObj->m_Index, lpObj->Mana, 0xFF, 0, lpObj->BP);
+	}
+
 	GSProtocol.GCSendAttackSpeed(lpObj->m_Index);
 	g_CharacterStatInfo.GCStatInfoSend(lpObj->m_Index);	   // dump 14061AF80
 	g_CharacterStatInfo.GCCombatPowerSend(lpObj->m_Index); // dump 14060B3E0

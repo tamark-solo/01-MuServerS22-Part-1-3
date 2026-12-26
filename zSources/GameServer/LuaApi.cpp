@@ -2082,7 +2082,7 @@ static int LuaPlayer_SendLife(lua_State * L)
 
 	if (aIndex != -1)
 	{
-		GSProtocol.GCReFillSend(aIndex, LuaApi_ToInt(L, 2), (BYTE)LuaApi_ToInt(L, 3), 0, (WORD)LuaApi_ToInt(L, 4));
+		GSProtocol.GCReFillSend(aIndex, LuaApi_ToInt(L, 2), (BYTE)LuaApi_ToInt(L, 3), 0, LuaApi_ToInt(L, 4));
 	}
 
 	return 0;
@@ -2095,7 +2095,7 @@ static int LuaPlayer_SendMana(lua_State * L)
 
 	if (aIndex != -1)
 	{
-		GSProtocol.GCManaSend(aIndex, LuaApi_ToInt(L, 2), (BYTE)LuaApi_ToInt(L, 3), 0, (WORD)LuaApi_ToInt(L, 4));
+		GSProtocol.GCManaSend(aIndex, LuaApi_ToInt(L, 2), (BYTE)LuaApi_ToInt(L, 3), 0, LuaApi_ToInt(L, 4));
 	}
 
 	return 0;

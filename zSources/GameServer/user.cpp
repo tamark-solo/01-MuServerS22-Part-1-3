@@ -27109,7 +27109,7 @@ void gObjUseMinusStatFruit(int aIndex, int pos)
 	gObjCalCharacter.CalcCharacter(aIndex);
 	GSProtocol.GCReFillSend(aIndex,gObj[aIndex].MaxLife+gObj[aIndex].AddLife,0xFE,0,gObj[aIndex].iAddShield+gObj[aIndex].iMaxShield);
 	gObjSetBP(aIndex);
-	GSProtocol.GCManaSend(gObj[aIndex].m_Index,gObj[aIndex].MaxMana + gObj[aIndex].AddMana,0xFE,0,gObj[aIndex].MaxBP);
+	GSProtocol.GCManaSend(gObj[aIndex].m_Index,gObj[aIndex].MaxMana + gObj[aIndex].AddMana,0xFE,0,gObj[aIndex].MaxBP + gObj[aIndex].AddBP);
 }
 
 // dump 140693C40: CashShop stat down fruit (items 6710..6714), durability x 10 points back to LevelUpPoint
