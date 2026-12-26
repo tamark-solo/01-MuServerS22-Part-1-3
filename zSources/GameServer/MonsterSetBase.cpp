@@ -424,7 +424,12 @@ void CMonsterSetBase::GetPentagramMainAttribute(int TableNum, int* iPentagramMai
 		return;
 	}
 
-	if (TableNum < 0 || TableNum >= this->m_Count)
+	if (TableNum < 0)	// a monster made by an event (Blood Castle, Chaos Castle) has no place in the table
+	{
+		return;
+	}
+
+	if (TableNum >= this->m_Count)
 	{
 		g_Log.Add("ERROR : %s %d", ".\\MonsterSetBase.cpp", __LINE__);
 		return;

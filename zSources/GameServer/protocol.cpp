@@ -9383,6 +9383,12 @@ void GameProtocol::CGPartyDelUser(PMSG_PARTYDELUSER * lpMsg, int aIndex, int nTy
 			lpTarget->PartyNumber = -1;
 			lpTarget->PartyTargetUser = -1;
 			lpTarget->m_PlayerData->m_bUsePartyMatching = false;
+			// not in the dump: the DataServer answers with an empty member list, and DGAnsSendPartyMemberListPartyMatching clears
+			// m_bUsePartyMatching only for a member that does not lead. The old leader kept both flags until his next login: nobody
+			// could invite him (result 9) and gObjMoveGate refused him the Chaos Castle after his ticket was taken
+			lpTarget->m_PlayerData->m_bPartyMatchingLeader = false;
+			lpTarget->m_PlayerData->m_nPartyMatchingIndex = -1;
+			lpTarget->m_PlayerData->m_nPartyMatchingMemberCount = 0;
 			gParty.UpdatePKPartyPanalty(pnumber);
 			gParty.ChangeLeaderMatching(pnumber, szNewLeader);
 		}
@@ -13646,14 +13652,24 @@ void GameProtocol::CGReqMapMove(PMSG_REQ_MAPMOVE* lpMsg, int iIndex)
 
 	pMsg.btResult = 0;
 
-	// dump 1405F65BC / 1405F65C9 / 1405F65D0: packet time, users only, not closing
-	if (this->PacketCheckTime(iIndex) == FALSE || lpObj->Type != OBJ_USER || lpObj->CloseType != -1)
+	// dump 1405F65BC / 1405F65C9 / 1405F65D0: packet time, users only, not closing. The key is checked first here: the client makes a
+	// new key with every request (main 1.21.28.0 0x0093A294), so a request refused for its time (300 ms after another packet, such as
+	// the pick up of an item) has to renew the key too; the dump leaves it and answers 12 to every later warp until the next login
+	if (lpObj->Type != OBJ_USER || lpObj->m_PlayerData == NULL)
 	{
 		IOCP.DataSend(iIndex, (LPBYTE)&pMsg, pMsg.h.size);
 		return;
 	}
 
-	if (g_KeyGenerater.CheckKeyValue(lpObj->m_PlayerData->m_dwMapMoveKeyValue, lpMsg->dwBlockKey) == FALSE)
+	bool bKey = g_KeyGenerater.CheckKeyValue(lpObj->m_PlayerData->m_dwMapMoveKeyValue, lpMsg->dwBlockKey);
+
+	if (this->PacketCheckTime(iIndex) == FALSE || lpObj->CloseType != -1)
+	{
+		IOCP.DataSend(iIndex, (LPBYTE)&pMsg, pMsg.h.size);
+		return;
+	}
+
+	if (bKey == false)
 	{
 		pMsg.btResult = 12;
 		IOCP.DataSend(iIndex, (LPBYTE)&pMsg, pMsg.h.size);
@@ -17491,6 +17507,17 @@ void GameProtocol::CGRequestEnterChaosCastle(PMSG_REQ_MOVECHAOSCASTLE* lpMsg, in
 	}
 
 	int iBC_INDEX = -1;
+
+	// not in the dump: gObjMoveGate refuses the Chaos Castle to a player that waits in the party matching without a party (14068D5DD,
+	// EF:09 -1), after the ticket and the zen were taken; a member of a party leaves it in PrepareUserForEnter and passes
+	if(lpObj->m_PlayerData->m_bUsePartyMatching == true && lpObj->PartyNumber < 0)
+	{
+		PMSG_ANS_PARTYMATCHING_ERROR pError;
+		PHeadSubSetB((LPBYTE)&pError, 0xEF, 0x09, sizeof(pError));
+		pError.iResult = -1;
+		IOCP.DataSend(iIndex, (LPBYTE)&pError, pError.h.size);
+		return;
+	}
 
 	if(bEventServer == false)
 	{

@@ -25834,6 +25834,15 @@ void gObjWalkSpeedCheck(int aIndex)
 	LPOBJ lpObj = &gObj[aIndex];
 	USER_DATA * lpData = lpObj->m_PlayerData;
 
+	// not in the dump: between the death and the end of the respawn, and until the client loaded the map, the position changes without
+	// a walk. gObjSetState writes X / Y some steps before gObjSetWalkCheckPosition, so this timer could compare the place of the death
+	// with the respawn point and kick the player (27.12.2026, 1 of 525 respawns of the test bots)
+	if (lpObj->DieRegen != 0 || lpObj->RegenOk != 0)
+	{
+		gObjSetWalkCheckPosition(lpObj, lpObj->X, lpObj->Y, lpObj->MapNumber);
+		return;
+	}
+
 	if (lpObj->m_bMapSvrMoveQuit == false && lpObj->m_bMapSvrMoveReq_2 == false && lpObj->m_bMapSvrMoveReq == false && lpObj->m_State != 32 &&
 		GetTickCount64() - lpData->m_i64WalkCheckIgnoreTick >= 60000 && lpData->m_wWalkCheckMap == lpObj->MapNumber)
 	{

@@ -271,3 +271,18 @@ Plugin Lua của IGC, mở bằng Ctrl+S. Người chơi mua hình dạng quái 
 - **Database `MuS22_MuOnline`:** `IGC_SkinShop_Owned`, `_Active`, `_History` và 3 thủ tục đã cài đúng bản của plugin. (Bảng `IGC_SkinShop` là bản cũ của dự án, không dùng.)
 - **Đã sửa:** `CLuaPlugin::DGQueryResult` báo "gói cuối" ở mọi cột, nên script dừng ngay sau cột đầu: vào lại game thì mất skin đang mặc và không mặc lại được. Nay chỉ giá trị cuối cùng của gói cuối mang cờ này. Lỗi này cũng ảnh hưởng `CoinExchange.lua`.
 - **Đã thử** với DataServer riêng và bản sao DB: 14 lựa chọn của 8 skin trừ đúng tiền; sai giá, thiếu tiền, đã có vĩnh viễn đều bị từ chối; mặc, tháo, thoát vào lại, hết hạn tự tháo đều đúng.
+
+## Lỗi do bot chơi thử tìm ra (2026-12-27)
+
+Tìm bằng [BotTest](BotTest.md): 24 nhân vật giả chơi trên server thật 100 phút. Lỗi 1, 2 và 4 lặp lại được trên exe cũ và hết trên exe mới, ở server riêng với database sao chép. Lỗi 1 và 3 có sẵn trong server gốc (thứ tự các bước giống dump); lỗi 2 chưa đối chiếu được với dump.
+
+| Lỗi | Nguyên nhân | Đã sửa |
+| :--- | :--- | :--- |
+| **1. Kẹt dịch chuyển (M):** mọi lần bấm M đều bị từ chối mã 12 tới khi đăng nhập lại | Client tạo khóa mới mỗi lần gửi (`0x0093A294`). Nếu yêu cầu tới trong 300 ms sau một gói khác (nhặt đồ, chuyển đồ), `PacketCheckTime` trả 0 trước khi server đổi khóa, từ đó hai bên lệch khóa | `CGReqMapMove`: kiểm và đổi khóa trước, rồi mới xét thời gian |
+| **2. Trưởng nhóm tự rời party:** không ai mời được nữa (mã 9); vào Chaos Castle mất vé và zen mà vẫn đứng tại chỗ | `m_bPartyMatchingLeader` không được xóa, nên danh sách rỗng của DataServer không gỡ `m_bUsePartyMatching` (`EDSProtocol.cpp DGAnsSendPartyMemberListPartyMatching`) | `CGPartyDelUser` xóa cờ khi trưởng nhóm rời. `CGRequestEnterChaosCastle` từ chối (`EF:09`) trước khi lấy vé nếu còn chờ tìm nhóm |
+| **3. Chết rồi bị đuổi khỏi game:** "Walk Speed check FAILED", 1 trong 525 lần hồi sinh | `gObjSetState` ghi tọa độ hồi sinh trước, mốc so tốc độ sau vài bước; `gObjSecondProc` ở luồng khác so đúng lúc đó, thấy đi 64 ô trong 3 giây | `gObjWalkSpeedCheck` bỏ qua khi `DieRegen` hoặc `RegenOk` khác 0 |
+| **4. Devil Square, Blood Castle lấy vé mà không vào:** log ghi "Move DevilSquare success", nhân vật vẫn ở chỗ NPC | Từ server thường, `DGAnsEventMapEnter` không xóa `m_IfState` như đường vào trực tiếp. Cửa sổ NPC còn mở thì `gObjMoveGate` từ chối, lúc đó vé đã mất. Client thật tự gửi gói đóng cửa sổ nên thường thoát lỗi, trừ khi gói đó tới sau câu trả lời của server Market | `DGAnsEventMapEnter`: đóng cửa sổ NPC (loại 12) trước khi lấy vé; đang giao dịch hoặc mở shop thì từ chối, giữ vé |
+
+- Lỗi 3 là tranh chấp giữa hai luồng nên không ép lặp lại được; bản sửa dựa trên đọc mã và dòng log `01:21:24` của server Siege.
+- Dòng `ERROR : .\MonsterSetBase.cpp 429` (179 lần một đêm ở server Market) chỉ là quái do event tạo ra không có chỗ trong bảng; không ghi nữa.
+- Chết vì quái mất khoảng 4 % zen đang mang, 4 % zen trong kho, và có thể rơi một món trong túi; server báo bằng S2C `9A` (kết quả 1, vị trí).

@@ -1148,6 +1148,22 @@ void CEventMapPoint::DGAnsEventMapEnter(SDHP_ANS_EVENTMAP_ENTER* lpMsg, int iSiz
 		return;
 	}
 
+	// not in the dump: gObjMoveGate refuses a player with an open window, and at this point the ticket would be gone. The entry without
+	// a server change closes the window of the event NPC (type 12) itself; here only the close packet of the client did it, if it came
+	// before the answer of the market server
+	if(lpMsg->btResult == 0 && lpObj->m_IfState.use != 0)
+	{
+		if(lpObj->m_IfState.type != 12)
+		{
+			this->SendEnterResult(aIndex, lpMsg->btEvent, 1);
+			return;
+		}
+
+		lpObj->m_IfState.state = 0;
+		lpObj->m_IfState.type = 0;
+		lpObj->m_IfState.use = 0;
+	}
+
 	BYTE btLevel = lpMsg->btLevel;
 
 	if(lpMsg->btResult != 0)
