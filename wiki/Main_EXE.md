@@ -291,3 +291,22 @@ Verificação estática completa do sistema de Dark Spirit / Divine Spirit e ata
 | `0x01173ED0` | Ẩn pet cưỡi khi ra skill: byte 0 của thuộc tính skill (`0x0069E115`) bằng 1 thì giữ pet, còn lại đặt `CHARACTER+0x31F0` = 1 và giờ ở `+0x31F4` |
 | `0x00E154CD` | Hiện lại pet khi quá 3.000 ms kể từ skill cuối |
 | `0x00E15556` | Đang cưỡi hay không: trả 0 khi `+0x31F0` khác 0. Server không được báo, nên chỉ số của pet vẫn giữ |
+
+## Công thức chỉ số từng class trong client (`1.21.28.0`)
+
+Mỗi class có một lớp dẫn xuất từ `CCharacterStatBase` (vtable `0x01D54654`). Phương thức 0 của từng lớp tính chỉ số gốc từ điểm, chưa có đồ:
+
+| Class | vtable | Class | vtable |
+| :--- | :--- | :--- | :--- |
+| `CDarkWizardStat` | `0x01D54884` | `CRuneWizardStat` | `0x01D555BC` |
+| `CDarkKnightStat` | `0x01D547E8` | `CSlayerStat` | `0x01D559E8` |
+| `CElfStat` | `0x01D54924` | `CGunCrasherStat` | `0x01D549BC` |
+| `CMagicGladiatorStat` | `0x01D54CC0` | `CWhiteWizardStat` (Light Wizard) | `0x01D55C70` |
+| `CDarkLordStat` | `0x01D54838` | `CMageStat` (Lemuria Mage) | `0x01D54C78` |
+| `CSummonerStat` | `0x01D55B9C` | `CIllusionKnightStat` | `0x01D54C24` |
+| `CRageFighterStat` | `0x01D553BC` | `CAlchemistStat` | `0x01D5443C` |
+| `CGrowLancerStat` | `0x01D54970` | `CCrusaderStat` | `0x01D547A0` |
+
+Kết quả ghi vào `CHARACTER_ATTRIBUTE`: `+0x1C0`..`+0x1C6` sát thương tay trái/phải, `+0x1CA`/`+0x1CC` phép, `+0x1CE`/`+0x1D0` nguyền, `+0x1BE` trúng PvM, `+0x19A` trúng PvP, `+0x19C` né PvP, `+0x1E0` né PvM, `+0x1E2` thủ. Điểm ở `+0x190`..`+0x198`, level qua `0x00743B8F`.
+
+Đã chạy các hàm này ngoài game với 1.140 bộ chỉ số ngẫu nhiên và so với `CalcCharacter.lua`: khớp cả 16 class, kể cả buff của Dark Knight, Summoner và Gun Crusher. Các lớp này không tính AG và SD: client nhận hai số đó từ server.
