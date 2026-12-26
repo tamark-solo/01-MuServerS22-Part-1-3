@@ -82,6 +82,7 @@ ItemDropControl::ItemDropControl()
 	this->m_fZenDropMultipler = 1.0f;
 	this->m_fQuestZenMultipler = 1.0f;
 	this->m_nZenMultiSpotDropRate = 25;
+	this->m_nZenExtraDropRate = 0;
 	memset(this->m_bEventEnable, 0, sizeof(this->m_bEventEnable));
 	InitializeCriticalSection(&this->m_csDrop);
 }
@@ -125,6 +126,7 @@ void ItemDropControl::Load_ItemDropControl(char* chFileName)
 	this->m_fZenDropMultipler = Ini.ReadFloat("ItemDropControl", "ZenDropMultipler", 1.0f);
 	this->m_fQuestZenMultipler = Ini.ReadFloat("ItemDropControl", "QuestZenMultipler", 1.0f);
 	this->m_nZenMultiSpotDropRate = Ini.ReadInt("ItemDropControl", "ZenMultiSpotDropRate", 3);
+	this->m_nZenExtraDropRate = Ini.ReadInt("ItemDropControl", "ZenExtraDropRate", 0);	// not in the dump
 
 	if (this->m_nItemLootingTime != 0)	// dump 14043FE60
 	{
@@ -1213,6 +1215,8 @@ void ItemDropControl::MainItemDropControl(LPOBJ lpObj, LPOBJ lpTargetObj)
 		}
 	}
 
+	bool bZenDrop = false;
+
 	if (nItemDropRatio < nAllMonsterRate)
 	{
 		if (this->m_bDebugMode == true)
@@ -1257,10 +1261,18 @@ void ItemDropControl::MainItemDropControl(LPOBJ lpObj, LPOBJ lpTargetObj)
 		}
 
 		this->MoneyZenDrop(lpObj, lpTargetObj);
+		bZenDrop = true;
 	}
 	else if (this->m_bDebugMode == true)
 	{
 		g_Log.AddC(TColor::Red, "[ItemDropControl][Bug Tracker] NO DROP -> NoItem");
+	}
+
+	// not in the dump: ZenExtraDropRate n/10000 of ItemDropRateControl.ini, a second chance of zen for a kill that did not draw it.
+	// A higher ZenDropRate would take its share from the items
+	if (bZenDrop == false && rand() % 10000 < this->m_nZenExtraDropRate)
+	{
+		this->MoneyZenDrop(lpObj, lpTargetObj);
 	}
 
 	LeaveCriticalSection(&this->m_csDrop);

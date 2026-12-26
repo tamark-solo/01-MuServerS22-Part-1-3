@@ -318,6 +318,7 @@ private:
 	float m_fZenDropMultipler;
 	float m_fQuestZenMultipler;
 	int m_nZenMultiSpotDropRate;
+	int m_nZenExtraDropRate;	// n/10000
 
 	bool m_bEventEnable[MAX_ITEMDROP_EVENT_TYPE];
 
