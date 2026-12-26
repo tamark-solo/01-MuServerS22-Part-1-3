@@ -272,6 +272,22 @@ void APIENTRY CMapFog::Disable(GLenum Capability)
 	}
 }
 
+// dump 125F47B0 (S22 Part 1-3): glPopAttrib changes the blend state behind the hooks, so read it back and apply the fog color again
+void CMapFog::SyncBlendState()
+{
+	GLint iSource = GL_ONE;
+	GLint iDestination = GL_ZERO;
+
+	glGetIntegerv(GL_BLEND_SRC, &iSource);
+	glGetIntegerv(GL_BLEND_DST, &iDestination);
+
+	CMapFog::m_SourceBlend = iSource;
+	CMapFog::m_DestinationBlend = iDestination;
+	CMapFog::m_bBlendEnabled = glIsEnabled(GL_BLEND) == GL_TRUE;
+	CMapFog::m_iBlendState = -1;
+	CMapFog::ApplyBlendColor();
+}
+
 // S22 IGC_dump.dll sub_10D2F730: additive/inverse-color blends use black
 // fog; source-color or DST_COLOR/ZERO blends use white; other modes use the
 // current configured RGBA. Skip identical states, preserving native order.

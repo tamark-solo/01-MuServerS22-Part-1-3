@@ -43,6 +43,7 @@ public:
 	void InstallBlendHooks();	// sub_10D2F830
 	void OverrideInfo(const MAP_FOG_INFO* lpInfo);	// sub_10D2F7C0, current-map Lua override.
 	void Update();				// dump 10D2F0A0
+	static void SyncBlendState();	// dump 125F47B0 (S22 Part 1-3), after a glPopAttrib of the DLL
 	MAP_FOG_INFO* GetInfo();	// dump 10D2F240
 	float GetCullDistance()
 	{

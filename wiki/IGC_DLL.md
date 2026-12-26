@@ -303,3 +303,26 @@ Confirmados em `IGC_dump.dll` (`22.13.0+13`: `RecvParse` `0x12640A80`, `SendPack
 ### `ItemSellSystem`: nhánh giá mua (2026-12-26)
 
 Hook `0x00CA4EDB` thay 5 byte đầu của phép so `[ebp+14h]`; không có giá riêng thì phải quay về đúng nhánh của main: mua `0x00CA4EE5` (hook + 0xA), bán `0x00CA4FC7`, đã ghi giá `0x00CA5065`. Bản trước quay về `0x00CA4FE5` khi mua. Chi tiết ở `Main_EXE.md`, mục giá trong shop NPC.
+
+### `ModelView`: mô hình xem trước bị tô một màu trong SkinShop (2026-12-26)
+
+**Đã sửa** ở `ModelView.cpp` / `MapFog.cpp`, đối chiếu dump `22.13.0+13`: vẽ `0x1262D9A0`, đặt máy quay `0x1262CE50`.
+
+- **Nguyên nhân:** `CMapFog` bật cờ sương mù của main (`0x0C280045`). Mỗi mesh, main gọi `0x0165B902` / `0x0165B981` / `0x0165BA10`, các hàm này bật lại `GL_FOG` khi cờ còn bật. Mô hình xem trước cách máy quay 10.000, sương mù Elbeland phủ kín từ 3.700 (`CustomMap.xdc`), nên cả mô hình thành một màu `0xB6B29A`, trông như mất texture. Dump tắt cờ này trước khi vẽ (`0x1262DB73`), mã cũ bỏ sót.
+- **Trạng thái của main không còn nằm liền nhau.** Bản client đầu có một khối `0x0C138DB0`; từ 1.21.25.0 phải lưu và trả từng đoạn:
+
+| Địa chỉ | Byte | Nội dung |
+|---|---|---|
+| `0x0C28020C` | 28 | gốc khung nhìn, tâm màn hình, kiểu trộn màu (`0x0C280224`) |
+| `0x0C280020` | 24 | phối cảnh, rộng và cao khung nhìn (`0x0C280030/34`) |
+| `0x0C2800FA`, `0x0C280104`, `0x0C280044` | 2, 1, 1 | `FB` là alpha test |
+| `0x0C280045` | 1 | sương mù |
+| `0x0C280046/47` | 2 | texture, kiểm tra độ sâu |
+| `0x0C2800D4/D5` | 2 | cull face, ghi độ sâu |
+| `0x0C280070` | 48 | ma trận máy quay |
+| `0x0209A61C` | 4 | texture gắn gần nhất |
+
+- Sau `glPopAttrib`, `CMapFog::SyncBlendState` (dump `0x125F47B0`) đọc lại kiểu trộn màu.
+- Texture của 8 skin đang bán đều có trong client. Đọc được tên texture trong `.bmd` bản 15 bằng LEA-256 ECB, khóa `cc504513c2a6574ed69a4589bf2fbcd939b3b3bd50bdccb68546d1d61654e087`, sau 8 byte đầu.
+- **Còn thiếu:** thẻ `Model` của `SkinShop.xml` (skin lấy model ngoài) mới đọc và vẽ được loại Player; phần tạo nhân vật (dump khoảng `0x125F0040`, dùng `0x125F00B0`) chưa chuyển sang. Danh sách hiện tại không dùng thẻ này.
+- Chưa xem trong client thật.

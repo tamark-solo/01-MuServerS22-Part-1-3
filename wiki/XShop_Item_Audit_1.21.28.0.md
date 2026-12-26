@@ -57,7 +57,7 @@ Quy định của chủ server: X-Shop là nơi duy nhất bán bằng WCoin, m�
 - **Elemental Rune:** `main.exe` ghi cứng giá mua 80.000.000 và giá bán 1.000 zen (`0x01492BC2`), tức Webzen có tính đến việc bán ở NPC. Đã bỏ theo quy định trên. Nguồn trong game còn lại: Elemental Capsule, hộp Soul Converter, Boss Battle Bonus Box, nhiệm vụ.
 - **Còn trùng, cố ý:** Bless, Soul, Guardian, Harmony và Elemental Rune ở `NPC(545)_Tester_Shop.xml`, shop thử sẽ gỡ trước khi mở server.
 - **Nếu bật lại `ItemBuy`:** thuốc (14,35)-(14,40) và Elemental Rune mua lẻ khi trong túi đã có chồng cùng loại sẽ bị trừ zen thay vì coin, thiếu zen vẫn mua được (`CGBuyRequestRecv`, nhánh `gObjSearchItem`). Phải sửa nhánh đó trước.
-- **Cửa sổ SkinShop của plugin Lua** (Ctrl+S) còn bán skin bằng WCoin, chưa đổi.
+- **Cửa sổ SkinShop của plugin Lua** (Ctrl+S) bán skin bằng WCoin, zen, Goblin Point, Ruud: chủ server giữ lại như một tính năng riêng (xem [GameServer_EXE](GameServer_EXE.md)).
 - **Đã thử** trên server riêng Regular và Market: 1.585 lượt mua ở NPC đều chỉ trừ zen, đúng giá, thiếu 1 zen thì từ chối.
 
 ## Khác biệt còn lại sau khi đổi sang file Webzen

@@ -261,3 +261,13 @@ Thay cho phần đồ và sách skill thêm vào Hanzo, Pasi, Gillard, Lala, Rhe
 - **Cách chọn:** cho server thử 174 vũ khí thường ở level 60, 150 và 300 với quái level 40, 72, 105. Ở level 300, vũ khí cao hơn bản +7 chỉ tăng dưới 15 % sát thương với đa số class mà giá 7-22 triệu. Ngoại lệ, chưa bán: Fairy Elf (nỏ, cung bậc 2 mạnh hơn khoảng 50 %), Dark Knight (Knight Blade, 37 %), Summoner (Raven Stick, 30 %). Không bán đồ excellent để giữ giá trị quà event và boss.
 - **Bớt chỗ:** bỏ Serpent Staff +0 khỏi tab Dark Wizard vì hết ô (Legendary Staff +5 dùng được từ khoảng level 25).
 - **Thử với DataServer riêng và bản sao DB:** tạo thật 16 class, vào game nhận đủ quà, thoát ra vào lại không nhận lần hai, pet và buff còn nguyên, 78 vé đổi ra đúng class, mua được cả 39 món vũ khí. Chưa thử bằng client thật.
+
+## SkinShop: cửa hàng thời trang (2026-12-26)
+
+Plugin Lua của IGC, mở bằng Ctrl+S. Người chơi mua hình dạng quái có hạn hoặc vĩnh viễn, mặc lên và mọi người đều thấy; chỉ đổi hình, không cộng chỉ số.
+
+- **File:** `Plugins/LuaAPI/Windows/SkinShop.lua`, danh sách `Config/SkinShop.xml` (client đọc bản mã hóa `Data/Local/SkinShop.xdc`, hai bản đang giống nhau), chữ ở `CustomText.xml` của client.
+- **Server:** `Player.SetShopSkin` ghi `m_iViewSkin`, `gObjIsChangeViewport` gửi nhân vật dưới dạng skin. Nhẫn biến hình được ưu tiên hơn, Chaos Castle không hiện skin.
+- **Database `MuS22_MuOnline`:** `IGC_SkinShop_Owned`, `_Active`, `_History` và 3 thủ tục đã cài đúng bản của plugin. (Bảng `IGC_SkinShop` là bản cũ của dự án, không dùng.)
+- **Đã sửa:** `CLuaPlugin::DGQueryResult` báo "gói cuối" ở mọi cột, nên script dừng ngay sau cột đầu: vào lại game thì mất skin đang mặc và không mặc lại được. Nay chỉ giá trị cuối cùng của gói cuối mang cờ này. Lỗi này cũng ảnh hưởng `CoinExchange.lua`.
+- **Đã thử** với DataServer riêng và bản sao DB: 14 lựa chọn của 8 skin trừ đúng tiền; sai giá, thiếu tiền, đã có vĩnh viễn đều bị từ chối; mặc, tháo, thoát vào lại, hết hạn tự tháo đều đúng.

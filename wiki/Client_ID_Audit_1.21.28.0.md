@@ -31,5 +31,5 @@ Khi nâng cấp client lần sau, cần so lại cả các ID này.
 
 - Đã sửa: 271 item bị mất trong `item.bmd` (cờ, elixir, ngọc plugin, X-Shop), xem [XShop_Item_Audit](XShop_Item_Audit_1.21.28.0.md).
 - Số lượng xếp chồng của potion: server 50, client 3.
-- Database đang chạy thiếu cột `MEMB_INFO.ServerCode` và các thủ tục `IGC_SkinShop_Load`, `IGC_CoinExchange_*`. `Database/05_*.sql` có các thủ tục này, nhưng `01_*.sql` chỉ tạo cột khi tạo bảng mới, không thêm vào bảng cũ.
+- Database đang chạy thiếu cột `MEMB_INFO.ServerCode` (database `MuOnline` cũ còn thiếu các thủ tục `IGC_SkinShop_*`, `IGC_CoinExchange_*`; `MuS22_MuOnline` đang dùng thì đã có đủ). `01_*.sql` chỉ tạo cột khi tạo bảng mới, không thêm vào bảng cũ.
 - Chưa so toàn bộ kích thước struct giữa `GameServer` và client; mới so hai bản client với nhau.

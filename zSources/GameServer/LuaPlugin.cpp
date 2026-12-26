@@ -1966,7 +1966,11 @@ void CLuaPlugin::DGQueryResult(BYTE* lpData, bool bJoinServer)
 	{
 		for (int iColumn = 0; iColumn < lpMsg->btColumnCount; iColumn++)
 		{
-			this->Call(lpszFunction, "iibiiiR", lpMsg->iUserIndex, lpMsg->iQueryNumber, lpMsg->btIsLastPacket != 0, iRow, lpMsg->btColumnCount, lpMsg->btCurrentPacket, &lpValues[iRow * lpMsg->btColumnCount + iColumn], bJoinServer ? LUA_QUERY_ROW_JS : LUA_QUERY_ROW_DS);
+			// the scripts finish a query at the first call with bIsLastPacket set (SkinShopDB.OnComplete, CoinExchangeDB.OnComplete),
+			// so only the last value of the last packet has it; on every value they kept one column and lost the rest
+			bool bLast = lpMsg->btIsLastPacket != 0 && iRow == lpMsg->btRowCount - 1 && iColumn == lpMsg->btColumnCount - 1;
+
+			this->Call(lpszFunction, "iibiiiR", lpMsg->iUserIndex, lpMsg->iQueryNumber, bLast, iRow, lpMsg->btColumnCount, lpMsg->btCurrentPacket, &lpValues[iRow * lpMsg->btColumnCount + iColumn], bJoinServer ? LUA_QUERY_ROW_JS : LUA_QUERY_ROW_DS);
 		}
 	}
 	#endif

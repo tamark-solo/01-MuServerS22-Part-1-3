@@ -8,6 +8,8 @@
 #include "FontRenderer.h"
 #include "MapAttrExt.h"
 #include "MainModel.h"
+#include "MainGame.h"
+#include "MapFog.h"
 #include <algorithm>
 #include <cmath>
 #include <cfloat>
@@ -15,6 +17,41 @@
 
 CModelView gModelView;
 BYTE* g_lpModelViewCharacter = NULL;
+
+// dump 1262DA95..1262DAE6: the state of the main that the preview changes, saved and restored as these byte ranges. They were one
+// block in the older main (0x0C138DB0); the main 1.21.25.0 and later keep them apart, so they are listed one by one.
+struct MAIN_STATE_RANGE
+{
+	DWORD dwAddress;
+	int iSize;
+};
+
+static const MAIN_STATE_RANGE g_MainStateRanges[] =
+{
+	{ 0x0C28020C, 0x1C },	// viewport origin, screen center and blend mode
+	{ 0x0C2800FA, 2 },		// main 0165AD4E and MAIN_ALPHA_TEST_ENABLE
+	{ 0x0C280104, 1 },
+	{ 0x0C280044, 1 },
+	{ 0x0C280020, 0x18 },	// perspective and viewport size
+	{ MAIN_FOG_ENABLE, 1 },
+	{ MAIN_TEXTURE_ENABLE, 2 },		// and the depth test at +1 (main 0165B7C6)
+	{ MAIN_CULL_FACE_ENABLE, 2 },	// and MAIN_DEPTH_MASK_ENABLE at +1
+	{ MAIN_CAMERA_MATRIX, 48 },
+	{ MAIN_CACH_TEXTURE, 4 },
+};
+
+#define MAIN_STATE_BYTES	(0x1C + 2 + 1 + 1 + 0x18 + 1 + 2 + 2 + 48 + 4)
+
+static void CopyMainState(BYTE* lpBuffer, bool bRestore)
+{
+	for (int i = 0; i < _countof(g_MainStateRanges); i++)
+	{
+		void* lpMain = reinterpret_cast<void*>(g_MainStateRanges[i].dwAddress);
+
+		memcpy(bRestore ? lpMain : lpBuffer, bRestore ? lpBuffer : lpMain, g_MainStateRanges[i].iSize);
+		lpBuffer += g_MainStateRanges[i].iSize;
+	}
+}
 
 typedef void (__cdecl* tCreateCharacterData)(BYTE* lpCharacter, int iValue2, int iValue3, int iValue4, float fValue5);
 typedef void (__thiscall* tCharacterInitObject)(BYTE* lpObject);
@@ -234,7 +271,8 @@ void CModelView::RenderModel(BYTE* lpCharacter, float fAngle, float fFrameAngle,
 	((void(__cdecl*)())0x0165B7C6)();
 	((void(__cdecl*)())0x0165B80C)();
 	((void(__cdecl*)())0x0165B852)();
-	*(DWORD*)0x0C280046 = 0x01010101;
+	*(WORD*)MAIN_CULL_FACE_ENABLE = 0x0101;	// dump 1262D008: cull face and depth mask
+	*(WORD*)MAIN_TEXTURE_ENABLE = 0x0101;	// dump 1262D016: texture and depth test
 	glDepthFunc(GL_LEQUAL);
 	glAlphaFunc(GL_GREATER, 0.25f);
 	glDisable(GL_FOG);
@@ -516,14 +554,12 @@ void CModelView::Render(int iSlot, float fX, float fY, float fWidth, float fHeig
 	((void(__cdecl*)(BYTE*, BYTE*))0x01195037)(lpCharacter, lpObject);
 	*(int*)MAIN_MAP_NUMBER = iWorld;
 
-	BYTE MainViewState[56];
-	BYTE MainCameraMatrix[48];
-	BYTE MainRenderFlags[5];
-	int iTexture = *(int*)0x0209A61C;
+	BYTE MainState[MAIN_STATE_BYTES];
 
-	memcpy(MainViewState, (const void*)0x0C28020C, sizeof(MainViewState));
-	memcpy(MainCameraMatrix, (const void*)0x0C280070, sizeof(MainCameraMatrix));
-	memcpy(MainRenderFlags, (const void*)0x0C280045, sizeof(MainRenderFlags));
+	CopyMainState(MainState, false);
+	// dump 1262DB73: without this the main turns the fog of the map on again for each mesh (0165B968), and at the distance of the
+	// preview the fog covers the whole model with one color
+	*(BYTE*)MAIN_FOG_ENABLE = 0;
 	glPushAttrib(GL_ALL_ATTRIB_BITS);
 	glMatrixMode(GL_PROJECTION);
 	glPushMatrix();
@@ -544,8 +580,6 @@ void CModelView::Render(int iSlot, float fX, float fY, float fWidth, float fHeig
 	glMatrixMode(GL_PROJECTION);
 	glPopMatrix();
 	glPopAttrib();
-	memcpy((void*)0x0C28020C, MainViewState, sizeof(MainViewState));
-	memcpy((void*)0x0C280070, MainCameraMatrix, sizeof(MainCameraMatrix));
-	memcpy((void*)0x0C280045, MainRenderFlags, sizeof(MainRenderFlags));
-	*(int*)0x0209A61C = iTexture;
+	CopyMainState(MainState, true);
+	CMapFog::SyncBlendState();	// dump 1262DD47 -> 125F47B0
 }
