@@ -200,6 +200,11 @@ static void TestSafety(const fs::path & dir)
 		Row again;
 		demo->One(CHR, L"Character", { { L"Name", L"Arqueira" } }, again);
 		CHECK(again == t);
+		CHECK(!Lower(repo, d, L"admin", L"Arqueira", 3, 399) && !Lower(repo, d, L"admin", L"Arqueira", 1, 401));
+		CHECK(Lower(repo, d, L"admin", L"Arqueira", 1, 1));
+		demo->One(CHR, L"Character", { { L"Name", L"Arqueira" } }, t);
+		CHECK(GetInt(t, L"Class") == 32 && GetInt(t, L"cLevel") == 1 && GetInt(t, L"mLevel") == 0 && GetInt(t, L"LevelUpPoint") == 0 && GetInt(t, L"mlPoint") == 0 && GetInt(t, L"Experience") == 0);
+		CHECK(GetInt(t, L"Strength") == 18 && GetInt(t, L"Money") == 1900000000);
 	}
 
 	// contas
@@ -213,7 +218,7 @@ static void TestSafety(const fs::path & dir)
 	CHECK(repo.GiveGremory(L"admin", L"Heroi", 2, gift, 7, 0));
 	Row g;
 	CHECK(demo->One(CHR, L"IGC_GremoryCase", { { L"AccountID", L"admin" } }, g));
-	CHECK(!Get(g, L"ItemExpireDate").empty() && Get(g, L"ItemExpireDateConvert") == L"0");
+	CHECK(GetInt(g, L"ExpireDate") > GetInt(g, L"ReceiveDate") && Get(g, L"ItemExpireDate") == L"0" && Get(g, L"StorageType") == L"2");
 
 	// tabela generica tambem nao mexe em personagem de conta online
 	CHECK(!demo->Update(CHR, L"Character", { { L"Name", L"Delicia" } }, { { L"Money", L"5" } }, {}, nullptr));

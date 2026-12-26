@@ -484,7 +484,6 @@ public:
 		const long long now = (long long)time(nullptr);
 		const long long recvEnd = now + (long long)receiveDays * 86400;
 		const long long itemEnd = itemDays > 0 ? now + (long long)itemDays * 86400 : 0;
-		const wstring fmt = L"%Y-%m-%dT%H:%M:00";
 
 		// byte 10: bonus em item com socket, harmony nos outros
 		bool socketItem = false;
@@ -492,19 +491,18 @@ public:
 		const int bonus = socketItem ? (it.harmony() == 0 ? 255 : it.harmony()) : 255;
 		const int harmony = socketItem ? 0 : it.harmony();
 
+		// the columns IGC_GremoryCaseInsert fills; the dates are unix times, ItemExpireDate 0 = permanent
 		Row r = {
-			{ L"AccountID", account }, { L"Name", name }, { L"GCType", ToStr(storage) }, { L"GiveType", L"100" },
-			{ L"ItemType", ToStr(it.group()) }, { L"ItemIndex", ToStr(it.index()) }, { L"Level", ToStr(it.level()) },
-			{ L"ItemDur", ToStr(it.durability()) }, { L"Skill", ToStr(it.skill()) }, { L"Luck", ToStr(it.luck()) }, { L"Opt", ToStr(it.option()) },
-			{ L"SetOpt", ToStr(it.ancient()) }, { L"NewOpt", ToStr(it.excellent()) }, { L"BonusSocketOpt", ToStr(bonus) },
+			{ L"AccountID", account }, { L"Name", name }, { L"StorageType", ToStr(storage) }, { L"RewardSource", L"100" },
+			{ L"ItemType", ToStr(it.group()) }, { L"ItemIndex", ToStr(it.index()) }, { L"ItemLevel", ToStr(it.level()) },
+			{ L"ItemDur", ToStr(it.durability()) }, { L"ItemSkill", ToStr(it.skill()) }, { L"ItemLuck", ToStr(it.luck()) }, { L"ItemOpt", ToStr(it.option()) },
+			{ L"ItemSet", ToStr(it.ancient()) }, { L"NewOpt", ToStr(it.excellent()) }, { L"ItemBonus", ToStr(bonus) },
 			{ L"SocketOpt1", ToStr(it.socket(0)) }, { L"SocketOpt2", ToStr(it.socket(1)) }, { L"SocketOpt3", ToStr(it.socket(2)) },
-			{ L"SocketOpt4", ToStr(it.socket(3)) }, { L"SocketOpt5", ToStr(it.socket(4)) }, { L"ItemOptionEx", it.option380() ? L"128" : L"0" },
-			{ L"ItemJOHOption", ToStr(harmony) }, { L"OptSlot1", L"255" }, { L"OptSlot2", L"255" }, { L"OptSlot3", L"255" },
-			{ L"UsedInfo", L"0" }, { L"Serial", ToStr(serial) }, { L"ItemSerial", L"0" },
-			{ L"RecvDate", TimeStamp(fmt.c_str(), (time_t)now) }, { L"RecvExpireDate", TimeStamp(fmt.c_str(), (time_t)recvEnd) },
-			// como a IGC_GremoryCaseInsert: a data e obrigatoria; permanente = ItemExpireDateConvert 0
-			{ L"ItemExpireDate", TimeStamp(fmt.c_str(), (time_t)(itemEnd > 0 ? itemEnd : now)) },
-			{ L"RecvDateConvert", ToStr(now) }, { L"RecvExpireDateConvert", ToStr(recvEnd) }, { L"ItemExpireDateConvert", ToStr(itemEnd) } };
+			{ L"SocketOpt4", ToStr(it.socket(3)) }, { L"SocketOpt5", ToStr(it.socket(4)) }, { L"ItemOptEx", it.option380() ? L"128" : L"0" },
+			{ L"ItemJoH", ToStr(harmony) }, { L"OptSlot1", L"255" }, { L"OptSlot2", L"255" }, { L"OptSlot3", L"255" },
+			{ L"UsedFlag", L"0" }, { L"Serial", ToStr(serial) }, { L"ItemSerial", L"0" },
+			{ L"RecvExpirePeriod", ToStr((long long)receiveDays * 86400) }, { L"ItemExpirePeriod", ToStr((long long)itemDays * 86400) },
+			{ L"ReceiveDate", ToStr(now) }, { L"ExpireDate", ToStr(recvEnd) }, { L"ItemExpireDate", ToStr(itemEnd) } };
 		return src->Insert(CHR, L"IGC_GremoryCase", r);
 	}
 

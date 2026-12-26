@@ -262,14 +262,15 @@ private:
 		indexes.clear();
 		if (!app->src->Exists(CHR, L"IGC_GremoryCase")) return;
 		Table t;
-		app->src->Select(CHR, L"IGC_GremoryCase", { { L"AccountID", Trim(GetText(account)) } }, {}, L"", 200, t);
+		app->src->Select(CHR, L"IGC_GremoryCase", { { L"AccountID", Trim(GetText(account)) }, { L"UsedFlag", L"0" } }, {}, L"", 200, t);
+		auto date = [](const Row & r, const wchar_t * column) { const long long v = GetInt(r, column); return v > 0 ? TimeStamp(L"%d/%m/%Y %H:%M", (time_t)v) : wstring(); };
 		for (size_t i = 0; i < t.size(); ++i)
 		{
 			const Row r = t.row(i);
 			const int type = (int)(GetInt(r, L"ItemType") * 512 + GetInt(r, L"ItemIndex"));
-			list.Add({ Get(r, L"GremoryCaseIndex", ToStr(i + 1)), Get(r, L"Name"), app->data.ItemName(type) + L" +" + Get(r, L"Level", L"0"),
-				Get(r, L"RecvDate").substr(0, 16), Get(r, L"RecvExpireDate").substr(0, 16) });
-			indexes.push_back(Get(r, L"GremoryCaseIndex"));
+			list.Add({ Get(r, L"Id", ToStr(i + 1)), Get(r, L"Name"), app->data.ItemName(type) + L" +" + Get(r, L"ItemLevel", L"0"),
+				date(r, L"ReceiveDate"), date(r, L"ExpireDate") });
+			indexes.push_back(Get(r, L"Id"));
 		}
 	}
 
@@ -303,7 +304,7 @@ private:
 		const int sel = list.Selected();
 		if (sel < 0 || sel >= (int)indexes.size() || indexes[sel].empty()) return;
 		if (!Confirm(app->main, L"Hủy item đang chờ nhận này?")) return;
-		if (app->src->Delete(CHR, L"IGC_GremoryCase", { { L"GremoryCaseIndex", indexes[sel] } })) Pending();
+		if (app->src->Delete(CHR, L"IGC_GremoryCase", { { L"Id", indexes[sel] } })) Pending();
 	}
 };
 

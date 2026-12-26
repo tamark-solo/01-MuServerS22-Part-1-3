@@ -49,7 +49,7 @@ public:
 		sub = Button(L"Trừ", [this] { Coins(-1); }, 2);
 		hTest = Label(L"NHÂN VẬT TEST", false, theme::res.bold);
 		sTest = Label(L"", false);
-		lTest = Label(L"Lên bậc và level đã chọn, đủ điểm và nhiệm vụ class. Kèm 1,9 tỷ zen, 1 triệu Ruud, 1 triệu WCoin. Số nào đang cao hơn thì giữ nguyên.");
+		lTest = Label(L"Lên bậc và level đã chọn, đủ điểm và nhiệm vụ class. Nâng thì kèm 1,9 tỷ zen, 1 triệu Ruud, 1 triệu WCoin. Hạ thì điểm được trả lại hết.");
 		lTier = Label(L"Bậc class");
 		tier = Combo();
 		FillCombo(tier, { L"Bậc 1", L"Bậc 2 (từ level 220)", L"Bậc 3 (từ level 400)", L"Bậc 4 (từ level 800)", L"Bậc 5 (từ level 1200)" }, 2);
@@ -57,7 +57,7 @@ public:
 		lLevel = Label(L"Level (gồm master)");
 		level = Edit(ES_NUMBER | ES_AUTOHSCROLL);
 		SetText(level, L"400");
-		test = Button(L"Nâng nhân vật", [this] { Prepare(); }, 1);
+		test = Button(L"Đặt bậc và level", [this] { Prepare(); }, 1);
 		lKit = Label(L"Bộ Bloodangel +13 (giáp, vũ khí, cánh) theo class, đưa vào túi đồ. Cần class bậc 3: nâng ở mục trên rồi vào game cộng điểm.");
 		kit = Button(L"Cấp đồ theo class", [this] { Gear(); }, 1);
 		note = Label(L"Mọi thao tác đều sao lưu dữ liệu cũ trước và ghi vào MuEditor.log. Khôi phục ở trang Bảo trì.");
@@ -194,13 +194,24 @@ private:
 	void TierLevel()	// the level that goes with the chosen class change
 	{
 		const int step = ComboSel(tier) + 1;
-		if (step >= 1 && step <= 5) SetText(level, ToStr(step == 1 ? app->data.maxNormal : app->data.tierLevel[step]));
+		if (step >= 1 && step <= 5) SetText(level, ToStr(app->data.tierLevel[step]));
 	}
 
 	void Prepare()
 	{
 		if (app->data.items.empty()) { app->Notice(L"Chưa đọc được thư mục Data của server nên không tính được điểm. Hãy kiểm tra trang Kết nối."); return; }
 		const int step = ComboSel(tier) + 1, total = (int)ToInt(GetText(level));
+		Row now;
+		if (!app->src->One(CHR, L"Character", { { L"Name", Name() } }, now)) { app->Notice(L"Không tìm thấy nhân vật " + Name() + L"."); return; }
+		const int isTier = TierOf((int)GetInt(now, L"Class")), isTotal = (int)(GetInt(now, L"cLevel") + GetInt(now, L"mLevel"));
+		if (step < isTier || total < isTotal)
+		{
+			if (!Confirm(app->main, L"HẠ " + Name() + L" từ bậc " + ToStr(isTier) + L", level " + ToStr(isTotal) + L" xuống bậc " + ToStr(step) + L", level " + ToStr(total) +
+				L"?\n\nChỉ số về mức ban đầu, điểm được trả lại để cộng lại từ đầu. Zen, Ruud và đồ giữ nguyên; đồ vượt class hoặc level có thể không dùng được.")) return;
+			Lower(app->repo, app->data, account, Name(), step, total);
+			Refresh();
+			return;
+		}
 		if (!Confirm(app->main, L"Nâng " + Name() + L" lên bậc " + ToStr(step) + L", level " + ToStr(total) + L", đủ điểm, 1,9 tỷ zen, 1 triệu Ruud và cho tài khoản " + account +
 			L" 1 triệu WCoin?\n\nChỉ số nào đang cao hơn thì giữ nguyên.")) return;
 		Promote(app->repo, app->data, account, Name(), step, total);

@@ -65,7 +65,7 @@ inline std::unique_ptr<DemoSource> MakeDemo()
 	def(L"IGC_MachineID_Banned", L"HWID:varchar Note:varchar", L"HWID");
 	def(L"ConnectionHistory", L"ID:int AccountID:varchar ServerName:varchar IP:varchar Date:datetime State:varchar", L"ID");
 	def(L"DefaultClassType", L"Class:tinyint Level:smallint LevelUpPoint:smallint Strength:smallint Dexterity:smallint Vitality:smallint Energy:smallint Leadership:smallint Life:real MaxLife:real Mana:real MaxMana:real MapNumber:smallint Inventory:varbinary", L"Class");
-	def(L"IGC_GremoryCase", L"GremoryCaseIndex:int AccountID:varchar Name:varchar GCType:tinyint ItemType:tinyint ItemIndex:int Level:tinyint RecvDate:smalldatetime RecvExpireDate:smalldatetime ItemExpireDate:smalldatetime ItemExpireDateConvert:bigint", L"GremoryCaseIndex");
+	def(L"IGC_GremoryCase", L"Id:bigint AccountID:varchar Name:varchar StorageType:tinyint ItemType:int ItemIndex:int ItemLevel:tinyint ReceiveDate:bigint ExpireDate:bigint ItemExpireDate:bigint UsedFlag:tinyint", L"Id");
 
 	db->Add(L"MEMB_INFO", { { L"memb___id", L"admin" }, { L"memb__pwd", L"demo" }, { L"memb_name", L"Administrador" }, { L"mail_addr", L"admin@demo.local" }, { L"bloc_code", L"0" }, { L"ctl1_code", L"0" } });
 	db->Add(L"MEMB_INFO", { { L"memb___id", L"jogador1" }, { L"memb__pwd", L"demo" }, { L"memb_name", L"Jogador" }, { L"mail_addr", L"jogador@demo.local" }, { L"bloc_code", L"0" }, { L"ctl1_code", L"0" } });

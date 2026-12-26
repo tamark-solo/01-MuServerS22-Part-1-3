@@ -763,7 +763,23 @@ public:
 	void Activate() override
 	{
 		if (!app->connected()) return;
-		if (ListView_GetItemCount(accounts.hwnd) == 0) Search();
+		if (ListView_GetItemCount(accounts.hwnd) == 0) { Search(); return; }
+		if (inventory.dirty || warehouse.dirty || skills.dirty) return;
+		Reload();
+	}
+
+	// the other pages, or the server, may have changed what is on screen
+	void Reload()
+	{
+		Search();
+		for (size_t i = 0; i < found.size(); ++i) if (found[i].id == accountId) accounts.Select((int)i);
+		if (accountId.empty()) return;
+		account.Load(accountId);
+		LoadCharacters();
+		if (std::none_of(charRows.begin(), charRows.end(), [&](const Row & c) { return Get(c, L"Name") == charName; })) charName.clear();
+		for (size_t i = 0; i < charRows.size(); ++i) if (Get(charRows[i], L"Name") == charName) chars.Select((int)i);
+		LoadCharacter();
+		LoadWarehouse();
 	}
 
 	void Reset() override
