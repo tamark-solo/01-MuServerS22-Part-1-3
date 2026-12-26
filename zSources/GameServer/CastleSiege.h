@@ -287,6 +287,7 @@ public:
 	int SetCastleInitData(CSP_ANS_CSINITDATA * lpMsg);
 	int SetCastleNpcData(CSP_CSINITDATA * lpMsg,int iCOUNT);
 	int CheckSync();
+	void SkipFinishedCycles(const _SYSTEMTIME & tmToDay);
 	void GetNextDay(SYSTEMTIME * st, int iAfterDay, int iAfterHour, int iAfterMin, int iAfterSec);
 	int GetStateGapSec(int iCastleSiegeState);
 	void SetState(int iCastleSiegeState,BOOL bSetRemainMsec);

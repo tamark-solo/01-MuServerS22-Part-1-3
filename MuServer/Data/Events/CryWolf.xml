@@ -99,7 +99,7 @@
 
 <CryWolf Enable="1">
 	<Schedule>
-		<Start Mode="0" State="1" Month="-1" Day="-1" DayOfWeek="1" Hour="9" Minute="30" ContinuanceTime="-1" />
+		<Start Mode="0" State="1" Month="-1" Day="-1" DayOfWeek="1" Hour="21" Minute="30" ContinuanceTime="-1" />
 	</Schedule>
 
 	<CycleSettings>

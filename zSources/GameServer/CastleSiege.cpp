@@ -1927,6 +1927,57 @@ BOOL CCastleSiege::SetCastleNpcData(CSP_CSINITDATA* lpMsg, int iCOUNT)
 	return TRUE;
 }
 
+static int GetSiegeDateNum(const _SYSTEMTIME & st)
+{
+	return st.wYear * 10000 + st.wMonth * 100 + st.wDay;
+}
+
+void CCastleSiege::SkipFinishedCycles(const _SYSTEMTIME & tmToDay)
+{
+	if(this->m_iCastleSiegeCycle <= 0 || this->m_tmStartDate.wYear == 0)
+	{
+		return;
+	}
+
+	int iOldEndDate = GetSiegeDateNum(this->m_tmEndDate);
+	bool bNewCycle = false;
+
+	this->m_tmEndDate = this->m_tmStartDate;
+	this->GetNextDay(&this->m_tmEndDate, this->m_iCastleSiegeCycle, 0, 0, 0);
+
+	while(GetSiegeDateNum(this->m_tmEndDate) <= GetSiegeDateNum(tmToDay))
+	{
+		bNewCycle = true;
+		this->m_tmStartDate = this->m_tmEndDate;
+		this->GetNextDay(&this->m_tmEndDate, this->m_iCastleSiegeCycle, 0, 0, 0);
+	}
+
+	if(bNewCycle == false && iOldEndDate == GetSiegeDateNum(this->m_tmEndDate))
+	{
+		return;
+	}
+
+	SYSTEMTIME EndTime = { 0 };
+	this->GetStateDate(CASTLESIEGE_STATE_ENDCYCLE, &EndTime);
+	this->m_tmSiegeEndSchedule = this->m_tmStartDate;
+	this->GetNextDay(&this->m_tmSiegeEndSchedule, EndTime.wDay, EndTime.wHour, EndTime.wMinute, 0);
+
+	g_Log.Add("[CastleSiege] Cycle dates set to (%04d-%02d-%02d) (%04d-%02d-%02d), new cycle:%d", this->m_tmStartDate.wYear, this->m_tmStartDate.wMonth, this->m_tmStartDate.wDay,
+		this->m_tmEndDate.wYear, this->m_tmEndDate.wMonth, this->m_tmEndDate.wDay, bNewCycle);
+
+	if(bNewCycle == true)
+	{
+		this->m_btIsSiegeEnded = 0;
+		this->m_btIsSiegeGuildList = 0;
+
+		GS_GDReqResetRegSiegeInfo(this->m_iMapSvrGroup);
+		GS_GDReqResetSiegeGuildInfo(this->m_iMapSvrGroup);
+		GS_GDReqRestartCastleState(this->m_iMapSvrGroup);
+	}
+
+	GS_GDReqSiegeDateChange(this->m_iMapSvrGroup, -1, this->m_tmStartDate.wYear, this->m_tmStartDate.wMonth, this->m_tmStartDate.wDay, this->m_tmEndDate.wYear, this->m_tmEndDate.wMonth, this->m_tmEndDate.wDay);
+}
+
 int CCastleSiege::CheckSync()
 {
 	if(this->m_bFileDataLoadOK == FALSE)
@@ -1951,6 +2002,13 @@ int CCastleSiege::CheckSync()
 
 		this->m_tmEndDate = this->m_tmStartDate;
 		GetNextDay(&this->m_tmEndDate, this->m_iCastleSiegeCycle, 0, 0, 0);
+	}
+
+	else
+	{
+		// local fix: a cycle that ended while the server was closed stopped the siege server with an error, and so did an end date
+		// saved with another cycle length. The start moves on by whole cycles, as SetState_ENDCYCLE does
+		this->SkipFinishedCycles(tmToDay);
 	}
 
 	int iEVENT_END_DATE_NUM = MACRO2(( MACRO1(m_tmEndDate.wDay) | MACRO1(m_tmEndDate.wMonth) << 8 ) & 0xFFFF ) | MACRO2(m_tmEndDate.wYear) << 16;

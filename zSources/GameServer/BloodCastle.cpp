@@ -260,6 +260,12 @@ void CBloodCastle::Load(char* filename)
 		this->m_listBloodCastleOpenTime.push_back(Schedule);
 	}
 
+	// CheckSync walks the starts in the order of the day: with 3:10 first in the file, every start between midnight and 3:10 was skipped
+	this->m_listBloodCastleOpenTime.sort([](const BLOODCASTLE_START_TIME & a, const BLOODCASTLE_START_TIME & b)
+	{
+		return a.m_iHour * 60 + a.m_iMinute < b.m_iHour * 60 + b.m_iMinute;
+	});
+
 	pugi::xml_node event_settings = main.child("EventSettings");
 
 	for (pugi::xml_node event_ = event_settings.child("Castle"); event_; event_ = event_.next_sibling())

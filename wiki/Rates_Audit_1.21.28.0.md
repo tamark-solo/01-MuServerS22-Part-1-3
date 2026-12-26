@@ -37,3 +37,11 @@ Ability Crystal nằm ở `ItemDrop_Character.xml`; đồ hằng tuần của qu
 - Vật phẩm tăng exp cộng % với nhau rồi nhân lên exp nền (`CheckItemOptForGetExpExRenewal`), thêm `PremiumExpRangeList`. Đủ bộ khoảng 8,6 đến 10 lần. `MinExpPercent` đầu đổi 0 thành 1, vì mức 0 cộng dư 10% cho người không dùng vật phẩm.
 - Exp thưởng cuối event không nhân theo `StaticExp`, nên đã nhân sẵn trong file: Blood Castle, Chaos Castle, Devil Square, Doppelganger cấp 1 x10, cấp 2 x100, cấp 3–7 x1000; Crywolf x100 (cao hơn sẽ tràn số int). Nhiệm vụ, bình exp và Arca Battle giữ mức cũ.
 - Devil Square: sửa trực tiếp `ExpBonus`. Không tăng `RewardExpSettings Multiplier`, vì trong code nó nhân vào zen chứ không nhân vào exp (`SetBonus` trong `DevilSquare.cpp`).
+
+## Lịch event so với client (2026-12-26)
+Server dùng giờ của máy. Client không có lịch Blood Castle, Devil Square, Chaos Castle; nó hỏi server số phút còn lại. Lịch cố định chỉ nằm trong `Text(kor).txt` của `Lang.mpr`: Castle Siege (6551–6561), Arca Battle (6562–6573), Crywolf (6574–6575).
+- Blood Castle: `CheckSync` đi theo thứ tự trong file; 3:10 đứng đầu làm mất 6 trận từ 0:10 đến 2:40. Đã xếp lại file và sắp xếp trong `CBloodCastle::Load`.
+- Crywolf: thứ Hai 9:30 đổi thành 21:30. `DayOfWeek` của `CryWolf.xml` đếm từ 0 là Chủ nhật, các event khác đếm từ 1.
+- Castle Siege: chu kỳ 7 ngày bắt đầu Chủ nhật, đánh thứ Bảy 20:00–21:30. Ngày bắt đầu nằm ở `MuCastle_DATA.SIEGE_START_DATE`, phải là Chủ nhật.
+- `CCastleSiege::SkipFinishedCycles` (sửa thêm, dump không có): server tắt qua lúc hết chu kỳ thì nhảy sang chu kỳ mới, trước đây báo lỗi và server Siege không chạy.
+- Event chỉ chạy khi GameServer nối được DataServer. Illusion Temple chạy ở server Market; Crywolf, Castle Siege, Loren Deep ở Siege; Acheron và Arca Battle ở Arca.
