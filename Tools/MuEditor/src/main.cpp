@@ -136,7 +136,7 @@ public:
 			{ CHR, L"IGC_Gens", L"Gens" }, { CHR, L"MuCrywolf_DATA", L"Crywolf" }, { CHR, L"MuCastle_NPC", L"Cổng và tượng của thành" } }));
 		pages.emplace_back(new TablePage(L"Khóa, VIP và GM", { { ACC, L"IGC_AccountBan", L"Tài khoản bị khóa" },
 			{ ACC, L"IGC_MachineID_Banned", L"Máy bị khóa (HWID)" }, { CHR, L"IGC_BlockChat", L"Cấm chat" },
-			{ ACC, L"T_VIPList", L"Danh sách VIP" }, { CHR, L"T_GMSystem", L"Game Master" } }));
+			{ ACC, L"IGC_VIPSystem", L"Danh sách VIP" }, { CHR, L"T_GMSystem", L"Game Master" } }));
 		pages.emplace_back(new TablePage(L"Online, buff, shop", { { ACC, L"MEMB_STAT", L"Trạng thái online" }, { ACC, L"ConnectionHistory", L"Lịch sử đăng nhập" },
 			{ CHR, L"IGC_PeriodBuffInfo", L"Buff có thời hạn" }, { CHR, L"IGC_PeriodItemInfo", L"Item có thời hạn" },
 			{ ACC, L"T_InGameShop_Point", L"Coin (WCoin / Goblin)" }, { CHR, L"T_InGameShop_Items", L"Item cash shop" },

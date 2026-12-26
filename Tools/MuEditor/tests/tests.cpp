@@ -262,6 +262,20 @@ static void TestGm(const fs::path & dir)
 	CHECK(!repo.AddCoins(acc, true, -1) && !repo.AddCoins(acc, false, 2000000000LL));
 	CHECK(repo.AddCoins(L"banido", true, 7) && demo->One(ACC, L"T_InGameShop_Point", { { L"AccountID", L"banido" } }, r));
 	CHECK(GetInt(r, L"WCoin") == 0 && GetInt(r, L"GoblinPoint") == 7);
+
+	// the form was opened before the first login created the row: saved while the row still has its defaults, refused after that
+	const Row none, zero = { { L"WCoin", L"0" }, { L"GoblinPoint", L"0" } };
+	CHECK(demo->Insert(ACC, L"T_InGameShop_Point", { { L"AccountID", L"jogador1" }, { L"WCoin", L"0" }, { L"GoblinPoint", L"0" } }));
+	CHECK(repo.Upsert(ACC, L"T_InGameShop_Point", L"AccountID", L"jogador1", { { L"WCoin", L"900" } }, {}, none, zero));
+	CHECK(demo->One(ACC, L"T_InGameShop_Point", { { L"AccountID", L"jogador1" } }, r) && GetInt(r, L"WCoin") == 900);
+	CHECK(!repo.Upsert(ACC, L"T_InGameShop_Point", L"AccountID", L"jogador1", { { L"WCoin", L"5" } }, {}, none, zero));
+
+	CHECK(!repo.SetVip(L"jogador1", 5, L"2027-01-31 23:59", none) && !repo.SetVip(L"jogador1", 1, L"", none));
+	CHECK(!repo.SetVip(L"jogador1", 1, L"31/01/2027", none) && !repo.SetVip(L"jogador1", 0, L"2027-01-31", none));
+	CHECK(repo.SetVip(L"jogador1", 1, L"2027-01-31 23:59", none) && demo->One(ACC, L"IGC_VIPSystem", { { L"AccountID", L"jogador1" } }, r));
+	CHECK(GetInt(r, L"VIPType") == 1 && Get(r, L"ExpireDate").substr(0, 10) == L"2027-01-31");
+	CHECK(repo.SetVip(L"jogador1", 3, L"2027-02-28", r) && demo->One(ACC, L"IGC_VIPSystem", { { L"AccountID", L"jogador1" } }, r) && GetInt(r, L"VIPType") == 3);
+	CHECK(repo.SetVip(L"jogador1", 0, L"", r) && !demo->One(ACC, L"IGC_VIPSystem", { { L"AccountID", L"jogador1" } }, r));
 }
 
 static void TestData(const fs::path & igc)

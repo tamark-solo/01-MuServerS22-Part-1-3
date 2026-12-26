@@ -51,8 +51,8 @@ inline std::unique_ptr<DemoSource> MakeDemo()
 	def(L"MEMB_INFO", L"memb___id:varchar memb__pwd:varchar memb_name:varchar sno__numb:char mail_addr:varchar tel__numb:varchar bloc_code:char ctl1_code:char fpas_ques:varchar fpas_answ:varchar", L"memb___id");
 	def(L"MEMB_STAT", L"memb___id:varchar ConnectStat:tinyint ServerName:varchar IP:varchar ConnectTM:smalldatetime", L"memb___id");
 	def(L"AccountCharacter", L"Id:varchar WarehouseExpansion:tinyint MagicGladiator:tinyint DarkLord:tinyint Summoner:tinyint RageFighter:tinyint GrowLancer:tinyint RuneWizard:tinyint Slayer:tinyint GunCrusher:tinyint LightWizard:tinyint LemuriaMage:tinyint IllusionKnight:tinyint Alchemist:tinyint Crusader:tinyint CharacterCreateCountUsed:int", L"Id");
-	def(L"T_InGameShop_Point", L"AccountID:varchar WCoin:float GoblinPoint:float", L"AccountID");
-	def(L"T_VIPList", L"AccountID:varchar Date:smalldatetime Type:smallint", L"AccountID");
+	def(L"T_InGameShop_Point", L"AccountID:varchar WCoin:int GoblinPoint:int", L"AccountID");
+	def(L"IGC_VIPSystem", L"AccountID:varchar VIPType:int ExpireDate:datetime", L"AccountID");
 	def(L"T_GMSystem", L"Name:varchar AuthorityMask:int Expiry:smalldatetime", L"Name");
 	def(L"Character", L"AccountID:varchar Name:varchar Class:tinyint cLevel:int mLevel:int LevelUpPoint:int mlPoint:int i4thSkillPoint:int Experience:bigint mlExperience:bigint mlNextExp:bigint Strength:int Dexterity:int Vitality:int Energy:int Leadership:int Money:int Ruud:int RESETS:int GrandResets:tinyint InventoryExpansion:tinyint MapNumber:smallint MapPosX:smallint MapPosY:smallint CtlCode:tinyint ChatLimitTime:smallint PkCount:int PkLevel:int PkTime:int Inventory:varbinary MagicList:varbinary", L"Name");
 	def(L"warehouse", L"AccountID:varchar Items:varbinary Money:int Expanded:tinyint WHOpen:tinyint", L"AccountID");
@@ -74,7 +74,7 @@ inline std::unique_ptr<DemoSource> MakeDemo()
 	db->Add(L"MEMB_STAT", { { L"memb___id", L"jogador1" }, { L"ConnectStat", L"1" }, { L"ServerName", L"Regular" }, { L"IP", L"127.0.0.1" }, { L"ConnectTM", L"2026-12-16 01:00" } });
 	db->Add(L"AccountCharacter", { { L"Id", L"admin" }, { L"WarehouseExpansion", L"1" }, { L"MagicGladiator", L"1" }, { L"DarkLord", L"1" } });
 	db->Add(L"T_InGameShop_Point", { { L"AccountID", L"admin" }, { L"WCoin", L"15000" }, { L"GoblinPoint", L"320" } });
-	db->Add(L"T_VIPList", { { L"AccountID", L"admin" }, { L"Date", L"2027-01-15 00:00" }, { L"Type", L"2" } });
+	db->Add(L"IGC_VIPSystem", { { L"AccountID", L"admin" }, { L"VIPType", L"2" }, { L"ExpireDate", L"2027-01-15 00:00" } });
 
 	const wstring inv = DemoInventory(INVENTORY_SLOTS, {
 		{ 0, DemoItem(0, 0, 9, 45, 501, true, 3, 0x28) }, { 1, DemoItem(6, 0, 7, 40, 502, true, 2) },

@@ -162,7 +162,7 @@ public:
 		return src->Insert(ACC, L"MEMB_INFO", r);
 	}
 
-	// grava (ou cria) a linha 1:1 de uma conta (AccountCharacter, T_InGameShop_Point, T_VIPList)
+	// grava (ou cria) a linha 1:1 de uma conta (AccountCharacter, T_InGameShop_Point, IGC_VIPSystem)
 	bool Upsert(DbId db, const wstring & table, const wstring & keyCol, const wstring & key, const Row & set, const std::set<wstring> & nulls,
 		const Row & old, const Row & defaults)
 	{
@@ -170,7 +170,17 @@ public:
 		if (set.empty() && nulls.empty()) return true;
 		Row current;
 		if (src->One(db, table, { { keyCol, key } }, current))
-			return src->Update(db, table, { { keyCol, key } }, set, nulls, &old);
+		{
+			// the form was loaded before the row existed and the server created it since then (login of a new account): a row that
+			// still has the default values holds nothing to lose
+			bool fresh = old.empty();
+			for (const auto & kv : set)
+			{
+				const auto d = defaults.find(kv.first);
+				fresh = fresh && d != defaults.end() && ToInt(Get(current, kv.first)) == ToInt(d->second);
+			}
+			return src->Update(db, table, { { keyCol, key } }, set, nulls, fresh ? &current : &old);
+		}
 		Row r = defaults;
 		for (const auto & kv : set) r[kv.first] = kv.second;
 		r[keyCol] = key;
@@ -314,6 +324,21 @@ public:
 		if (src->One(ACC, L"MEMB_INFO", { { L"memb___id", account } }, m) && GetInt(m, L"bloc_code") != 0)
 			text += L"   (trạng thái tài khoản cũng đang là BỊ KHÓA, sửa ở trang Tài khoản)";
 		return text;
+	}
+
+	// VIP of an account (IGC_VIPSystem, read by VIPSystem_CheckAccount). Type 0 or an empty date takes the VIP away
+	bool SetVip(const wstring & account, long long type, const wstring & until, const Row & old)
+	{
+		Clear();
+		Row current;
+		const bool has = src->One(ACC, L"IGC_VIPSystem", { { L"AccountID", account } }, current);
+		if (type == 0 && until.empty()) return !has || src->Delete(ACC, L"IGC_VIPSystem", { { L"AccountID", account } });
+		if (type < 1 || type > 4) return Fail(L"Loại VIP phải từ 1 đến 4. Muốn bỏ VIP thì để loại là 0 và xóa ngày.");
+		int y = 0, m = 0, d = 0, h = 0, n = 0;
+		const int read = swscanf(until.c_str(), L"%4d-%2d-%2d %2d:%2d", &y, &m, &d, &h, &n);
+		if ((until.size() != 10 && until.size() != 16) || (read != 3 && read != 5) || y < 2000 || m < 1 || m > 12 || d < 1 || d > 31 || h > 23 || n > 59)
+			return Fail(L"Ngày hết VIP phải ghi dạng NNNN-TT-NN GG:PP, ví dụ 2027-01-31 23:59.");
+		return Upsert(ACC, L"IGC_VIPSystem", L"AccountID", account, { { L"VIPType", ToStr(type) }, { L"ExpireDate", IsoDate(until) } }, {}, old, {});
 	}
 
 	bool AddCoins(const wstring & account, bool goblin, long long delta)

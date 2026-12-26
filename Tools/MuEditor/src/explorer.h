@@ -281,7 +281,7 @@ public:
 		money.columns = 4;
 		money.fields = { { L"WCoin", L"WCoin" }, { L"GoblinPoint", L"Goblin Point" } };
 		vip.columns = 4;
-		vip.fields = { { L"Type", L"Loại VIP (0-4)", Field::INT, {}, 0, 100 }, { L"Date", L"VIP đến (NNNN-TT-NN GG:PP)" } };
+		vip.fields = { { L"VIPType", L"Loại VIP (0-4)", Field::INT, {}, 0, 4 }, { L"ExpireDate", L"VIP đến (NNNN-TT-NN GG:PP)" } };
 
 		status = Label(L"", false, theme::res.bold);
 		h1 = Label(L"THÔNG TIN TÀI KHOẢN", false, theme::res.bold);
@@ -312,11 +312,11 @@ public:
 			app->src->One(ACC, L"MEMB_INFO", { { L"memb___id", id } }, memb);
 			app->src->One(CHR, L"AccountCharacter", { { L"Id", id } }, chars);
 			app->src->One(ACC, L"T_InGameShop_Point", { { L"AccountID", id } }, coins);
-			app->src->One(ACC, L"T_VIPList", { { L"AccountID", id } }, vips);
+			app->src->One(ACC, L"IGC_VIPSystem", { { L"AccountID", id } }, vips);
 			app->src->One(ACC, L"MEMB_STAT", { { L"memb___id", id } }, stat);
 		}
 		// datas do SQL vem com segundos: mostra so ate os minutos
-		if (vips.count(L"Date") && vips[L"Date"].size() > 16) vips[L"Date"].resize(16);
+		if (vips.count(L"ExpireDate") && vips[L"ExpireDate"].size() > 16) vips[L"ExpireDate"].resize(16);
 		info.Load(memb);
 		extra.Load(chars);
 		money.Load(coins);
@@ -386,8 +386,8 @@ private:
 		});
 		part(vip, vips, [&]
 		{
-			if (set.count(L"Date")) set[L"Date"] = IsoDate(set[L"Date"]);
-			return app->repo.Upsert(ACC, L"T_VIPList", L"AccountID", account, set, nulls, vips, { { L"Type", L"0" } });
+			auto now = [&](const wchar_t * column) { return set.count(column) ? set[column] : nulls.count(column) ? wstring() : Get(vips, column); };
+			return app->repo.SetVip(account, ToInt(now(L"VIPType")), now(L"ExpireDate"), vips);
 		});
 		if (!any) app->Notice(L"Không có gì thay đổi.");
 		if (ok && any) { Load(account); if (saved) saved(); }
