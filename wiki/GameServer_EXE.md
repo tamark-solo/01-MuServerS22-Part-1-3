@@ -234,7 +234,7 @@ Thay cho phần đồ và sách skill thêm vào Hanzo, Pasi, Gillard, Lala, Rhe
 | Vé Lucky 2 (13,140-144) | 5 vé; Magic Gladiator 4 (không có mũ), Rage Fighter 4 (không có găng) |
 | Zen | 300.000, để mua giáp, sách và vũ khí đầu tiên |
 
-- **Dùng vé:** bấm chuột phải trong túi (`70:00`, `CGReqLuckyItemUse`), không cần NPC David (579, không có trên map nào). Cần trống ô 4x4. Đồ ra đúng class, mặc được từ level 150, cấp và option quay ngẫu nhiên theo `Items/Lucky/LuckyItemInfo_Second.xml` (+0 đến +15, phần lớn +3 đến +6).
+- **Dùng vé:** bấm chuột phải trong túi (`70:00`, `CGReqLuckyItemUse`), không cần NPC David (579, không có trên map nào). Cần trống ô 4x4. Đồ ra đúng class, mặc được từ level 150, cấp +7, +8 hoặc +9 (mỗi cấp một phần ba, chủ server chọn; bản gốc +0 đến +15), Luck và option quay ngẫu nhiên theo `Items/Lucky/LuckyItemInfo_Second.xml`. Vé Lucky 1 giữ bảng gốc. Không để dòng `SuccessRate="0"` ở đầu bảng: `GambleGetLevel` so sánh `<=` nên số quay 0 trúng dòng đó.
 - **Không lợi dụng được:** vé không giao dịch, không cất kho, bán NPC được 33 zen; pet có hạn không bán được cho NPC và không bày được ở shop cá nhân.
 - **Vũ khí ở tab class** (Luck, option +16, có skill với vũ khí có skill; mua bằng zen):
 

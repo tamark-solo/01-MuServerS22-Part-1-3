@@ -218,94 +218,29 @@
 
 	<ItemLevelDrawSettings>
 		<List ID="1" Description="2nd Lucky Helm Ticket"> <!-- Total sum of SuccessRate(s) must be equal to 1000000 -->
-			<Item Level="0" SuccessRate="34286" />
-			<Item Level="1" SuccessRate="68571" />
-			<Item Level="2" SuccessRate="102857" />
-			<Item Level="3" SuccessRate="205714" />
-			<Item Level="4" SuccessRate="171429" />
-			<Item Level="5" SuccessRate="137143" />
-			<Item Level="6" SuccessRate="117188" />
-			<Item Level="7" SuccessRate="78125" />
-			<Item Level="8" SuccessRate="54688" />
-			<Item Level="9" SuccessRate="9412" />
-			<Item Level="10" SuccessRate="7059" />
-			<Item Level="11" SuccessRate="4706" />
-			<Item Level="12" SuccessRate="3529" />
-			<Item Level="13" SuccessRate="2353" />
-			<Item Level="14" SuccessRate="1765" />
-			<Item Level="15" SuccessRate="1175" />
+			<Item Level="7" SuccessRate="333334" />
+			<Item Level="8" SuccessRate="333333" />
+			<Item Level="9" SuccessRate="333333" />
 		</List>
 		<List ID="2" Description="2nd Lucky Armor Ticket"> <!-- Total sum of SuccessRate(s) must be equal to 1000000 -->
-			<Item Level="0" SuccessRate="34286" />
-			<Item Level="1" SuccessRate="68571" />
-			<Item Level="2" SuccessRate="102857" />
-			<Item Level="3" SuccessRate="205714" />
-			<Item Level="4" SuccessRate="171429" />
-			<Item Level="5" SuccessRate="137143" />
-			<Item Level="6" SuccessRate="117188" />
-			<Item Level="7" SuccessRate="78125" />
-			<Item Level="8" SuccessRate="54688" />
-			<Item Level="9" SuccessRate="9412" />
-			<Item Level="10" SuccessRate="7059" />
-			<Item Level="11" SuccessRate="4706" />
-			<Item Level="12" SuccessRate="3529" />
-			<Item Level="13" SuccessRate="2353" />
-			<Item Level="14" SuccessRate="1765" />
-			<Item Level="15" SuccessRate="1175" />
+			<Item Level="7" SuccessRate="333334" />
+			<Item Level="8" SuccessRate="333333" />
+			<Item Level="9" SuccessRate="333333" />
 		</List>
 		<List ID="3" Description="2nd Lucky Pants Ticket"> <!-- Total sum of SuccessRate(s) must be equal to 1000000 -->
-			<Item Level="0" SuccessRate="34286" />
-			<Item Level="1" SuccessRate="68571" />
-			<Item Level="2" SuccessRate="102857" />
-			<Item Level="3" SuccessRate="205714" />
-			<Item Level="4" SuccessRate="171429" />
-			<Item Level="5" SuccessRate="137143" />
-			<Item Level="6" SuccessRate="117188" />
-			<Item Level="7" SuccessRate="78125" />
-			<Item Level="8" SuccessRate="54688" />
-			<Item Level="9" SuccessRate="9412" />
-			<Item Level="10" SuccessRate="7059" />
-			<Item Level="11" SuccessRate="4706" />
-			<Item Level="12" SuccessRate="3529" />
-			<Item Level="13" SuccessRate="2353" />
-			<Item Level="14" SuccessRate="1765" />
-			<Item Level="15" SuccessRate="1175" />
+			<Item Level="7" SuccessRate="333334" />
+			<Item Level="8" SuccessRate="333333" />
+			<Item Level="9" SuccessRate="333333" />
 		</List>
 		<List ID="4" Description="2nd Lucky Gloves Ticket"> <!-- Total sum of SuccessRate(s) must be equal to 1000000 -->
-			<Item Level="0" SuccessRate="34286" />	
-			<Item Level="1" SuccessRate="68571" />
-			<Item Level="2" SuccessRate="102857" />
-			<Item Level="3" SuccessRate="205714" />
-			<Item Level="4" SuccessRate="171429" />
-			<Item Level="5" SuccessRate="137143" />
-			<Item Level="6" SuccessRate="117188" />
-			<Item Level="7" SuccessRate="78125" />
-			<Item Level="8" SuccessRate="54688" />
-			<Item Level="9" SuccessRate="9412" />
-			<Item Level="10" SuccessRate="7059" />
-			<Item Level="11" SuccessRate="4706" />
-			<Item Level="12" SuccessRate="3529" />
-			<Item Level="13" SuccessRate="2353" />
-			<Item Level="14" SuccessRate="1765" />
-			<Item Level="15" SuccessRate="1175" />
+			<Item Level="7" SuccessRate="333334" />
+			<Item Level="8" SuccessRate="333333" />
+			<Item Level="9" SuccessRate="333333" />
 		</List>
 		<List ID="5" Description="2nd Lucky Boots Ticket"> <!-- Total sum of SuccessRate(s) must be equal to 1000000 -->
-			<Item Level="0" SuccessRate="34286" />
-			<Item Level="1" SuccessRate="68571" />
-			<Item Level="2" SuccessRate="102857" />
-			<Item Level="3" SuccessRate="205714" />
-			<Item Level="4" SuccessRate="171429" />
-			<Item Level="5" SuccessRate="137143" />
-			<Item Level="6" SuccessRate="117188" />
-			<Item Level="7" SuccessRate="78125" />
-			<Item Level="8" SuccessRate="54688" />
-			<Item Level="9" SuccessRate="9412" />
-			<Item Level="10" SuccessRate="7059" />
-			<Item Level="11" SuccessRate="4706" />
-			<Item Level="12" SuccessRate="3529" />
-			<Item Level="13" SuccessRate="2353" />
-			<Item Level="14" SuccessRate="1765" />
-			<Item Level="15" SuccessRate="1175" />
+			<Item Level="7" SuccessRate="333334" />
+			<Item Level="8" SuccessRate="333333" />
+			<Item Level="9" SuccessRate="333333" />
 		</List>
 	</ItemLevelDrawSettings>
 
