@@ -58,8 +58,8 @@ namespace Launcher
         readonly CancellationTokenSource stop = new CancellationTokenSource();
         static readonly Brush Good = Solid(0x78D57E), Bad = Solid(0xEF7E92), Warn = Solid(0xF6DAA8), Plain = Solid(0xFDF5EB), Quiet = Solid(0xBDAFD6);
         List<NewsItem> news = new List<NewsItem>();
-        bool serverUp, vpnUp, busy, ready, probing;
-        DateTime retry = DateTime.MinValue;
+        bool serverUp, vpnUp, busy, ready, probing, waiting;     // waiting: an update is there, the game has to be closed first
+        DateTime retry = DateTime.MinValue, look = DateTime.MinValue;
         double last;
         int slide, players = -1;
         readonly Stopwatch clock = Stopwatch.StartNew();
@@ -79,7 +79,15 @@ namespace Launcher
 
             SourceInitialized += (s, e) => { int round = 2; try { DwmSetWindowAttribute(new WindowInteropHelper(this).Handle, 33, ref round, 4); } catch (Exception) { } };     // rounded corners of Windows 11
             if (SystemParameters.ClientAreaAnimation) CompositionTarget.Rendering += Frame;
-            timer.Tick += async (s, e) => { await Probe(); if (!busy && !ready && serverUp && DateTime.Now > retry) await Check(false); };
+            timer.Tick += async (s, e) =>
+            {
+                await Probe();
+                if (busy || !serverUp) return;
+                if (!ready) { if (DateTime.Now > retry && !(waiting && GameRunning())) await Check(false); return; }
+                if (DateTime.Now < look) return;
+                look = DateTime.Now.AddSeconds(30);
+                if (await Task.Run(() => updater.Changed()) && !busy) await Check(false);      // the launcher often stays open for days
+            };
             Loaded += async (s, e) =>
             {
                 try { Screens.Default(root); } catch (Exception) { }
@@ -149,7 +157,7 @@ namespace Launcher
         async Task Check(bool full)
         {
             if (busy) return;
-            busy = true; ready = false;
+            busy = true; ready = false; waiting = false;
             Buttons();
             Show("Đang kiểm tra", Plain, -1);
             try
@@ -163,7 +171,8 @@ namespace Launcher
                 var installed = updater.Installed();
                 if (need.Count > 0 || installed == null || installed.Version != wanted.Version)
                 {
-                    if (need.Count > 0 && GameRunning()) throw new UpdateException("Có bản cập nhật mới. Hãy tắt game, Launcher sẽ tự cài.");
+                    waiting = need.Count > 0 && GameRunning();
+                    if (waiting) throw new UpdateException("Có bản cập nhật mới. Hãy tắt game, Launcher sẽ tự cài.");
                     if (await Task.Run(() => updater.Apply(wanted, raw, need, stop.Token)))
                     {
                         Process.Start(new ProcessStartInfo(Assembly.GetEntryAssembly().Location) { WorkingDirectory = root, UseShellExecute = true });
@@ -195,8 +204,13 @@ namespace Launcher
             return Process.GetProcessesByName("main").Any(p => { try { return string.Equals(p.MainModule.FileName, path, StringComparison.OrdinalIgnoreCase); } catch (Exception) { return true; } });
         }
 
-        void Play(object sender, RoutedEventArgs e)
+        async void Play(object sender, RoutedEventArgs e)
         {
+            if (busy || !ready) return;
+            PlayButton.IsEnabled = false;
+            if (await Task.Run(() => updater.Changed())) await Check(false);
+            Buttons();
+            if (busy || !ready) return;
             try
             {
                 Process.Start(new ProcessStartInfo(Path.Combine(root, "main.exe")) { WorkingDirectory = root, UseShellExecute = true });

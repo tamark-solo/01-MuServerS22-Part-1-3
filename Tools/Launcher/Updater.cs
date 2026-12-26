@@ -104,6 +104,14 @@ class Updater
         catch (Exception) { return null; }
     }
 
+    // a new version was published since the last Fetch; only the signature is read, the list itself has 5 MB
+    string signed;
+    public bool Changed()
+    {
+        try { return signed != null && Encoding.ASCII.GetString(Get("manifest.sig", 4000)).Trim() != signed; }
+        catch (Exception) { return false; }
+    }
+
     // the published list, only if it was signed by the owner of the server and is not older than the installed one
     public Manifest Fetch(out byte[] raw)
     {
@@ -115,7 +123,8 @@ class Updater
     Manifest FetchOnce(out byte[] raw)
     {
         raw = Get("manifest.txt", 15000);
-        var signature = Convert.FromBase64String(Encoding.ASCII.GetString(Get("manifest.sig", 15000)).Trim());
+        var text = Encoding.ASCII.GetString(Get("manifest.sig", 15000)).Trim();
+        var signature = Convert.FromBase64String(text);
         using (var rsa = new RSACryptoServiceProvider())
         {
             rsa.PersistKeyInCsp = false;
@@ -125,6 +134,7 @@ class Updater
         var m = Manifest.Parse(raw);
         var old = Installed();
         if (old != null && m.Version < old.Version) throw new UpdateException("Bản trên server cũ hơn bản đang cài. Hãy báo chủ server.");
+        signed = text;
         return m;
     }
 
