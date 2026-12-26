@@ -28,6 +28,7 @@ public:
 	BOOL PentagramAttack(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf* lpMagic, BYTE MSBFlag, int MsgDamage, INT64 AttackDamage, int iTargetDefense);
 	INT64 GetAttackDamage(LPOBJ lpObj, LPOBJ lpTargetObj, int targetDefense, int& effect, CMagicInf* lpMagic, int * lpMinMax = NULL, int iAttackType = 0);	// dump 140572E90
 	INT64 GetAttackDamageWizard(LPOBJ lpObj, LPOBJ lpTargetObj, int targetDefense, CMagicInf* lpMagic, int& effect, int * lpMinMax = NULL);	// dump 1405760D0
+	static bool IsMagicClass(int iClass);
 	int GetWizardWeaponMagicRate(LPOBJ lpObj);	// dump 1405760D0 (140576EA8): % of the wizardry damage of the equipped magic weapons
 	INT64 GetAttackDamageSummoner(LPOBJ lpObj, LPOBJ lpTargetObj, int targetDefense, CMagicInf* lpMagic, int& effect);
 	// Signed 64-bit hit/shares; returned SD share is bounded by the target's positive int32 shield.

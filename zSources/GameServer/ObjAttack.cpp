@@ -1073,7 +1073,9 @@ BOOL CObjAttack::Attack(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf* lpMagic, int 
 		}
 		else
 		{
-			if ((lpObj->Class == CLASS_WIZARD || lpObj->Class == CLASS_MAGUMSA) && skill)
+			// the 9.5 code only knew the Dark Wizard and the Magic Gladiator here: the skills of the newer magic classes took the
+			// physical damage. Same class list as GetExtraDamage
+			if (this->IsMagicClass(lpObj->Class) == true && skill)
 			{
 				AttackDamage = this->GetAttackDamageWizard(lpObj, lpTargetObj, targetdefense, lpMagic, MsgDamage);
 
@@ -6484,6 +6486,20 @@ INT64 CObjAttack::GetElementalDamage(LPOBJ lpObj, LPOBJ lpTargetObj, char* Damag
 }
 
 
+// classes whose skills use the magic damage: Dark Wizard, Magic Gladiator, Rune Wizard, Gun Crusher, Light Wizard, Lemuria Mage
+// and Alchemist (the Summoner has its own function). The client keeps their magic damage in the same classes (vtable +0x10)
+bool CObjAttack::IsMagicClass(int iClass)
+{
+	switch (iClass)
+	{
+		case CLASS_WIZARD: case CLASS_MAGUMSA: case CLASS_RUNEWIZARD: case CLASS_GUNCRUSHER: case CLASS_LIGHTWIZARD:
+		case CLASS_LEMURIAMAGE: case CLASS_ALCHEMIST:
+			return true;
+	}
+
+	return false;
+}
+
 // dump 1405798F0: the range of the player's damage with the skill (wizardry for the magic classes 0 / 3 / 8 / 10 / 11 / 12 / 14),
 // CalcCharacter.lua ExtraDamageCalc / ExtraDamageTypeCalc, the extra rates of the cards and sets, minus the extra defense
 int CObjAttack::GetExtraDamage(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf * lpMagic, int iType, int & MsgDamage)
@@ -6500,8 +6516,7 @@ int CObjAttack::GetExtraDamage(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf * lpMag
 
 	if (lpObj->Type == OBJ_USER)
 	{
-		bool bMagic = lpObj->Class == CLASS_WIZARD || lpObj->Class == CLASS_MAGUMSA || lpObj->Class == CLASS_RUNEWIZARD ||
-			lpObj->Class == 10 || lpObj->Class == 11 || lpObj->Class == 12 || lpObj->Class == 14;
+		bool bMagic = this->IsMagicClass(lpObj->Class);
 		int iMinMax[2] = { 0, 0 };
 		int iEffect = 0;
 

@@ -101,3 +101,11 @@ Chạy thật trên server thử, 16 class, chỉ số thấp và rất cao:
 - **Skill:** 970 skill của `Skill(kor).txt` trong `Lang.mpr` trùng `SkillList.xml` về mana, AG, level, sát thương, tầm, thời gian chờ. Server có thêm 336, 339, 342. Mọi skill trừ đúng AG và bị từ chối khi thiếu 1 AG.
 
 Đã sửa: `BuffEffect.cpp` cắt mana và AG về `WORD` khi buff đổi; trái cây giảm điểm gửi AG tối đa thiếu `AddBP`; `CalcCharacter` hạ mana và AG hiện có khi mức tối đa giảm (dump chỉ hạ HP và SD).
+
+## Kiểm tra tốc độ đánh và sát thương cuối (2026-12-26)
+
+- **Tốc độ đánh tối đa:** 16 số gốc trong main (`0x006D2560 + class * 7`) trùng `<class>MaxAttackSpeed` của `CalcCharacter.ini`. Tốc độ hiện có do server gửi, client không có công thức từ nhanh nhẹn.
+- **Lỗi đã sửa:** `CObjAttack::Attack` chỉ dùng `GetAttackDamageWizard` cho class 0 và 3 (mã 9.5). Skill của Rune Wizard, Gun Crusher, Light Wizard, Lemuria Mage và Alchemist vì vậy ăn theo sát thương vật lý. Dump `1405798F0` dùng danh sách 0 / 3 / 8 / 10 / 11 / 12 / 14, nay là `CObjAttack::IsMagicClass`, dùng chung cho cả hai chỗ.
+- **Kết quả đo** (chỉ số 1.000, cùng vũ khí, trung vị mọi skill): Light Wizard x2,3, Alchemist x2,3. Rune Wizard, Gun Crusher và Lemuria Mage tăng ít hơn trong phép đo vì vũ khí thử có Auto Combo cộng khoảng 3.500 mỗi đòn. Các class khác không đổi.
+- **Đã thử đúng:** thủ 100 trừ đúng 100; đòn hoàn hảo = tối đa x 1,2; PvP chia 90 % SD, 10 % HP ở cả 16 class; 745 cặp class và skill đều gây sát thương. Chain Lightning (215 / 455) cần số thứ tự mục tiêu 1..3 ở tham số `bCombo`.
+- **Auto Combo (option 4 của `ItemOptionSystem_Exc.xml`):** 347 món có tỷ lệ 100 %, client và server giống nhau.
