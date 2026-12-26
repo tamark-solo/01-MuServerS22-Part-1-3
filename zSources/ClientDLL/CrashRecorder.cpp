@@ -10,6 +10,90 @@ static DWORD g_dwCrashRecordAddress[CRASHRECORDER_MAX_RECORD] = { 0 };
 void CCrashRecorder::Init()
 {
 	AddVectoredExceptionHandler(0, &CCrashRecorder::Handler);
+
+	// ucrtbase ends the process at once (C0000409, no exception) for a bad printf format or a too small buffer; the texts come
+	// from data files (CustomText.bmd), so the call is recorded and returns an error instead
+	_set_invalid_parameter_handler(&CCrashRecorder::InvalidParameter);
+}
+
+void CCrashRecorder::Write(const char* lpszText, int iLen)
+{
+	HANDLE hFile = CreateFileA(CRASHRECORDER_FILE, FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+
+	if (hFile != INVALID_HANDLE_VALUE)
+	{
+		DWORD dwWritten = 0;
+
+		WriteFile(hFile, lpszText, iLen, &dwWritten, NULL);
+		CloseHandle(hFile);
+	}
+}
+
+// name of the module without its folder, which can hold the name of the player
+HMODULE CCrashRecorder::GetModule(DWORD dwAddress, char* lpszModule)
+{
+	HMODULE hModule = NULL;
+
+	lstrcpynA(lpszModule, "?", CRASHRECORDER_MODULE_SIZE);
+
+	if (GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, (LPCSTR)dwAddress, &hModule) != FALSE)
+	{
+		char szPath[MAX_PATH] = { 0 };
+
+		GetModuleFileNameA(hModule, szPath, sizeof(szPath) - 1);
+
+		const char* lpszName = strrchr(szPath, '\\');
+
+		lstrcpynA(lpszModule, (lpszName != NULL) ? lpszName + 1 : szPath, CRASHRECORDER_MODULE_SIZE);
+	}
+
+	return hModule;
+}
+
+// the release runtime passes no text: only the callers tell where it was. Every place is written once
+void __cdecl CCrashRecorder::InvalidParameter(const wchar_t*, const wchar_t*, const wchar_t*, unsigned int, uintptr_t)
+{
+	static volatile LONG lCount = 0;
+	static DWORD dwKnown[CRASHRECORDER_MAX_RECORD] = { 0 };
+	void* lpFrame[CRASHRECORDER_MAX_FRAME] = { 0 };
+	DWORD dwHash = 0;
+	WORD wFrame = CaptureStackBackTrace(1, CRASHRECORDER_MAX_FRAME, lpFrame, &dwHash);
+
+	for (int i = 0; i < CRASHRECORDER_MAX_RECORD; i++)
+	{
+		if (dwKnown[i] == dwHash)
+		{
+			return;
+		}
+	}
+
+	LONG lIndex = InterlockedIncrement(&lCount) - 1;
+
+	if (lIndex < 0 || lIndex >= CRASHRECORDER_MAX_RECORD)
+	{
+		return;
+	}
+
+	dwKnown[lIndex] = dwHash;
+
+	char szText[2048];
+	char szModule[CRASHRECORDER_MODULE_SIZE];
+	SYSTEMTIME st;
+
+	GetLocalTime(&st);
+
+	int iLen = wsprintfA(szText, "[%04d-%02d-%02d %02d:%02d:%02d] invalid parameter, the game goes on\r\n  calls:", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
+
+	for (WORD i = 0; i < wFrame; i++)
+	{
+		HMODULE hModule = CCrashRecorder::GetModule((DWORD)lpFrame[i], szModule);
+
+		iLen += wsprintfA(szText + iLen, " %s+%X", szModule, (DWORD)lpFrame[i] - (DWORD)hModule);
+	}
+
+	iLen += wsprintfA(szText + iLen, "\r\n");
+
+	CCrashRecorder::Write(szText, iLen);
 }
 
 // a call of the main ends right before the address
@@ -60,20 +144,9 @@ LONG CALLBACK CCrashRecorder::Handler(EXCEPTION_POINTERS* lpInfo)
 
 	// wsprintfA and the file API only: the heap of the CRT may be the broken part
 	static char szText[2048];
-	char szModule[MAX_PATH] = "?";
-	HMODULE hModule = NULL;
+	char szModule[CRASHRECORDER_MODULE_SIZE];
+	HMODULE hModule = CCrashRecorder::GetModule(dwAddress, szModule);
 	SYSTEMTIME st;
-
-	if (GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, (LPCSTR)dwAddress, &hModule) != FALSE)
-	{
-		char szPath[MAX_PATH] = { 0 };
-
-		GetModuleFileNameA(hModule, szPath, sizeof(szPath) - 1);
-
-		const char* lpszName = strrchr(szPath, '\\');	// the folder can hold the name of the player
-
-		lstrcpynA(szModule, (lpszName != NULL) ? lpszName + 1 : szPath, 64);
-	}
 
 	GetLocalTime(&st);
 
@@ -104,15 +177,7 @@ LONG CALLBACK CCrashRecorder::Handler(EXCEPTION_POINTERS* lpInfo)
 
 	iLen += wsprintfA(szText + iLen, "\r\n");
 
-	HANDLE hFile = CreateFileA(CRASHRECORDER_FILE, FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
-
-	if (hFile != INVALID_HANDLE_VALUE)
-	{
-		DWORD dwWritten = 0;
-
-		WriteFile(hFile, szText, iLen, &dwWritten, NULL);
-		CloseHandle(hFile);
-	}
+	CCrashRecorder::Write(szText, iLen);
 
 	return EXCEPTION_CONTINUE_SEARCH;
 }

@@ -285,4 +285,8 @@ Confirmados em `IGC_dump.dll` (`22.13.0+13`: `RecvParse` `0x12640A80`, `SendPack
 
 `zSources/ClientDLL/CrashRecorder.cpp` ghi `MuCrash.log` cạnh `main.exe` khi client văng: địa chỉ lỗi, thanh ghi, các địa chỉ trả về. Tối đa 8 lần mỗi lần chạy, không ghi tên người chơi hay đường dẫn. Dò địa chỉ trong `MuClient/unpacked_main.exe`.
 
-**Lá cờ (20,0)-(20,38), chưa tìm ra:** một tester báo văng khi di chuột vào cờ mới mua (2026-12-26 09:27). Đã loại trừ: 42 model và ảnh đều đọc được, dòng tooltip `1159`/`1160` có đủ, các hook `FlagSystem` giống logic của dump. Cần `MuCrash.log` hoặc `CrashLog.txt` của máy bị văng.
+`Init()` cũng đặt `_set_invalid_parameter_handler`. Khi một hàm `printf` của `IGC.dll` nhận định dạng sai, `ucrtbase` đóng game ngay với mã `C0000409` và không sinh exception, nên vectored handler không thấy. Handler mới ghi các nơi gọi dạng `module+offset` rồi cho game chạy tiếp.
+
+**Văng khi di chuột vào cờ (2026-12-26, đã sửa):** `CustomText.bmd`, mục `OptionText` ID 18 có `(%d%/10000)`. `%/` là định dạng sai, và `CItemStaticOption::GetOptionText` đưa chuỗi này vào `_snprintf_s`. Đúng 24 cờ quốc gia có `OptionIndex="18"`. Đã đổi thành `(%d/10000)`. `Lang.template` và `lang_mpr_editor.py` chỉ so số tham số nên không bắt được lỗi này.
+
+**Cách thử tooltip không cần server:** ở màn hình đăng nhập, trên luồng cửa sổ (`0x07484300`), tạo vật phẩm bằng `0x00A3A042` + `0x00A3A6FA`, ghi mã vào `+0x10`, độ bền vào `+0x38`, gọi `0x00A3AAD4`, rồi gọi tooltip `0x00CA4B01` với `this` = `0x00CC68B9(0x00CC62DF())`. Kết quả: 4.984 vật phẩm không món nào làm client đóng.
