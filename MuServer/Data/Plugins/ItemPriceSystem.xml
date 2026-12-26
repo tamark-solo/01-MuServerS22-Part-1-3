@@ -76,7 +76,7 @@
 		<Item Cat="14" Index="120" Level="-1" CoinType="2" CoinValue="1000000000" ExcOption="0" ExcCode="" /> <!-- Goblin Gold Coin -->
 	</ItemSell>
 	
-	<ItemBuy Enable="1">
+	<ItemBuy Enable="0">
 		<Item Cat="12" Index="99"  ItemMinLevel="00" ItemMaxLevel="00" CoinType="0" CoinValue="1000"	PriceMode="0" /> <!-- Top Grade Spirit Stone -->
 		<Item Cat="14" Index="120" ItemMinLevel="00" ItemMaxLevel="00" CoinType="2" CoinValue="1000000000" PriceMode="1" /> <!-- Goblin Gold Coin -->
 		<Item Cat="14" Index="53"  ItemMinLevel="00" ItemMaxLevel="00" CoinType="0" CoinValue="100"		PriceMode="0" /> <!-- Talisman of Luck -->

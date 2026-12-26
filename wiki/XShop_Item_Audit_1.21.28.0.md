@@ -48,6 +48,18 @@ Client không gửi loại tiền. Cấu trúc gói mua cũ của server đọc 
 - Fenrir: `ExcellentOptions.xml` không có dòng cho KindA 5, nên `Exc` 0/1/2 = đen/xanh/vàng được xử lý riêng trong `CashShop.cpp`.
 - Ruud Box (14,446) chưa có nội dung ở server; đã thêm túi 50.000 Ruud theo mô tả của client.
 
+## X-Shop và shop NPC không trùng hàng (2026-12-26)
+
+Quy định của chủ server: X-Shop là nơi duy nhất bán bằng WCoin, món có trong X-Shop thì NPC không bán, làm theo cấu trúc client Webzen.
+
+- **Bỏ khỏi NPC:** Talisman Element Change (14,317) ở Lala, Silvia, Christine, Leina và hai Jin; Elemental Rune (12,288) ở Arena Guard, Izabel, Amy, Layla, Pamela, Angela; 24 cờ quốc gia (20,15)-(20,38) ở tab 2 của Lorence (241). Lorence còn 15 cờ class ở tab 1.
+- **Tắt giá WCoin ở NPC:** `ItemBuy Enable="0"` trong `Plugins/ItemPriceSystem.xml`, và cùng nội dung ở `MuClient/Data/Local/ItemPriceSystem.bmd` (XOR 32 byte, hai file phải giống nhau). Bản client này chưa phát hành; tới lúc đó chỉ sai chữ giá của Large Complex Potion ở NPC Battle Core (hiện 8 WCoin, server thu zen).
+- **Elemental Rune:** `main.exe` ghi cứng giá mua 80.000.000 và giá bán 1.000 zen (`0x01492BC2`), tức Webzen có tính đến việc bán ở NPC. Đã bỏ theo quy định trên. Nguồn trong game còn lại: Elemental Capsule, hộp Soul Converter, Boss Battle Bonus Box, nhiệm vụ.
+- **Còn trùng, cố ý:** Bless, Soul, Guardian, Harmony và Elemental Rune ở `NPC(545)_Tester_Shop.xml`, shop thử sẽ gỡ trước khi mở server.
+- **Nếu bật lại `ItemBuy`:** thuốc (14,35)-(14,40) và Elemental Rune mua lẻ khi trong túi đã có chồng cùng loại sẽ bị trừ zen thay vì coin, thiếu zen vẫn mua được (`CGBuyRequestRecv`, nhánh `gObjSearchItem`). Phải sửa nhánh đó trước.
+- **Cửa sổ SkinShop của plugin Lua** (Ctrl+S) còn bán skin bằng WCoin, chưa đổi.
+- **Đã thử** trên server riêng Regular và Market: 1.585 lượt mua ở NPC đều chỉ trừ zen, đúng giá, thiếu 1 zen thì từ chối.
+
 ## Khác biệt còn lại sau khi đổi sang file Webzen
 
 - Các bảng chữ tiếng Hàn: đã chuyển sang tiếng Anh, xem [Client_Text_Tables](Client_Text_Tables_1.21.28.0.md).
