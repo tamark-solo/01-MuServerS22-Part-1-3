@@ -9,6 +9,8 @@
 
 #if _MSC_VER > 1000
 #pragma once
+
+#include <map>
 #endif // _MSC_VER > 1000
 
 #include "classdef.h"
@@ -199,6 +201,10 @@ public:
 private:
 
 	int m_QuestCount;	// 4
+	bool m_bItemToInventory;	// ClassQuest.xml ItemToInventory (local, not in the dump)
+	std::map<DWORD, ULONGLONG> m_mapItemGiven;	// user and item of the last item sent to an inventory
+
+	void GiveQuestItem(LPOBJ lpMonster, LPOBJ lpUser, int iType, int iLevel);
 	QUEST_INFO QuestInfo[MAX_QUEST_INFO];	// 8
 
 };

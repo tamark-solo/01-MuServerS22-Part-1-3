@@ -133,6 +133,24 @@ Chạy thật trên server thử, 16 class, chỉ số thấp và rất cao:
 - **Rà NPC:** bấm thử 191 vị trí NPC trên 6 loại server. Không có NPC nào thiếu tên ở client hay chồng lên nhau. Đã bỏ 6 Lumen ở map 114 vì đứng trong tường.
 - **Không trả lời, giống bản gốc:** Mirage 385 / 722, Mait 643, Spirit Nixie 748, cây anh đào 451 và 6 vật thể Crywolf 204–209.
 
+## Nhiệm vụ nâng bậc: chạy thử toàn bộ (2026-12-26)
+
+- **Lỗi nặng đã sửa:** `gObjAddMonster` hỏi `CheckMapCanMove` cho cả map riêng (200 trở lên) của server Instance. Map đó không có trong `MapServerInfo.xml` nên luôn bị từ chối (`add monster error (-1)`): khu nhiệm vụ bậc 4 và 5 không có NPC (766, 941) lẫn quái. Labyrinth và Gaion gọi cùng hàm này.
+- **Vật phẩm nhiệm vụ:** `DropRate` là n/1000 (`ITEM_QUEST_DROP_PROBABILITY`). Nhiệm vụ 0-3 từ 10 (1 %) lên 50 (5 %). Auto của client không nhặt món nhiệm vụ và món đó mất sau 60 giây, nên khóa mới `ItemToInventory="1"` (`ClassQuest.xml`, không có trong dump) đưa thẳng vào túi đồ (map 235), báo `[Quest] tên món`; túi đầy thì rơi xuống đất như cũ.
+- **Dữ liệu:** nhiệm vụ 7 ghi Crusader bậc 2, các class khác bậc 3; đã sửa thành 3.
+- **Thử:** 16 class x 15 nhiệm vụ trên server riêng: nhận, đủ món hoặc đủ quái, trả, bậc class và điểm đều đúng. Class thường 14 nhiệm vụ (Dark Knight, Slayer 15), Grow Lancer 12, Magic Gladiator, Dark Lord, Rage Fighter 11. Trên server Siege: Devin 406 (Crywolf), Werewolf 407 đưa vào map 41, Gatekeeper 408 vào map 42. Trên server Instance: nhiệm vụ 7-14 giết quái thật và hoàn thành. Với bản sao nhân vật Testert và DataServer: Scroll of the Emperor vào túi khi đang treo offline, trả nhiệm vụ được 10 điểm.
+
+| Nhiệm vụ | Level | Món / quái | Quái cần giết | Map |
+|---|---|---|---|---|
+| 0 Scroll of the Emperor (Sebina, Devias) | 150 | Scroll of the Emperor | level 45-60 | Dungeon, Lost Tower, Atlans, Elbeland |
+| 1 Four Treasures of Mu (Sebina) | - | món theo class | level 62-76 | Lost Tower, Atlans, Tarkan, Icarus, Aida |
+| 2 Hero Status (Marlon) | 220 | Scroll of the Emperor +1 | level 72-108 | Tarkan, Icarus, Aida, Kanturu |
+| 3 Dark Stone (Marlon; DK, GL, SLA) | 220 | Broken Sword +1 | level 72-108 | như trên |
+| 4 Prove Your Strength (Devin, Crywolf) | 380 | Flame, Horn, Feather (100 %) | Death Beam Knight, Hell Maine, Phoenix of Darkness | Tarkan, Aida, Icarus |
+| 5, 6 Balgass (Devin) | 400 | 20 Balram, 20 Death Spirit, 20 Soram; 1 Dark Elf | 409-412 | 41, 42 |
+| 7-9 bậc 4 (Cent) | 800 | 763, 767, 770, 771 | khu riêng | 121 |
+| 10-14 bậc 5 (Eunice) | 1200 | 937, 938; 300 Jewel of Creation | khu riêng | 121 |
+
 ## Treo offline: `/offlevel` (2026-12-26)
 
 - **Luồng:** `/offlevel` hoặc nút F1 (`FA:20` loại 2) → `COfflineLevelling::StartOffLevel` → JoinServer `0x80` → `JGAnsSetOffPlayer` → `gObjUserKill`: client nhận `FA:A7` (không tự kết nối lại, `CReconnectSystem::Disable`), đếm 5 giây rồi thoát. Nhân vật ở lại với `m_bOff`, `m_bOffLevel`.

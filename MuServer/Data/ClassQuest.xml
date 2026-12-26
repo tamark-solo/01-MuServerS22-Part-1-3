@@ -9,6 +9,9 @@
 // == File is a part of IGCN Group MuOnline Server files.
 // ============================================================
 //
+// ### ClassQuest ###
+//	ItemToInventory: 1 the quest item goes to the inventory of the player when there is room, 0 it drops on the ground (the helper does not pick it up), 0/1
+//
 // ### ClassQuest::QuestInfo ###
 //	Index: 
 //	Type: 
@@ -22,7 +25,7 @@
 //	ItemCount: 
 //	MonsterMinLevel: 
 //	MonsterMaxLevel: 
-//	DropRate: 
+//	DropRate: Chance of the item for each kill, n/1000
 //	RewardType: 
 //	RewardSubType: 
 //	RewardCount: 
@@ -51,11 +54,11 @@
 -->
 
 
-<ClassQuest>
+<ClassQuest ItemToInventory="1">
 	<QuestInfo Index="0" Type="2" SubType="235" Name="Locate the Scroll of the Emperor!">
 		<QuestJob>
-			<Job Type="1" ReqItemCat="14" ReqItemIndex="23" ItemLevel="0" ItemCount="1" MonsterMinLevel="45" MonsterMaxLevel="60" DropRate="10" RewardType="200" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="1" DarkKnight="1" FairyElf="1" MagicGladiator="0" DarkLord="0" Summoner="1" RageFighter="0" GrowLancer="0" RuneWizard="1" Slayer="1" GunCrusher="1" LightWizard="1" LemuriaMage="1" IllusionKnight="1" Alchemist="1" Crusader="1" />
-			<Job Type="1" ReqItemCat="14" ReqItemIndex="23" ItemLevel="0" ItemCount="1" MonsterMinLevel="45" MonsterMaxLevel="60" DropRate="10" RewardType="200" RewardSubType="0" RewardCount="10" LinkConditionIndex="1" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="1" DarkLord="1" Summoner="0" RageFighter="1" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
+			<Job Type="1" ReqItemCat="14" ReqItemIndex="23" ItemLevel="0" ItemCount="1" MonsterMinLevel="45" MonsterMaxLevel="60" DropRate="50" RewardType="200" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="1" DarkKnight="1" FairyElf="1" MagicGladiator="0" DarkLord="0" Summoner="1" RageFighter="0" GrowLancer="0" RuneWizard="1" Slayer="1" GunCrusher="1" LightWizard="1" LemuriaMage="1" IllusionKnight="1" Alchemist="1" Crusader="1" />
+			<Job Type="1" ReqItemCat="14" ReqItemIndex="23" ItemLevel="0" ItemCount="1" MonsterMinLevel="45" MonsterMaxLevel="60" DropRate="50" RewardType="200" RewardSubType="0" RewardCount="10" LinkConditionIndex="1" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="1" DarkLord="1" Summoner="0" RageFighter="1" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
 		</QuestJob>
 		
 		<QuestCondition>
@@ -67,18 +70,18 @@
 
 	<QuestInfo Index="1" Type="2" SubType="235" Name="The Four Treasures of Mu">
 		<QuestJob>
-			<Job Type="1" ReqItemCat="14" ReqItemIndex="24" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="10" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="1" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
-			<Job Type="1" ReqItemCat="14" ReqItemIndex="25" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="10" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="1" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
-			<Job Type="1" ReqItemCat="14" ReqItemIndex="26" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="10" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="1" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
-			<Job Type="1" ReqItemCat="14" ReqItemIndex="68" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="10" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="1" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
-			<Job Type="1" ReqItemCat="14" ReqItemIndex="26" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="10" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="1" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
-			<Job Type="1" ReqItemCat="14" ReqItemIndex="24" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="10" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="1" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
-			<Job Type="1" ReqItemCat="14" ReqItemIndex="24" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="10" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="1" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
-			<Job Type="1" ReqItemCat="14" ReqItemIndex="26" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="10" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="1" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
-			<Job Type="1" ReqItemCat="14" ReqItemIndex="26" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="10" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="1" IllusionKnight="0" Alchemist="0" Crusader="0" />
-			<Job Type="1" ReqItemCat="14" ReqItemIndex="24" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="10" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="1" Alchemist="0" Crusader="0" />
-			<Job Type="1" ReqItemCat="14" ReqItemIndex="26" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="10" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="1" Crusader="0" />
-			<Job Type="1" ReqItemCat="14" ReqItemIndex="24" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="10" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="1" />
+			<Job Type="1" ReqItemCat="14" ReqItemIndex="24" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="50" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="1" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
+			<Job Type="1" ReqItemCat="14" ReqItemIndex="25" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="50" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="1" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
+			<Job Type="1" ReqItemCat="14" ReqItemIndex="26" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="50" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="1" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
+			<Job Type="1" ReqItemCat="14" ReqItemIndex="68" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="50" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="1" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
+			<Job Type="1" ReqItemCat="14" ReqItemIndex="26" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="50" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="1" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
+			<Job Type="1" ReqItemCat="14" ReqItemIndex="24" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="50" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="1" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
+			<Job Type="1" ReqItemCat="14" ReqItemIndex="24" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="50" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="1" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
+			<Job Type="1" ReqItemCat="14" ReqItemIndex="26" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="50" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="1" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
+			<Job Type="1" ReqItemCat="14" ReqItemIndex="26" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="50" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="1" IllusionKnight="0" Alchemist="0" Crusader="0" />
+			<Job Type="1" ReqItemCat="14" ReqItemIndex="24" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="50" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="1" Alchemist="0" Crusader="0" />
+			<Job Type="1" ReqItemCat="14" ReqItemIndex="26" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="50" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="1" Crusader="0" />
+			<Job Type="1" ReqItemCat="14" ReqItemIndex="24" ItemLevel="0" ItemCount="1" MonsterMinLevel="62" MonsterMaxLevel="76" DropRate="50" RewardType="201" RewardSubType="0" RewardCount="10" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="1" />
 		</QuestJob>
 
 		<QuestCondition>
@@ -88,8 +91,8 @@
 
 	<QuestInfo Index="2" Type="2" SubType="229" Name="Achieve 'Hero Status!'">
 		<QuestJob>
-			<Job Type="1" ReqItemCat="14" ReqItemIndex="23" ItemLevel="1" ItemCount="1" MonsterMinLevel="72" MonsterMaxLevel="108" DropRate="10" RewardType="202" RewardSubType="0" RewardCount="0" LinkConditionIndex="0" DarkWizard="2" DarkKnight="0" FairyElf="2" MagicGladiator="0" DarkLord="0" Summoner="2" RageFighter="0" GrowLancer="0" RuneWizard="2" Slayer="2" GunCrusher="2" LightWizard="2" LemuriaMage="2" IllusionKnight="2" Alchemist="2" Crusader="2" />
-			<Job Type="1" ReqItemCat="14" ReqItemIndex="23" ItemLevel="1" ItemCount="1" MonsterMinLevel="72" MonsterMaxLevel="108" DropRate="10" RewardType="202" RewardSubType="0" RewardCount="0" LinkConditionIndex="0" DarkWizard="0" DarkKnight="2" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
+			<Job Type="1" ReqItemCat="14" ReqItemIndex="23" ItemLevel="1" ItemCount="1" MonsterMinLevel="72" MonsterMaxLevel="108" DropRate="50" RewardType="202" RewardSubType="0" RewardCount="0" LinkConditionIndex="0" DarkWizard="2" DarkKnight="0" FairyElf="2" MagicGladiator="0" DarkLord="0" Summoner="2" RageFighter="0" GrowLancer="0" RuneWizard="2" Slayer="2" GunCrusher="2" LightWizard="2" LemuriaMage="2" IllusionKnight="2" Alchemist="2" Crusader="2" />
+			<Job Type="1" ReqItemCat="14" ReqItemIndex="23" ItemLevel="1" ItemCount="1" MonsterMinLevel="72" MonsterMaxLevel="108" DropRate="50" RewardType="202" RewardSubType="0" RewardCount="0" LinkConditionIndex="0" DarkWizard="0" DarkKnight="2" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
 		</QuestJob>
 
 		<QuestCondition>
@@ -101,9 +104,9 @@
 
 	<QuestInfo Index="3" Type="2" SubType="229" Name="Secret of the 'Dark Stone'">
 		<QuestJob>
-			<Job Type="1" ReqItemCat="14" ReqItemIndex="24" ItemLevel="1" ItemCount="1" MonsterMinLevel="72" MonsterMaxLevel="108" DropRate="10" RewardType="203" RewardSubType="0" RewardCount="0" LinkConditionIndex="1" DarkWizard="0" DarkKnight="2" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
-			<Job Type="1" ReqItemCat="14" ReqItemIndex="24" ItemLevel="1" ItemCount="1" MonsterMinLevel="72" MonsterMaxLevel="108" DropRate="10" RewardType="205" RewardSubType="0" RewardCount="0" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="1" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
-			<Job Type="1" ReqItemCat="14" ReqItemIndex="24" ItemLevel="1" ItemCount="1" MonsterMinLevel="72" MonsterMaxLevel="108" DropRate="10" RewardType="205" RewardSubType="0" RewardCount="0" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="2" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
+			<Job Type="1" ReqItemCat="14" ReqItemIndex="24" ItemLevel="1" ItemCount="1" MonsterMinLevel="72" MonsterMaxLevel="108" DropRate="50" RewardType="203" RewardSubType="0" RewardCount="0" LinkConditionIndex="1" DarkWizard="0" DarkKnight="2" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
+			<Job Type="1" ReqItemCat="14" ReqItemIndex="24" ItemLevel="1" ItemCount="1" MonsterMinLevel="72" MonsterMaxLevel="108" DropRate="50" RewardType="205" RewardSubType="0" RewardCount="0" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="1" RuneWizard="0" Slayer="0" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
+			<Job Type="1" ReqItemCat="14" ReqItemIndex="24" ItemLevel="1" ItemCount="1" MonsterMinLevel="72" MonsterMaxLevel="108" DropRate="50" RewardType="205" RewardSubType="0" RewardCount="0" LinkConditionIndex="0" DarkWizard="0" DarkKnight="0" FairyElf="0" MagicGladiator="0" DarkLord="0" Summoner="0" RageFighter="0" GrowLancer="0" RuneWizard="0" Slayer="2" GunCrusher="0" LightWizard="0" LemuriaMage="0" IllusionKnight="0" Alchemist="0" Crusader="0" />
 		</QuestJob>
 
 		<QuestCondition>
@@ -162,7 +165,7 @@
 
 	<QuestInfo Index="7" Type="2" SubType="766" Name="4th Class Upgrade - Eligibility Test">
 		<QuestJob>
-			<Job Type="2" ReqItemCat="763" ReqItemIndex="0" ItemLevel="0" ItemCount="1" MonsterMinLevel="-1" MonsterMaxLevel="763" DropRate="0" RewardType="200" RewardSubType="0" RewardCount="20" LinkConditionIndex="1" DarkWizard="3" DarkKnight="3" FairyElf="3" MagicGladiator="3" DarkLord="3" Summoner="3" RageFighter="3" GrowLancer="3" RuneWizard="3" Slayer="3" GunCrusher="3" LightWizard="3" LemuriaMage="3" IllusionKnight="3" Alchemist="3" Crusader="2" />
+			<Job Type="2" ReqItemCat="763" ReqItemIndex="0" ItemLevel="0" ItemCount="1" MonsterMinLevel="-1" MonsterMaxLevel="763" DropRate="0" RewardType="200" RewardSubType="0" RewardCount="20" LinkConditionIndex="1" DarkWizard="3" DarkKnight="3" FairyElf="3" MagicGladiator="3" DarkLord="3" Summoner="3" RageFighter="3" GrowLancer="3" RuneWizard="3" Slayer="3" GunCrusher="3" LightWizard="3" LemuriaMage="3" IllusionKnight="3" Alchemist="3" Crusader="3" />
 		</QuestJob>
 
 		<QuestCondition>

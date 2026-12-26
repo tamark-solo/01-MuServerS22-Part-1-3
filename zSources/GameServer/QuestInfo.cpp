@@ -88,6 +88,8 @@ BOOL CQuestInfo::LoadQuestInfo(char * filename)
 
 	pugi::xml_node main = file.child("ClassQuest");
 
+	this->m_bItemToInventory = main.attribute("ItemToInventory").as_bool(false);
+
 	for (pugi::xml_node quest_info = main.child("QuestInfo"); quest_info; quest_info = quest_info.next_sibling())
 	{
 		int iQuestIndex = quest_info.attribute("Index").as_int();
@@ -696,6 +698,33 @@ BOOL CQuestInfo::NpcTalk(LPOBJ lpNpc, LPOBJ lpObj)
 }
 
 
+// Not in the dump, ItemToInventory of ClassQuest.xml: the quest item goes to the inventory of its user. The helper of the client does
+// not pick up quest items, so with it (or offline) the item disappeared on the ground after 60 s. Without room it drops as before
+void CQuestInfo::GiveQuestItem(LPOBJ lpMonster, LPOBJ lpUser, int iType, int iLevel)
+{
+	LPITEM_ATTRIBUTE lpAttr = GetItemAttr(iType);
+
+	if (this->m_bItemToInventory == true && lpAttr != NULL && lpAttr->QuestItem != false && CheckInventoryEmptySpace(lpUser, lpAttr->Height, lpAttr->Width) != FALSE)
+	{
+		ULONGLONG & Given = this->m_mapItemGiven[((DWORD)lpUser->m_Index << 16) | (WORD)iType];
+
+		if (GetTickCount64() - Given < 3000)	// the item of the last kill is still on its way from the DataServer
+		{
+			return;
+		}
+
+		Given = GetTickCount64();
+		ItemSerialCreateSend(lpUser->m_Index, ITEMCREATE_INVENTORY_INSERT, 0, 0, iType, iLevel, 0, 0, 0, 0, lpUser->m_Index, 0, 0, 0, NULL, 0);
+
+		char szMsg[128];
+		sprintf(szMsg, "[Quest] %s", lpAttr->Name);
+		GSProtocol.GCServerMsgStringSend(szMsg, lpUser->m_Index, 1);
+		return;
+	}
+
+	ItemSerialCreateSend(lpMonster->m_Index, GetItemCreateMapNumber(lpMonster->MapNumber), lpMonster->X, lpMonster->Y, iType, iLevel, 0, 0, 0, 0, lpUser->m_Index, 0, 0, 0, NULL, 0);
+}
+
 BOOL CQuestInfo::MonsterItemDrop(LPOBJ lpObj)
 {
 	int MaxHitUser = gObjMonsterTopHitDamageUser(lpObj);
@@ -760,8 +789,7 @@ BOOL CQuestInfo::MonsterItemDrop(LPOBJ lpObj)
 								y = lpObj->Y;
 								level = lpSubInfo->ItemLevel;
 								type = ItemGetNumberMake(lpSubInfo->NeedType, lpSubInfo->NeedSubType);
-								ItemSerialCreateSend(lpObj->m_Index, GetItemCreateMapNumber(lpObj->MapNumber), x, y, type, level, dur, Option1,
-									Option2, Option3, lpTarget->m_Index, 0, 0, 0, 0, 0);
+								this->GiveQuestItem(lpObj, lpTarget, type, level);
 								g_Log.Add("[Quest] Quest Item Drop [%s]: [%s][%s] (%s) (%d,%d)", lpObj->Name,
 									lpTarget->AccountID, lpTarget->Name, lpQuestInfo->Name, lpSubInfo->NeedType,
 									lpSubInfo->NeedSubType);
@@ -843,8 +871,7 @@ BOOL CQuestInfo::MonsterItemDropParty(LPOBJ lpObj, LPOBJ lpTargetObj)
 										y = lpObj->Y;
 										level = lpSubInfo->ItemLevel;
 										type = ItemGetNumberMake(lpSubInfo->NeedType, lpSubInfo->NeedSubType);
-										ItemSerialCreateSend(lpObj->m_Index, GetItemCreateMapNumber(lpObj->MapNumber), x, y, type, level, dur, Option1,
-											Option2, Option3, aIndex, 0, 0, 0, 0, 0);
+										this->GiveQuestItem(lpObj, lpPartyObj, type, level);
 										g_Log.Add("[Quest] Quest Item Drop(Party) [%s]: [%s][%s] (%s) (%d,%d)", lpObj->Name,
 											lpPartyObj->AccountID, lpPartyObj->Name, lpQuestInfo->Name, lpSubInfo->NeedType,
 											lpSubInfo->NeedSubType);

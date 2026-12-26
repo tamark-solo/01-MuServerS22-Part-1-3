@@ -4436,6 +4436,13 @@ short gObjAddMonster(int iMapNumber)
 		}
 	}
 
+	// the instance maps (200 and up) are not in MapServerInfo.xml and CheckMapCanMove refuses them: the 4th / 5th class quest areas,
+	// the Labyrinth and Gaion had neither NPC nor monsters
+	if (g_ConfigRead.server.GetServerType() == SERVER_INSTANCE && IS_INSTANCE_MAP(iMapNumber))
+	{
+		bCheckCanMove = false;
+	}
+
 	if (bCheckCanMove == true)
 	{
 		if (g_MapServerManager.CheckMapCanMove(iMapNumber) == FALSE)
