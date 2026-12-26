@@ -1,0 +1,246 @@
+//////////////////////////////////////////////////////////////////////
+// Main.cpp
+// BotTest.exe [-bots 8] [-first 1] [-minutes 60] [-root C:\MuServer] [-server 127.0.0.1] [-port 56900] [-report folder]
+// Simulated players for the running server; see README.md.
+#include "stdafx.h"
+#include <deque>
+#include "Bot.h"
+
+static std::string ReadIni(const std::string& strFile, const char* lpszKey)
+{
+	std::ifstream In(strFile);
+	std::string strLine;
+
+	while (std::getline(In, strLine))
+	{
+		size_t iEqual = strLine.find('=');
+
+		if (iEqual == std::string::npos)
+		{
+			continue;
+		}
+
+		std::string strName = strLine.substr(0, iEqual);
+		strName.erase(strName.find_last_not_of(" \t") + 1);
+
+		if (strName == lpszKey)
+		{
+			std::string strValue = strLine.substr(iEqual + 1);
+			size_t iStart = strValue.find_first_not_of(" \t");
+			strValue = (iStart == std::string::npos) ? "" : strValue.substr(iStart);
+			return strValue.substr(0, strValue.find_first_of(" \t;\r"));
+		}
+	}
+
+	return "";
+}
+
+// the accounts of the bots share one password, made at the first start and kept next to the program
+static std::string BotPassword(const std::string& strFile)
+{
+	std::string strPassword;
+	std::ifstream(strFile) >> strPassword;
+
+	if (strPassword.empty())
+	{
+		std::random_device Device;
+		static const char szChars[] = "abcdefghjkmnpqrstuvwxyz23456789";
+
+		for (int i = 0; i < 10; i++)
+		{
+			strPassword += szChars[Device() % (sizeof(szChars) - 1)];
+		}
+
+		std::ofstream(strFile) << strPassword;
+	}
+
+	return strPassword;
+}
+
+static volatile bool g_bStop = false;
+
+static BOOL WINAPI OnConsole(DWORD)
+{
+	g_bStop = true;
+	Sleep(4000);
+	return TRUE;
+}
+
+// new lines of the server logs that look like a problem
+static void WatchServerLogs(const std::string& strServerRoot)
+{
+	static std::map<std::string, __int64> Position;
+	static const char* Words[] = { "rror", "ERROR", "ANTI-HACK", "Anti-HACK", "Anti-Hack", "INVALID", "Exception", "exception", "UNKNOWN", "Failed", "failed", "FAILED", "[Lua]" };
+	WIN32_FIND_DATAA Folder;
+	HANDLE hFolder = FindFirstFileA((strServerRoot + "\\*").c_str(), &Folder);
+
+	if (hFolder == INVALID_HANDLE_VALUE)
+	{
+		return;
+	}
+
+	do
+	{
+		std::string strName = Folder.cFileName;
+
+		if ((Folder.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) == 0 || isdigit((BYTE)strName[0]) == 0)
+		{
+			continue;
+		}
+
+		std::string strLog = strServerRoot + "\\" + strName + "\\LOG";
+		WIN32_FIND_DATAA File;
+		HANDLE hFile = FindFirstFileA((strLog + "\\*.log").c_str(), &File);
+		std::string strNewest;
+		FILETIME Newest{};
+
+		if (hFile == INVALID_HANDLE_VALUE)
+		{
+			continue;
+		}
+
+		do
+		{
+			if (CompareFileTime(&File.ftCreationTime, &Newest) > 0 && strstr(File.cFileName, "start") != NULL)
+			{
+				Newest = File.ftCreationTime;
+				strNewest = strLog + "\\" + File.cFileName;
+			}
+		}
+		while (FindNextFileA(hFile, &File));
+
+		FindClose(hFile);
+		FILE* fp = strNewest.empty() ? NULL : _fsopen(strNewest.c_str(), "rb", _SH_DENYNO);
+
+		if (fp == NULL)
+		{
+			continue;
+		}
+
+		_fseeki64(fp, 0, SEEK_END);
+		__int64 iEnd = _ftelli64(fp);
+
+		if (Position.count(strNewest) == 0)
+		{
+			Position[strNewest] = iEnd;	// only what happens from now on
+		}
+
+		__int64 iStart = Position[strNewest];
+
+		if (iEnd > iStart)
+		{
+			std::string strText((size_t)min(iEnd - iStart, (__int64)4000000), 0);
+			_fseeki64(fp, iStart, SEEK_SET);
+			strText.resize(fread(&strText[0], 1, strText.size(), fp));
+			size_t iLast = strText.rfind('\n');
+			strText.resize(iLast == std::string::npos ? 0 : iLast + 1);
+			Position[strNewest] = iStart + strText.size();
+			std::istringstream In(strText);
+			std::string strLine;
+
+			while (std::getline(In, strLine))
+			{
+				for (const char* lpszWord : Words)
+				{
+					if (strLine.find(lpszWord) != std::string::npos && strLine.find("Terror") == std::string::npos && strLine.find("ErrorLevel") == std::string::npos &&
+						strLine.find("gObjCalDistance INVALID") == std::string::npos)	// a monster walked on: every player makes these
+					{
+						g_Report.ServerProblem(strName, strLine.substr(0, 260));
+						break;
+					}
+				}
+			}
+		}
+
+		fclose(fp);
+	}
+	while (FindNextFileA(hFolder, &Folder));
+
+	FindClose(hFolder);
+}
+
+int main(int argc, char** argv)
+{
+	int iBots = 8;
+	int iFirst = 1;
+	int iMinutes = 60;
+	std::string strRoot = "C:\\MuServer";
+	char szModule[MAX_PATH];
+	GetModuleFileNameA(NULL, szModule, MAX_PATH);
+	std::string strFolder = szModule;
+	strFolder.resize(strFolder.rfind('\\'));
+	std::string strReport = strFolder + "\\..\\BaoCao";
+	SetConsoleOutputCP(CP_UTF8);
+	setvbuf(stdout, NULL, _IONBF, 0);
+
+	for (int i = 1; i + 1 < argc; i += 2)
+	{
+		std::string strName = argv[i];
+
+		if (strName == "-bots") iBots = max(1, min(60, atoi(argv[i + 1])));
+		else if (strName == "-first") iFirst = max(1, atoi(argv[i + 1]));
+		else if (strName == "-minutes") iMinutes = atoi(argv[i + 1]);
+		else if (strName == "-root") strRoot = argv[i + 1];
+		else if (strName == "-server") g_Config.strServer = argv[i + 1];
+		else if (strName == "-port") g_Config.iPort = atoi(argv[i + 1]);
+		else if (strName == "-report") strReport = argv[i + 1];
+	}
+
+	WSADATA Data;
+	WSAStartup(MAKEWORD(2, 2), &Data);
+	timeBeginPeriod(1);
+
+	if (g_World.Load(strRoot + "\\Data") == false || g_Report.Open(strReport) == false)
+	{
+		return 1;
+	}
+
+	std::string strVersion = ReadIni(strRoot + "\\Data\\Common.ini", "ClientVersion");
+	strVersion.erase(std::remove(strVersion.begin(), strVersion.end(), '.'), strVersion.end());
+	g_Config.strVersion = strVersion;
+	g_Config.strSerial = ReadIni(strRoot + "\\Data\\Common.ini", "ClientSerial");
+	g_Config.strPassword = BotPassword(strFolder + "\\matkhau-bot.txt");
+	SetConsoleCtrlHandler(&OnConsole, TRUE);
+	WatchServerLogs(strRoot);
+	g_lpMainFiber = ConvertThreadToFiber(NULL);
+
+	static const int iClasses[12] = { 0, 1, 2, 5, 8, 9, 10, 11, 12, 13, 14, 15 };	// Magic Gladiator, Dark Lord, Rage Fighter and Grow Lancer need an account with level 200
+
+	for (int i = 0; i < iBots; i++)
+	{
+		g_Bots.push_back(new CBot(iFirst + i, iClasses[(iFirst + i - 1) % 12]));
+	}
+
+	DWORD dwStart = GetTickCount();
+	DWORD dwReport = 0;
+
+	while (g_bStop == false && (iMinutes <= 0 || GetTickCount() - dwStart < (DWORD)iMinutes * 60000))
+	{
+		for (CBot* lpBot : g_Bots)
+		{
+			lpBot->Tick();
+		}
+
+		if (GetTickCount() - dwReport > 10000)
+		{
+			dwReport = GetTickCount();
+			WatchServerLogs(strRoot);
+			std::string strRows;
+
+			for (CBot* lpBot : g_Bots)
+			{
+				strRows += lpBot->StatusRow();
+			}
+
+			g_Report.SetStatus(strRows);
+			g_Report.Write();
+		}
+
+		Sleep(10);
+	}
+
+	WatchServerLogs(strRoot);
+	g_Report.Write();
+	printf("%s\n", (g_Report.m_strFolder + "\\bao-cao.html").c_str());
+	return 0;
+}

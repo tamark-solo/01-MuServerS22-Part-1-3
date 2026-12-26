@@ -47,4 +47,5 @@ Base de conhecimento persistente com endereços, RVAs, structs, offsets, hooks, 
 - [`Rates_Audit_1.21.28.0.md`](Rates_Audit_1.21.28.0.md): đối chiếu exp, đồ rơi, event với hướng dẫn của Webzen, chỗ đã sửa và chưa sửa
 - [`Bao_Cao_Trien_Khai_2026-12-25.md`](Bao_Cao_Trien_Khai_2026-12-25.md): báo cáo việc đã làm, danh sách test và việc còn lại
 - [`Bao_Cao_Trien_Khai_2026-12-26.md`](Bao_Cao_Trien_Khai_2026-12-26.md): báo cáo phiên 2026-12-26, việc cần thử, lịch event chờ duyệt và việc trước khi mở server
+- [`BotTest.md`](BotTest.md): bot chơi thử nhiều nhân vật trên server đang chạy, giao thức đã xác nhận và kết quả
 - [`Client_Text_Tables_1.21.28.0.md`](Client_Text_Tables_1.21.28.0.md): định dạng, khóa checksum và cách dịch các bảng chữ `.bmd` của client

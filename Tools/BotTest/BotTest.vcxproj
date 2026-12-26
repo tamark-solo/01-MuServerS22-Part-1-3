@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{6E0B1C52-3B0C-4E0B-9C55-2D7A3E5F1B77}</ProjectGuid>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseDebugLibraries>false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)bin\</OutDir>
+    <IntDir>$(ProjectDir)obj\</IntDir>
+    <TargetName>BotTest</TargetName>
+    <GameServer>$(ProjectDir)..\..\zSources\GameServer\</GameServer>
+    <Library>$(ProjectDir)..\..\zSources\Library\</Library>
+    <IncludePath>$(GameServer);$(Library)Boost\;$(Library)Vld\include\;$(Library)Cryptopp\;$(Library)Pugixml\src\;$(Library)lua54\;$(Library)iniparser\include\;$(Library)mpir\;$(IncludePath)</IncludePath>
+    <LibraryPath>$(Library)Boost\lib\;$(Library)Iniparser\lib\;$(Library)Cryptopp\x64\cryptlib\Release\;$(Library)Cryptopp\x64\Output\Release\;$(Library)Vld\lib\Win64\;$(Library)Pugixml\scripts\vs2015\x64_Release\;$(Library)mpir\build.vc14\lib_mpir_cxx\x64\Release\;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <PreprocessorDefinitions>GAMESERVER_UPDATE=2201;_WIN64;X64;NDEBUG;_CONSOLE;GS_NORMAL;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <CallingConvention>FastCall</CallingConvention>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <ConformanceMode>false</ConformanceMode>
+      <AdditionalOptions>/bigobj /Zm137 /utf-8 /validate-charset- %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ObjectFileName>$(IntDir)%(Filename).obj</ObjectFileName>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>libcmtd.lib</IgnoreSpecificDefaultLibraries>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Main.cpp" />
+    <ClCompile Include="Connection.cpp" />
+    <ClCompile Include="ServerParts.cpp" />
+    <ClCompile Include="World.cpp" />
+    <ClCompile Include="..\..\zSources\Library\Pugixml\src\pugixml.cpp" />
+    <ClCompile Include="Report.cpp" />
+    <ClCompile Include="Bot.cpp" />
+    <ClCompile Include="Actions.cpp" />
+    <ClCompile Include="..\..\zSources\GameServer\KeyGenerater.cpp" />
+    <ClCompile Include="..\..\zSources\GameServer\SessionCryptor.cpp" />
+    <ClCompile Include="..\..\zSources\GameServer\ProtocolTranslate.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

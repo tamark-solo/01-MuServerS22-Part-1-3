@@ -1,0 +1,57 @@
+# BotTest: bot chơi thử server
+
+`BotTest.exe` cho nhiều nhân vật giả vào server đang chạy và chơi như người thật. Mỗi bot có tài khoản, IP nội bộ và mã máy riêng, nói chuyện với GameServer bằng đúng gói tin và mã hóa của client 1.21.28, không cần mở game. Mỗi việc bot làm đều được kiểm lại: server có trả lời không, zen, đồ, level có đúng không.
+
+## Chạy
+
+1. Bật server trong MU Control.
+2. Bấm đúp `Chay-Bot.bat`. Bot chạy 12 con trong 120 phút và báo cáo tự mở trên trình duyệt.
+3. Bấm `Ctrl+C` để dừng sớm. Báo cáo vẫn còn trong `BaoCao\<ngày giờ>\`.
+
+Số bot và thời gian khác: `.\Chay-Bot.ps1 -Bots 24 -Minutes 0` (0 là chạy tới khi bấm `Ctrl+C`, tối đa 60 bot).
+
+## Bot làm gì
+
+| Việc | Điều được kiểm |
+| :--- | :--- |
+| Đăng nhập, tạo nhân vật (12 class mở sẵn), thoát ra vào lại | Vào được bản đồ; quà nhân vật mới đủ; level, zen, đồ còn nguyên sau khi vào lại |
+| Cày level | Đánh có sát thương, quái chết có EXP, nhặt được zen và đồ, cộng điểm, uống máu, hồi sinh |
+| Đồ | Mặc đồ nhặt được khi đủ class và chỉ số |
+| Thành phố | Mở shop, mua, bán, gửi và rút zen ở kho; zen trừ và cộng đúng |
+| Đi lại | Dịch chuyển (M), rơi đúng chỗ, chuyển sang GameServer khác khi bản đồ ở server khác |
+| Người chơi khác | Nhìn thấy nhau, chat, chat riêng, party 2 đến 5 người, chat party, rời party, giao dịch zen |
+| PK và thách đấu | Gây sát thương, tính bậc PK khi giết; thách đấu: lời mời, vào sàn, tính điểm, rời sàn |
+| SkinShop | Mở cửa sổ, chặn giá sai, trừ đúng tiền, mặc, cởi |
+| Event | Devil Square, Blood Castle, Chaos Castle theo lịch server: mua vé, vào, đánh quái, bảng kết quả, trở về |
+
+Bot chưa làm: ép đồ ở Chaos Machine, guild, Castle Siege, chợ cá nhân, X-Shop, nhiệm vụ và các event khác.
+
+## Đọc báo cáo
+
+- `bao-cao.html`: tính năng có lỗi nằm trên cùng. Bấm vào một lỗi để xem 30 dòng bot làm ngay trước đó. Dưới là các dòng lỗi mới trong log của mọi server, tình trạng từng bot và diễn biến.
+- `kiem-tra.jsonl`: mọi lần kiểm, mỗi dòng một lần, để máy đọc.
+- `bot\<tên>.log`: toàn bộ gói tin và việc làm của một bot.
+
+Gửi cả thư mục báo cáo khi cần sửa lỗi.
+
+## Tài khoản
+
+`Tao-TaiKhoan-Bot.ps1` thêm tài khoản `bottest01`, `bottest02`, … vào database của server; mật khẩu tạo ngẫu nhiên, chỉ nằm trong `bin\matkhau-bot.txt`. Nhân vật tên `Bot<class><số>`, nhân vật mồi để mở class là `BotMo<số>`.
+
+**Trước khi mở server cho người chơi**, xóa hết bằng:
+
+```powershell
+.\Tao-TaiKhoan-Bot.ps1 -Remove
+```
+
+## Mã nguồn
+
+| File | Nội dung |
+| :--- | :--- |
+| `Connection.*` | Socket, bộ lọc XOR, mã hóa phiên, bảng opcode của `ProtocolTranslate.cpp` theo chiều ngược |
+| `Bot.*` | Đọc gói tin, bước đi, đánh, dịch chuyển; mỗi bot là một fiber |
+| `Actions.cpp` | Các việc của bot và lời kiểm (`Check`) |
+| `World.*` | Bản đồ, quái, NPC, đồ, lịch event đọc từ `C:\MuServer\Data` |
+| `Report.*` | Báo cáo |
+
+Chương trình dùng thẳng struct gói tin của `zSources/GameServer`. Khi các struct đó đổi, chạy lại `Build-Bot.ps1`. Phiên bản và serial client đọc từ `Common.ini`.
