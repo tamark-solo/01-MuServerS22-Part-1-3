@@ -133,13 +133,17 @@ Chạy thật trên server thử, 16 class, chỉ số thấp và rất cao:
 - **Rà NPC:** bấm thử 191 vị trí NPC trên 6 loại server. Không có NPC nào thiếu tên ở client hay chồng lên nhau. Đã bỏ 6 Lumen ở map 114 vì đứng trong tường.
 - **Không trả lời, giống bản gốc:** Mirage 385 / 722, Mait 643, Spirit Nixie 748, cây anh đào 451 và 6 vật thể Crywolf 204–209.
 
-## NPC riêng cho từng class (2026-12-26)
+## Đồ khởi đầu theo class trong shop NPC (2026-12-26)
 
-Thay cho phần đồ và sách skill thêm vào Hanzo, Pasi, Gillard, Lala, Rhea, Marce ở mục "Đồ khởi đầu trong shop NPC"; các shop đó đã trả về hàng cũ, Lala giữ thêm thuốc và tên.
+Thay cho phần đồ và sách skill thêm vào Hanzo, Pasi, Gillard, Lala, Rhea, Marce ở mục "Đồ khởi đầu trong shop NPC"; Gillard, Rhea, Marce đã trả về hàng cũ, Lala giữ thêm thuốc và tên.
 
-- **16 NPC**, mỗi class một NPC ở map bắt đầu của class (`DefaultClassType`): Lorencia 10, Noria 3 (Elf, Rune Wizard, Lemuria Mage), Elbeland 3 (Summoner, Gun Crusher, Alchemist). File `Shops/NPC(n)_Class_<Class>.xml`.
-- **Tab 1** giáp hai hoặc ba bộ đầu, vũ khí, thuốc. **Tab 2** sách skill class bậc 1. **Tab 3** sách skill bậc 2 và 3.
+- **Lorencia dùng NPC gốc của map**, không thêm NPC (bản 16 NPC riêng làm map rối). Mỗi class một tab, giáp và vũ khí trước, sách skill sau; tab 1 là hàng gốc của NPC:
+  - Hanzo (251, 116/141): tab 2 Dark Knight, 3 Slayer, 4 Illusion Knight, 5 Crusader. Hanzo ở Crywolf dùng chung file.
+  - Pasi (254, 118/113): tab 2 Dark Wizard, 3 Magic Gladiator, 4 Light Wizard.
+  - Alex (230, 114/120): tab 2 Grow Lancer, 3 Dark Lord, 4 Rage Fighter.
+- **Noria và Elbeland** vẫn có một NPC cho mỗi class bắt đầu ở đó (`DefaultClassType`): Noria Elf, Rune Wizard, Lemuria Mage; Elbeland Summoner, Gun Crusher, Alchemist. File `Shops/NPC(n)_Class_<Class>.xml`: tab 1 giáp, vũ khí, thuốc; tab 2 sách class bậc 1; tab 3 sách bậc 2 và 3.
+- **Thử trên server riêng:** 13 tab của Hanzo, Pasi, Alex mua được mọi món; sách của 10 class đều học được, trừ Scroll of Nova. Map 0 còn 24 NPC, không còn NPC class.
 - **Không bán:** sách có trong Ruud Shop; Orb of Impale (skill 47 không tồn tại); Mysterious Bead.
-- **Tên:** client lấy tên trên đầu NPC theo mã NPC nên vẫn là tên cũ (Gillard, Bolo...). Tên class hiện trên bản đồ (`Map/MiniMap.xml`, gói `E7:03`) và trong câu nói của NPC (`SpeakTexts`).
+- **Tên:** client lấy tên trên đầu NPC theo mã NPC nên không đổi được từ server. Tên class hiện trên bản đồ (`Map/MiniMap.xml`, gói `E7:03`) và trong câu nói của NPC (`SpeakTexts`).
 - **Map bắt đầu:** `gObjSetCharacter` đưa nhân vật dưới level 6 về Lorencia trừ Elf và Summoner (code 9.5). Nay Rune Wizard, Lemuria Mage về Noria; Gun Crusher, Alchemist về Elbeland, đúng `DefaultClassType`.
 - **Scroll of Nova (15,18)** chỉ học được sau nhiệm vụ class số 2 (`GetQuestState(2) == 2`).
