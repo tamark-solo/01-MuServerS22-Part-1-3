@@ -299,3 +299,7 @@ Confirmados em `IGC_dump.dll` (`22.13.0+13`: `RecvParse` `0x12640A80`, `SendPack
 - Dùng `CMainGFxFrame` (`MainGFx.h`) cho mọi lần gọi. Hàm hủy trả tham chiếu bằng `0x0069B3C4`, như main làm tại `0x00E1571F`.
 - Đã thay ở `ExpToolTip.cpp` (2 chỗ) và `CharacterInfo.cpp` (thanh EXP).
 - Thử ở màn hình đăng nhập với cả 28 loại thưởng: bản cũ văng ở loại 2 và 8, bản mới không văng.
+
+### `ItemSellSystem`: nhánh giá mua (2026-12-26)
+
+Hook `0x00CA4EDB` thay 5 byte đầu của phép so `[ebp+14h]`; không có giá riêng thì phải quay về đúng nhánh của main: mua `0x00CA4EE5` (hook + 0xA), bán `0x00CA4FC7`, đã ghi giá `0x00CA5065`. Bản trước quay về `0x00CA4FE5` khi mua. Chi tiết ở `Main_EXE.md`, mục giá trong shop NPC.

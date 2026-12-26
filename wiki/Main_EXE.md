@@ -311,3 +311,25 @@ Mỗi class có một lớp dẫn xuất từ `CCharacterStatBase` (vtable `0x01
 Kết quả ghi vào `CHARACTER_ATTRIBUTE`: `+0x1C0`..`+0x1C6` sát thương tay trái/phải, `+0x1CA`/`+0x1CC` phép, `+0x1CE`/`+0x1D0` nguyền, `+0x1BE` trúng PvM, `+0x19A` trúng PvP, `+0x19C` né PvP, `+0x1E0` né PvM, `+0x1E2` thủ. Điểm ở `+0x190`..`+0x198`, level qua `0x00743B8F`.
 
 Đã chạy các hàm này ngoài game với 1.140 bộ chỉ số ngẫu nhiên và so với `CalcCharacter.lua`: khớp cả 16 class, kể cả buff của Dark Knight, Summoner và Gun Crusher. Các lớp này không tính AG và SD: client nhận hai số đó từ server.
+
+## Giá vật phẩm trong shop NPC — `unpacked_main.exe 1.21.28.0` (2026-12-26)
+
+- **Ô mô tả:** `0x00CA4EDB` `cmp [ebp+14h],1`. Bằng 1 (hàng của shop): `0x00CA4EE5`, giá mua, chữ 1620 kèm thuế. Bằng 0 (túi đồ): `0x00CA4FC7`, rồi `0x00CA4FE5`, giá bán lại, chữ 63 "Selling Price". Cả hai kết thúc ở `0x00CA5065`.
+- **Lỗi đã sửa:** `MAIN_ITEM_PRICE_BUY_NEXT` trong `ItemSellSystem.h` ghi `0x00CA4FE5` thay vì `0x00CA4EE5`, nên mọi shop NPC hiện "Selling Price" bằng 1/3 giá mua.
+- **Client tự kiểm tra zen:** `0x009500B7` tính giá mua, `0x009500CE` so với zen (`+0x2D88`). Thiếu thì báo chữ 423 "You are short of Zen." và không gửi gói mua. Câu của server là "Not enough Zen to purchase." (Lang 865).
+- **Hàm giá:** `0x014919A4` `__cdecl(item, mode)`, mode 0 giá mua, 1 giá bán (chia 3), 2 giá sửa đồ. Bảng thuộc tính là dòng `item.bmd` 708 byte: `+0x250` KindA, `+0x251` KindB, `+0x252` Type, `+0x253` TwoHand, `+0x254` DropLevel, `+0x258` skill, `+0x268` độ bền, `+0x288` Value, `+0x28C` Money, `+0x2AF` số lượng một chồng.
+- **Đối chiếu 2.049 món của mọi shop:** vũ khí, giáp, khiên, sách skill và món có giá cố định khớp hết. Server: thiếu 1 zen thì từ chối, đủ đúng giá thì bán.
+- **Đồ tiêu hao còn lệch, chưa sửa** (client chặn theo giá hiện, server trừ theo giá của nó):
+
+| Món | Client hiện | Server trừ |
+|---|---|---|
+| Arrow +1 / +2 / +3 | 1.200 / 2.000 / 2.800 | 110 / 240 / 470 |
+| Bolt +1 / +2 / +3 | 1.400 / 2.200 / 3.000 | 110 / 240 / 470 |
+| Town Portal Scroll | 750 | 30 |
+| Talisman Element Change (14,317) | 180.000.000 | 60.000.000 |
+| Scroll of Archangel, Blood Bone +0 | 15.000 | 0 |
+| Devil's Eye, Devil's Key +0 | 9.000 | 0 |
+| Mirror of Dimensions | 600.000 | 0 |
+| Thuốc nhỏ, vừa, Antidote | 80 / 330 | 83 / 333 |
+
+  Tên và mũi nỏ: `CItem::Value` tính đúng giá theo KindB 10 / 11 rồi bị công thức chung ghi đè.

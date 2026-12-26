@@ -25,7 +25,7 @@
 
 #define MAIN_ITEM_PRICE_HOOK		0x00CA4EDB	// call replaced by 10D3A1B0
 #define MAIN_ITEM_PRICE_SELL_NEXT	0x00CA4FC7	// dump 10EDF95C
-#define MAIN_ITEM_PRICE_BUY_NEXT	0x00CA4FE5	// dump 10EDF960
+#define MAIN_ITEM_PRICE_BUY_NEXT	0x00CA4EE5	// dump 10EDF960; 0x00CA4FE5 is the text of the selling price, a third of the price
 #define MAIN_ITEM_PRICE_FOUND		0x00CA5065	// dump 10EDF964
 
 enum eItemSellMode
