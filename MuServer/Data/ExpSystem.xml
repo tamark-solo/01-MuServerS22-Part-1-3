@@ -97,7 +97,7 @@
 -->
 
 <ExpSystem CalcType="0" PartyExpGainRange="9" DebugMode="0">
-	<StaticExp Normal="1.0" Master="1.0" Majestic="1.0" Event="0.0" Quest="1.0" OffLevel="1.0" />
+	<StaticExp Normal="10.0" Master="100.0" Majestic="1000.0" Event="0.0" Quest="1.0" OffLevel="1.0" />
 	<PartyRegAddExp One="1.0" Two="1.3" Three="1.6" Four="1.9" Five="2.2" />
 	<PartySetAddExp Two="1.0" Three="1.7" Four="2.05" Five="2.4" />
 	
@@ -164,7 +164,7 @@
 	</DynamicExpRangeList>
 	
 	<PremiumExpRangeList>
-		<Range MinExpPercent="0" MaxExpPercent="50" PremiumExpBonus="10" />
+		<Range MinExpPercent="1" MaxExpPercent="50" PremiumExpBonus="10" />
 		<Range MinExpPercent="51" MaxExpPercent="100" PremiumExpBonus="20" />
 		<Range MinExpPercent="101" MaxExpPercent="150" PremiumExpBonus="30" />
 		<Range MinExpPercent="151" MaxExpPercent="200" PremiumExpBonus="40" />

@@ -33,3 +33,6 @@ Ability Crystal nằm ở `ItemDrop_Character.xml`; đồ hằng tuần của qu
 - Exp tổ đội trả về mức của bộ server: 1.3 / 1.6 / 1.9 / 2.2; 3 class khác nhau 1.7 / 2.05 / 2.4.
 - Luck / Skill đồ thường 20 / 20, Luck đồ Excellent 10.
 - Giờ vàng vẫn tắt. Hộp Kundun và đồ của map giữ theo bảng trên.
+- Exp nền `StaticExp`: Normal 10 (level 1–400), Master 100 (400–800), Majestic 1000 (từ 800, class bậc 4).
+- Vật phẩm tăng exp cộng % với nhau rồi nhân lên exp nền (`CheckItemOptForGetExpExRenewal`), thêm `PremiumExpRangeList`. Đủ bộ khoảng 8,6 đến 10 lần. `MinExpPercent` đầu đổi 0 thành 1, vì mức 0 cộng dư 10% cho người không dùng vật phẩm.
+- Exp thưởng của event, nhiệm vụ và bình exp không nhân theo `StaticExp`.
