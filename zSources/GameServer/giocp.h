@@ -57,6 +57,7 @@ public:
 	bool UpdateCompletionPort(SOCKET sd, int ClientIndex, BOOL bAddToList);
 	void CloseClient(_PER_SOCKET_CONTEXT * lpPerSocketContext, int result);
 	void CloseClient(int index);
+	void CloseOffClient(int index);	// the socket of an offline character only
 	void ResponErrorCloseClient(int index);
 
 private:

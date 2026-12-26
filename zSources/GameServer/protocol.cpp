@@ -2545,6 +2545,7 @@ void GameProtocol::CSPJoinIdPassRequest(PMSG_IDPASS* lpMsg, int aIndex)
 	lpObj->m_iLangID = (Lang.IsLangEnabled(lpMsg->iLanguage) == true) ? lpMsg->iLanguage : Lang.GetDefaultLangID();
 	lpObj->m_iHandshakePlatform = lpMsg->iPlatform;
 
+	GJPLoginKeep(aIndex, &pMsg, pMsg.h.size);
 	wsJServerCli.DataSend((char*)&pMsg, pMsg.h.size);
 	g_Log.Add("Attempt to Login : (%d)%s (MachineID:%s)", aIndex, lpObj->AccountID, hwid);
 	lpObj->m_bMapSvrMoveReq = false;

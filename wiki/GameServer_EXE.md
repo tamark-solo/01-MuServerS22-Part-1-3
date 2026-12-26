@@ -133,6 +133,18 @@ Chạy thật trên server thử, 16 class, chỉ số thấp và rất cao:
 - **Rà NPC:** bấm thử 191 vị trí NPC trên 6 loại server. Không có NPC nào thiếu tên ở client hay chồng lên nhau. Đã bỏ 6 Lumen ở map 114 vì đứng trong tường.
 - **Không trả lời, giống bản gốc:** Mirage 385 / 722, Mait 643, Spirit Nixie 748, cây anh đào 451 và 6 vật thể Crywolf 204–209.
 
+## Treo offline: `/offlevel` (2026-12-26)
+
+- **Luồng:** `/offlevel` hoặc nút F1 (`FA:20` loại 2) → `COfflineLevelling::StartOffLevel` → JoinServer `0x80` → `JGAnsSetOffPlayer` → `gObjUserKill`: client nhận `FA:A7` (không tự kết nối lại, `CReconnectSystem::Disable`), đếm 5 giây rồi thoát. Nhân vật ở lại với `m_bOff`, `m_bOffLevel`.
+- **Đã sửa (không có trong dump):**
+  - `gObjSecondProc`: đếm xong thì nhân vật offline có `CloseCount` = 0 mãi, nên mọi chỗ kiểm tra `CloseCount >= 0` (Dark Side `SkillDarkSide`, `SkillOversting`, trang bị, shop cá nhân...) đều từ chối. Nay trả về -1.
+  - `CIOCP::CloseOffClient`: đóng socket của client đã thoát; `DataSend` bỏ qua nhân vật offline không còn socket. Trước đây mỗi gói đều lỗi `WSASend` và ghi log.
+  - `gObjDel` tìm theo biến `i` thay vì `index`, nên mục offline còn lại; `COffLevel::Run` 100 ms sau đóng slot đó lần nữa, kể cả khi người khác vừa vào.
+  - Đăng nhập lại khi nhân vật đang offline: JoinServer trả 3 (đã kết nối) và phải đăng nhập lần hai. GameServer nay giữ yêu cầu (`GJPLoginKeep`) và gửi lại một lần khi nhân vật offline cùng server đã rời.
+- **Nút F1:** `PluginSettings.ini` `ActivateOfflevelButton` = 1. `ActivateOfftradeButton` = 0 vì `OffTrade.xml` đang `Enable="0"`.
+- **Thử với DataServer riêng và bản sao DB:** Testert (Crusader, Lost Tower) 60 giây offline giết 22 quái, exp và zen giữ nguyên sau khi đăng nhập lại (110 ms, lần đầu). 16 class, 243 lượt skill tấn công: 227 trúng; không trúng chủ yếu là skill công thành (45, 46, 57, 73, 74, 275, 44), Nova (cần tụ), Earth-Shake (cần Dark Horse).
+- **Giới hạn cấu hình:** `OffLevelling.xml` 24 giờ (VIP 48), 100 zen mỗi giờ, quái và người chơi không đánh được, không dùng trong khu an toàn; `GameServer.ini` 2 nhân vật offline mỗi IP mỗi server, `config.ini` 5 mỗi nhóm. Skill và cách nhặt đồ lấy từ bảng MU Helper (phím Z). `HitMode` có trong chú thích XML nhưng code chưa đọc.
+
 ## Đồ excellent và đồ boss (2026-12-26)
 
 **Đã sửa** (số liệu trước khi sửa ở phần dưới):

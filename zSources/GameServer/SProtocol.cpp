@@ -31,6 +31,10 @@
 #include "configread.h"
 #include "VipSys.h"
 #include "LuaPlugin.h"
+#include <map>
+#include <mutex>
+#include <string>
+#include <vector>
 
 void SProtocolCore(BYTE protoNum, LPBYTE aRecv, int aLen)
 {
@@ -193,6 +197,60 @@ void GJPUserClose(LPOBJ lpObj)
 	wsJServerCli.DataSend((char*)&pClose, pClose.h.size);
 }
 
+// Not in the dump. The JoinServer answers the login of an account with an offline character in two steps: 0x07 to the GameServer of
+// the character, which leaves, and then the result 3 (already connected), so the player had to log in a second time. The request is
+// kept until its answer and goes once more when the offline character left this server; its logout is before it in the same stream
+static std::mutex s_LoginLock;
+static std::map<int, std::vector<BYTE> > s_LoginRequest;
+static std::map<std::string, ULONGLONG> s_OfflineLeft;
+
+void GJPLoginKeep(int aIndex, const void * lpMsg, int iSize)
+{
+	std::lock_guard<std::mutex> lock(s_LoginLock);
+	s_LoginRequest[aIndex].assign((const BYTE*)lpMsg, (const BYTE*)lpMsg + iSize);
+}
+
+static void GJPOfflineLeft(const char * szAccountID)
+{
+	std::lock_guard<std::mutex> lock(s_LoginLock);
+	s_OfflineLeft[szAccountID] = GetTickCount64();
+}
+
+static bool GJPLoginAgain(int aIndex, const char * szAccountID, int iResult)
+{
+	std::vector<BYTE> Request;
+
+	{
+		std::lock_guard<std::mutex> lock(s_LoginLock);
+		std::map<int, std::vector<BYTE> >::iterator itRequest = s_LoginRequest.find(aIndex);
+		std::map<std::string, ULONGLONG>::iterator itLeft = s_OfflineLeft.find(szAccountID);
+
+		if (itRequest != s_LoginRequest.end())
+		{
+			Request.swap(itRequest->second);
+			s_LoginRequest.erase(itRequest);
+		}
+
+		if (itLeft == s_OfflineLeft.end())
+		{
+			return false;
+		}
+
+		bool bRecent = GetTickCount64() - itLeft->second < 10000;
+
+		s_OfflineLeft.erase(itLeft);
+
+		if (iResult != 3 || bRecent == false || Request.empty() == true)
+		{
+			return false;
+		}
+	}
+
+	g_Log.Add("[Off-Player][%s] The offline character left, login sent again (%d)", szAccountID, aIndex);
+	wsJServerCli.DataSend((char*)&Request[0], (int)Request.size());
+	return true;
+}
+
 // S22 IGC.GameServer_R_dump.exe sub_14063DED0: account result, offline recovery, ManualPlay and login queue.
 // Local correction: validate the pending account request before changing an object or clearing its HWID.
 void JGPAccountRequest(SDHP_IDPASSRESULT * lpMsg)
@@ -227,6 +285,11 @@ void JGPAccountRequest(SDHP_IDPASSRESULT * lpMsg)
 			GJPAccountFail(lpMsg->Number, szId, lpMsg->DBNumber, lpMsg->UserNumber);
 		}
 
+		return;
+	}
+
+	if (GJPLoginAgain(aIndex, szId, lpMsg->result) == true)
+	{
 		return;
 	}
 
@@ -389,6 +452,7 @@ void GJPUserKillRecv(SDHP_BILLKILLUSER * lpMsg)
 
 	if(gObj[number].m_bOff == true)
 	{
+		GJPOfflineLeft(szId);
 		GJSetCharacterInfo(&gObj[number], number, FALSE);
 		gObj[number].m_bOff = false;
 		gObjDel(number);

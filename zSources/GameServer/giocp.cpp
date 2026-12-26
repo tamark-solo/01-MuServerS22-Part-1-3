@@ -913,6 +913,14 @@ bool CIOCP::DataSend(int aIndex, unsigned char* lpMsg, DWORD dwSize, bool Encryp
 
 	LPOBJ lpObj = &gObj[aIndex];
 
+	// not in the dump: an offline character (store / levelling) whose client is gone has nobody to send to. Every packet failed
+	// (WSASend 10038, no crypto session) with a log line and a CloseClient
+	if (lpObj->Type == OBJ_USER && lpObj->m_bOff == true && lpObj->m_socket == INVALID_SOCKET)
+	{
+		LeaveCriticalSection(&criti);
+		return true;
+	}
+
 	if (gStalkProtocol)
 	{
 		if (gStalkProtocolId[0] == lpObj->AccountID[0])
@@ -1332,6 +1340,7 @@ void CIOCP::CloseClient(_PER_SOCKET_CONTEXT * lpPerSocketContext, int result)
 	{
 		if (gObj[index].m_bOff)
 		{
+			this->CloseOffClient(index);	// the character stays, the socket of its client does not
 			return;
 		}
 
@@ -1356,6 +1365,20 @@ void CIOCP::CloseClient(_PER_SOCKET_CONTEXT * lpPerSocketContext, int result)
 	}
 }
 
+
+// not in the dump: closes only the socket of an offline character, which leaves the server later with gObjDel
+void CIOCP::CloseOffClient(int index)
+{
+	EnterCriticalSection(&criti);
+
+	if ( gObj[index].m_socket != INVALID_SOCKET )
+	{
+		closesocket(gObj[index].m_socket);
+		gObj[index].m_socket = INVALID_SOCKET;
+	}
+
+	LeaveCriticalSection(&criti);
+}
 
 void CIOCP::CloseClient(int index) // go to game
 {

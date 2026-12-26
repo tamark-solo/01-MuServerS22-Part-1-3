@@ -514,6 +514,7 @@ void GJPUserClose(char* szAccountID);
 void GJPUserClose(LPOBJ lpObj);
 void JGPAccountRequest(SDHP_IDPASSRESULT * lpMsg);
 void GJPAccountFail(short number, char* Id, int DBNumber, int UserNumber);
+void GJPLoginKeep(int aIndex, const void * lpMsg, int iSize);	// local: SDHP_IDPASS kept until its answer, see JGPAccountRequest
 void GJPBillCeckRecv(SDHP_BILLSEARCH_RESULT * lpMsg);
 void GJPUserKillRecv(SDHP_BILLKILLUSER * lpMsg);
 void JGOtherJoin(SDHP_OTHERJOINMSG * lpMsg);

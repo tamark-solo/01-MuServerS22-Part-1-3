@@ -5228,10 +5228,16 @@ short gObjDel(int index)
 		lpObj->m_PlayerData->m_bSendNpcPos = FALSE;
 		lpObj->m_PlayerData->VipType = 0;
 		lpObj->m_PlayerData->m_bPStoreOpen = false;
-		if (g_OffLevel.FindUser(i) != -1)
+
+		// the port asked for the loop variable i, so the entry stayed: COffLevel::Run found it 100 ms later and closed the slot again,
+		// with whoever had taken it since
+		if (g_OffLevel.FindUser(index) != -1)
 		{
-			g_OffLevel.DeleteUser(lpObj->m_Index);
+			g_OffLevel.DeleteUser(index);
 		}
+
+		lpObj->m_bOff = false;
+		lpObj->m_bOffLevel = false;
 
 		lpObj->m_PlayerData->m_iEventMapPoint = 0; // dump gObjDel
 	}
@@ -21336,6 +21342,16 @@ void gObjSecondProc()
 				{
 					GSProtocol.GCCloseMsgSend(lpObj->m_Index, 0);
 					IOCP.CloseClient(lpObj->m_Index);
+
+					// not in the dump: an offline character stays in the world, so it is no longer closing. With the CloseCount 0
+					// left here Dark Side, Oversting and every other CloseCount check refused it
+					if (lpObj->m_bOff == true)
+					{
+						IOCP.CloseOffClient(lpObj->m_Index);
+						lpObj->CloseType = -1;
+						lpObj->CloseCount = -1;
+						continue;
+					}
 				}
 				else if (lpObj->CloseType == 2)
 				{
