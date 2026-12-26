@@ -16,7 +16,7 @@ public:
 		search = Edit(ES_AUTOHSCROLL, L"Tên nhân vật hoặc tài khoản");
 		find = Button(L"Tìm", [this] { Find(Trim(GetText(search))); }, 1);
 		character = Combo();
-		OnChange(character, [this] { Refresh(); });
+		OnChange(character, [this] { app->character = Name(); Refresh(); });
 		who = Label(L"Nhập tên nhân vật hoặc tài khoản rồi bấm Tìm.", false, theme::res.bold);
 
 		hGm = Label(L"QUYỀN GM", false, theme::res.bold);
@@ -72,7 +72,28 @@ public:
 		Refresh();
 	}
 
-	void Activate() override { if (!account.empty()) Refresh(); }
+	void Activate() override
+	{
+		if (!app->connected()) return;
+		if (!app->account.empty()) Open(app->account, app->character);
+		else if (!account.empty()) Refresh();
+	}
+
+	void Open(const wstring & id, const wstring & name)
+	{
+		if (id != account) SetText(search, id);
+		account = id;
+		app->repo.Characters(account, chars);
+		std::vector<wstring> names;
+		int selected = 0;
+		for (const Row & c : chars)
+		{
+			if (Get(c, L"Name") == name) selected = (int)names.size();
+			names.push_back(Get(c, L"Name"));
+		}
+		FillCombo(character, names, selected);
+		Refresh();
+	}
 
 	void Layout() override
 	{
@@ -117,11 +138,9 @@ public:
 		wstring found;
 		int selected = 0;
 		if (!app->repo.FindPlayer(text, found, chars, selected)) { app->Notice(L"Không tìm thấy nhân vật hoặc tài khoản '" + text + L"'."); return; }
-		account = found;
-		std::vector<wstring> names;
-		for (const Row & c : chars) names.push_back(Get(c, L"Name"));
-		FillCombo(character, names, selected);
-		Refresh();
+		app->account = found;
+		app->character = selected < (int)chars.size() ? Get(chars[selected], L"Name") : L"";
+		Open(found, app->character);
 	}
 
 private:

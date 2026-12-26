@@ -42,6 +42,12 @@ public:
 		list.Clear();
 	}
 
+	void Activate() override	// what was found may have been moved or removed on another page
+	{
+		if (!app->connected() || results.empty()) return;
+		if (duplicates) Duplicates(); else Find();
+	}
+
 	void Layout() override
 	{
 		if (!status) return;
@@ -235,6 +241,16 @@ public:
 		panel.Move(r.right - pw, S(30), pw, r.bottom - S(30));
 	}
 
+	void Activate() override
+	{
+		if (!app->connected()) return;
+		const wstring now = Trim(GetText(account)), id = app->account.empty() ? now : app->account;
+		if (id.empty()) return;
+		SetText(account, id);
+		FillNames(app->account.empty() || app->character.empty() ? Chosen() : app->character);
+		Pending();
+	}
+
 	void OnNotify(NMHDR * n) override { list.Handle(n, nullptr); }
 
 private:
@@ -244,14 +260,27 @@ private:
 	Item item;
 	std::vector<wstring> names, indexes;
 
-	void LoadCharacters()
+	wstring Chosen() const { const int c = ComboSel(character); return c >= 0 && c < (int)names.size() ? names[c] : wstring(); }
+
+	void FillNames(const wstring & name)
 	{
-		if (!Ready()) return;
 		std::vector<Row> rows;
 		app->repo.Characters(Trim(GetText(account)), rows);
 		names.clear();
-		for (const Row & c : rows) names.push_back(Get(c, L"Name"));
-		FillCombo(character, names);
+		int selected = 0;
+		for (const Row & c : rows)
+		{
+			if (Get(c, L"Name") == name) selected = (int)names.size();
+			names.push_back(Get(c, L"Name"));
+		}
+		FillCombo(character, names, selected);
+	}
+
+	void LoadCharacters()
+	{
+		if (!Ready()) return;
+		FillNames(L"");
+		if (!names.empty()) { app->account = Trim(GetText(account)); app->character = names[0]; }
 		if (names.empty()) app->Notice(L"Tài khoản không có nhân vật (hoặc không tồn tại).");
 		Pending();
 	}
@@ -318,8 +347,7 @@ public:
 	{
 		classes.Create(hwnd, { { L"Class", 130 } });
 		form.columns = 6;
-		form.fields = { { L"Level", L"Level", Field::INT, {}, 1, app->data.maxNormal }, { L"LevelUpPoint", L"Điểm", Field::INT, {}, 0, 32767 },
-			{ L"Strength", L"Strength", Field::INT, {}, 0, 32767 }, { L"Dexterity", L"Agility", Field::INT, {}, 0, 32767 },
+		form.fields = { { L"Strength", L"Strength", Field::INT, {}, 0, 32767 }, { L"Dexterity", L"Agility", Field::INT, {}, 0, 32767 },
 			{ L"Vitality", L"Vitality", Field::INT, {}, 0, 32767 }, { L"Energy", L"Energy", Field::INT, {}, 0, 32767 },
 			{ L"Leadership", L"Command", Field::INT, {}, 0, 32767 }, { L"Life", L"Máu" }, { L"MaxLife", L"Máu tối đa" },
 			{ L"Mana", L"Mana" }, { L"MaxMana", L"Mana tối đa" }, { L"MapNumber", L"Bản đồ", Field::INT, {}, 0, 255 } };
@@ -358,7 +386,12 @@ public:
 
 	void Activate() override
 	{
-		if (!app->connected() || ListView_GetItemCount(classes.hwnd) > 0) return;
+		if (!app->connected()) return;
+		if (ListView_GetItemCount(classes.hwnd) > 0)
+		{
+			if (!items.dirty && !form.Edited() && !current.empty()) Load(current);
+			return;
+		}
 		Table t;
 		app->src->Select(CHR, L"DefaultClassType", {}, {}, L"[Class]", 0, t);
 		ids.clear();
@@ -498,7 +531,12 @@ public:
 
 	void Activate() override
 	{
-		if (!app->connected() || !tables.empty()) return;
+		if (!app->connected()) return;
+		if (!tables.empty())	// the other pages write to these tables too
+		{
+			if (!editor.form.Edited()) { ClearSelection(); Reload(); }
+			return;
+		}
 		if (presets.empty())
 		{
 			for (DbId db : { ACC, CHR })
@@ -826,7 +864,7 @@ private:
 		count(ACC, L"MEMB_INFO", { { L"bloc_code", L"1" } }, L"Tài khoản bị khóa");
 		count(CHR, L"Character", {}, L"Nhân vật");
 		count(CHR, L"Guild", {}, L"Guild");
-		count(CHR, L"IGC_GremoryCase", {}, L"Item chờ nhận ở Gremory");
+		count(CHR, L"IGC_GremoryCase", { { L"UsedFlag", L"0" } }, L"Item chờ nhận ở Gremory");
 	}
 };
 }

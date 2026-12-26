@@ -55,7 +55,7 @@ inline std::unique_ptr<DemoSource> MakeDemo()
 	def(L"IGC_VIPSystem", L"AccountID:varchar VIPType:int ExpireDate:datetime", L"AccountID");
 	def(L"T_GMSystem", L"Name:varchar AuthorityMask:int Expiry:smalldatetime", L"Name");
 	def(L"Character", L"AccountID:varchar Name:varchar Class:tinyint cLevel:int mLevel:int LevelUpPoint:int mlPoint:int i4thSkillPoint:int Experience:bigint mlExperience:bigint mlNextExp:bigint Strength:int Dexterity:int Vitality:int Energy:int Leadership:int Money:int Ruud:int RESETS:int GrandResets:tinyint InventoryExpansion:tinyint MapNumber:smallint MapPosX:smallint MapPosY:smallint CtlCode:tinyint ChatLimitTime:smallint PkCount:int PkLevel:int PkTime:int Inventory:varbinary MagicList:varbinary", L"Name");
-	def(L"warehouse", L"AccountID:varchar Items:varbinary Money:int Expanded:tinyint WHOpen:tinyint", L"AccountID");
+	def(L"warehouse", L"AccountID:varchar Items:varbinary Money:int WHOpen:tinyint", L"AccountID");
 	def(L"Guild", L"G_Name:varchar G_Master:varchar G_Score:int G_Count:int G_Notice:varchar", L"G_Name");
 	def(L"GuildMember", L"Name:varchar G_Name:varchar G_Level:tinyint G_Status:tinyint", L"Name");
 	def(L"MuCastle_DATA", L"MAP_SVR_GROUP:int SIEGE_START_DATE:datetime SIEGE_END_DATE:datetime SIEGE_GUILDLIST_SETTED:bit SIEGE_ENDED:bit CASTLE_OCCUPY:bit OWNER_GUILD:varchar MONEY:money TAX_RATE_CHAOS:int TAX_RATE_STORE:int TAX_HUNT_ZONE:int", L"MAP_SVR_GROUP");
@@ -64,7 +64,7 @@ inline std::unique_ptr<DemoSource> MakeDemo()
 	def(L"IGC_AccountBan", L"id:bigint AccountID:varchar BanType:tinyint BanTimeConvert:bigint", L"id");
 	def(L"IGC_MachineID_Banned", L"HWID:varchar Note:varchar", L"HWID");
 	def(L"ConnectionHistory", L"ID:int AccountID:varchar ServerName:varchar IP:varchar Date:datetime State:varchar", L"ID");
-	def(L"DefaultClassType", L"Class:tinyint Level:smallint LevelUpPoint:smallint Strength:smallint Dexterity:smallint Vitality:smallint Energy:smallint Leadership:smallint Life:real MaxLife:real Mana:real MaxMana:real MapNumber:smallint Inventory:varbinary", L"Class");
+	def(L"DefaultClassType", L"Class:tinyint Strength:smallint Dexterity:smallint Vitality:smallint Energy:smallint Leadership:smallint Life:real MaxLife:real Mana:real MaxMana:real MapNumber:smallint Inventory:varbinary", L"Class");
 	def(L"IGC_GremoryCase", L"Id:bigint AccountID:varchar Name:varchar StorageType:tinyint ItemType:int ItemIndex:int ItemLevel:tinyint ReceiveDate:bigint ExpireDate:bigint ItemExpireDate:bigint UsedFlag:tinyint", L"Id");
 
 	db->Add(L"MEMB_INFO", { { L"memb___id", L"admin" }, { L"memb__pwd", L"demo" }, { L"memb_name", L"Administrador" }, { L"mail_addr", L"admin@demo.local" }, { L"bloc_code", L"0" }, { L"ctl1_code", L"0" } });
@@ -95,7 +95,7 @@ inline std::unique_ptr<DemoSource> MakeDemo()
 		{ L"CtlCode", L"8" }, { L"PkLevel", L"3" }, { L"InventoryExpansion", L"4" }, { L"Inventory", inv }, { L"MagicList", skills } });
 	db->Add(L"Character", { { L"AccountID", L"admin" }, { L"Name", L"Arqueira" }, { L"Class", L"32" }, { L"cLevel", L"3" }, { L"Inventory", DemoInventory(INVENTORY_SLOTS, {}) } });
 	db->Add(L"Character", { { L"AccountID", L"jogador1" }, { L"Name", L"Delicia" }, { L"Class", L"0" }, { L"cLevel", L"80" }, { L"Inventory", DemoInventory(INVENTORY_SLOTS, { { 12, DemoItem(14, 13, 0, 1, 511) } }) } });
-	db->Add(L"warehouse", { { L"AccountID", L"admin" }, { L"Money", L"5000000" }, { L"Expanded", L"1" }, { L"WHOpen", L"0" },
+	db->Add(L"warehouse", { { L"AccountID", L"admin" }, { L"Money", L"5000000" }, { L"WHOpen", L"0" },
 		{ L"Items", DemoInventory(WAREHOUSE_SLOTS, { { 0, DemoItem(0, 1, 0, 22, 601) }, { 2, DemoItem(5, 0, 15, 90, 602, true, 7, 0x3F) },
 			{ 8, DemoItem(14, 13, 0, 30, 603) }, { 120, DemoItem(12, 0, 0, 100, 604) } }) } });
 	db->Add(L"Guild", { { L"G_Name", L"Lendas" }, { L"G_Master", L"Heroi" }, { L"G_Score", L"10" }, { L"G_Count", L"2" }, { L"G_Notice", L"Bem-vindos" } });
@@ -109,7 +109,7 @@ inline std::unique_ptr<DemoSource> MakeDemo()
 		{ L"TAX_RATE_STORE", L"2" }, { L"TAX_HUNT_ZONE", L"50000" }, { L"OWNER_GUILD", L"Lendas" }, { L"MONEY", L"100000" }, { L"TAX_RATE_CHAOS", L"3" }, { L"CASTLE_OCCUPY", L"1" } });
 	db->Add(L"ConnectionHistory", { { L"ID", L"1" }, { L"AccountID", L"admin" }, { L"ServerName", L"Regular" }, { L"IP", L"127.0.0.1" }, { L"Date", L"2026-12-15 20:10" }, { L"State", L"Connect" } });
 	for (int base : { 0, 1, 2, 3, 4 })
-		db->Add(L"DefaultClassType", { { L"Class", ToStr(base << 4) }, { L"Level", L"1" }, { L"Strength", L"18" }, { L"Dexterity", L"18" }, { L"Vitality", L"15" },
+		db->Add(L"DefaultClassType", { { L"Class", ToStr(base << 4) }, { L"Strength", L"18" }, { L"Dexterity", L"18" }, { L"Vitality", L"15" },
 			{ L"Energy", L"30" }, { L"Inventory", DemoInventory(INVENTORY_SLOTS, { { 0, DemoItem(base == 0 ? 5 : base == 2 ? 4 : 1, 0, 0, 20, 0) } }) } });
 	return db;
 }

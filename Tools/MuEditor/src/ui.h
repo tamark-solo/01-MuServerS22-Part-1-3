@@ -693,7 +693,27 @@ public:
 		return (int)((fields.size() + columns - 1) / columns) * row;
 	}
 
-	void Load(const Row & r)
+	// true when something was typed since the last Load
+	bool Edited() const
+	{
+		if (m_loaded.size() != fields.size()) return false;
+		for (size_t i = 0; i < fields.size(); ++i) if (fields[i].control && Value(fields[i], Row()) != m_loaded[i]) return true;
+		return false;
+	}
+
+	// keep = the values are changes that were not saved yet
+	void Load(const Row & r, bool keep = false)
+	{
+		Show(r);
+		if (keep) return;
+		m_loaded.clear();
+		for (const Field & f : fields) m_loaded.push_back(f.control ? Value(f, Row()) : wstring());
+	}
+
+private:
+	std::vector<wstring> m_loaded;
+
+	void Show(const Row & r)
 	{
 		for (Field & f : fields)
 		{
@@ -715,6 +735,7 @@ public:
 		}
 	}
 
+public:
 	wstring Value(const Field & f, const Row & old) const
 	{
 		if (f.kind == Field::CHECK) return Button_GetCheck(f.control) == BST_CHECKED ? L"1" : L"0";

@@ -100,6 +100,7 @@ struct App
 	Repo repo;
 	Logger log;
 	HWND main = nullptr;
+	wstring account, character;		// the ones the user works with: every page opens on them
 	std::function<void(const wstring & account, const wstring & character, int slot)> openItem;
 	std::function<void()> refreshHeader;
 

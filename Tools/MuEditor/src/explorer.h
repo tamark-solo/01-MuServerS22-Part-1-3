@@ -302,6 +302,8 @@ public:
 		});
 	}
 
+	bool Edited() const { return info.Edited() || extra.Edited() || money.Edited() || vip.Edited(); }
+
 	void Load(const wstring & id)
 	{
 		account = id;
@@ -324,7 +326,7 @@ public:
 		const bool online = GetInt(stat, L"ConnectStat") != 0;
 		SetText(status, id.empty() ? L"Hãy chọn một tài khoản trong danh sách." :
 			id + L"   " + OnlineText(online) + (stat.empty() ? L"   (chưa từng đăng nhập)" :
-			L"   server " + Get(stat, L"ServerName") + L"   IP " + Get(stat, L"IP") + L"   đăng nhập lần cuối " + Get(stat, L"ConnectTM").substr(0, 16)));
+			L"   server " + Get(stat, L"ServerName") + L"   IP " + Get(stat, L"IP") + L"   đăng nhập lần cuối " + Get(stat, L"ConnectTM").substr(0, 16)) + Banned(id));
 	}
 
 	void Layout() override
@@ -354,6 +356,15 @@ private:
 	Form info, extra, money, vip;
 	HWND status{}, h1{}, h2{}, h3{}, h4{}, save{}, password{}, setPassword{};
 	Row memb, chars, coins, vips;
+
+	// the timed / permanent ban of the GM page is another table than the state field below
+	wstring Banned(const wstring & id)
+	{
+		Row ban;
+		if (!app->src->One(ACC, L"IGC_AccountBan", { { L"AccountID", id } }, ban)) return L"";
+		const wstring text = app->repo.BanStatus(id);
+		return text.find(L"Không bị khóa") == 0 ? L"" : L"   " + text.substr(0, text.find(L"   ("));
+	}
 
 	void Save()
 	{
@@ -409,8 +420,8 @@ public:
 		status = Label(L"", false, theme::res.bold);
 		form.columns = 5;
 		save = Button(L"Lưu nhân vật", [this] { Save(); }, 1);
-		unstuck = Button(L"Đưa về Lorencia", [this] { Set(L"MapNumber", L"0"); Set(L"MapPosX", L"133"); Set(L"MapPosY", L"125"); form.Load(shown); });
-		clearPk = Button(L"Xóa PK", [this] { Set(L"PkCount", L"0"); Set(L"PkLevel", L"3"); Set(L"PkTime", L"0"); form.Load(shown); });
+		unstuck = Button(L"Đưa về Lorencia", [this] { Set(L"MapNumber", L"0"); Set(L"MapPosX", L"133"); Set(L"MapPosY", L"125"); form.Load(shown, true); });
+		clearPk = Button(L"Xóa PK", [this] { Set(L"PkCount", L"0"); Set(L"PkLevel", L"3"); Set(L"PkTime", L"0"); form.Load(shown, true); });
 		h = Label(L"GAME MASTER (bảng T_GMSystem)", false, theme::res.bold);
 		gm.columns = 5;
 		gm.fields = { { L"AuthorityMask", L"AuthorityMask", Field::INT }, { L"Expiry", L"Hạn dùng (NNNN-TT-NN)" } };
@@ -431,6 +442,8 @@ public:
 		}, 2);
 		hint = Label(L"Cách nhanh hơn: dùng trang GM nhanh. GM cần cả loại nhân vật GM lẫn hạn dùng còn hiệu lực ở đây.");
 	}
+
+	bool Edited() const { return form.Edited() || gm.Edited(); }
 
 	void Load(const wstring & acc, const wstring & charName)
 	{
@@ -763,8 +776,11 @@ public:
 	void Activate() override
 	{
 		if (!app->connected()) return;
-		if (ListView_GetItemCount(accounts.hwnd) == 0) { Search(); return; }
-		if (inventory.dirty || warehouse.dirty || skills.dirty) return;
+		if (ListView_GetItemCount(accounts.hwnd) == 0 && app->account.empty()) { Search(); return; }
+		if (inventory.dirty || warehouse.dirty || skills.dirty || account.Edited() || character.Edited()) return;
+		const wstring id = app->account, name = app->character;
+		if (!id.empty() && id != accountId) { accountId = id; charName.clear(); SetText(search, L""); }
+		if (!id.empty() && !name.empty()) charName = name;
 		Reload();
 	}
 
@@ -809,7 +825,7 @@ public:
 		SelectAccount(acc);
 		if (!character_.empty())
 		{
-			charName = character_;
+			charName = app->character = character_;
 			LoadCharacter();
 			for (size_t i = 0; i < charRows.size(); ++i)
 				if (Get(charRows[i], L"Name") == character_) chars.Select((int)i);
@@ -872,7 +888,7 @@ public:
 			const wstring name = Get(charRows[row], L"Name");
 			if (name == charName) return;
 			if ((inventory.dirty || skills.dirty) && !Confirm(app->main, L"Bỏ các thay đổi chưa lưu của " + charName + L"?")) return;
-			charName = name;
+			charName = app->character = name;
 			LoadCharacter();
 			if (tab == 0) Tab(1);
 		});
@@ -918,8 +934,9 @@ private:
 	{
 		if (id == accountId) return;
 		if (!CanLeave()) return;
-		accountId = id;
+		accountId = app->account = id;
 		charName.clear();
+		app->character.clear();
 		account.Load(id);
 		LoadCharacters();
 		LoadCharacter();

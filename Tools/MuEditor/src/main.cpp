@@ -138,7 +138,7 @@ public:
 			{ ACC, L"IGC_MachineID_Banned", L"Máy bị khóa (HWID)" }, { CHR, L"IGC_BlockChat", L"Cấm chat" },
 			{ ACC, L"IGC_VIPSystem", L"Danh sách VIP" }, { CHR, L"T_GMSystem", L"Game Master" } }));
 		pages.emplace_back(new TablePage(L"Online, buff, shop", { { ACC, L"MEMB_STAT", L"Trạng thái online" }, { ACC, L"ConnectionHistory", L"Lịch sử đăng nhập" },
-			{ CHR, L"IGC_PeriodBuffInfo", L"Buff có thời hạn" }, { CHR, L"IGC_PeriodItemInfo", L"Item có thời hạn" },
+			{ CHR, L"IGC_PeriodBuff", L"Buff có thời hạn" }, { CHR, L"IGC_PeriodItem", L"Item có thời hạn" },
 			{ ACC, L"T_InGameShop_Point", L"Coin (WCoin / Goblin)" }, { CHR, L"T_InGameShop_Items", L"Item cash shop" },
 			{ CHR, L"IGC_SeasonPass", L"Season Pass" }, { CHR, L"IGC_ResetInfo", L"Reset" } }));
 		pages.emplace_back(new TablePage(L"Tất cả bảng", {}));
@@ -300,6 +300,8 @@ private:
 	void Reset()
 	{
 		for (auto & p : pages) p->Reset();
+		app.account.clear();
+		app.character.clear();
 		const int keep = current;
 		current = -1;
 		app.refreshHeader();

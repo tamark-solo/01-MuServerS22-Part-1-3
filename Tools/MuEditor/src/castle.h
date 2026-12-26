@@ -620,12 +620,7 @@ private:
 		for (const wstring & r : registered)
 			if (_wcsicmp(r.c_str(), name.c_str()) == 0) { app->log.Add(false, name + L" đã đăng ký rồi."); return; }
 
-		Table t;
-		long long seq = 0;
-		if (app->src->Select(CHR, L"MuCastle_REG_SIEGE", { { L"MAP_SVR_GROUP", Group() } }, {}, L"", 200, t))
-			for (size_t i = 0; i < t.size(); ++i) seq = std::max(seq, GetInt(t.row(i), L"SEQ_NUM"));
-		Reloaded(app->src->Insert(CHR, L"MuCastle_REG_SIEGE", { { L"MAP_SVR_GROUP", Group() }, { L"REG_SIEGE_GUILD", name },
-			{ L"REG_MARKS", ToStr(ToInt(GetText(marks))) }, { L"IS_GIVEUP", L"0" }, { L"SEQ_NUM", ToStr(seq + 1) } }));
+		Reloaded(app->repo.AddSiegeGuild(Group(), name, ToInt(GetText(marks))));
 	}
 
 	void RemoveReg()

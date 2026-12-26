@@ -409,9 +409,26 @@ public:
 		Row set = { { L"Items", Hex(blob.data(), blob.size(), blob.size()) }, { L"Money", money } };
 		if (exists) return src->Update(CHR, L"warehouse", { { L"AccountID", account } }, set, {}, &old);
 		set[L"AccountID"] = account;
-		set[L"Expanded"] = L"0";
 		set[L"WHOpen"] = L"0";
 		return src->Insert(CHR, L"warehouse", set);
+	}
+
+	// a siege registration; SEQ_NUM is numbered by the database when it is an identity column
+	bool AddSiegeGuild(const wstring & group, const wstring & guild, long long marks)
+	{
+		Clear();
+		Row r = { { L"MAP_SVR_GROUP", group }, { L"REG_SIEGE_GUILD", guild }, { L"REG_MARKS", ToStr(marks) }, { L"IS_GIVEUP", L"0" } };
+		std::vector<Column> cols;
+		src->Schema(CHR, L"MuCastle_REG_SIEGE", cols);
+		if (std::none_of(cols.begin(), cols.end(), [](const Column & c) { return c.identity && _wcsicmp(c.name.c_str(), L"SEQ_NUM") == 0; }))
+		{
+			Table t;
+			long long seq = 0;
+			if (src->Select(CHR, L"MuCastle_REG_SIEGE", { { L"MAP_SVR_GROUP", group } }, {}, L"", 200, t))
+				for (size_t i = 0; i < t.size(); ++i) seq = std::max(seq, GetInt(t.row(i), L"SEQ_NUM"));
+			r[L"SEQ_NUM"] = ToStr(seq + 1);
+		}
+		return src->Insert(CHR, L"MuCastle_REG_SIEGE", r);
 	}
 
 	bool NewSerial(Item & item)
