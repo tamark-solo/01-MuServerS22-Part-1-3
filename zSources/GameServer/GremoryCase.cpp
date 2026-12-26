@@ -449,6 +449,11 @@ void CGremoryCase::GDReqAddItemToGremoryCase(int iIndex, _stGremoryCaseItem stIt
 		SocketOption[1] = ITEM_GET_INDEX(iMuunEvolutionItemID);
 	}
 
+	else
+	{
+		memcpy(SocketOption, stItem.btItemExcSlot, sizeof(SocketOption));
+	}
+
 	int iRecvDuration = (stItem.btRewardSource < MAX_GREMORYCASE_REWARD_TYPES) ? this->m_iRewardExpiryTime[stItem.btRewardSource] : 0;
 
 	if (iRecvDuration <= 0)

@@ -283,6 +283,7 @@ void CLuaBag::ResolveResult(const LUA_BAG_ITEM_RESULT & Result, BAG_RESULT_ITEM 
 	Item.btSetOption = Result.SetOption;
 	Item.btSocketCount = 0;
 	Item.bPentagramNoSlots = false;
+	Item.bExcSlot = false;
 	Item.btMainAttribute = 0xFF;
 	Item.iMuunEvolutionItemNum = Result.MuunEvolutionItemNum;
 	Item.iDuration = Result.Duration;
@@ -424,6 +425,7 @@ void CLuaBag::ResolveResult(const LUA_BAG_ITEM_RESULT & Result, BAG_RESULT_ITEM 
 	else
 	{
 		Item.btNewOption = g_ItemDropControl.MakeBagExcOption(Result.Exc, MAX_BAG_ITEM_EXC, iType, Option1, Option2, Item.btSocketOption);	// 1404E1890
+		Item.bExcSlot = true;
 	}
 
 	Item.btOption1 = Option1;
@@ -469,6 +471,11 @@ bool CLuaBag::CreateResultItem(int aIndex, const LUA_BAG_ITEM_RESULT & Result)
 		stItem.btItemMainAttribute = Item.btMainAttribute;
 		stItem.wMuunEvoItemType = ITEM_GET_TYPE(Item.iMuunEvolutionItemNum);
 		stItem.btMuunEvoItemIndex = ITEM_GET_INDEX(Item.iMuunEvolutionItemNum);
+
+		if (Item.bExcSlot == true)
+		{
+			memcpy(stItem.btItemExcSlot, Item.btSocketOption, sizeof(stItem.btItemExcSlot));
+		}
 
 		g_GremoryCase.GDReqAddItemToGremoryCase(Result.LootIndex, stItem, Result.GremoryCaseReceiptDuration);
 		return true;
@@ -626,6 +633,11 @@ bool CLuaBag::MakeItemFromBagForGremoryCase(int aIndex, BAG_ITEM * m_Item, _stGr
 	Item.btItemSocketCount = (BagItem.bPentagramNoSlots == true) ? GC_PENTAGRAM_NO_SLOTS : BagItem.btSocketCount;
 	Item.wMuunEvoItemType = ITEM_GET_TYPE(BagItem.iMuunEvolutionItemNum);
 	Item.btMuunEvoItemIndex = ITEM_GET_INDEX(BagItem.iMuunEvolutionItemNum);
+
+	if (BagItem.bExcSlot == true)
+	{
+		memcpy(Item.btItemExcSlot, BagItem.btSocketOption, sizeof(Item.btItemExcSlot));
+	}
 
 	return true;
 }

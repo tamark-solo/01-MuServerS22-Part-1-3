@@ -383,6 +383,7 @@ struct _stGremoryCaseItem
 		this->btItemMainAttribute = 0;
 		this->wMuunEvoItemType = 0;
 		this->btMuunEvoItemIndex = 0;
+		memset(this->btItemExcSlot, 0xFF, sizeof(this->btItemExcSlot));
 	}
 
 	BYTE btStorageType;
@@ -399,6 +400,7 @@ struct _stGremoryCaseItem
 	BYTE btItemMainAttribute;
 	WORD wMuunEvoItemType;
 	BYTE btMuunEvoItemIndex;
+	BYTE btItemExcSlot[5];	// excellent options 6.. of the mastery gear (CItemOptionTypeMng::AddExcOption keeps them in the socket bytes), 0xFF empty
 };
 
 #define GC_PENTAGRAM_NO_SLOTS	0xFF	// _stGremoryCaseItem::btItemSocketCount: a pentagram without slots (LuaCreateItemBagItem 1400C39A0 count 0)

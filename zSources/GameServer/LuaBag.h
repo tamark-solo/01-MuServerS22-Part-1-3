@@ -86,6 +86,7 @@ struct BAG_RESULT_ITEM
 	BYTE btSocketCount;
 	bool bPentagramNoSlots;	// pentagram with count 0: no slots (GC_PENTAGRAM_NO_SLOTS to the Gremory Case)
 	BYTE btSocketOption[MAX_SOCKET_OPTION];
+	bool bExcSlot;	// btSocketOption has the excellent options 6.. of mastery gear
 	BYTE btMainAttribute;
 	BYTE btOptSlot[MAX_BAG_ITEM_OPTSLOT];	// CItem::m_ExtOption
 	int iMuunEvolutionItemNum;
