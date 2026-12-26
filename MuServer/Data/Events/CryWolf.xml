@@ -128,7 +128,7 @@
 
 	<MvP_ScoreKillReward Balgass="7000" DarkElf="3000" Balram="600" Soram="700" DeathSpirit="600" Tanker="1000" Contractor="6000" />
 	<MvP_RankScoreReward RankD="0" RankC="1001" RankB="3001" RankA="5001" RankS="10001" />
-	<MvP_RankExpReward RankD="0" RankC="200000" RankB="800000" RankA="1200000" RankS="1800000" />
+	<MvP_RankExpReward RankD="0" RankC="20000000" RankB="80000000" RankA="120000000" RankS="180000000" />
 	
 	<Benefit Enable="1" PlusChaosRate="5" MonsterHPRate="90" KundunHPRefill="0" /> <!-- KundunHPRefill, 0/1 -->
 	<Penalty Enable="0" GemDropPenaltyRate="70" GettingExpPenaltyRate="100" />

@@ -102,7 +102,7 @@
 		<Room Number="6" MinLevel="1700" MaxLevel="MAX" />
 	</EntryLevel>
 
-	<Room Number="0" RewardExp="60000">
+	<Room Number="0" RewardExp="600000">
 		<Monster LevelMultiplier="1.06" HPMultiplier="1.46" DamageMultiplier="1.02" DefenseMultiplier="1.03" />
 		<InterimChest SuccessRate="400">
 			<Chest Number="1" EventBagID="1200" BagUseCount="1" Rate="476192" />
@@ -118,7 +118,7 @@
 			<Chest Number="6" EventBagID="1208" BagUseCount="5" Rate="7" />
 		</FinalChest>
 	</Room>
-	<Room Number="1" RewardExp="100000">
+	<Room Number="1" RewardExp="10000000">
 		<Monster LevelMultiplier="1.53" HPMultiplier="5.39" DamageMultiplier="4.62" DefenseMultiplier="2.09" />
 		<InterimChest SuccessRate="400">
 			<Chest Number="1" EventBagID="1200" BagUseCount="1" Rate="476192" />
@@ -134,7 +134,7 @@
 			<Chest Number="6" EventBagID="1208" BagUseCount="5" Rate="7" />
 		</FinalChest>
 	</Room>
-	<Room Number="2" RewardExp="130000">
+	<Room Number="2" RewardExp="130000000">
 		<Monster LevelMultiplier="5.19" HPMultiplier="30.50" DamageMultiplier="12.45" DefenseMultiplier="18.20" />
 		<InterimChest SuccessRate="400">
 			<Chest Number="1" EventBagID="1200" BagUseCount="1" Rate="476192" />
@@ -150,7 +150,7 @@
 			<Chest Number="6" EventBagID="1208" BagUseCount="5" Rate="7" />
 		</FinalChest>
 	</Room>
-	<Room Number="3" RewardExp="160000">
+	<Room Number="3" RewardExp="160000000">
 		<Monster LevelMultiplier="6.02" HPMultiplier="55.61" DamageMultiplier="23.39" DefenseMultiplier="22.00" />
 		<InterimChest SuccessRate="400">
 			<Chest Number="1" EventBagID="1200" BagUseCount="1" Rate="476192" />
@@ -166,7 +166,7 @@
 			<Chest Number="6" EventBagID="1208" BagUseCount="5" Rate="7" />
 		</FinalChest>
 	</Room>
-	<Room Number="4" RewardExp="190000">
+	<Room Number="4" RewardExp="190000000">
 		<Monster LevelMultiplier="9.33" HPMultiplier="172.15" DamageMultiplier="67.89" DefenseMultiplier="35.79" />
 		<InterimChest SuccessRate="400">
 			<Chest Number="1" EventBagID="1200" BagUseCount="1" Rate="476192" />
@@ -182,7 +182,7 @@
 			<Chest Number="6" EventBagID="1208" BagUseCount="5" Rate="7" />
 		</FinalChest>
 	</Room>
-	<Room Number="5" RewardExp="210000">
+	<Room Number="5" RewardExp="210000000">
 		<Monster LevelMultiplier="11.74" HPMultiplier="235.21" DamageMultiplier="87.30" DefenseMultiplier="45.64" />
 		<InterimChest SuccessRate="400">
 			<Chest Number="1" EventBagID="1200" BagUseCount="1" Rate="476192" />
@@ -198,7 +198,7 @@
 			<Chest Number="6" EventBagID="1208" BagUseCount="5" Rate="7" />
 		</FinalChest>
 	</Room>
-	<Room Number="6" RewardExp="240000">
+	<Room Number="6" RewardExp="240000000">
 		<Monster LevelMultiplier="14.21" HPMultiplier="277.25" DamageMultiplier="97.19" DefenseMultiplier="56.65" />
 		<InterimChest SuccessRate="400">
 			<Chest Number="1" EventBagID="1200" BagUseCount="1" Rate="476192" />

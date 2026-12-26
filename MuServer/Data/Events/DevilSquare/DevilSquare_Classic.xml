@@ -211,40 +211,40 @@
 
 	<RankingBonusSettings>
 	<!-- Devil Square 1 -->
-		<Square Level="0" RankingPlace="0" ExpBonus="6000" ZenBonus="30000" />
-		<Square Level="0" RankingPlace="1" ExpBonus="4000" ZenBonus="25000" />
-		<Square Level="0" RankingPlace="2" ExpBonus="2000" ZenBonus="20000" />
-		<Square Level="0" RankingPlace="3" ExpBonus="1000" ZenBonus="15000" />
+		<Square Level="0" RankingPlace="0" ExpBonus="60000" ZenBonus="30000" />
+		<Square Level="0" RankingPlace="1" ExpBonus="40000" ZenBonus="25000" />
+		<Square Level="0" RankingPlace="2" ExpBonus="20000" ZenBonus="20000" />
+		<Square Level="0" RankingPlace="3" ExpBonus="10000" ZenBonus="15000" />
 	<!-- Devil Square 2 -->
-		<Square Level="1" RankingPlace="0" ExpBonus="8000" ZenBonus="40000" />
-		<Square Level="1" RankingPlace="1" ExpBonus="6000" ZenBonus="35000" />
-		<Square Level="1" RankingPlace="2" ExpBonus="4000" ZenBonus="30000" />
-		<Square Level="1" RankingPlace="3" ExpBonus="2000" ZenBonus="25000" />
+		<Square Level="1" RankingPlace="0" ExpBonus="800000" ZenBonus="40000" />
+		<Square Level="1" RankingPlace="1" ExpBonus="600000" ZenBonus="35000" />
+		<Square Level="1" RankingPlace="2" ExpBonus="400000" ZenBonus="30000" />
+		<Square Level="1" RankingPlace="3" ExpBonus="200000" ZenBonus="25000" />
 	<!-- Devil Square 3 -->
-		<Square Level="2" RankingPlace="0" ExpBonus="10000" ZenBonus="50000" />
-		<Square Level="2" RankingPlace="1" ExpBonus="8000" ZenBonus="45000" />
-		<Square Level="2" RankingPlace="2" ExpBonus="6000" ZenBonus="40000" />
-		<Square Level="2" RankingPlace="3" ExpBonus="4000" ZenBonus="35000" />
+		<Square Level="2" RankingPlace="0" ExpBonus="10000000" ZenBonus="50000" />
+		<Square Level="2" RankingPlace="1" ExpBonus="8000000" ZenBonus="45000" />
+		<Square Level="2" RankingPlace="2" ExpBonus="6000000" ZenBonus="40000" />
+		<Square Level="2" RankingPlace="3" ExpBonus="4000000" ZenBonus="35000" />
 	<!-- Devil Square 4 -->
-		<Square Level="3" RankingPlace="0" ExpBonus="20000" ZenBonus="60000" />
-		<Square Level="3" RankingPlace="1" ExpBonus="10000" ZenBonus="55000" />
-		<Square Level="3" RankingPlace="2" ExpBonus="8000" ZenBonus="50000" />
-		<Square Level="3" RankingPlace="3" ExpBonus="6000" ZenBonus="45000" />
+		<Square Level="3" RankingPlace="0" ExpBonus="20000000" ZenBonus="60000" />
+		<Square Level="3" RankingPlace="1" ExpBonus="10000000" ZenBonus="55000" />
+		<Square Level="3" RankingPlace="2" ExpBonus="8000000" ZenBonus="50000" />
+		<Square Level="3" RankingPlace="3" ExpBonus="6000000" ZenBonus="45000" />
 	<!-- Devil Square 5 -->
-		<Square Level="4" RankingPlace="0" ExpBonus="22000" ZenBonus="70000" />
-		<Square Level="4" RankingPlace="1" ExpBonus="20000" ZenBonus="65000" />
-		<Square Level="4" RankingPlace="2" ExpBonus="10000" ZenBonus="60000" />
-		<Square Level="4" RankingPlace="3" ExpBonus="8000" ZenBonus="55000" />
+		<Square Level="4" RankingPlace="0" ExpBonus="22000000" ZenBonus="70000" />
+		<Square Level="4" RankingPlace="1" ExpBonus="20000000" ZenBonus="65000" />
+		<Square Level="4" RankingPlace="2" ExpBonus="10000000" ZenBonus="60000" />
+		<Square Level="4" RankingPlace="3" ExpBonus="8000000" ZenBonus="55000" />
 	<!-- Devil Square 6 -->
-		<Square Level="5" RankingPlace="0" ExpBonus="24000" ZenBonus="80000" />
-		<Square Level="5" RankingPlace="1" ExpBonus="22000" ZenBonus="75000" />
-		<Square Level="5" RankingPlace="2" ExpBonus="20000" ZenBonus="70000" />
-		<Square Level="5" RankingPlace="3" ExpBonus="10000" ZenBonus="65000" />
+		<Square Level="5" RankingPlace="0" ExpBonus="24000000" ZenBonus="80000" />
+		<Square Level="5" RankingPlace="1" ExpBonus="22000000" ZenBonus="75000" />
+		<Square Level="5" RankingPlace="2" ExpBonus="20000000" ZenBonus="70000" />
+		<Square Level="5" RankingPlace="3" ExpBonus="10000000" ZenBonus="65000" />
 	<!-- Devil Square 7 -->
-		<Square Level="6" RankingPlace="0" ExpBonus="26000" ZenBonus="150000" />
-		<Square Level="6" RankingPlace="1" ExpBonus="24000" ZenBonus="140000" />
-		<Square Level="6" RankingPlace="2" ExpBonus="22000" ZenBonus="120000" />
-		<Square Level="6" RankingPlace="3" ExpBonus="20000" ZenBonus="90000" />
+		<Square Level="6" RankingPlace="0" ExpBonus="26000000" ZenBonus="150000" />
+		<Square Level="6" RankingPlace="1" ExpBonus="24000000" ZenBonus="140000" />
+		<Square Level="6" RankingPlace="2" ExpBonus="22000000" ZenBonus="120000" />
+		<Square Level="6" RankingPlace="3" ExpBonus="20000000" ZenBonus="90000" />
 	</RankingBonusSettings>
 
 	<RewardExpSettings>

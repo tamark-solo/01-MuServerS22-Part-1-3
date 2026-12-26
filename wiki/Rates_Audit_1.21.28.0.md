@@ -35,4 +35,5 @@ Ability Crystal nằm ở `ItemDrop_Character.xml`; đồ hằng tuần của qu
 - Giờ vàng vẫn tắt. Hộp Kundun và đồ của map giữ theo bảng trên.
 - Exp nền `StaticExp`: Normal 10 (level 1–400), Master 100 (400–800), Majestic 1000 (từ 800, class bậc 4).
 - Vật phẩm tăng exp cộng % với nhau rồi nhân lên exp nền (`CheckItemOptForGetExpExRenewal`), thêm `PremiumExpRangeList`. Đủ bộ khoảng 8,6 đến 10 lần. `MinExpPercent` đầu đổi 0 thành 1, vì mức 0 cộng dư 10% cho người không dùng vật phẩm.
-- Exp thưởng của event, nhiệm vụ và bình exp không nhân theo `StaticExp`.
+- Exp thưởng cuối event không nhân theo `StaticExp`, nên đã nhân sẵn trong file: Blood Castle, Chaos Castle, Devil Square, Doppelganger cấp 1 x10, cấp 2 x100, cấp 3–7 x1000; Crywolf x100 (cao hơn sẽ tràn số int). Nhiệm vụ, bình exp và Arca Battle giữ mức cũ.
+- Devil Square: sửa trực tiếp `ExpBonus`. Không tăng `RewardExpSettings Multiplier`, vì trong code nó nhân vào zen chứ không nhân vào exp (`SetBonus` trong `DevilSquare.cpp`).

@@ -77,12 +77,12 @@
 	</EntryLevel>
 
 	<RewardExpSettings>
-		<Castle Level="0" Multiplier="1.0" /> <!-- Chaos Castle 1 -->
-		<Castle Level="1" Multiplier="1.0" /> <!-- Chaos Castle 2 -->
-		<Castle Level="2" Multiplier="1.0" /> <!-- Chaos Castle 3 -->
-		<Castle Level="3" Multiplier="1.0" /> <!-- Chaos Castle 4 -->
-		<Castle Level="4" Multiplier="1.0" /> <!-- Chaos Castle 5 -->
-		<Castle Level="5" Multiplier="1.0" /> <!-- Chaos Castle 6 -->
-		<Castle Level="6" Multiplier="1.0" /> <!-- Chaos Castle 7 -->
+		<Castle Level="0" Multiplier="10.0" /> <!-- Chaos Castle 1 -->
+		<Castle Level="1" Multiplier="100.0" /> <!-- Chaos Castle 2 -->
+		<Castle Level="2" Multiplier="1000.0" /> <!-- Chaos Castle 3 -->
+		<Castle Level="3" Multiplier="1000.0" /> <!-- Chaos Castle 4 -->
+		<Castle Level="4" Multiplier="1000.0" /> <!-- Chaos Castle 5 -->
+		<Castle Level="5" Multiplier="1000.0" /> <!-- Chaos Castle 6 -->
+		<Castle Level="6" Multiplier="1000.0" /> <!-- Chaos Castle 7 -->
 	</RewardExpSettings>
 </ChaosCastle>
