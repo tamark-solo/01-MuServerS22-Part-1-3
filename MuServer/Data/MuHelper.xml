@@ -123,7 +123,7 @@
 -->
 
 <MuHelper>
-	<Helper Enable="1" MinLevel="80" MinVipLevel="-1">
+	<Helper Enable="1" MinLevel="60" MinVipLevel="-1">
 		<Cost GeneralMultiplier="7.0" DiscountMultiplier="1.0" EventMultiplier="1.0" ChargeInterval="5" />
 		
 		<Timing MaxUseTime="1000">

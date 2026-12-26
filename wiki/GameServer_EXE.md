@@ -133,6 +133,13 @@ Chạy thật trên server thử, 16 class, chỉ số thấp và rất cao:
 - **Rà NPC:** bấm thử 191 vị trí NPC trên 6 loại server. Không có NPC nào thiếu tên ở client hay chồng lên nhau. Đã bỏ 6 Lumen ở map 114 vì đứng trong tường.
 - **Không trả lời, giống bản gốc:** Mirage 385 / 722, Mait 643, Spirit Nixie 748, cây anh đào 451 và 6 vật thể Crywolf 204–209.
 
+## Rơi ngọc và level của MU Helper (2026-12-26)
+
+- **Ngọc:** Chaos, Bless, Soul, Life, Creation rơi từ `Items/Drop/AllMonsterBag.xml`, nhóm `All` (180 trên 2.396 lần quay của `MainItemDropControl`). Mỗi level quái (13 đến 149) có dòng riêng. Bản gốc chỉ cho 0,03–0,17 % mỗi quái ở map thường (1 viên trên 600 đến 3.000 quái); log thật: khoảng 460 quái, 0 viên.
+- **Đã nâng:** mỗi level có tổng 0,5 % (khoảng 1 viên trên 200 quái), giữ tỷ lệ giữa các loại ngọc. Tổng `Rate` của 5 ngọc ở mỗi level là khoảng 66.556 (`Rate` / 1.000.000 x 180 / 2.396). Level 91, 103, 116, 136 trước không có ngọc, nay dùng dòng của level liền trước. Quái level 150 trở lên không đổi.
+- **Thử trên server riêng:** 9 loại quái, 20.000 lượt mỗi loại: 0,44–0,58 %.
+- **MU Helper:** `MuHelper.xml` `MinLevel` 80 thành 60. Chỉ server chặn (`CGReqMuBotUse`, `gObjMuBotPayForUse`); client chỉ đòi level 1, xem `Main_EXE.md`. Thử: level 59 bị từ chối, 60, 79, 80 chạy được.
+
 ## Đồ khởi đầu theo class trong shop NPC (2026-12-26)
 
 Thay cho phần đồ và sách skill thêm vào Hanzo, Pasi, Gillard, Lala, Rhea, Marce ở mục "Đồ khởi đầu trong shop NPC"; Gillard đã trả về hàng cũ, Lala giữ thêm thuốc và tên ở tab 2.
