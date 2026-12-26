@@ -53,7 +53,7 @@ Server dùng giờ của máy. Client không có lịch Blood Castle, Devil Squa
 
 ## Devil Square và Mastery Box làm lại (2026-12-26)
 
-**Trạng thái:** đã thử trên server riêng, **chưa đưa lên `C:\MuServer`**. Dữ liệu và exe phải lên cùng lúc: túi quà mới chạy với exe cũ thì đồ Blood Angel/Dark Angel mất một phần dòng excellent (xem `GameServer_EXE.md`, mục Gremory Case).
+**Trạng thái:** đã thử trên server riêng; exe và dữ liệu (cả Blood Castle) đã chép vào `C:\MuServer` lúc 21:40 ngày 2026-12-26, có hiệu lực khi mở lại GameServer. Bản exe trước là `IGC.GameServer_R.exe.old2140`. Muốn quay lại thì trả cả dữ liệu và exe: túi quà mới chạy với exe cũ thì đồ Blood Angel/Dark Angel mất một phần dòng excellent (xem `GameServer_EXE.md`, mục Gremory Case).
 
 - **Lịch:** 24 trận mỗi ngày, bắt đầu phút 40 mỗi giờ, mở cửa phút 35, đánh 20 phút. Giới hạn vào cửa 24 (`EventMapPoint.xml` và hai gói trong `VIPSystem.xml`, VIP trước là 6).
 - **Giới hạn quà** (`EventMapPoint.xml`, nhóm `RewardLimit`, sửa thêm, dump không có):
