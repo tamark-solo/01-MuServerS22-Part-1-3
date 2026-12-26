@@ -913,6 +913,8 @@
 		<Msg ID="887" Text="A sale was refused, your %s limit is reached" />
 		<Msg ID="889" Text="You do not have enough Special Pass points, %d are required." />
 		<Msg ID="890" Text="This option has already reached its maximum level." />
+		<Msg ID="891" Text="The event rewards of today are used up on this PC or account, this round gave EXP and Zen only." />
+		<Msg ID="892" Text="Your contribution was too low for a reward, this round gave EXP and Zen only." />
 	</Message>
 	
 	<VIPSystem>

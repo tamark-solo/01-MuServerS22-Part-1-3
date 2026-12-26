@@ -34,6 +34,7 @@ CEventMapPoint::CEventMapPoint()
 	}
 
 	memset(this->m_iPoint, 0, sizeof(this->m_iPoint));
+	this->m_dwRewardDay = 0;
 }
 
 CEventMapPoint::~CEventMapPoint()
@@ -132,6 +133,7 @@ void CEventMapPoint::Load(LPSTR szFile)
 
 	this->m_vtRewardCondition.clear();
 	this->m_vtRewardCount.clear();
+	this->m_mapRewardLimit.clear();
 	memset(this->m_iPoint, 0, sizeof(this->m_iPoint));
 
 	pugi::xml_document file;
@@ -168,6 +170,17 @@ void CEventMapPoint::Load(LPSTR szFile)
 		Count.iIT = event.attribute("IT").as_int(0);
 
 		this->m_vtRewardCount.push_back(Count);
+	}
+
+	for (pugi::xml_node event = main.child("RewardLimit").child("Event"); event; event = event.next_sibling())
+	{
+		EVENTMAP_REWARD_LIMIT Limit;
+
+		Limit.iDailyCount = event.attribute("DailyCount").as_int(0);
+		Limit.iMinPoint = event.attribute("MinPoint").as_int(0);
+		Limit.iWeekendBox = max(event.attribute("WeekendBox").as_int(1), 1);
+
+		this->m_mapRewardLimit[event.attribute("Type").as_int(-1) + 1] = Limit;	// XML Type 0.. = EVENTMAP_POINT_EVENT 1..
 	}
 
 	for (pugi::xml_node event = main.child("PointsReward").child("Event"); event; event = event.next_sibling())
@@ -454,6 +467,18 @@ void CEventMapPoint::GiveReward(LPOBJ lpObj, int iEvent, int iLevel, BYTE btRewa
 
 	int iItemCode = this->GetRewardItem(lpObj->m_PlayerData->m_iEventMapPoint);
 	int iCount = this->GetRewardItemCount(iEvent, iLevel);
+	std::map<int, EVENTMAP_REWARD_LIMIT>::iterator Limit = this->m_mapRewardLimit.find(iEvent);
+
+	if(Limit != this->m_mapRewardLimit.end())
+	{
+		SYSTEMTIME Now;
+		GetLocalTime(&Now);
+
+		if(Now.wDayOfWeek == 0 || Now.wDayOfWeek == 6)
+		{
+			iCount *= Limit->second.iWeekendBox;
+		}
+	}
 
 	if(iItemCode != -1 && iCount > 0)
 	{
@@ -482,6 +507,138 @@ void CEventMapPoint::ResetPoint(LPOBJ lpObj)
 	{
 		lpObj->m_PlayerData->m_iEventMapPoint = 0;
 	}
+}
+
+#define EVENTMAP_REWARD_COUNT_FILE	"EventRewardCount.txt"	// day, event, H (HWID) or A (account), value: one row per rewarded round
+
+std::string CEventMapPoint::MakeRewardKey(int iEvent, char cKind, const char * szValue)
+{
+	std::string szKey = std::to_string(iEvent) + "\t" + cKind + "\t";
+
+	for (const char * p = szValue; *p != 0; p++)
+	{
+		szKey += (*p == '\t' || *p == '\r' || *p == '\n') ? '_' : (char)tolower((BYTE)*p);
+	}
+
+	return szKey;
+}
+
+// the rows of the day; a file of another day starts again
+void CEventMapPoint::LoadRewardCount(DWORD dwDay)
+{
+	this->m_mapRewardCount.clear();
+	this->m_dwRewardDay = dwDay;
+
+	std::string szDay = std::to_string(dwDay) + "\t";
+	FILE * fp = NULL;
+	bool bToday = false;
+
+	if (fopen_s(&fp, EVENTMAP_REWARD_COUNT_FILE, "r") == 0 && fp != NULL)
+	{
+		char szLine[256];
+
+		while (fgets(szLine, sizeof(szLine), fp) != NULL)
+		{
+			szLine[strcspn(szLine, "\r\n")] = 0;
+
+			if (strncmp(szLine, szDay.c_str(), szDay.size()) == 0)
+			{
+				this->m_mapRewardCount[szLine + szDay.size()]++;
+				bToday = true;
+			}
+		}
+
+		fclose(fp);
+	}
+
+	if (bToday == false && fopen_s(&fp, EVENTMAP_REWARD_COUNT_FILE, "w") == 0 && fp != NULL)
+	{
+		fclose(fp);
+	}
+}
+
+// asked once per player when the round pays out: false = experience and Zen only. bPlayed: hit a monster or was in the party of a
+// kill, the only condition below master level where the game gives no contribution points. A round with rewards counts for the PC and for the account
+bool CEventMapPoint::TakeReward(LPOBJ lpObj, int iEvent, bool bPlayed)
+{
+	std::map<int, EVENTMAP_REWARD_LIMIT>::iterator Limit = this->m_mapRewardLimit.find(iEvent);
+
+	if (Limit == this->m_mapRewardLimit.end() || lpObj == NULL || lpObj->Type != OBJ_USER || lpObj->m_PlayerData == NULL)
+	{
+		return true;
+	}
+
+	bool bPointUser = this->IsPointUser(lpObj);
+
+	if (Limit->second.iMinPoint > 0 && (bPlayed == false || (bPointUser == true && lpObj->m_PlayerData->m_iEventMapPoint < Limit->second.iMinPoint)))
+	{
+		GSProtocol.GCServerMsgStringSend(Lang.GetText(lpObj->m_iLangID, 892), lpObj->m_Index, 1);
+		g_Log.Add("[EventMap_INTGRTN][RewardLimit] [%s][%s] Event:%d no reward, Point:%d", lpObj->AccountID, lpObj->Name, iEvent,
+			bPointUser == true ? lpObj->m_PlayerData->m_iEventMapPoint : 0);
+		return false;
+	}
+
+	if (Limit->second.iDailyCount <= 0)
+	{
+		return true;
+	}
+
+	SYSTEMTIME Now;
+	GetLocalTime(&Now);
+	DWORD dwDay = Now.wYear * 10000 + Now.wMonth * 100 + Now.wDay;
+
+	std::vector<std::string> vtKey;
+	vtKey.push_back(MakeRewardKey(iEvent, 'A', lpObj->AccountID));
+
+	if (lpObj->m_PlayerData->HWID[0] != 0)
+	{
+		vtKey.push_back(MakeRewardKey(iEvent, 'H', lpObj->m_PlayerData->HWID));
+	}
+
+	std::lock_guard<std::mutex> lock(this->m_RewardLock);
+
+	if (this->m_dwRewardDay != dwDay)
+	{
+		this->LoadRewardCount(dwDay);
+	}
+
+	for (size_t i = 0; i < vtKey.size(); i++)
+	{
+		if (this->m_mapRewardCount[vtKey[i]] >= Limit->second.iDailyCount)
+		{
+			GSProtocol.GCServerMsgStringSend(Lang.GetText(lpObj->m_iLangID, 891), lpObj->m_Index, 1);
+			g_Log.Add("[EventMap_INTGRTN][RewardLimit] [%s][%s] Event:%d no reward, %s has its %d rounds", lpObj->AccountID, lpObj->Name, iEvent,
+				i == 0 ? "the account" : "the PC", Limit->second.iDailyCount);
+			return false;
+		}
+	}
+
+	FILE * fp = NULL;
+
+	if (fopen_s(&fp, EVENTMAP_REWARD_COUNT_FILE, "a") != 0)
+	{
+		fp = NULL;
+		g_Log.AddC(TColor::Red, "[EventMap_INTGRTN][RewardLimit] %s can not be written", EVENTMAP_REWARD_COUNT_FILE);
+	}
+
+	for (size_t i = 0; i < vtKey.size(); i++)
+	{
+		this->m_mapRewardCount[vtKey[i]]++;
+
+		if (fp != NULL)
+		{
+			fprintf(fp, "%u\t%s\n", dwDay, vtKey[i].c_str());
+		}
+	}
+
+	if (fp != NULL)
+	{
+		fclose(fp);
+	}
+
+	g_Log.Add("[EventMap_INTGRTN][RewardLimit] [%s][%s] Event:%d reward, account %d, PC %d of %d", lpObj->AccountID, lpObj->Name, iEvent,
+		this->m_mapRewardCount[vtKey[0]], vtKey.size() > 1 ? this->m_mapRewardCount[vtKey[1]] : 0, Limit->second.iDailyCount);
+	return true;
 }
 
 // the VIP Event Type (VIPSystem.xml EntryDailyLimit) of each entry count: BC 1, CC 0, DS 2, DG 5, IG 3, IT 4, 6, 7

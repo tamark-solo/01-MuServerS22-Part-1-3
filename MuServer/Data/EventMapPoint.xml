@@ -25,6 +25,13 @@
 //~~ Entry limits for VIPs are managed from VipSettings.xml
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 //
+// ### EventMapPoint::RewardLimit::Event ### (added to this server)
+//	Type: Event type as in EntryDailyLimit; 2 has all three rules, the other events use WeekendBox only
+//	DailyCount: Rounds with rewards a day, counted for the PC (HWID) and for the account, the one that is full first decides; the next rounds give exp and zen only, 0 for no limit
+//	MinPoint: Contribution points needed for any reward, with a hit on a monster or a kill of the party; a player below master level gets no points and needs the hit only, 0 to give always
+//	WeekendBox: Number of mastery boxes is multiplied by it on Saturday and Sunday, 1 for no bonus
+//~~ The counts of the day are kept in EventRewardCount.txt in the folder of the GameServer that runs the event
+//
 // ### EventMapPoint::RewardCondition::Point ###
 //	Min: Minimum point for actual range rule to apply for the reward
 //	Max: Maximum point for actual range rule to apply for the reward
@@ -60,12 +67,16 @@
 	<EntryDailyLimit>
 		<Event Type="0" Count="4" Name="Chaos Castle" />
 		<Event Type="1" Count="4" Name="Blood Castle" />
-		<Event Type="2" Count="4" Name="Devil's Square" />
+		<Event Type="2" Count="24" Name="Devil's Square" />
 		<Event Type="3" Count="4" Name="Imperial Fort" />
 		<Event Type="5" Count="1" Name="Illusion Temple" />
 		<Event Type="6" Count="4" Name="Doppelganger" />
 		<Event Type="7" Count="1" Name="Boss Battle Together" />
 	</EntryDailyLimit>
+
+	<RewardLimit>
+		<Event Type="2" DailyCount="4" MinPoint="100" WeekendBox="1" Name="Devil's Square" />
+	</RewardLimit>
 	
 	<RewardCondition>
 		<Point Min="100" Max="400" ItemCat="14" ItemIndex="282" />

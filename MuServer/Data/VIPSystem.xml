@@ -234,7 +234,7 @@
 			<EntryDailyLimit>
 				<Event Type="0" Count="6" Name="Chaos Castle" />
 				<Event Type="1" Count="6" Name="Blood Castle" />
-				<Event Type="2" Count="6" Name="Devil's Square" />
+				<Event Type="2" Count="24" Name="Devil's Square" />
 				<Event Type="3" Count="6" Name="Imperial Fort" />
 				<Event Type="5" Count="3" Name="Illusion Temple" />
 				<Event Type="6" Count="6" Name="Doppelganger" />
@@ -251,7 +251,7 @@
 			<EntryDailyLimit>
 				<Event Type="0" Count="6" Name="Chaos Castle" />
 				<Event Type="1" Count="6" Name="Blood Castle" />
-				<Event Type="2" Count="6" Name="Devil's Square" />
+				<Event Type="2" Count="24" Name="Devil's Square" />
 				<Event Type="3" Count="6" Name="Imperial Fort" />
 				<Event Type="5" Count="3" Name="Illusion Temple" />
 				<Event Type="6" Count="6" Name="Doppelganger" />

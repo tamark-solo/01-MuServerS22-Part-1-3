@@ -11,6 +11,7 @@
 #include <vector>
 #include <map>
 #include <mutex>
+#include <string>
 
 // order of the ExDataServer / client packets
 enum EVENTMAP_TYPE
@@ -269,6 +270,7 @@ public:
 	void GetPartyPoint(struct OBJECTSTRUCT * lpObj, int & iSum, int & iCount);
 	void GiveReward(struct OBJECTSTRUCT * lpObj, int iEvent, int iLevel, BYTE btRewardSource, const char * szTag);
 	void ResetPoint(struct OBJECTSTRUCT * lpObj);
+	bool TakeReward(struct OBJECTSTRUCT * lpObj, int iEvent, bool bPlayed);	// server addition: EventMapPoint.xml RewardLimit
 
 private:
 	void SendEnterResult(int aIndex, BYTE btEvent, BYTE btResult);
@@ -296,6 +298,23 @@ private:
 
 	// the reservations of the users of another server are kept by each event in its places (CChaosCastle / CBloodCastle
 	// ReserveEnter, CDevilSquareGround user list), as in the dump
+
+	// server addition: rounds with rewards of a day, counted for the PC (HWID) and the account, so that a second character or
+	// account on the same PC brings nothing more. The file keeps the counts over a restart of the server
+	struct EVENTMAP_REWARD_LIMIT	// RewardLimit/Event
+	{
+		int iDailyCount;	// 0 no limit
+		int iMinPoint;	// 0 no condition
+		int iWeekendBox;	// mastery boxes on Saturday and Sunday, 1 no bonus
+	};
+
+	static std::string MakeRewardKey(int iEvent, char cKind, const char * szValue);
+	void LoadRewardCount(DWORD dwDay);
+
+	std::map<int, EVENTMAP_REWARD_LIMIT> m_mapRewardLimit;	// EVENTMAP_POINT_EVENT
+	std::map<std::string, int> m_mapRewardCount;	// MakeRewardKey
+	DWORD m_dwRewardDay;	// yyyymmdd of m_mapRewardCount, 0 not loaded
+	std::mutex m_RewardLock;
 
 	std::vector<EVENTMAP_REWARD_CONDITION> m_vtRewardCondition;	// +8
 	std::vector<EVENTMAP_REWARD_COUNT> m_vtRewardCount;	// +32

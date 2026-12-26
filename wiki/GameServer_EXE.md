@@ -209,3 +209,16 @@ Thay cho phần đồ và sách skill thêm vào Hanzo, Pasi, Gillard, Lala, Rhe
 - **Tên:** client lấy tên trên đầu NPC theo mã NPC nên không đổi được từ server. Tên class hiện trên bản đồ (`Map/MiniMap.xml`, gói `E7:03`) và trong câu nói của NPC (`SpeakTexts`).
 - **Map bắt đầu:** `gObjSetCharacter` đưa nhân vật dưới level 6 về Lorencia trừ Elf và Summoner (code 9.5). Nay Rune Wizard, Lemuria Mage về Noria; Gun Crusher, Alchemist về Elbeland, đúng `DefaultClassType`.
 - **Scroll of Nova (15,18)** chỉ học được sau nhiệm vụ class số 2 (`GetQuestState(2) == 2`).
+
+## Gremory Case: dòng excellent của đồ mastery (2026-12-26)
+
+- **Lỗi của bản port:** đồ KindA 15 (Blood Angel, Dark Angel...) giữ option excellent số 6 trở lên trong 5 byte socket (`CItemOptionTypeMng::AddExcOption`). `_stGremoryCaseItem` không mang 5 byte này, nên đồ từ túi `BagUseType="2"` vào Gremory Case mất các dòng đó. Đo trên server riêng: 60 % giáp Blood Angel/Dark Angel không còn dòng nào. Bản dump `1404380F0` nhận sẵn 5 byte socket.
+- **Đã sửa:** thêm `btItemExcSlot[5]`, `CLuaBag` điền khi món đi qua `MakeBagExcOption` (`1404E1890`), `GDReqAddItemToGremoryCase` ghi vào `SocketOption`. Đo lại: 5.053 giáp mastery, món nào cũng có 1-2 dòng.
+- **Ảnh hưởng:** mọi túi gửi đồ vào Gremory Case, gồm cả các hộp thử nghiệm của shop. Đồ đã nhận trước khi sửa không tự có lại dòng.
+- **Chưa sửa:** `ImperialGuardian.cpp`, `LastManStanding.cpp`, `ResetSystem.cpp` cũng chỉ chép `m_NewOption`; đồ mastery phát qua ba chỗ này vẫn thiếu dòng nếu có.
+
+## Giới hạn quà event theo máy (2026-12-26, sửa thêm, dump không có)
+
+- `CEventMapPoint::TakeReward` hỏi một lần cho mỗi người khi Devil Square trả quà (`CDevilSquareGround::SendScore`), trước túi quà của hạng và trước `GiveReward` (Mastery Box). Bị từ chối thì điểm về 0, nên cũng không có hộp. Tin nhắn cho người chơi: `English.xml` 891, 892.
+- Mã máy ở server Market lấy từ JoinServer lúc chuyển server (`szHWID`, 40 byte). Trong log thật mỗi máy có mã riêng, không trống. Mã trống thì chỉ đếm theo tài khoản.
+- Muốn dùng cho event khác: thêm dòng `RewardLimit` và gọi `TakeReward` ở chỗ trả quà của event đó.

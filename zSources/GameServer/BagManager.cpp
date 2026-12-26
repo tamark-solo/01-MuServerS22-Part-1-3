@@ -143,7 +143,8 @@ bool CBagManager::IsBag(int aIndex, int BagType, int iParam1, int iParam2)
 	return false;
 }
 
-// server addition: the Ruud Box of an event reward, sent to the Gremory Case (rates by level in Event_Ruud_Box.xml)
+// server addition: the Ruud Box of Boss Battle Together, sent to the Gremory Case (rates by level in Event_Ruud_Box.xml). The events
+// with a mastery box pay their Ruud in it
 void CBagManager::GiveRuudBox(int aIndex)
 {
 	if (ObjectMaxRange(aIndex) == false || gObjIsConnected(aIndex) == FALSE)

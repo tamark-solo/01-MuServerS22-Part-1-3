@@ -49,4 +49,30 @@ Server dùng giờ của máy. Client không có lịch Blood Castle, Devil Squa
 ## Quà event (2026-12-26)
 - Quà vào Gremory Case giữ 7 ngày (`GremoryCase.xml`, tính bằng giây), trước là 1 giờ. Mỗi nhân vật chứa tối đa 50 món.
 - Devil Square: đảo 5 túi quà để hạng 1 nhận đồ tốt nhất. Code dùng số hạng làm mã túi (`DevilSquareGround.cpp`).
-- Hộp Ruud (sửa thêm, dump không có): `ItemBags/Event_Ruud_Box.xml`, túi event 910, gọi bằng `CBagManager::GiveRuudBox`. Mỗi lần nhận quà của Blood Castle, Chaos Castle, Devil Square, Doppelganger, Boss Battle và khi mở bình quà Illusion Temple được một hộp: 80% thường, 16% hiếm, 4% 10.000 Ruud. Event mới chỉ cần gọi lại hàm này.
+- Hộp Ruud (sửa thêm, dump không có): `ItemBags/Event_Ruud_Box.xml`, túi event 910, gọi bằng `CBagManager::GiveRuudBox`. Nay chỉ còn Boss Battle Together cho hộp này; Blood Castle, Chaos Castle, Devil Square, Doppelganger và Illusion Temple trả Ruud trong Mastery Box (mục dưới). Mỗi lần nhận được một hộp: 80% thường, 16% hiếm, 4% 10.000 Ruud. Event mới chỉ cần gọi lại hàm này.
+
+## Devil Square và Mastery Box làm lại (2026-12-26)
+
+**Trạng thái:** đã thử trên server riêng, **chưa đưa lên `C:\MuServer`**. Dữ liệu và exe phải lên cùng lúc: túi quà mới chạy với exe cũ thì đồ Blood Angel/Dark Angel mất một phần dòng excellent (xem `GameServer_EXE.md`, mục Gremory Case).
+
+- **Lịch:** 24 trận mỗi ngày, bắt đầu phút 40 mỗi giờ, mở cửa phút 35, đánh 20 phút. Giới hạn vào cửa 24 (`EventMapPoint.xml` và hai gói trong `VIPSystem.xml`, VIP trước là 6).
+- **Giới hạn quà** (`EventMapPoint.xml`, nhóm `RewardLimit`, sửa thêm, dump không có):
+  - `DailyCount="4"`: 4 trận có quà mỗi ngày, đếm theo mã máy (HWID) và theo tài khoản, bên nào hết trước thì dừng. Trận sau chỉ có exp và zen. Lưu ở `EventRewardCount.txt` trong thư mục của server chạy event (Market), khởi động lại không mất.
+  - `MinPoint="100"`: dưới 100 điểm đóng góp không có quà và không mất lượt. Điểm thưởng hạng 1 (200) đã đủ một hộp, nên còn phải đánh trúng quái hoặc có điểm từ tổ đội. Dưới level 400 game không tính điểm, chỉ cần đánh trúng quái.
+  - `WeekendBox="1"`: số Mastery Box nhân lên vào thứ Bảy và Chủ nhật, 1 là tắt.
+- **Mastery Box:** luôn cho Ruud: Minor 1.000, Standard 2.000, Greater 3.000 (trước là 3 đến 10 Ruud ở 10-30 %). Hộp dùng chung cho mọi event nên Blood Castle và các event khác cũng hưởng. Món khác trong hộp giữ nguyên.
+- **Quà theo hạng:** hạng 1 quay 2 lần, hạng 2-5 quay 1 lần; từ khu 2 mọi trận thắng thêm 4 Condor Magical Drops (khóa). Mọi món vào Gremory Case.
+
+| Một lần quay (%) | Khu 1 | Khu 2 | Khu 3-7 |
+|---|---|---|---|
+| Ngọc (1/2/3/4/5/6/8 viên theo khu) | 75 | 70 | 57 |
+| Giáp excellent đúng class | 20 | 14 | 12 |
+| Đồ thần đúng class, option +16 | - | 8 | 8 |
+| Loch's Feather | 5 | - | - |
+| Condor Flame / Condor Feather | - | 5 / 3 | 2 / 2 |
+| Garuda's Flame / Garuda's Feather | - | - | 2,5 / 2,5 |
+| 10 Golden Sentence | - | - | 14 |
+
+- Giáp: khu 1-2 bộ thường, khu 3 Blood Angel, khu 4-7 Dark Angel; không có đồ socket. Đồ thần là 83 món client nhận ở mix 77 (Ancient Hero's Soul) có bộ thần trên server.
+- 5 túi quà do `Tools/build_devil_square_rewards.py` ghi ra. Đổi tỷ lệ trong script rồi chạy lại, không sửa tay file túi.
+- **Thử trên server riêng:** 16 class x 7 khu, 1.600 trận mỗi khu, khoảng 60.800 lần quay: tỷ lệ từng loại lệch dưới 1,3 điểm %, không có món sai class, socket hay sai số lượng. Lịch đúng ở cả 1.440 phút trong ngày; 24 phép thử đếm trận và điểm đều đúng; mỗi loại hộp mở 2.000 lần, lần nào cũng đủ Ruud. Chưa thử: vào khu bằng client thật, lấy đồ ra khỏi Gremory Case qua DataServer.

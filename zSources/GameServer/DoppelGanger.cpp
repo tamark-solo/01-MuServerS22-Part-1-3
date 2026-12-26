@@ -2258,7 +2258,6 @@ void CDoppelGanger::GiveWinnerReward(int iRoom, int iParty)
 		stItem.btItemDurability = 1;
 
 		g_GremoryCase.GDReqAddItemToGremoryCase(aIndex, stItem, g_GremoryCase.GetRewardExpiryTime(GC_REWARD_DOPPELGANGER));
-		g_BagManager.GiveRuudBox(aIndex);
 
 		if(g_GensSystem.IsRegGensInfluence(lpObj) == true)
 		{

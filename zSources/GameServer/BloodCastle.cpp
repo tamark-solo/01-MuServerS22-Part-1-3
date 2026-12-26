@@ -3184,7 +3184,6 @@ void CBloodCastle::DropReward(int iIndex)
 	default:
 		return;
 	}
-	g_BagManager.GiveRuudBox(iIndex);
 	g_CashShop.AddCoin(lpObj, EVENT_BC);
 }
 

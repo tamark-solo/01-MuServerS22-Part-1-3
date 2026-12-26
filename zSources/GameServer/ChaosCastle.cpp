@@ -3555,8 +3555,6 @@ void CChaosCastle::GiveWinnerItem(int iChaosCastleIndex, int iWinnerIndex)
 			g_BagManager.SearchAndUseBag(iWinnerIndex, BAG_EVENT, EVENTBAG_CC7, iWinnerIndex);
 			break;
 	}
-
-	g_BagManager.GiveRuudBox(iWinnerIndex);
 }
 
 

@@ -5348,8 +5348,6 @@ bool GameProtocol::CGItemDropRequest(PMSG_ITEMTHROW * lpMsg, int aIndex, BOOL dr
 					break;
 				}
 
-				g_BagManager.GiveRuudBox(aIndex);
-
 				g_Log.Add("[%s][%s][%d]%d/%d Illusion Pot Item Serial:%I64d (%s:%d/level:%d/skill:%d/op2:%d/op3:%d)",
 					lpObj->AccountID, lpObj->Name, lpObj->MapNumber, lpObj->X, lpObj->Y, serial, szItemName, type, level, Option1, Option2, Option3);
 			}

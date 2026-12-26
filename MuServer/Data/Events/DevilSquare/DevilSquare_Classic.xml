@@ -80,28 +80,30 @@
 	<Time Close="35" ToOpen="5" PlayDuration="20" />
 
 	<Schedule>
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="3" Minute="20" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="3" Minute="50" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="5" Minute="20" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="7" Minute="20" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="9" Minute="20" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="11" Minute="20" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="13" Minute="20" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="15" Minute="20" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="17" Minute="20" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="19" Minute="20" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="21" Minute="20" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="21" Minute="50" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="22" Minute="20" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="22" Minute="50" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="23" Minute="20" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="23" Minute="50" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="0" Minute="20" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="0" Minute="50" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="1" Minute="20" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="1" Minute="50" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="2" Minute="20" Second="-1" />
-		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="2" Minute="50" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="0" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="1" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="2" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="3" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="4" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="5" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="6" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="7" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="8" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="9" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="10" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="11" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="12" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="13" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="14" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="15" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="16" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="17" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="18" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="19" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="20" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="21" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="22" Minute="40" Second="-1" />
+		<Start Year="-1" Month="-1" Day="-1" DayOfWeek="-1" Hour="23" Minute="40" Second="-1" />
 	</Schedule>
 	
 	<EntryLevel>

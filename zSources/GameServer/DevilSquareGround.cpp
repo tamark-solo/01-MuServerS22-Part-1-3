@@ -630,6 +630,8 @@ void CDevilSquareGround::SendScore()
 			this->m_DevilSquareScoreInfoTOP10.Score[0].BonusExp = iExp;
 		}
 
+		int iKillPoint = g_EventMapPoint.IsPointUser(lpObj) == true ? lpObj->m_PlayerData->m_iEventMapPoint : 0;
+
 		if(g_EventMapPoint.IsPointUser(lpObj) == true) // dump SendScore: points of the first three places
 		{
 			if(count >= 1 && count <= 3)
@@ -641,11 +643,23 @@ void CDevilSquareGround::SendScore()
 					  lpObj->m_PlayerData->m_iEventMapPoint, count);
 		}
 
+		// server addition: the reward limits of EventMapPoint.xml for the item of the rank and the mastery boxes (given after this from
+		// the points, CDevilSquare::CalcScore). InsertObj added the score bonus of the class, the rest comes from monsters. The points of
+		// the rank alone are enough for a box, so a player without a hit or a kill of the party gets nothing
+		int iBonusScore = (lpObj->Class >= 0 && lpObj->Class < MAX_TYPE_PLAYER && DS_LEVEL_RANGE(lpObj->m_bDevilSquareIndex) != FALSE) ?
+			this->m_BonusScoreTable[lpObj->Class][lpObj->m_bDevilSquareIndex] / 100 : 0;
+		bool bReward = count <= 5 || g_EventMapPoint.IsPointUser(lpObj) == true;
+
+		if(bReward == true && g_EventMapPoint.TakeReward(lpObj, EVENTMAP_POINT_DEVILSQUARE, lpObj->m_nEventScore > iBonusScore || iKillPoint > 0) == false)
+		{
+			g_EventMapPoint.ResetPoint(lpObj);
+			bReward = false;
+		}
+
 		// Native event bag key is the one-based rank, only places1..5.
-		if(count >= 1 && count <= 5)
+		if(bReward == true && count >= 1 && count <= 5)
 		{
 			g_BagManager.SearchAndUseBag(lpObj->m_Index, BAG_EVENT, count, lpObj->m_Index);
-			g_BagManager.GiveRuudBox(lpObj->m_Index);
 		}
 
 		this->m_DevilSquareScoreInfoTOP10.MyRank = count;
