@@ -2322,10 +2322,12 @@ void CBloodCastle::SendCastleBridgeBlockInfo(int iBridgeIndex, bool bLive)
 	lpMsg->btMapAttr = 8;
 	(bLive)?lpMsg->btMapSetType=0:lpMsg->btMapSetType=1;
 
-	lpMsgBody[0].btX = ::g_btCastleEntranceMapXY[iBridgeIndex].btStartX;
-	lpMsgBody[0].btY = ::g_btCastleEntranceMapXY[iBridgeIndex].btStartY;
-	lpMsgBody[1].btX   = ::g_btCastleEntranceMapXY[iBridgeIndex].btEndX;
-	lpMsgBody[1].btY   = ::g_btCastleEntranceMapXY[iBridgeIndex].btEndY;
+	// the bridge that ReleaseCastleBridge opens on the server (13,70..15,75: no ground in 11_BloodCastle.att). The entrance was sent here,
+	// so the client kept the bridge closed and nobody could reach the door after the last monster
+	lpMsgBody[0].btX = ::g_btCastleBridgeMapXY[iBridgeIndex].btStartX;
+	lpMsgBody[0].btY = ::g_btCastleBridgeMapXY[iBridgeIndex].btStartY;
+	lpMsgBody[1].btX   = ::g_btCastleBridgeMapXY[iBridgeIndex].btEndX;
+	lpMsgBody[1].btY   = ::g_btCastleBridgeMapXY[iBridgeIndex].btEndY;
 
 	for (int i= g_ConfigRead.server.GetObjectMaxMonster();i<g_ConfigRead.server.GetObjectMax();i++)
 	{
