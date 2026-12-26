@@ -75,7 +75,7 @@
 		<Shop NPCIndex="379" MapNumber="2" PosX="32" PosY="31" Dir="3" VipType="-1" GMShop="0" FileName="NPC(379)_Natasha_Firecracker_Merchant.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
 		<Shop NPCIndex="241" MapNumber="2" PosX="215" PosY="45" Dir="1" VipType="-1" GMShop="0" GuildMaster="1" FileName="NPC(241)_Royal_Guard_Captain_Lorence.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
 	<!-- Noria -->
-		<Shop NPCIndex="242" MapNumber="3" PosX="173" PosY="125" Dir="1" VipType="-1" GMShop="0" FileName="NPC(242)_Elf_Lala.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
+		<Shop NPCIndex="242" MapNumber="3" PosX="173" PosY="125" Dir="1" VipType="-1" GMShop="0" FileName="NPC(242)_Elf_Lala.xml" SpeakTexts="10" SpeakInterval="30000" RandomText="0" />
 		<Shop NPCIndex="243" MapNumber="3" PosX="195" PosY="124" Dir="2" VipType="-1" GMShop="0" FileName="NPC(243)_Eo_the_Craftsman.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
 	<!-- Noria beside the Chaos Goblin, test server only: jewels x30, mix materials, event tickets -->
 		<Shop NPCIndex="545" MapNumber="3" PosX="176" PosY="103" Dir="1" VipType="-1" GMShop="0" FileName="NPC(545)_Tester_Shop.xml" SpeakTexts="6" SpeakInterval="15000" RandomText="0" />
@@ -97,8 +97,8 @@
 		<Shop NPCIndex="248" MapNumber="34" PosX="99" PosY="40" Dir="2" VipType="-1" GMShop="0" FileName="NPC(248)_Wandering_Merchant_Martin.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
 	<!-- Elbeland -->
 		<Shop NPCIndex="415" MapNumber="51" PosX="44" PosY="229" Dir="1" VipType="-1" GMShop="0" FileName="NPC(415)_Silvia.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
-		<Shop NPCIndex="416" MapNumber="51" PosX="29" PosY="236" Dir="2" VipType="-1" GMShop="0" FileName="NPC(416)_Rhea.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
-		<Shop NPCIndex="417" MapNumber="51" PosX="36" PosY="219" Dir="2" VipType="-1" GMShop="0" FileName="NPC(417)_Marce.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
+		<Shop NPCIndex="416" MapNumber="51" PosX="29" PosY="236" Dir="2" VipType="-1" GMShop="0" FileName="NPC(416)_Rhea.xml" SpeakTexts="11" SpeakInterval="30000" RandomText="0" />
+		<Shop NPCIndex="417" MapNumber="51" PosX="36" PosY="219" Dir="2" VipType="-1" GMShop="0" FileName="NPC(417)_Marce.xml" SpeakTexts="12" SpeakInterval="30000" RandomText="0" />
 	<!-- Loren Market -->
 		<Shop NPCIndex="545" MapNumber="79" PosX="43" PosY="46" Dir="3" VipType="-1" GMShop="0" FileName="NPC(545)_Christine_the_Merchant.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
 	<!-- Event Square (Market) -->
@@ -124,13 +124,6 @@
 		<Shop NPCIndex="686" MapNumber="79"	PosX="58" PosY="63" Dir="2" VipType="-1" GMShop="0" BattleCore="1" FileName="NPC(686)_Sophia_(repair)_B.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
 		<Shop NPCIndex="687" MapNumber="79"	PosX="62" PosY="42" Dir="3" VipType="-1" GMShop="0" BattleCore="1" FileName="NPC(687)_Bolo_(repair)_B.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
 		<Shop NPCIndex="688" MapNumber="79"	PosX="43" PosY="46" Dir="3" VipType="-1" GMShop="0" BattleCore="1" FileName="NPC(688)_Christine_B.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
-	<!-- Noria and Elbeland: one NPC for each class that starts there. In Lorencia Hanzo, Pasi and Alex sell the goods of its ten classes, one tab each -->
-		<Shop NPCIndex="415" MapNumber="3" PosX="172" PosY="119" Dir="1" VipType="-1" GMShop="0" FileName="NPC(415)_Class_Fairy_Elf.xml" SpeakTexts="17" SpeakInterval="12000" RandomText="0" />
-		<Shop NPCIndex="417" MapNumber="3" PosX="176" PosY="119" Dir="1" VipType="-1" GMShop="0" FileName="NPC(417)_Class_Rune_Wizard.xml" SpeakTexts="18" SpeakInterval="12000" RandomText="0" />
-		<Shop NPCIndex="891" MapNumber="3" PosX="180" PosY="119" Dir="1" VipType="-1" GMShop="0" FileName="NPC(891)_Class_Lemuria_Mage.xml" SpeakTexts="19" SpeakInterval="12000" RandomText="0" />
-		<Shop NPCIndex="577" MapNumber="51" PosX="47" PosY="221" Dir="3" VipType="-1" GMShop="0" FileName="NPC(577)_Class_Summoner.xml" SpeakTexts="20" SpeakInterval="12000" RandomText="0" />
-		<Shop NPCIndex="578" MapNumber="51" PosX="47" PosY="224" Dir="3" VipType="-1" GMShop="0" FileName="NPC(578)_Class_Gun_Crusher.xml" SpeakTexts="21" SpeakInterval="12000" RandomText="0" />
-		<Shop NPCIndex="891" MapNumber="51" PosX="47" PosY="227" Dir="3" VipType="-1" GMShop="0" FileName="NPC(891)_Class_Alchemist.xml" SpeakTexts="22" SpeakInterval="12000" RandomText="0" />
 	<!-- /huntshop command, no NPC -->
 		<Shop NPCIndex="-1" MapNumber="0" PosX="0" PosY="0" Dir="0" VipType="-1" GMShop="0" GuildMaster="0" BattleCore="0" FileName="NPC(239)_Arena_Guard.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
 	</ShopList>
@@ -146,11 +139,8 @@
 		<Text ID="7" Text="Tab 2 DK, 3 Slayer, 4 Illusion Knight, 5 Crusader" />
 		<Text ID="8" Text="Tab 2 Dark Wizard, 3 Magic Gladiator, 4 Light Wizard" />
 		<Text ID="9" Text="Tab 2 Grow Lancer, 3 Dark Lord, 4 Rage Fighter" />
-		<Text ID="17" Text="Fairy Elf: do khoi dau va sach skill" />
-		<Text ID="18" Text="Rune Wizard: do khoi dau va sach skill" />
-		<Text ID="19" Text="Lemuria Mage: do khoi dau va sach skill" />
-		<Text ID="20" Text="Summoner: do khoi dau va sach skill" />
-		<Text ID="21" Text="Gun Crusher: do khoi dau va sach skill" />
-		<Text ID="22" Text="Alchemist: do khoi dau va sach skill" />
+		<Text ID="10" Text="Tab 3 Fairy Elf, 4 Rune Wizard, 5 Lemuria Mage" />
+		<Text ID="11" Text="Tab 3 Gun Crusher" />
+		<Text ID="12" Text="Tab 3 Summoner, 4 Alchemist" />
 	</TextList>
 </Shops>

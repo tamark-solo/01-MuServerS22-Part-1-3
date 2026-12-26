@@ -149,7 +149,7 @@
 		<Tag Id="17" MapNumber="2" NPCIndex="375" X="219" Y="230" DisplayType="2" SyncType="2" Name="Chaos Master" />
 	<!-- Noria -->
 		<Tag Id="0" MapNumber="3" NPCIndex="237" X="171" Y="105" DisplayType="2" SyncType="1" Name="Charon" />
-		<Tag Id="1" MapNumber="3" NPCIndex="242" X="173" Y="125" DisplayType="4" SyncType="1" Name="Elf Lala" />
+		<Tag Id="1" MapNumber="3" NPCIndex="242" X="173" Y="125" DisplayType="4" SyncType="1" Name="Lala: ELF, RW, LM" />
 		<Tag Id="2" MapNumber="3" NPCIndex="243" X="195" Y="124" DisplayType="3" SyncType="1" Name="Eo the Craftsman" />
 		<Tag Id="3" MapNumber="3" NPCIndex="240" X="172" Y="96" DisplayType="5" SyncType="1" Name="Safety Guardian" />
 		<Tag Id="4" MapNumber="3" NPCIndex="238" X="180" Y="103" DisplayType="2" SyncType="1" Name="Chaos Goblin" />
@@ -179,8 +179,8 @@
 	<!-- Elbeland -->
 		<Tag Id="0" MapNumber="51" NPCIndex="256" X="37" Y="241" DisplayType="2" SyncType="1" Name="Lahap" />
 		<Tag Id="1" MapNumber="51" NPCIndex="415" X="44" Y="229" DisplayType="4" SyncType="1" Name="Potion Merchant Silvia" />
-		<Tag Id="2" MapNumber="51" NPCIndex="416" X="29" Y="236" DisplayType="3" SyncType="1" Name="Weapons Merchant Rhea" />
-		<Tag Id="3" MapNumber="51" NPCIndex="417" X="36" Y="219" DisplayType="4" SyncType="1" Name="Magic Store Marce" />
+		<Tag Id="2" MapNumber="51" NPCIndex="416" X="29" Y="236" DisplayType="3" SyncType="1" Name="Rhea: GC" />
+		<Tag Id="3" MapNumber="51" NPCIndex="417" X="36" Y="219" DisplayType="4" SyncType="1" Name="Marce: SU, AC" />
 		<Tag Id="4" MapNumber="51" NPCIndex="257" X="43" Y="191" DisplayType="1" SyncType="1" Name="Shadow Phantom Soldier" />
 		<Tag Id="5" MapNumber="51" NPCIndex="257" X="57" Y="232" DisplayType="1" SyncType="1" Name="Shadow Phantom Soldier" />
 		<Tag Id="6" MapNumber="51" NPCIndex="257" X="73" Y="220" DisplayType="1" SyncType="1" Name="Shadow Phantom Soldier" />
@@ -335,13 +335,6 @@
 		<Tag Id="7" MapNumber="62" NPCIndex="473" X="232" Y="13" DisplayType="4" SyncType="2" Name="Donner" />
 		<Tag Id="8" MapNumber="62" NPCIndex="474" X="216" Y="19" DisplayType="4" SyncType="2" Name="Vixen" />
 		<Tag Id="9" MapNumber="62" NPCIndex="475" X="193" Y="27" DisplayType="4" SyncType="2" Name="Blitzen" />
-	<!-- Class shops (ShopList.xml) -->
-		<Tag Id="14" MapNumber="3" NPCIndex="415" X="172" Y="119" DisplayType="4" SyncType="1" Name="Shop Fairy Elf" />
-		<Tag Id="15" MapNumber="3" NPCIndex="417" X="176" Y="119" DisplayType="4" SyncType="1" Name="Shop Rune Wizard" />
-		<Tag Id="16" MapNumber="3" NPCIndex="891" X="180" Y="119" DisplayType="4" SyncType="1" Name="Shop Lemuria Mage" />
-		<Tag Id="18" MapNumber="51" NPCIndex="577" X="47" Y="221" DisplayType="4" SyncType="1" Name="Shop Summoner" />
-		<Tag Id="19" MapNumber="51" NPCIndex="578" X="47" Y="224" DisplayType="4" SyncType="1" Name="Shop Gun Crusher" />
-		<Tag Id="20" MapNumber="51" NPCIndex="891" X="47" Y="227" DisplayType="4" SyncType="1" Name="Shop Alchemist" />
 	</TypeOne>	
 	<TypeTwo>
 	<!-- Lorencia -->
