@@ -57,6 +57,8 @@
 		<Item Cat="10" Index="207" Level="0" Durability="0" Skill="0" Luck="1" Option="1" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="0" />
 		<Item Cat="11" Index="207" Level="0" Durability="0" Skill="0" Luck="1" Option="1" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="0" />
 		<Item Cat="4" Index="42" Level="0" Durability="0" Skill="1" Luck="1" Option="1" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="0" />
+		<Item Cat="4" Index="42" Level="5" Durability="0" Skill="1" Luck="1" Option="4" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="0" />
+		<Item Cat="4" Index="42" Level="7" Durability="0" Skill="1" Luck="1" Option="4" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="0" />
 		<Item Cat="15" Index="59" Level="0" Durability="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="0" />
 		<Item Cat="12" Index="494" Level="0" Durability="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="0" />
 		<Item Cat="12" Index="498" Level="0" Durability="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="0" />

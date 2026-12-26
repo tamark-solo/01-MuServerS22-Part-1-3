@@ -222,3 +222,42 @@ Thay cho phần đồ và sách skill thêm vào Hanzo, Pasi, Gillard, Lala, Rhe
 - `CEventMapPoint::TakeReward` hỏi một lần cho mỗi người khi Devil Square (`CDevilSquareGround::SendScore`) hoặc Blood Castle (`CBloodCastle::GiveReward_Win`, `DropSurvivorReward`) trả quà, trước túi quà và trước `GiveReward` (Mastery Box). Điểm lấy trước khi cộng exp thưởng, vì exp đó có thể đưa người level 399 lên master khi chưa có điểm. Bị từ chối thì điểm về 0, nên cũng không có hộp. Tin nhắn cho người chơi: `English.xml` 891, 892.
 - Mã máy ở server Market lấy từ JoinServer lúc chuyển server (`szHWID`, 40 byte). Trong log thật mỗi máy có mã riêng, không trống. Mã trống thì chỉ đếm theo tài khoản.
 - Muốn dùng cho event khác: thêm dòng `RewardLimit` và gọi `TakeReward` ở chỗ trả quà của event đó.
+
+## Quà nhân vật mới và vũ khí cày ở shop NPC (2026-12-26)
+
+- **Quà:** `Plugins/StarterInventory.xml` `Enable="1"` (trước là 0). GameServer gắn `Character.SIC` = 1 khi tạo nhân vật, lần vào game đầu tiên phát quà rồi trả về 0. Nhân vật đã tạo trước đó không có quà.
+
+| Quà | Chi tiết |
+|---|---|
+| Buff 7 ngày | Seal of Ascension (+50 % exp), Scroll of Quickness, Defense, Health, Mana; Wrath cho class vật lý, Wizardry cho class phép, Magic Gladiator có cả hai |
+| Pet Panda (13,80) | đeo sẵn, 7 ngày, tính từ lúc vào game lần đầu |
+| Vé Lucky 2 (13,140-144) | 5 vé; Magic Gladiator 4 (không có mũ), Rage Fighter 4 (không có găng) |
+| Zen | 300.000, để mua giáp, sách và vũ khí đầu tiên |
+
+- **Dùng vé:** bấm chuột phải trong túi (`70:00`, `CGReqLuckyItemUse`), không cần NPC David (579, không có trên map nào). Cần trống ô 4x4. Đồ ra đúng class, mặc được từ level 150, cấp và option quay ngẫu nhiên theo `Items/Lucky/LuckyItemInfo_Second.xml` (+0 đến +15, phần lớn +3 đến +6).
+- **Không lợi dụng được:** vé không giao dịch, không cất kho, bán NPC được 33 zen; pet có hạn không bán được cho NPC và không bày được ở shop cá nhân.
+- **Vũ khí ở tab class** (Luck, option +16, có skill với vũ khí có skill; mua bằng zen):
+
+| Class | +5 | +7 | NPC, tab |
+|---|---|---|---|
+| Dark Wizard | Legendary Staff | Staff of Destruction | Pasi 2 |
+| Dark Knight | Blade | Lighting Sword | Hanzo 2 |
+| Fairy Elf | Silver Bow | Saint Crossbow | Lala 3 |
+| Magic Gladiator | Legendary Staff, Blade | Lighting Sword; Staff of Destruction ở tab 2 | Pasi 3 |
+| Dark Lord | Master Scepter | Lord Scepter | Alex 3 |
+| Summoner | Red Wing Stick, Book of Shamut | Ancient Stick, Book of Neil | Marce 3 |
+| Rage Fighter | Sacred Glove | Holy Storm Claws | Alex 4 |
+| Grow Lancer | Prickle Lance | Alacran Lance | Alex 2 |
+| Rune Wizard | Elemental Rune Mace | El Hazard Mace | Lala 4 |
+| Slayer | Dacia Short Sword | Cookery Short Sword | Hanzo 3 |
+| Gun Crusher | Entropy Gun | Entropy Gun | Rhea 3 |
+| Light Wizard | Legendary Staff, Attribute Magic Book | Staff of Resurrection, Shining Feather Magic Book | Pasi 4 |
+| Lemuria Mage | Myotis Orb | Blue Moon Orb | Lala 5 |
+| Illusion Knight | Silver Blade | Xeno Blade | Hanzo 4 |
+| Alchemist | Benito Aitwand, Abyss Elixir | Iolite Wand, Atomic Elixir | Marce 4 |
+| Crusader | Floor Hammer | Considered Hammer | Hanzo 5 |
+
+- **Giá:** +5 từ 0,12 đến 1,34 triệu zen, +7 từ 0,84 đến 5,93 triệu. +9 đắt gấp 2-3 lần mà chỉ thêm 6 sát thương, nên để người chơi tự ép.
+- **Cách chọn:** cho server thử 174 vũ khí thường ở level 60, 150 và 300 với quái level 40, 72, 105. Ở level 300, vũ khí cao hơn bản +7 chỉ tăng dưới 15 % sát thương với đa số class mà giá 7-22 triệu. Ngoại lệ, chưa bán: Fairy Elf (nỏ, cung bậc 2 mạnh hơn khoảng 50 %), Dark Knight (Knight Blade, 37 %), Summoner (Raven Stick, 30 %). Không bán đồ excellent để giữ giá trị quà event và boss.
+- **Bớt chỗ:** bỏ Serpent Staff +0 khỏi tab Dark Wizard vì hết ô (Legendary Staff +5 dùng được từ khoảng level 25).
+- **Thử với DataServer riêng và bản sao DB:** tạo thật 16 class, vào game nhận đủ quà, thoát ra vào lại không nhận lần hai, pet và buff còn nguyên, 78 vé đổi ra đúng class, mua được cả 39 món vũ khí. Chưa thử bằng client thật.

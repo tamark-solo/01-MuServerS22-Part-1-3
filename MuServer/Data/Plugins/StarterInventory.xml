@@ -209,168 +209,168 @@
 // STRICTLY NO COMMENTS INSIDE TAGS
 -->
 
-<StarterInventory Enable="0">
+<StarterInventory Enable="1">
 	<ServerList>
 		<Server Code="-1">
-			<Character Class="0" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="1000" Ruud="100" InventoryExpansion="0"> <!-- Dark Wizard -->
-				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="400" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
-				<Equipment WeaponRight="0" WeaponLeft="1" Helm="41" Armor="52" Pants="63" Gloves="74" Boots="85" Wings="95" Helper="170" Pendant="110" RingRight="126" RingLeft="127" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
+			<Character Class="0" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="300000" Ruud="0" InventoryExpansion="0"> <!-- Dark Wizard -->
+				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="0" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
+				<Equipment WeaponRight="-1" WeaponLeft="-1" Helm="-1" Armor="-1" Pants="-1" Gloves="-1" Boots="-1" Wings="-1" Helper="185" Pendant="-1" RingRight="-1" RingLeft="-1" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
 				<Skills List="" />
-				<Inventory List="" />
+				<Inventory List="186;187;188;189;190" />
 				<EventInventory List="" />
 				<MuunInventory List="" />
-				<Buffs List="0;7" />
+				<Buffs List="0;7;8;10;11;12" />
 				<Location MapNumber="-1" StartX="1" EndX="255" StartY="1" EndY="255" />
 			</Character>
 			
-			<Character Class="1" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="1000" Ruud="100" InventoryExpansion="0"> <!-- Dark Knight -->
-				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="400" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
-				<Equipment WeaponRight="2" WeaponLeft="3" Helm="29" Armor="50" Pants="61" Gloves="72" Boots="83" Wings="96" Helper="170" Pendant="110" RingRight="126" RingLeft="127" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
+			<Character Class="1" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="300000" Ruud="0" InventoryExpansion="0"> <!-- Dark Knight -->
+				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="0" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
+				<Equipment WeaponRight="-1" WeaponLeft="-1" Helm="-1" Armor="-1" Pants="-1" Gloves="-1" Boots="-1" Wings="-1" Helper="185" Pendant="-1" RingRight="-1" RingLeft="-1" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
 				<Skills List="" />
-				<Inventory List="" />
+				<Inventory List="186;187;188;189;190" />
 				<EventInventory List="" />
 				<MuunInventory List="" />
-				<Buffs List="0;7" />
+				<Buffs List="0;7;8;9;11;12" />
 			</Character>
 			
-			<Character Class="2" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="1000" Ruud="100" InventoryExpansion="0"> <!-- Elf -->
-				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="400" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
-				<Equipment WeaponRight="4" WeaponLeft="5" Helm="30" Armor="51" Pants="62" Gloves="73" Boots="84" Wings="94" Helper="170" Pendant="110" RingRight="126" RingLeft="127" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
+			<Character Class="2" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="300000" Ruud="0" InventoryExpansion="0"> <!-- Elf -->
+				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="0" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
+				<Equipment WeaponRight="-1" WeaponLeft="-1" Helm="-1" Armor="-1" Pants="-1" Gloves="-1" Boots="-1" Wings="-1" Helper="185" Pendant="-1" RingRight="-1" RingLeft="-1" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
 				<Skills List="" />
-				<Inventory List="" />
+				<Inventory List="186;187;188;189;190" />
 				<EventInventory List="" />
 				<MuunInventory List="" />
-				<Buffs List="0;7" />
+				<Buffs List="0;7;8;9;11;12" />
 			</Character>
 			
-			<Character Class="3" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="1000" Ruud="100" InventoryExpansion="0"> <!-- Magic Gladiator -->
-				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="400" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
-				<Equipment WeaponRight="6" WeaponLeft="7" Helm="-1" Armor="52" Pants="63" Gloves="74" Boots="85" Wings="96" Helper="170" Pendant="110" RingRight="126" RingLeft="127" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
+			<Character Class="3" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="300000" Ruud="0" InventoryExpansion="0"> <!-- Magic Gladiator -->
+				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="0" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
+				<Equipment WeaponRight="-1" WeaponLeft="-1" Helm="-1" Armor="-1" Pants="-1" Gloves="-1" Boots="-1" Wings="-1" Helper="185" Pendant="-1" RingRight="-1" RingLeft="-1" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
 				<Skills List="" />
-				<Inventory List="" />
+				<Inventory List="187;188;189;190" />
 				<EventInventory List="" />
 				<MuunInventory List="" />
-				<Buffs List="0;7" />
+				<Buffs List="0;7;8;9;10;11;12" />
 			</Character>
 			
-			<Character Class="4" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="1000" Ruud="100" InventoryExpansion="0"> <!-- Dark Lord -->
-				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="400" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
-				<Equipment WeaponRight="8" WeaponLeft="-1" Helm="29" Armor="50" Pants="61" Gloves="72" Boots="83" Wings="97" Helper="170" Pendant="110" RingRight="126" RingLeft="127" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
+			<Character Class="4" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="300000" Ruud="0" InventoryExpansion="0"> <!-- Dark Lord -->
+				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="0" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
+				<Equipment WeaponRight="-1" WeaponLeft="-1" Helm="-1" Armor="-1" Pants="-1" Gloves="-1" Boots="-1" Wings="-1" Helper="185" Pendant="-1" RingRight="-1" RingLeft="-1" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
 				<Skills List="" />
-				<Inventory List="10" />
+				<Inventory List="186;187;188;189;190" />
 				<EventInventory List="" />
 				<MuunInventory List="" />
-				<Buffs List="0;7" />
+				<Buffs List="0;7;8;9;11;12" />
 			</Character>
 			
-			<Character Class="5" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="1000" Ruud="100" InventoryExpansion="0"> <!-- Summoner -->
-				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="400" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
-				<Equipment WeaponRight="11" WeaponLeft="12" Helm="42" Armor="53" Pants="64" Gloves="75" Boots="86" Wings="97" Helper="170" Pendant="110" RingRight="126" RingLeft="127" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
+			<Character Class="5" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="300000" Ruud="0" InventoryExpansion="0"> <!-- Summoner -->
+				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="0" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
+				<Equipment WeaponRight="-1" WeaponLeft="-1" Helm="-1" Armor="-1" Pants="-1" Gloves="-1" Boots="-1" Wings="-1" Helper="185" Pendant="-1" RingRight="-1" RingLeft="-1" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
 				<Skills List="" />
-				<Inventory List="" />
+				<Inventory List="186;187;188;189;190" />
 				<EventInventory List="" />
 				<MuunInventory List="" />
-				<Buffs List="0;7" />
+				<Buffs List="0;7;8;10;11;12" />
 			</Character>
 			
-			<Character Class="6" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="1000" Ruud="100" InventoryExpansion="0"> <!-- Rage Fighter -->
-				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="400" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
-				<Equipment WeaponRight="13" WeaponLeft="13" Helm="29" Armor="50" Pants="61" Gloves="-1" Boots="83" Wings="95" Helper="170" Pendant="110" RingRight="126" RingLeft="127" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
+			<Character Class="6" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="300000" Ruud="0" InventoryExpansion="0"> <!-- Rage Fighter -->
+				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="0" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
+				<Equipment WeaponRight="-1" WeaponLeft="-1" Helm="-1" Armor="-1" Pants="-1" Gloves="-1" Boots="-1" Wings="-1" Helper="185" Pendant="-1" RingRight="-1" RingLeft="-1" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
 				<Skills List="" />
-				<Inventory List="" />
+				<Inventory List="186;187;188;190" />
 				<EventInventory List="" />
 				<MuunInventory List="" />
-				<Buffs List="0;7" />
+				<Buffs List="0;7;8;9;11;12" />
 			</Character>
 			
-			<Character Class="7" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="1000" Ruud="100" InventoryExpansion="0"> <!-- Grow Lancer -->
-				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="400" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
+			<Character Class="7" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="300000" Ruud="0" InventoryExpansion="0"> <!-- Grow Lancer -->
+				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="0" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
 				<Skills List="" />
-				<Equipment WeaponRight="15" WeaponLeft="16" Helm="43" Armor="54" Pants="65" Gloves="76" Boots="87" Wings="97" Helper="170" Pendant="110" RingRight="126" RingLeft="127" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
-				<Inventory List="" />
+				<Equipment WeaponRight="-1" WeaponLeft="-1" Helm="-1" Armor="-1" Pants="-1" Gloves="-1" Boots="-1" Wings="-1" Helper="185" Pendant="-1" RingRight="-1" RingLeft="-1" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
+				<Inventory List="186;187;188;189;190" />
 				<EventInventory List="" />
 				<MuunInventory List="" />
-				<Buffs List="0;7" />
+				<Buffs List="0;7;8;9;11;12" />
 			</Character>
 			
-			<Character Class="8" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="1000" Ruud="100" InventoryExpansion="0"> <!-- Rune Wizard -->
-				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="400" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
+			<Character Class="8" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="300000" Ruud="0" InventoryExpansion="0"> <!-- Rune Wizard -->
+				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="0" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
 				<Skills List="" />
-				<Equipment WeaponRight="17" WeaponLeft="18" Helm="44" Armor="55" Pants="66" Gloves="77" Boots="88" Wings="95" Helper="170" Pendant="110" RingRight="126" RingLeft="127" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
-				<Inventory List="" />
+				<Equipment WeaponRight="-1" WeaponLeft="-1" Helm="-1" Armor="-1" Pants="-1" Gloves="-1" Boots="-1" Wings="-1" Helper="185" Pendant="-1" RingRight="-1" RingLeft="-1" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
+				<Inventory List="186;187;188;189;190" />
 				<EventInventory List="" />
 				<MuunInventory List="" />
-				<Buffs List="0;7" />
+				<Buffs List="0;7;8;10;11;12" />
 			</Character>
 			
-			<Character Class="9" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="1000" Ruud="100" InventoryExpansion="0"> <!-- Slayer -->
-				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="400" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
-				<Equipment WeaponRight="19" WeaponLeft="19" Helm="45" Armor="56" Pants="67" Gloves="78" Boots="89" Wings="96" Helper="170" Pendant="110" RingRight="126" RingLeft="127" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
+			<Character Class="9" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="300000" Ruud="0" InventoryExpansion="0"> <!-- Slayer -->
+				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="0" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
+				<Equipment WeaponRight="-1" WeaponLeft="-1" Helm="-1" Armor="-1" Pants="-1" Gloves="-1" Boots="-1" Wings="-1" Helper="185" Pendant="-1" RingRight="-1" RingLeft="-1" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
 				<Skills List="" />
-				<Inventory List="" />
+				<Inventory List="186;187;188;189;190" />
 				<EventInventory List="" />
 				<MuunInventory List="" />
-				<Buffs List="0;7" />
+				<Buffs List="0;7;8;9;11;12" />
 			</Character>
 			
-			<Character Class="10" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="1000" Ruud="100" InventoryExpansion="0"> <!-- Gun Crusher -->
-				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="400" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
-				<Equipment WeaponRight="21" WeaponLeft="21" Helm="46" Armor="57" Pants="68" Gloves="79" Boots="90" Wings="95" Helper="170" Pendant="110" RingRight="126" RingLeft="127" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
+			<Character Class="10" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="300000" Ruud="0" InventoryExpansion="0"> <!-- Gun Crusher -->
+				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="0" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
+				<Equipment WeaponRight="-1" WeaponLeft="-1" Helm="-1" Armor="-1" Pants="-1" Gloves="-1" Boots="-1" Wings="-1" Helper="185" Pendant="-1" RingRight="-1" RingLeft="-1" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
 				<Skills List="" />
-				<Inventory List="" />
+				<Inventory List="186;187;188;189;190" />
 				<EventInventory List="" />
 				<MuunInventory List="" />
-				<Buffs List="0;7" />
+				<Buffs List="0;7;8;10;11;12" />
 			</Character>
 			
-			<Character Class="11" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="1000" Ruud="100" InventoryExpansion="0"> <!-- Light Wizard -->
-				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="400" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
-				<Equipment WeaponRight="0" WeaponLeft="23" Helm="47" Armor="58" Pants="69" Gloves="80" Boots="91" Wings="98" Helper="170" Pendant="110" RingRight="126" RingLeft="127" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
+			<Character Class="11" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="300000" Ruud="0" InventoryExpansion="0"> <!-- Light Wizard -->
+				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="0" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
+				<Equipment WeaponRight="-1" WeaponLeft="-1" Helm="-1" Armor="-1" Pants="-1" Gloves="-1" Boots="-1" Wings="-1" Helper="185" Pendant="-1" RingRight="-1" RingLeft="-1" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
 				<Skills List="" />
-				<Inventory List="" />
+				<Inventory List="186;187;188;189;190" />
 				<EventInventory List="" />
 				<MuunInventory List="" />
-				<Buffs List="0;7" />
+				<Buffs List="0;7;8;10;11;12" />
 			</Character>
 			
-			<Character Class="12" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="1000" Ruud="100" InventoryExpansion="0"> <!-- Lemuria Mage -->
-				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="400" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
-				<Equipment WeaponRight="25" WeaponLeft="7" Helm="48" Armor="59" Pants="70" Gloves="81" Boots="92" Wings="95" Helper="170" Pendant="110" RingRight="126" RingLeft="127" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
+			<Character Class="12" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="300000" Ruud="0" InventoryExpansion="0"> <!-- Lemuria Mage -->
+				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="0" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
+				<Equipment WeaponRight="-1" WeaponLeft="-1" Helm="-1" Armor="-1" Pants="-1" Gloves="-1" Boots="-1" Wings="-1" Helper="185" Pendant="-1" RingRight="-1" RingLeft="-1" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
 				<Skills List="" />
-				<Inventory List="" />
+				<Inventory List="186;187;188;189;190" />
 				<EventInventory List="" />
 				<MuunInventory List="" />
-				<Buffs List="0;7" />
+				<Buffs List="0;7;8;10;11;12" />
 			</Character>
 			
-			<Character Class="13" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="1000" Ruud="100" InventoryExpansion="0"> <!-- Illusion Knight -->
-				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="400" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
-				<Equipment WeaponRight="28" WeaponLeft="-1" Helm="49" Armor="60" Pants="71" Gloves="82" Boots="93" Wings="99" Helper="170" Pendant="110" RingRight="126" RingLeft="127" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
+			<Character Class="13" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="300000" Ruud="0" InventoryExpansion="0"> <!-- Illusion Knight -->
+				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="0" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
+				<Equipment WeaponRight="-1" WeaponLeft="-1" Helm="-1" Armor="-1" Pants="-1" Gloves="-1" Boots="-1" Wings="-1" Helper="185" Pendant="-1" RingRight="-1" RingLeft="-1" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
 				<Skills List="" />
-				<Inventory List="" />
+				<Inventory List="186;187;188;189;190" />
 				<EventInventory List="" />
 				<MuunInventory List="" />
-				<Buffs List="0;7" />
+				<Buffs List="0;7;8;9;11;12" />
 			</Character>
 			
-			<Character Class="14" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="1000" Ruud="100" InventoryExpansion="0"> <!-- Alchemist -->
-				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="400" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
-				<Equipment WeaponRight="177" WeaponLeft="-1" Helm="172" Armor="173" Pants="174" Gloves="175" Boots="176" Wings="95" Helper="170" Pendant="110" RingRight="126" RingLeft="127" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
+			<Character Class="14" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="300000" Ruud="0" InventoryExpansion="0"> <!-- Alchemist -->
+				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="0" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
+				<Equipment WeaponRight="-1" WeaponLeft="-1" Helm="-1" Armor="-1" Pants="-1" Gloves="-1" Boots="-1" Wings="-1" Helper="185" Pendant="-1" RingRight="-1" RingLeft="-1" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
 				<Skills List="" />
-				<Inventory List="" />
+				<Inventory List="186;187;188;189;190" />
 				<EventInventory List="" />
 				<MuunInventory List="" />
-				<Buffs List="0;7" />
+				<Buffs List="0;7;8;10;11;12" />
 			</Character>
 			
-			<Character Class="15" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="1000" Ruud="100" InventoryExpansion="0"> <!-- Crusader -->
-				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="400" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
-				<Equipment WeaponRight="183" WeaponLeft="-1" Helm="178" Armor="179" Pants="180" Gloves="181" Boots="181" Wings="184" Helper="182" Pendant="110" RingRight="126" RingLeft="127" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
+			<Character Class="15" Evo="1" Level="0" MasterLevel="0" Resets="0" MarlonFirstQuest="0" MarlonSecondQuest="0" GiantQuest="0" GiantMountType="0" Zen="300000" Ruud="0" InventoryExpansion="0"> <!-- Crusader -->
+				<Stats Strength="0" Dexterity="0" Vitality="0" Energy="0" Command="0" FreeStatPts="0" FreeMasterPts3rd="0" FreeMasterPts4th="0" />
+				<Equipment WeaponRight="-1" WeaponLeft="-1" Helm="-1" Armor="-1" Pants="-1" Gloves="-1" Boots="-1" Wings="-1" Helper="185" Pendant="-1" RingRight="-1" RingLeft="-1" Pentagram="-1" EarringRight="-1" EarringLeft="-1" />
 				<Skills List="" />
-				<Inventory List="" />
+				<Inventory List="186;187;188;189;190" />
 				<EventInventory List="" />
 				<MuunInventory List="" />
-				<Buffs List="0;7" />
+				<Buffs List="0;7;8;9;11;12" />
 			</Character>
 		</Server>
 	</ServerList>
@@ -554,6 +554,12 @@
 		<Item ID="182" Cat="11" Index="408" Durability="0" Level="9" Skill="0" Luck="1" Option="3" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" Duration="0" Name="Crusader Brass Boots" />
 		<Item ID="183" Cat="2" Index="54" Durability="0" Level="9" Skill="1" Luck="1" Option="3" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" Duration="0" Name="Floor Hammer" />
 		<Item ID="184" Cat="21" Index="0" Durability="0" Level="9" Skill="0" Luck="1" Option="3" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" Duration="604800" Name="Cloak of Protection" />
+		<Item ID="185" Cat="13" Index="80" Durability="255" Level="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" Duration="604800" Name="Pet Panda" />
+		<Item ID="186" Cat="13" Index="142" Durability="255" Level="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" Duration="0" Name="2nd Lucky Helm Ticket" />
+		<Item ID="187" Cat="13" Index="140" Durability="255" Level="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" Duration="0" Name="2nd Lucky Armor Ticket" />
+		<Item ID="188" Cat="13" Index="141" Durability="255" Level="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" Duration="0" Name="2nd Lucky Pants Ticket" />
+		<Item ID="189" Cat="13" Index="143" Durability="255" Level="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" Duration="0" Name="2nd Lucky Gloves Ticket" />
+		<Item ID="190" Cat="13" Index="144" Durability="255" Level="0" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" ElementalItem="0" Duration="0" Name="2nd Lucky Boots Ticket" />
 	</ItemList>
 	
 	<BuffList>
