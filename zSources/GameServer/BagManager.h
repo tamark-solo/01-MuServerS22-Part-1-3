@@ -84,6 +84,7 @@ enum EVENTBAG_TYPE
 	EVENTBAG_GOD_OF_DARKNESS = 58,	// monster 794
 	EVENTBAG_MAPLELEAF = 82,	// S22 ItemBagScript.lua, MapleLeafMix
 	EVENTBAG_RUUD_BOX = 910,	// server addition: Event_Ruud_Box.xml, a Ruud Box with the event rewards
+	EVENTBAG_BC_SURVIVOR = 911,	// server addition: Event_BloodCastle_Survivor_Reward.xml
 };
 
 #pragma once

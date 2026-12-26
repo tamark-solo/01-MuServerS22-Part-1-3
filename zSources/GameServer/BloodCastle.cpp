@@ -2834,6 +2834,10 @@ void CBloodCastle::GiveReward_Win(int iIndex, int iBridgeIndex)
 			TNotice::SetNoticeProperty(&pNotice, 10, _ARGB(255, 128, 149, 196), 1, 0, 20);
 			TNotice::SendNoticeToUser(this->m_BridgeData[iBridgeIndex].m_UserData[i].m_iIndex, (TNotice*)&pNotice);
 
+			// server addition: the reward limits of EventMapPoint.xml, asked with the points and experience of the castle before the
+			// experience of the reward
+			int iEventPoint = g_EventMapPoint.GetUserPoint(lpUser);
+			bool bPlayed = lpUser->m_iBloodCastleEXP > 0 || iEventPoint > 0;
 			int iADD_EXP = 0;
 
 			if((lpUser->PartyNumber != -1 && lpUser->PartyNumber == this->m_BridgeData[iBridgeIndex].m_iExtraEXP_Kill_Door_Party) || this->m_BridgeData[iBridgeIndex].m_UserData[i].m_iIndex == this->m_BridgeData[iBridgeIndex].m_iExtraEXP_Kill_Door_Index)
@@ -2868,6 +2872,7 @@ void CBloodCastle::GiveReward_Win(int iIndex, int iBridgeIndex)
 				iREWARD_EXP = this->CalcSendRewardEXP(this->m_BridgeData[iBridgeIndex].m_UserData[i].m_iIndex, iADD_EXP);
 				iREWARD_ZEN = this->CalcSendRewardZEN(this->m_BridgeData[iBridgeIndex].m_UserData[i].m_iIndex, ::g_iQuestWinExpendZEN[iBridgeIndex].SpecialCharacter);
 				iREWARD_SCR = ::g_iBC_EventScore[iBridgeIndex].unk0;
+				this->DropSurvivorReward(this->m_BridgeData[iBridgeIndex].m_UserData[i].m_iIndex, iEventPoint, bPlayed);
 				this->SendRewardScore(this->m_BridgeData[iBridgeIndex].m_UserData[i].m_iIndex, iREWARD_SCR, iLEFT_TIME, 0);
 
 				g_Log.Add("[Blood Castle] (%d) Quest Complete Rewarded (Account:%s, Name:%s [State:%d], Exp:%d, ExtExp:%d, Zen:%d, Score:%d, LeftTime:%d, MapNumber:%d)",
@@ -2898,7 +2903,11 @@ void CBloodCastle::GiveReward_Win(int iIndex, int iBridgeIndex)
 				iREWARD_SCR = ::g_iBC_EventScore[iBridgeIndex].unk8;
 				iREWARD_SCR += iADD_PARTYPOINT;
 
-				if(BC_MAP_RANGE(lpUser->MapNumber) != FALSE)
+				if(g_EventMapPoint.TakeReward(lpUser, EVENTMAP_POINT_BLOODCASTLE, iEventPoint, true) == false)
+				{
+					g_EventMapPoint.ResetPoint(lpUser);
+				}
+				else if(BC_MAP_RANGE(lpUser->MapNumber) != FALSE)
 				{
 					this->DropReward(this->m_BridgeData[iBridgeIndex].m_UserData[i].m_iIndex);
 				}
@@ -2924,7 +2933,11 @@ void CBloodCastle::GiveReward_Win(int iIndex, int iBridgeIndex)
 				iREWARD_SCR = ::g_iBC_EventScore[iBridgeIndex].unkC;
 				iREWARD_SCR += iADD_PARTYPOINT;
 
-				if(BC_MAP_RANGE(lpUser->MapNumber) != FALSE)
+				if(g_EventMapPoint.TakeReward(lpUser, EVENTMAP_POINT_BLOODCASTLE, iEventPoint, bPlayed) == false)
+				{
+					g_EventMapPoint.ResetPoint(lpUser);
+				}
+				else if(BC_MAP_RANGE(lpUser->MapNumber) != FALSE)
 				{
 					this->DropReward(this->m_BridgeData[iBridgeIndex].m_UserData[i].m_iIndex);
 				}
@@ -3028,6 +3041,12 @@ void CBloodCastle::GiveReward_Fail(int iBridgeIndex)
 		if(lpUser->m_cBloodCastleIndex == -1 || lpUser->m_cBloodCastleSubIndex == -1)
 		{
 			continue;
+		}
+
+		if(this->m_BridgeData[iBridgeIndex].m_UserData[i].m_iUserState == 0)	// alive in the castle
+		{
+			int iEventPoint = g_EventMapPoint.GetUserPoint(lpUser);
+			this->DropSurvivorReward(iUserIndex, iEventPoint, lpUser->m_iBloodCastleEXP > 0 || iEventPoint > 0);
 		}
 
 		int iADD_EXP = 0;
@@ -3185,6 +3204,21 @@ void CBloodCastle::DropReward(int iIndex)
 		return;
 	}
 	g_CashShop.AddCoin(lpObj, EVENT_BC);
+}
+
+// server addition: one Jewel of Chaos for a player who is alive in the castle when it ends and is not in the winner party, whose bags
+// already have it (muonline.webzen.com guide 116: all survivors)
+void CBloodCastle::DropSurvivorReward(int iIndex, int iPoint, bool bPlayed)
+{
+	if(ObjectMaxRange(iIndex) == FALSE || BC_MAP_RANGE(gObj[iIndex].MapNumber) == FALSE || gObj[iIndex].Live == FALSE)
+	{
+		return;
+	}
+
+	if(g_EventMapPoint.TakeReward(&gObj[iIndex], EVENTMAP_POINT_BLOODCASTLE, iPoint, bPlayed, true) == true)
+	{
+		g_BagManager.SearchAndUseBag(iIndex, BAG_EVENT, EVENTBAG_BC_SURVIVOR, iIndex);
+	}
 }
 
 

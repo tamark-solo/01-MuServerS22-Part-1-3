@@ -270,7 +270,8 @@ public:
 	void GetPartyPoint(struct OBJECTSTRUCT * lpObj, int & iSum, int & iCount);
 	void GiveReward(struct OBJECTSTRUCT * lpObj, int iEvent, int iLevel, BYTE btRewardSource, const char * szTag);
 	void ResetPoint(struct OBJECTSTRUCT * lpObj);
-	bool TakeReward(struct OBJECTSTRUCT * lpObj, int iEvent, bool bPlayed);	// server addition: EventMapPoint.xml RewardLimit
+	int GetUserPoint(struct OBJECTSTRUCT * lpObj);	// the points of a master level player, else -1
+	bool TakeReward(struct OBJECTSTRUCT * lpObj, int iEvent, int iPoint, bool bPlayed, bool bSurvivor = false);	// server addition: EventMapPoint.xml RewardLimit
 
 private:
 	void SendEnterResult(int aIndex, BYTE btEvent, BYTE btResult);

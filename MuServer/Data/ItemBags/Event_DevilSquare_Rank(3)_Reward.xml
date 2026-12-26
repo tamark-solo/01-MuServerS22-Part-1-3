@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-//~~ Written by Tools\build_devil_square_rewards.py: change its tables and run it again, a change made here is lost
+//~~ Written by Tools\build_event_rewards.py: change its tables and run it again, a change made here is lost
 //~~ Draw sections: rank 1 has two, ranks 2-5 one. Wing Solution: bound items of every win from Devil Square 2
 //~~ For detailed explanation of the bags system refer to ### Item Bags System Description ###.txt included in \Data\ItemBags\
 -->

@@ -557,9 +557,16 @@ void CEventMapPoint::LoadRewardCount(DWORD dwDay)
 	}
 }
 
-// asked once per player when the round pays out: false = experience and Zen only. bPlayed: hit a monster or was in the party of a
-// kill, the only condition below master level where the game gives no contribution points. A round with rewards counts for the PC and for the account
-bool CEventMapPoint::TakeReward(LPOBJ lpObj, int iEvent, bool bPlayed)
+int CEventMapPoint::GetUserPoint(LPOBJ lpObj)
+{
+	return this->IsPointUser(lpObj) == true ? lpObj->m_PlayerData->m_iEventMapPoint : -1;
+}
+
+// asked once per player when the round pays out: false = experience and Zen only. iPoint: GetUserPoint before the experience of the
+// round, which can make a master of a player who had no points to earn. bPlayed: hit a monster or was in the party of a kill, the only
+// condition below master level where the game gives no contribution points. A round with rewards counts for the PC and for the
+// account; the small reward of a survivor (Blood Castle) has a count of its own and leaves the rounds of a winner alone
+bool CEventMapPoint::TakeReward(LPOBJ lpObj, int iEvent, int iPoint, bool bPlayed, bool bSurvivor)
 {
 	std::map<int, EVENTMAP_REWARD_LIMIT>::iterator Limit = this->m_mapRewardLimit.find(iEvent);
 
@@ -568,13 +575,11 @@ bool CEventMapPoint::TakeReward(LPOBJ lpObj, int iEvent, bool bPlayed)
 		return true;
 	}
 
-	bool bPointUser = this->IsPointUser(lpObj);
-
-	if (Limit->second.iMinPoint > 0 && (bPlayed == false || (bPointUser == true && lpObj->m_PlayerData->m_iEventMapPoint < Limit->second.iMinPoint)))
+	if (Limit->second.iMinPoint > 0 && (bPlayed == false || (iPoint >= 0 && iPoint < Limit->second.iMinPoint)))
 	{
 		GSProtocol.GCServerMsgStringSend(Lang.GetText(lpObj->m_iLangID, 892), lpObj->m_Index, 1);
 		g_Log.Add("[EventMap_INTGRTN][RewardLimit] [%s][%s] Event:%d no reward, Point:%d", lpObj->AccountID, lpObj->Name, iEvent,
-			bPointUser == true ? lpObj->m_PlayerData->m_iEventMapPoint : 0);
+			iPoint);
 		return false;
 	}
 
@@ -588,11 +593,13 @@ bool CEventMapPoint::TakeReward(LPOBJ lpObj, int iEvent, bool bPlayed)
 	DWORD dwDay = Now.wYear * 10000 + Now.wMonth * 100 + Now.wDay;
 
 	std::vector<std::string> vtKey;
-	vtKey.push_back(MakeRewardKey(iEvent, 'A', lpObj->AccountID));
+	int iKeyEvent = bSurvivor == true ? iEvent + 100 : iEvent;
+
+	vtKey.push_back(MakeRewardKey(iKeyEvent, 'A', lpObj->AccountID));
 
 	if (lpObj->m_PlayerData->HWID[0] != 0)
 	{
-		vtKey.push_back(MakeRewardKey(iEvent, 'H', lpObj->m_PlayerData->HWID));
+		vtKey.push_back(MakeRewardKey(iKeyEvent, 'H', lpObj->m_PlayerData->HWID));
 	}
 
 	std::lock_guard<std::mutex> lock(this->m_RewardLock);
@@ -607,7 +614,7 @@ bool CEventMapPoint::TakeReward(LPOBJ lpObj, int iEvent, bool bPlayed)
 		if (this->m_mapRewardCount[vtKey[i]] >= Limit->second.iDailyCount)
 		{
 			GSProtocol.GCServerMsgStringSend(Lang.GetText(lpObj->m_iLangID, 891), lpObj->m_Index, 1);
-			g_Log.Add("[EventMap_INTGRTN][RewardLimit] [%s][%s] Event:%d no reward, %s has its %d rounds", lpObj->AccountID, lpObj->Name, iEvent,
+			g_Log.Add("[EventMap_INTGRTN][RewardLimit] [%s][%s] Event:%d no reward, %s has its %d rounds", lpObj->AccountID, lpObj->Name, iKeyEvent,
 				i == 0 ? "the account" : "the PC", Limit->second.iDailyCount);
 			return false;
 		}
@@ -636,7 +643,7 @@ bool CEventMapPoint::TakeReward(LPOBJ lpObj, int iEvent, bool bPlayed)
 		fclose(fp);
 	}
 
-	g_Log.Add("[EventMap_INTGRTN][RewardLimit] [%s][%s] Event:%d reward, account %d, PC %d of %d", lpObj->AccountID, lpObj->Name, iEvent,
+	g_Log.Add("[EventMap_INTGRTN][RewardLimit] [%s][%s] Event:%d reward, account %d, PC %d of %d", lpObj->AccountID, lpObj->Name, iKeyEvent,
 		this->m_mapRewardCount[vtKey[0]], vtKey.size() > 1 ? this->m_mapRewardCount[vtKey[1]] : 0, Limit->second.iDailyCount);
 	return true;
 }

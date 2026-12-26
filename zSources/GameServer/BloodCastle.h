@@ -227,6 +227,7 @@ public:
 	int CalcSendRewardEXP(int iIndex, int iEXP);
 	int CalcSendRewardZEN(int iIndex, int iZEN);
 	void DropReward(int iIndex);
+	void DropSurvivorReward(int iIndex, int iPoint, bool bPlayed);
 	void SendRewardScore(int iIndex, int iSCORE, int iLeftTime, int iAlivePartyCount);
 	void GiveReward_Win(int iIndex, int iBridgeIndex);
 	void GiveReward_Fail(int iBridgeIndex);

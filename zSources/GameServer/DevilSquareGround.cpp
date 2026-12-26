@@ -581,6 +581,9 @@ void CDevilSquareGround::SendScore()
 			this->m_DevilSquareScoreInfoTOP10.Score[0].BonusExp = (this->m_DevilSquareScoreInfoTOP10.Score[0].BonusExp * g_CrywolfSync.GetGettingExpPenaltyRate()) / 100;
 		}
 
+		int iKillPoint = g_EventMapPoint.GetUserPoint(lpObj);	// before the experience, see TakeReward
+		int iEventPoint = iKillPoint;
+
 		iExp = this->m_DevilSquareScoreInfoTOP10.Score[0].BonusExp;
 		CheckItemOptForGetExpExRenewal(lpObj, NULL, iExp, 0, true);
 
@@ -630,8 +633,6 @@ void CDevilSquareGround::SendScore()
 			this->m_DevilSquareScoreInfoTOP10.Score[0].BonusExp = iExp;
 		}
 
-		int iKillPoint = g_EventMapPoint.IsPointUser(lpObj) == true ? lpObj->m_PlayerData->m_iEventMapPoint : 0;
-
 		if(g_EventMapPoint.IsPointUser(lpObj) == true) // dump SendScore: points of the first three places
 		{
 			if(count >= 1 && count <= 3)
@@ -648,9 +649,14 @@ void CDevilSquareGround::SendScore()
 		// the rank alone are enough for a box, so a player without a hit or a kill of the party gets nothing
 		int iBonusScore = (lpObj->Class >= 0 && lpObj->Class < MAX_TYPE_PLAYER && DS_LEVEL_RANGE(lpObj->m_bDevilSquareIndex) != FALSE) ?
 			this->m_BonusScoreTable[lpObj->Class][lpObj->m_bDevilSquareIndex] / 100 : 0;
-		bool bReward = count <= 5 || g_EventMapPoint.IsPointUser(lpObj) == true;
+		bool bReward = count <= 5 || iKillPoint >= 0;
 
-		if(bReward == true && g_EventMapPoint.TakeReward(lpObj, EVENTMAP_POINT_DEVILSQUARE, lpObj->m_nEventScore > iBonusScore || iKillPoint > 0) == false)
+		if(iKillPoint >= 0)
+		{
+			iEventPoint = lpObj->m_PlayerData->m_iEventMapPoint;
+		}
+
+		if(bReward == true && g_EventMapPoint.TakeReward(lpObj, EVENTMAP_POINT_DEVILSQUARE, iEventPoint, lpObj->m_nEventScore > iBonusScore || iKillPoint > 0) == false)
 		{
 			g_EventMapPoint.ResetPoint(lpObj);
 			bReward = false;
@@ -667,7 +673,11 @@ void CDevilSquareGround::SendScore()
 
 		IOCP.DataSend(lpObj->m_Index, (BYTE*)&this->m_DevilSquareScoreInfoTOP10, iSize);
 
-		g_CashShop.AddCoin(lpObj, EVENT_DS);
+		if(bReward == true)
+		{
+			g_CashShop.AddCoin(lpObj, EVENT_DS);
+		}
+
 		g_MuQuest.Event(lpObj->m_Index, -1, MUQUEST_KIND_DS_CLEAR, 0);
 
 		lpObj->m_nEventScore = 0;

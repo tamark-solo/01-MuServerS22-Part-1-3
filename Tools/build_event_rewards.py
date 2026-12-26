@@ -1,9 +1,11 @@
-"""Reward bags of Devil Square (ranks 1-5), one DropAllow per class and square: gear and ancient armor only of the receiver's class.
+"""Reward bags of Devil Square (ranks 1-5) and Blood Castle (castles 1-7, survivors). Devil Square has one DropAllow per class and
+square: gear and ancient armor only of the receiver's class.
 
 Reads MuServer/Data/Items/ItemList.xml, Items/Ancient/ItemSetType.xml and MuClient/Data/Local/mix.bmd, writes
-MuServer/Data/ItemBags/Event_DevilSquare_Rank(1..5)_Reward.xml. Change the tables below, not the bags, and run it again:
+MuServer/Data/ItemBags/Event_DevilSquare_Rank(1..5)_Reward.xml, Event_BloodCastle(1..7)_Reward.xml and
+Event_BloodCastle_Survivor_Reward.xml. Change the tables below, not the bags, and run it again:
 
-    python Tools/build_devil_square_rewards.py
+    python Tools/build_event_rewards.py
 """
 import re
 import struct
@@ -15,7 +17,7 @@ CLASSES = [("DW", "DarkWizard"), ("DK", "DarkKnight"), ("ELF", "FairyElf"), ("MG
            ("RF", "RageFighter"), ("GL", "GrowLancer"), ("RW", "RuneWizard"), ("SLA", "Slayer"), ("GC", "GunCrusher"), ("LW", "LightWizard"),
            ("LM", "LemuriaMage"), ("IK", "IllusionKnight"), ("AC", "Alchemist"), ("CR", "Crusader")]
 
-# total level of the seven squares (DevilSquare_Classic.xml EntryLevel) and jewels in one stack
+# total level of the seven squares and castles (EntryLevel of both events) and jewels in one stack
 SQUARES = [(50, 399, 1), (400, 799, 2), (800, 1099, 3), (1100, 1299, 4), (1300, 1499, 5), (1500, 1699, 6), (1700, "MAX", 8)]
 DRAWS = {1: 2, 2: 1, 3: 1, 4: 1, 5: 1}      # rank: draws of the table below
 SOLUTION = 4                                # Condor Magical Drops of every win from square 2 (255 make a bound 3rd wing)
@@ -31,6 +33,11 @@ RATES = {
     2: (7000, 1400, 800, [(CONDOR_FLAME, None, 500), (CONDOR_FEATHER, None, 300)]),
     3: (5700, 1200, 800, [(SENTENCE, 10, 1400), (CONDOR_FLAME, None, 200), (CONDOR_FEATHER, None, 200), (GARUDA_FLAME, None, 250), (GARUDA_FEATHER, None, 250)]),
 }
+
+# Blood Castle, n/10000 of the prize of a winner: jewels (the stack above), else wing material by castle. A winner and every
+# survivor also gets one Jewel of Chaos
+CASTLE_JEWEL = 8000
+CASTLE_WING = {1: [LOCH], 2: [LOCH, CONDOR_FLAME], 3: [CONDOR_FLAME, GARUDA_FLAME]}
 
 
 def load(path):
@@ -107,12 +114,16 @@ def allow(short, low, high):
     return '\t<DropAllow %s PlayerMinLevel="%s" PlayerMaxLevel="%s" PlayerMinReset="0" PlayerMaxReset="MAX" MapNumber="-1">' % (flags, low, high)
 
 
+def jewel_kinds(number):
+    return [BLESS, SOUL, LIFE, CREATION, CHAOS] + ([HARMONY, GUARDIAN] if number >= 3 else [])
+
+
 def draw():
     out = []
     for number, (low, high, jewels) in enumerate(SQUARES, 1):
         jewel_rate, gear_rate, ancient_rate, extra = RATES[min(number, 3)]
         assert jewel_rate + gear_rate + ancient_rate + sum(r for _, _, r in extra) == 10000
-        kinds = [BLESS, SOUL, LIFE, CREATION, CHAOS] + ([HARMONY, GUARDIAN] if number >= 3 else [])
+        kinds = jewel_kinds(number)
         for short, cls in CLASSES:
             worn = gear(cls, number)
             old = sorted(k for k in ANCIENT if usable(k, cls))
@@ -130,30 +141,44 @@ def draw():
 
 HEAD = """<?xml version="1.0" encoding="utf-8"?>
 <!--
-//~~ Written by Tools\\build_devil_square_rewards.py: change its tables and run it again, a change made here is lost
-//~~ Draw sections: rank 1 has two, ranks 2-5 one. Wing Solution: bound items of every win from Devil Square 2
+//~~ Written by Tools\\build_event_rewards.py: change its tables and run it again, a change made here is lost
+//~~ %s
 //~~ For detailed explanation of the bags system refer to ### Item Bags System Description ###.txt included in \\Data\\ItemBags\\
 -->
 
 <ItemBag>
-<BagConfig Name="Event_DevilSquare_Rank(%d)_Reward" ItemRate="10000" SetItemRate="0" SetItemCount="1" MasterySetItemInclude="0" MoneyDrop="0" IsPentagramForBeginnersDrop="0" PartyDropRate="0" PartyOneDropOnly="0" PartyShareType="0" BagUseEffect="-1" BagUseType="2" GCStorageType="2" GCRewardType="13" BagUseRate="10000" />
+<BagConfig Name="%s" ItemRate="10000" SetItemRate="0" SetItemCount="1" MasterySetItemInclude="0" MoneyDrop="0" IsPentagramForBeginnersDrop="0" PartyDropRate="0" PartyOneDropOnly="0" PartyShareType="0" BagUseEffect="-1" BagUseType="2" GCStorageType="2" GCRewardType="%d" BagUseRate="10000" />
 <SummonBook Enable="0" DropRate="0" ItemCat="0" ItemIndex="0" />
 <AddCoin Enable="0" CoinType="0" CoinValue="0" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" />
 <Ruud GainRate="0" MinValue="1" MaxValue="10" PlayerMinLevel="1" PlayerMaxLevel="MAX" PlayerMinReset="0" PlayerMaxReset="MAX" />
 """
 
 
+def write(name, out):
+    path = DATA / "ItemBags" / (name + ".xml")
+    path.write_text("\n".join(out), encoding="utf-8", newline="\r\n")
+    print("%s: %d lines, %d KB" % (path.name, len(out), path.stat().st_size // 1024))
+
+
 def main():
     table = draw()
     for rank, count in DRAWS.items():
-        out = [HEAD % rank]
+        name = "Event_DevilSquare_Rank(%d)_Reward" % rank
+        out = [HEAD % ("Draw sections: rank 1 has two, ranks 2-5 one. Wing Solution: bound items of every win from Devil Square 2", name, 13)]
         for n in range(1, count + 1):
             out += ['<DropSection UseMode="-1" DisplayName="Draw %d">' % n] + table + ["</DropSection>", ""]
         out += ['<DropSection UseMode="-1" DisplayName="Wing Solution">', allow("ALL", 400, "MAX")]
         out += drop(10000, [item(CONDOR_DROPS, SOLUTION)]) + ["\t</DropAllow>", "</DropSection>", "</ItemBag>", ""]
-        path = DATA / "ItemBags" / ("Event_DevilSquare_Rank(%d)_Reward.xml" % rank)
-        path.write_text("\n".join(out), encoding="utf-8", newline="\r\n")
-        print("%s: %d lines, %d KB" % (path.name, len(out), path.stat().st_size // 1024))
+        write(name, out)
+    chaos = ['<DropSection UseMode="-1" DisplayName="Jewel of Chaos">', allow("ALL", 1, "MAX")] + drop(10000, [item(CHAOS, 1)]) + ["\t</DropAllow>", "</DropSection>", ""]
+    for castle, (_, _, jewels) in enumerate(SQUARES, 1):
+        name = "Event_BloodCastle(%d)_Reward" % castle
+        out = [HEAD % ("Blood Castle %d, every member of the winner party alive in the castle" % castle, name, 2)] + chaos
+        out += ['<DropSection UseMode="-1" DisplayName="Prize">', allow("ALL", 1, "MAX")]
+        out += drop(CASTLE_JEWEL, [item(k, jewels) for k in jewel_kinds(castle)]) + drop(10000 - CASTLE_JEWEL, [item(k) for k in CASTLE_WING[min(castle, 3)]])
+        write(name, out + ["\t</DropAllow>", "</DropSection>", "</ItemBag>", ""])
+    name = "Event_BloodCastle_Survivor_Reward"
+    write(name, [HEAD % ("Blood Castle, every other player alive in the castle when it ends (bag event 911)", name, 2)] + chaos + ["</ItemBag>", ""])
     for short, cls in CLASSES:
         print("%-3s" % short, " | ".join(ITEMS[gear(cls, n)[1]]["Name"] + " (%d)" % len(gear(cls, n)) for n in (1, 2, 3, 4)), "| ancient", sum(usable(k, cls) for k in ANCIENT))
 

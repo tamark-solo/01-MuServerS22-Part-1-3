@@ -26,8 +26,8 @@
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 //
 // ### EventMapPoint::RewardLimit::Event ### (added to this server)
-//	Type: Event type as in EntryDailyLimit; 2 has all three rules, the other events use WeekendBox only
-//	DailyCount: Rounds with rewards a day, counted for the PC (HWID) and for the account, the one that is full first decides; the next rounds give exp and zen only, 0 for no limit
+//	Type: Event type as in EntryDailyLimit; 1 and 2 have all three rules, the other events use WeekendBox only
+//	DailyCount: Rounds with rewards a day, counted for the PC (HWID) and for the account, the one that is full first decides; the next rounds give exp and zen only, 0 for no limit. The Jewel of Chaos of a Blood Castle survivor outside the winner party has a count of its own
 //	MinPoint: Contribution points needed for any reward, with a hit on a monster or a kill of the party; a player below master level gets no points and needs the hit only, 0 to give always
 //	WeekendBox: Number of mastery boxes is multiplied by it on Saturday and Sunday, 1 for no bonus
 //~~ The counts of the day are kept in EventRewardCount.txt in the folder of the GameServer that runs the event
@@ -66,7 +66,7 @@
 <EventMapPoint>
 	<EntryDailyLimit>
 		<Event Type="0" Count="4" Name="Chaos Castle" />
-		<Event Type="1" Count="4" Name="Blood Castle" />
+		<Event Type="1" Count="24" Name="Blood Castle" />
 		<Event Type="2" Count="24" Name="Devil's Square" />
 		<Event Type="3" Count="4" Name="Imperial Fort" />
 		<Event Type="5" Count="1" Name="Illusion Temple" />
@@ -75,6 +75,7 @@
 	</EntryDailyLimit>
 
 	<RewardLimit>
+		<Event Type="1" DailyCount="4" MinPoint="100" WeekendBox="1" Name="Blood Castle" />
 		<Event Type="2" DailyCount="4" MinPoint="100" WeekendBox="1" Name="Devil's Square" />
 	</RewardLimit>
 	

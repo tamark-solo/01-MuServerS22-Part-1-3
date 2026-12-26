@@ -397,7 +397,8 @@ function LoadItemBag() -- Bags Load
 	ItemBag.Add(BAG_EVENT, 11,0, 'Event_BloodCastle(6)_Reward') -- DropFunction /3/
 	ItemBag.Add(BAG_EVENT, 12,0, 'Event_BloodCastle(7)_Reward') -- DropFunction /3/
 	ItemBag.Add(BAG_EVENT, 14,0, 'Event_ChaosCastle(1)_Reward') -- DropFunction /3/
-	ItemBag.Add(BAG_EVENT, 910,0, 'Event_Ruud_Box') -- DropFunction /3/ Ruud Box added to every event reward
+	ItemBag.Add(BAG_EVENT, 910,0, 'Event_Ruud_Box') -- DropFunction /3/ Ruud Box of Boss Battle Together
+	ItemBag.Add(BAG_EVENT, 911,0, 'Event_BloodCastle_Survivor_Reward') -- DropFunction /3/ players alive at the end of Blood Castle outside the winner party
 -- 15
 	ItemBag.Add(BAG_EVENT, 16,0, 'NPC_SantaClause(1)_Reward') -- DropFunction /3/
 	ItemBag.Add(BAG_EVENT, 17,0, 'NPC_SantaClause(2)_Reward') -- DropFunction /3/

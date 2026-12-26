@@ -74,5 +74,23 @@ Server dùng giờ của máy. Client không có lịch Blood Castle, Devil Squa
 | 10 Golden Sentence | - | - | 14 |
 
 - Giáp: khu 1-2 bộ thường, khu 3 Blood Angel, khu 4-7 Dark Angel; không có đồ socket. Đồ thần là 83 món client nhận ở mix 77 (Ancient Hero's Soul) có bộ thần trên server.
-- 5 túi quà do `Tools/build_devil_square_rewards.py` ghi ra. Đổi tỷ lệ trong script rồi chạy lại, không sửa tay file túi.
+- Túi quà của Devil Square và Blood Castle do `Tools/build_event_rewards.py` ghi ra. Đổi tỷ lệ trong script rồi chạy lại, không sửa tay file túi.
 - **Thử trên server riêng:** 16 class x 7 khu, 1.600 trận mỗi khu, khoảng 60.800 lần quay: tỷ lệ từng loại lệch dưới 1,3 điểm %, không có món sai class, socket hay sai số lượng. Lịch đúng ở cả 1.440 phút trong ngày; 24 phép thử đếm trận và điểm đều đúng; mỗi loại hộp mở 2.000 lần, lần nào cũng đủ Ruud. Chưa thử: vào khu bằng client thật, lấy đồ ra khỏi Gremory Case qua DataServer.
+
+## Blood Castle làm lại (2026-12-26)
+
+- **Lịch:** 24 trận mỗi ngày, bắt đầu phút 10 mỗi giờ, mở cửa phút 5, đánh 15 phút. Không trùng Devil Square (cửa mở phút 35). Giới hạn vào cửa 24, VIP cũng 24.
+- **Giới hạn quà:** dòng `Type="1"` trong `RewardLimit`, cùng luật với Devil Square: 4 trận thắng có quà mỗi ngày theo máy và tài khoản, đếm riêng với Devil Square. Người nộp vũ khí luôn được tính là có đánh.
+- **Tổ đội thắng, còn sống trong thành:** 1 Jewel of Chaos, Mastery Box theo điểm (thành 2-4 một hộp, thành 5-7 hai hộp) và một phần quà:
+
+| Phần quà | Thành 1 | Thành 2 | Thành 3-7 |
+|---|---|---|---|
+| Ngọc (1/2/3/4/5/6/8 viên theo thành) | 80 % | 80 % | 80 % |
+| Loch's Feather | 20 % | 10 % | - |
+| Condor Flame | - | 10 % | 10 % |
+| Garuda's Flame | - | - | 10 % |
+
+- **Người khác còn sống khi trận kết thúc** (cả khi hết giờ): 1 Jewel of Chaos nếu có đánh, tối đa 4 viên mỗi ngày theo máy và tài khoản, không trừ vào 4 trận thắng. Túi event 911, `Event_BloodCastle_Survivor_Reward.xml`. Trang hướng dẫn 116 của Webzen chỉ ghi người sống sót khi event kết thúc đều nhận, không nói trường hợp hết giờ.
+- **Chết trong thành:** không có quà, như bản gốc (`FixUsersPlayStateWin`).
+- `CoinAddBC` / `CoinAddDS` (`CashShop.ini`, đang tắt) nay chỉ trả ở trận có quà, để mở lại cũng không cày được.
+- **Thử trên server riêng:** 1.600 trận mỗi thành, 8.000 phần quà mỗi thành, tỷ lệ lệch không quá 0,5 điểm %; lịch đúng cả 1.440 phút; 21 phép thử về điểm, đếm trận, người sống sót và hết giờ đều đúng. Chưa thử bằng client thật.

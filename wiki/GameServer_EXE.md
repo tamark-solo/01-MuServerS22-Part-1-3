@@ -219,6 +219,6 @@ Thay cho phần đồ và sách skill thêm vào Hanzo, Pasi, Gillard, Lala, Rhe
 
 ## Giới hạn quà event theo máy (2026-12-26, sửa thêm, dump không có)
 
-- `CEventMapPoint::TakeReward` hỏi một lần cho mỗi người khi Devil Square trả quà (`CDevilSquareGround::SendScore`), trước túi quà của hạng và trước `GiveReward` (Mastery Box). Bị từ chối thì điểm về 0, nên cũng không có hộp. Tin nhắn cho người chơi: `English.xml` 891, 892.
+- `CEventMapPoint::TakeReward` hỏi một lần cho mỗi người khi Devil Square (`CDevilSquareGround::SendScore`) hoặc Blood Castle (`CBloodCastle::GiveReward_Win`, `DropSurvivorReward`) trả quà, trước túi quà và trước `GiveReward` (Mastery Box). Điểm lấy trước khi cộng exp thưởng, vì exp đó có thể đưa người level 399 lên master khi chưa có điểm. Bị từ chối thì điểm về 0, nên cũng không có hộp. Tin nhắn cho người chơi: `English.xml` 891, 892.
 - Mã máy ở server Market lấy từ JoinServer lúc chuyển server (`szHWID`, 40 byte). Trong log thật mỗi máy có mã riêng, không trống. Mã trống thì chỉ đếm theo tài khoản.
 - Muốn dùng cho event khác: thêm dòng `RewardLimit` và gọi `TakeReward` ở chỗ trả quà của event đó.
