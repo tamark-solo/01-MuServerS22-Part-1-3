@@ -48,9 +48,9 @@ $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.
 & (Join-Path $vs "MSBuild\Current\Bin\MSBuild.exe") (Join-Path $PSScriptRoot "Launcher\Launcher.csproj") /nologo /v:q /p:Configuration=Release /p:Platform=AnyCPU
 if ($LASTEXITCODE -ne 0) { throw "Build Launcher lỗi." }
 
-# --- files
+# --- files (option.ini, Data\Sound\Option.ini and Data\Macro.txt of this machine are personal: the published ones stay)
 $own = @("Launcher.exe", "launcher.ini", "msvcp140.dll", "vcruntime140.dll") + @(Get-ChildItem (Join-Path $PSScriptRoot "TesterFiles") -File | ForEach-Object { $_.Name })
-& robocopy $source $client /MIR /FFT /R:2 /W:1 /MT:8 /NP /NFL /NDL /NJH /NJS /XD (Join-Path $client "_launcher") /XF unpacked_main.exe *.lua *.log *.bak *.dmp CrashLog.txt stack_*.txt LauncherOption.if IGC_DebugConsole.txt README.txt $own | Out-Null
+& robocopy $source $client /MIR /FFT /R:2 /W:1 /MT:8 /NP /NFL /NDL /NJH /NJS /XD (Join-Path $client "_launcher") /XF unpacked_main.exe *.lua *.log *.bak *.dmp CrashLog.txt stack_*.txt LauncherOption.if IGC_DebugConsole.txt README.txt option.ini Macro.txt $own | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "Robocopy lỗi mã $LASTEXITCODE" }
 
 & python (Join-Path $PSScriptRoot "ServerInfoEditor\serverinfo_editor.py") (Join-Path $client "Data\Local\ServerInfo.bmd") --set "Connection.IP=$Address" --no-backup | Out-Null

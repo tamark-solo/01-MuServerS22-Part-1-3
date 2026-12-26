@@ -315,7 +315,7 @@ Kết quả ghi vào `CHARACTER_ATTRIBUTE`: `+0x1C0`..`+0x1C6` sát thương tay
 ## Giá vật phẩm trong shop NPC — `unpacked_main.exe 1.21.28.0` (2026-12-26)
 
 - **Ô mô tả:** `0x00CA4EDB` `cmp [ebp+14h],1`. Bằng 1 (hàng của shop): `0x00CA4EE5`, giá mua, chữ 1620 kèm thuế. Bằng 0 (túi đồ): `0x00CA4FC7`, rồi `0x00CA4FE5`, giá bán lại, chữ 63 "Selling Price". Cả hai kết thúc ở `0x00CA5065`.
-- **Lỗi đã sửa:** `MAIN_ITEM_PRICE_BUY_NEXT` trong `ItemSellSystem.h` ghi `0x00CA4FE5` thay vì `0x00CA4EE5`, nên mọi shop NPC hiện "Selling Price" bằng 1/3 giá mua.
+- **Lỗi đã sửa:** `MAIN_ITEM_PRICE_BUY_NEXT` trong `ItemSellSystem.h` ghi `0x00CA4FE5` thay vì `0x00CA4EE5`, nên mọi shop NPC hiện "Selling Price" bằng 1/3 giá mua. `IGC.dll` mới đã phát hành cho Launcher lúc 22:39 ngày 2026-12-26 (bản 20261226223919).
 - **Client tự kiểm tra zen:** `0x009500B7` tính giá mua, `0x009500CE` so với zen (`+0x2D88`). Thiếu thì báo chữ 423 "You are short of Zen." và không gửi gói mua. Câu của server là "Not enough Zen to purchase." (Lang 865).
 - **Hàm giá:** `0x014919A4` `__cdecl(item, mode)`, mode 0 giá mua, 1 giá bán (chia 3), 2 giá sửa đồ. Bảng thuộc tính là dòng `item.bmd` 708 byte: `+0x250` KindA, `+0x251` KindB, `+0x252` Type, `+0x253` TwoHand, `+0x254` DropLevel, `+0x258` skill, `+0x268` độ bền, `+0x288` Value, `+0x28C` Money, `+0x2AF` số lượng một chồng.
 - **Đối chiếu 2.049 món của mọi shop:** vũ khí, giáp, khiên, sách skill và món có giá cố định khớp hết. Server: thiếu 1 zen thì từ chối, đủ đúng giá thì bán.
