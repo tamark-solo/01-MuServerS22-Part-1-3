@@ -2321,8 +2321,76 @@ void CBot::EventHunt(const WORLD_EVENT& Event, int iMsec)
 		this->StayAlive();
 		VIEW_OBJECT* lpTarget = NULL;
 
+		// Blood Castle after the last monster (C1 9B: no number to kill any more): door, statue, weapon, Archangel
+		const std::vector<BYTE>& vtState = this->Last(0x9B);
+		bool bForward = Event.Type == EVENT_BLOOD_CASTLE && vtState.size() >= 10 && vtState[6] == 0xFF && vtState[7] == 0xFF;
+
+		if (bForward && this->FindTicket(ITEMGET(13, 19)) < 0)
+		{
+			VIEW_ITEM* lpWeapon = NULL;
+
+			for (auto& Pair : this->m_Ground)
+			{
+				lpWeapon = (Pair.second.iType == ITEMGET(13, 19)) ? &Pair.second : lpWeapon;
+			}
+
+			if (lpWeapon != NULL)
+			{
+				this->Log("the weapon lies at (%d,%d)", lpWeapon->x, lpWeapon->y);
+				this->WalkTo(lpWeapon->x, lpWeapon->y, 1, 15000);
+				lpWeapon->bTried = false;
+				this->PickUp();
+				continue;
+			}
+
+			for (int iClass = 131; iClass <= 134 && lpTarget == NULL; iClass++)
+			{
+				VIEW_OBJECT* lpObject = this->FindNpc(iClass);
+				lpTarget = (lpObject != NULL && lpObject->bDead == false && (Ignore.count(lpObject->iIndex) == 0 || GetTickCount() - Ignore[lpObject->iIndex] > 3000)) ? lpObject : NULL;
+			}
+
+			if (lpTarget == NULL)
+			{
+				int iTo = (this->m_iY < 69) ? min(72, this->m_iY + 9) : 92;	// the door stands at (14,75), the statue at (14,95)
+
+				if (this->WalkTo(14, iTo, 2, 9000) == false)
+				{
+					this->Log("cannot go on from (%d,%d) to (14,%d)", this->m_iX, this->m_iY, iTo);
+					this->Wait(1500);
+				}
+
+				continue;
+			}
+		}
+		else if (bForward)
+		{
+			VIEW_OBJECT* lpAngel = this->FindNpc(232);
+
+			if (lpAngel == NULL)
+			{
+				this->WalkTo(14, 12, 2, 60000);
+				this->Wait(300);
+				continue;
+			}
+
+			int iGifts = (int)this->m_Gifts.size();
+			this->WalkTo(lpAngel->x, lpAngel->y, 2, 30000);
+			this->TalkTo(232);	// he answers with the end of the quest, not with a window
+			this->Wait(3000);
+			bool bTaken = this->FindTicket(ITEMGET(13, 19)) < 0;
+			this->Check("Blood Castle: trả vũ khí", bTaken, std::string(bTaken ? "Archangel nhận" : "Archangel không nhận") + ", quà mới " + std::to_string(this->m_Gifts.size() - iGifts));
+			continue;
+		}
+
+		bool bChosen = lpTarget != NULL;
+
 		for (auto& Pair : this->m_View)
 		{
+			if (bChosen)
+			{
+				break;
+			}
+
 			VIEW_OBJECT& Object = Pair.second;
 			bool bEnemy = (Event.Type == EVENT_CHAOS_CASTLE) ? true : Object.bPlayer == false;
 
@@ -2339,14 +2407,6 @@ void CBot::EventHunt(const WORLD_EVENT& Event, int iMsec)
 
 		if (lpTarget == NULL)
 		{
-			if (Event.Type == EVENT_BLOOD_CASTLE && this->FindTicket(ITEMGET(13, 19)) >= 0 && this->FindNpc(232) != NULL)
-			{
-				bool bTalk = this->WalkTo(this->FindNpc(232)->x, this->FindNpc(232)->y, 2, 30000) && this->TalkTo(232);
-				this->Check("Blood Castle: trả vũ khí", bTalk, bTalk ? "Archangel nhận" : "Archangel không trả lời");
-				this->Wait(3000);
-				continue;
-			}
-
 			POINT_XY Point = { this->m_iX, this->m_iY };
 			bool bPoint = false;
 

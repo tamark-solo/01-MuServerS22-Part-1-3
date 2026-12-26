@@ -1259,7 +1259,21 @@ bool CBot::WarpTo(int iMap)
 	Msg.btEventType = 0xFF;
 	this->SendSub(Msg, 0x8E, 0x02);
 
-	bool bThere = this->WaitFor([&] { return this->m_iMap == iMap; }, 12000);
+	bool bThere = this->WaitFor([&] { return this->m_iMap == iMap; }, 4000);
+
+	if (bThere == false)	// too early after another packet: a person presses again
+	{
+		if (this->m_bDead)
+		{
+			this->StayAlive();
+		}
+
+		this->m_dwMapKey = g_KeyGenerater.GenerateKeyValue(this->m_dwMapKey);
+		Msg.dwBlockKey = this->m_dwMapKey;
+		this->SendSub(Msg, 0x8E, 0x02);
+		bThere = this->WaitFor([&] { return this->m_iMap == iMap; }, 12000);
+	}
+
 	char szText[200];
 	sprintf_s(szText, "%s, level %d, phí %d zen (còn %d)", lpWarp->strName.c_str(), this->m_iLevel, lpWarp->iMoney, this->m_iMoney);
 
