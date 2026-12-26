@@ -3,6 +3,7 @@
 #include "common.h"
 #include "repo.h"
 #include "kit.h"
+#include "promote.h"
 #include "demo.h"
 #include "castlexml.h"
 #include "ui.h"
@@ -171,18 +172,31 @@ static void TestSafety(const fs::path & dir)
 
 	// personagem de teste: so sobe, com os pontos da classe; online e recusado
 	{
-		const int points[16] = { 5, 5, 5, 7, 7, 5, 7, 7, 5, 5, 5, 5, 5, 5, 5, 5 };
+		GameData d;
 		CHECK(Repo::NormalExp(399) == 3822148080LL && Repo::NormalExp(255) == 171666000LL);
-		CHECK(!repo.PrepareTester(L"jogador1", L"Delicia", 400, points));
-		CHECK(!repo.PrepareTester(L"admin", L"NaoExiste", 400, points));
-		CHECK(repo.PrepareTester(L"admin", L"Arqueira", 400, points));
+		CHECK(Repo::MasterNextExp(0, 400, 1400) == 35507050LL && Repo::MasterNextExp(1400, 400, 1400) == 0);
+		CHECK(TierOf(35) == 3 && TierOf(48) == 1 && ClassOfTier(2, 4) == 39 && ClassOfTier(3, 3) == 50 && ClassOfTier(7, 5) == 126 && ClassOfTier(0, 1) == 0);
+		Bytes quest(100, 0xFF);
+		FinishQuests(quest, 0, 2); CHECK(quest[0] == 0xAA && quest[1] == 0xFF);
+		FinishQuests(quest, 0, 3); CHECK(quest[0] == 0xAA && quest[1] == 0xEA && quest[2] == 0xFF);
+		FinishQuests(quest, 0, 5); CHECK(quest[1] == 0xAA && quest[2] == 0xEA && quest[3] == 0xEA && quest[4] == 0xFF);
+		Bytes gladiator(100, 0xFF);
+		FinishQuests(gladiator, 3, 3); CHECK(gladiator[0] == 0xFF && gladiator[1] == 0xEA);
+		CHECK(EarnedPoints(d, 0, 1, 400) == 1995 && EarnedPoints(d, 0, 3, 400) == 1995 + 180 && EarnedPoints(d, 3, 3, 400) == 2793);
+		CHECK(!Promote(repo, d, L"jogador1", L"Delicia", 1, 400));		// online
+		CHECK(!Promote(repo, d, L"admin", L"NaoExiste", 1, 400));
+		CHECK(!Promote(repo, d, L"admin", L"Arqueira", 3, 399) && !Promote(repo, d, L"admin", L"Arqueira", 3, 801) && !Promote(repo, d, L"admin", L"Arqueira", 6, 400));
+		CHECK(Promote(repo, d, L"admin", L"Arqueira", 1, 400));
 		Row t, p;
 		demo->One(CHR, L"Character", { { L"Name", L"Arqueira" } }, t);
-		CHECK(GetInt(t, L"cLevel") == 400 && GetInt(t, L"LevelUpPoint") == 397 * 5 && GetInt(t, L"Experience") == 3822148080LL);
+		CHECK(GetInt(t, L"cLevel") == 400 && GetInt(t, L"LevelUpPoint") == 1995 && GetInt(t, L"Experience") == 3822148080LL);
 		CHECK(GetInt(t, L"Money") == 1900000000 && GetInt(t, L"Ruud") == 1000000 && GetInt(t, L"Class") == 32);
 		demo->One(ACC, L"T_InGameShop_Point", { { L"AccountID", L"admin" } }, p);
 		CHECK(GetInt(p, L"WCoin") == 1000000 && GetInt(p, L"GoblinPoint") == 320);
-		CHECK(repo.PrepareTester(L"admin", L"Arqueira", 400, points));
+		CHECK(Promote(repo, d, L"admin", L"Arqueira", 3, 800));
+		demo->One(CHR, L"Character", { { L"Name", L"Arqueira" } }, t);
+		CHECK(GetInt(t, L"Class") == 35 && GetInt(t, L"mLevel") == 400 && GetInt(t, L"mlPoint") == 400 && GetInt(t, L"i4thSkillPoint") == 0 && GetInt(t, L"LevelUpPoint") == 2175);
+		CHECK(Promote(repo, d, L"admin", L"Arqueira", 1, 1));			// nothing is lowered
 		Row again;
 		demo->One(CHR, L"Character", { { L"Name", L"Arqueira" } }, again);
 		CHECK(again == t);

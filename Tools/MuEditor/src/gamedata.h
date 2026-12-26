@@ -68,6 +68,9 @@ public:
 	// limites de IGCData\Common.ini; o nivel mostrado no jogo e normal + master
 	int maxNormal = 400, maxMaster = 1400, maxMaster3rd = 400;
 	int levelPoint[16] = { 5, 5, 5, 7, 7, 5, 7, 7, 5, 5, 5, 5, 5, 5, 5, 5 };	// free points per level, by Class >> 4 (CalcCharacter.ini)
+	int max4thPoint = 1200;				// master level that gives the last point of the 4th skill tree
+	int tierLevel[6] = { 1, 1, 220, 400, 800, 1200 };	// lowest level (normal + master) of each class change, by tier
+	int questPoint[15][16] = {};		// free points of the class quests 0..14 (ClassQuest.xml), by Class >> 4
 	std::map<int, std::map<int, wstring>> wingOptions;	// KindB -> numero -> rotulo
 
 	// pecas do mesmo set (elmo, armadura, calca, luvas, botas: grupos 7 a 11 com o mesmo indice)
@@ -252,6 +255,10 @@ public:
 		maxNormal = GetPrivateProfileIntW(L"General", L"MaxNormalLevel", 400, ini.c_str());
 		maxMaster = GetPrivateProfileIntW(L"General", L"MaxMasterLevel", 1400, ini.c_str());
 		maxMaster3rd = GetPrivateProfileIntW(L"General", L"MaxMasterLevelFor3rdClass", 400, ini.c_str());
+		max4thPoint = GetPrivateProfileIntW(L"General", L"MaxMasterLevelFor4thClassPoint", 1200, ini.c_str());
+		for (int tier = 2; tier <= 5; ++tier)
+			tierLevel[tier] = GetPrivateProfileIntW(L"Custom", (L"Class" + ToStr(tier) + L"QuestChangeMinLevel").c_str(), tierLevel[tier], ini.c_str());
+		LoadClassQuests(igc / L"ClassQuest.xml");
 		const wstring calc = (igc / L"CalcCharacter.ini").wstring();
 		const wchar_t * classes[16] = { L"DW", L"DK", L"ELF", L"MG", L"DL", L"SU", L"RF", L"GL", L"RW", L"SLA", L"GC", L"LW", L"LM", L"IK", L"AC", L"CR" };
 		for (int i = 0; i < 16; ++i) levelPoint[i] = GetPrivateProfileIntW(L"General", (wstring(classes[i]) + L"LevelUpPoint").c_str(), levelPoint[i], calc.c_str());
@@ -267,6 +274,27 @@ public:
 	}
 
 private:
+	// GameServer CQuestInfo::QuestClear: RewardType 200 / 201 and RewardSubType 200 give RewardCount points
+	void LoadClassQuests(const fs::path & p)
+	{
+		static const char * names[16] = { "DarkWizard", "DarkKnight", "FairyElf", "MagicGladiator", "DarkLord", "Summoner", "RageFighter", "GrowLancer",
+			"RuneWizard", "Slayer", "GunCrusher", "LightWizard", "LemuriaMage", "IllusionKnight", "Alchemist", "Crusader" };
+		pugi::xml_document doc;
+		for (auto & quest : questPoint) for (int & points : quest) points = 0;
+		if (!Parse(p, doc)) return;
+		for (pugi::xml_node quest : doc.child("ClassQuest").children("QuestInfo"))
+		{
+			const int index = quest.attribute("Index").as_int(-1);
+			if (index < 0 || index >= 15) continue;
+			for (pugi::xml_node job : quest.child("QuestJob").children("Job"))
+			{
+				const int type = job.attribute("RewardType").as_int(), count = job.attribute("RewardCount").as_int();
+				const int points = (type == 200 || type == 201 ? count : 0) + (job.attribute("RewardSubType").as_int() == 200 ? count : 0);
+				for (int c = 0; c < 16; ++c) if (job.attribute(names[c]).as_int() != 0) questPoint[index][c] += points;
+			}
+		}
+	}
+
 	bool Parse(const fs::path & p, pugi::xml_document & doc)
 	{
 		const pugi::xml_parse_result r = doc.load_file(p.c_str());

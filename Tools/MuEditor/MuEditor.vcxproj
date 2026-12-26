@@ -98,6 +98,7 @@ copy /Y "$(TargetPath)" "C:\MuServer\MuEditor\MuEditor.exe"</Command>
     <ClInclude Include="src\item.h" />
     <ClInclude Include="src\itemui.h" />
     <ClInclude Include="src\kit.h" />
+    <ClInclude Include="src\promote.h" />
     <ClInclude Include="src\repo.h" />
     <ClInclude Include="src\source.h" />
     <ClInclude Include="src\tools.h" />

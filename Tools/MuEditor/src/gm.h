@@ -2,6 +2,7 @@
 #pragma once
 #include "app.h"
 #include "kit.h"
+#include "promote.h"
 
 namespace mu
 {
@@ -48,9 +49,16 @@ public:
 		sub = Button(L"Trừ", [this] { Coins(-1); }, 2);
 		hTest = Label(L"NHÂN VẬT TEST", false, theme::res.bold);
 		sTest = Label(L"", false);
-		lTest = Label(L"Cấp một lần: level tối đa kèm điểm, 1,9 tỷ zen, 1 triệu Ruud, 1 triệu WCoin. Giữ nguyên đồ, class và quest.");
-		test = Button(L"Nâng để test", [this] { Prepare(); }, 1);
-		lKit = Label(L"Bộ Bloodangel +13 (giáp, vũ khí, cánh) theo class, đưa vào túi đồ. Cần class bậc 3: trong game gõ /classup hai lần rồi cộng điểm.");
+		lTest = Label(L"Lên bậc và level đã chọn, đủ điểm và nhiệm vụ class. Kèm 1,9 tỷ zen, 1 triệu Ruud, 1 triệu WCoin. Số nào đang cao hơn thì giữ nguyên.");
+		lTier = Label(L"Bậc class");
+		tier = Combo();
+		FillCombo(tier, { L"Bậc 1", L"Bậc 2 (từ level 220)", L"Bậc 3 (từ level 400)", L"Bậc 4 (từ level 800)", L"Bậc 5 (từ level 1200)" }, 2);
+		OnChange(tier, [this] { TierLevel(); });
+		lLevel = Label(L"Level (gồm master)");
+		level = Edit(ES_NUMBER | ES_AUTOHSCROLL);
+		SetText(level, L"400");
+		test = Button(L"Nâng nhân vật", [this] { Prepare(); }, 1);
+		lKit = Label(L"Bộ Bloodangel +13 (giáp, vũ khí, cánh) theo class, đưa vào túi đồ. Cần class bậc 3: nâng ở mục trên rồi vào game cộng điểm.");
 		kit = Button(L"Cấp đồ theo class", [this] { Gear(); }, 1);
 		note = Label(L"Mọi thao tác đều sao lưu dữ liệu cũ trước và ghi vào MuEditor.log. Khôi phục ở trang Bảo trì.");
 	}
@@ -94,7 +102,9 @@ public:
 
 		head(hTest, sTest);
 		Place(lTest, 0, y, r.right, S(18)); y += S(24);
-		Place(test, 0, y, S(150), S(27)); y += S(40);
+		Place(lTier, 0, y, S(240), S(17)); Place(lLevel, S(262), y, S(130), S(17));
+		Place(tier, 0, y + S(19), S(240), S(200)); Place(level, S(265), y + S(23), S(110), S(18));
+		Place(test, S(396), y + S(19), S(150), S(27)); y += S(66);
 		Place(lKit, 0, y, r.right, S(18)); y += S(24);
 		Place(kit, 0, y, S(150), S(27)); y += S(48);
 		Place(note, 0, y, r.right, S(18));
@@ -116,7 +126,7 @@ public:
 
 private:
 	HWND search{}, find{}, character{}, who{}, hGm{}, sGm{}, lKind{}, kind{}, lGmDays{}, gmDays{}, grant{}, revoke{}, hBan{}, sBan{}, lBanDays{},
-		banDays{}, ban{}, unban{}, hCoin{}, sCoin{}, lCoin{}, coin{}, lAmount{}, amount{}, add{}, sub{}, hTest{}, sTest{}, lTest{}, test{}, lKit{}, kit{}, note{};
+		banDays{}, ban{}, unban{}, hCoin{}, sCoin{}, lCoin{}, coin{}, lAmount{}, amount{}, add{}, sub{}, hTest{}, sTest{}, lTest{}, lTier{}, tier{}, lLevel{}, level{}, test{}, lKit{}, kit{}, note{};
 	wstring account;
 	std::vector<Row> chars;
 
@@ -139,7 +149,7 @@ private:
 		SetText(sGm, hasChar ? app->repo.GmStatus(Name()) : L"");
 		Row now;
 		if (hasChar && app->src->One(CHR, L"Character", { { L"Name", Name() } }, now))
-			SetText(sTest, ClassLabel((int)GetInt(now, L"Class")) + L", level " + ToStr(GetInt(now, L"cLevel")) + L", " + ToStr(GetInt(now, L"LevelUpPoint")) + L" điểm chưa cộng, " +
+			SetText(sTest, ClassLabel((int)GetInt(now, L"Class")) + L", level " + ToStr(GetInt(now, L"cLevel") + GetInt(now, L"mLevel")) + L", " + ToStr(GetInt(now, L"LevelUpPoint")) + L" điểm chưa cộng, " +
 				ToStr(GetInt(now, L"Money")) + L" zen, " + ToStr(GetInt(now, L"Ruud")) + L" Ruud");
 		SetText(sBan, app->repo.BanStatus(account));
 		Row c;
@@ -181,11 +191,19 @@ private:
 		Refresh();
 	}
 
+	void TierLevel()	// the level that goes with the chosen class change
+	{
+		const int step = ComboSel(tier) + 1;
+		if (step >= 1 && step <= 5) SetText(level, ToStr(step == 1 ? app->data.maxNormal : app->data.tierLevel[step]));
+	}
+
 	void Prepare()
 	{
-		if (!Confirm(app->main, L"Nâng " + Name() + L" lên level " + ToStr(app->data.maxNormal) + L", 1,9 tỷ zen, 1 triệu Ruud và cho tài khoản " + account +
+		if (app->data.items.empty()) { app->Notice(L"Chưa đọc được thư mục Data của server nên không tính được điểm. Hãy kiểm tra trang Kết nối."); return; }
+		const int step = ComboSel(tier) + 1, total = (int)ToInt(GetText(level));
+		if (!Confirm(app->main, L"Nâng " + Name() + L" lên bậc " + ToStr(step) + L", level " + ToStr(total) + L", đủ điểm, 1,9 tỷ zen, 1 triệu Ruud và cho tài khoản " + account +
 			L" 1 triệu WCoin?\n\nChỉ số nào đang cao hơn thì giữ nguyên.")) return;
-		app->repo.PrepareTester(account, Name(), app->data.maxNormal, app->data.levelPoint);
+		Promote(app->repo, app->data, account, Name(), step, total);
 		Refresh();
 	}
 

@@ -354,8 +354,7 @@ public:
 			{ { L"WCoin", L"0" }, { L"GoblinPoint", L"0" } });
 	}
 
-	// a character ready for testing: top normal level with its free points, Zen, Ruud and WCoin. Nothing is ever lowered and the
-	// class, quests, items and master level stay as they are
+	// Zen, Ruud and WCoin of a character ready for testing (Promote in promote.h)
 	enum { TEST_ZEN = 1900000000, TEST_RUUD = 1000000, TEST_WCOIN = 1000000 };
 
 	// Data\\Scripts\\Misc\\ExpCalc.lua SetExpTable_Normal: the experience that ends the level
@@ -365,25 +364,33 @@ public:
 		return 10 * level * level * (level + 9) + (over ? 1000 * over * over * (over + 9) : 0);
 	}
 
-	bool PrepareTester(const wstring & account, const wstring & name, int maxLevel, const int (&levelPoint)[16])
+	// Data\\Scripts\\Misc\\ExpCalc.lua SetExpTable_Master: the experience up to the master level; the server keeps the part of one level
+	static double MasterExpSum(int master, int maxNormal)
 	{
-		if (!GuardOffline(account)) return false;
-		Row c, p;
-		if (!src->One(CHR, L"Character", { { L"Name", name }, { L"AccountID", account } }, c)) return Fail(L"Không tìm thấy nhân vật " + name + L".");
-		Row set;
-		const long long level = GetInt(c, L"cLevel");
-		if (level < maxLevel)
+		if (master <= 0) return 0;
+		const double t = master + maxNormal;
+		if (master > 400)
 		{
-			set[L"cLevel"] = ToStr(maxLevel);
-			set[L"Experience"] = ToStr(NormalExp(maxLevel - 1));
-			set[L"LevelUpPoint"] = ToStr(GetInt(c, L"LevelUpPoint") + (maxLevel - level) * levelPoint[(GetInt(c, L"Class") >> 4) & 15]);
+			const double first = MasterExpSum(400, maxNormal);
+			if (master >= 1200) return first + 1026586760718480.0 + (t - 1600) * 22500000000000.0 + 35500000000.0 * ((t - 1601) * (t - 1600) / 2);
+			if (master >= 1150) return first + 396271760718481.0 + (t - 1550) * 6300000000000.0 + (5200000000.0 * (t - 1551) * (t - 1550) / 2) * (49 + (t - 1550)) * 0.5;
+			if (master >= 1050)
+			{
+				const double n = (t - 1450) * (t - 1449) / 2;
+				return first + 197413333648350.0 + (t - 1450) * 753724359459.0 + 1500000000.0 * n + 150001.0 * n * pow(n, 1.4);
+			}
+			const double base = first + (t - 800) * 19024359459.0 + 300000000.0 * (t - 801) * ((t - 800) / 2);
+			return master >= 600 ? base + 1200000000.0 * (t - 999) * ((t - 1000) / 2) : base;
 		}
-		if (GetInt(c, L"Money") < TEST_ZEN) set[L"Money"] = ToStr(TEST_ZEN);
-		if (GetInt(c, L"Ruud") < TEST_RUUD) set[L"Ruud"] = ToStr(TEST_RUUD);
-		if (!set.empty() && !SaveCharacter(account, name, set, {}, c)) return false;
-		src->One(ACC, L"T_InGameShop_Point", { { L"AccountID", account } }, p);
-		const long long coins = GetInt(p, L"WCoin");
-		return coins >= TEST_WCOIN || AddCoins(account, false, TEST_WCOIN - coins);
+		const double base = ((9 + t) * t * t * 10 + (9 + (t - 255)) * (t - 255) * (t - 255) * 1000 - 3892250000.0) / 2;
+		if (master > 370) return base * (1 + 1.2 * pow(t - (600 - 0.3 * ((t - 770) * (t - 770))), 2) / 100000);
+		if (master > 200) return base * (1 + 1.2 * pow(t - 600, 2) / 100000);
+		return base;
+	}
+
+	static long long MasterNextExp(int master, int maxNormal, int maxMaster)
+	{
+		return master < 0 || master >= maxMaster ? 0 : (long long)MasterExpSum(master + 1, maxNormal) - (long long)MasterExpSum(master, maxNormal);
 	}
 
 	// ---------------------------------------------------------- bau
