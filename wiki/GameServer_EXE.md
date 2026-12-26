@@ -122,3 +122,13 @@ Chạy thật trên server thử, 16 class, chỉ số thấp và rất cao:
 - **Cơ sở:** [trang NPC của Webzen](https://muonline.webzen.com/en/gameinfo/guide/detail/56) ghi Hanzo bán vũ khí và giáp cho knight, Pasi bán đồ cơ bản cho Dark Wizard, Lala bán giáp và thuốc. Webzen không công bố danh sách từng món, nên món cụ thể là lựa chọn của server này.
 - **Không bán:** Orb of Impale (12,13) vì skill 47 không có trong `SkillList.xml` và client; Death Scythe Parchment (15,45) vì cần Summoner bậc 3.
 - **Thử trên server riêng:** mua được mọi món mới ở 6 shop, 26 sách skill đều học được ở class bậc 1. Shop 241 (cờ) chỉ bán cho chủ guild.
+
+## Shop, NPC, zen và server của event (2026-12-26)
+
+- **Shop đồ +15:** NPC 250 (Lorencia), 246 (Devias), 242 (Noria), 416 (Elbeland) bán đồ +15 và cánh cấp 3 bằng zen. Nay 250 dùng `NPC(250)_Wandering_Merchant.xml` có sẵn trong bộ server (Leather đến Plate, thêm thuốc); ba NPC kia bán bộ giáp và vũ khí cấp giữa.
+- **Zen:** chỉ 200 trên 2.396 lần quay của `MainItemDropControl` rơi zen (8,3 %), và số zen là nửa exp gốc, không nhân `StaticExp`. Nay `ZenDropMultipler` = 10 và khóa mới `ZenExtraDropRate` = 4500 (n/10000, không có trong dump): lượt không trúng zen có thêm một lần quay. Tỷ lệ đồ không đổi. Đo 8.000 lượt mỗi quái: rơi 53–54 %, trung bình 150 zen (Spider) đến 24.500 zen (Bloody Orc).
+- **Event chạy ở server Market:** `1403EB180` (chỉ Market nhận FD:03), `14060BB20` (Doppelganger), `1403CD7D0` và DataServer `1400098C0` (loại server 3) đều ghi như vậy. Bảng `SetEventTable` cũ lại bật Blood Castle, Devil Square, Chaos Castle, Doppelganger ở server thường, nên mọi yêu cầu vào bị trả lời 2. Đã đổi bảng, và bật Imperial Guardian ở server Instance (`CImperialGuardian::Run` chỉ chạy ở đó).
+- **`MapServerInfo.xml`:** map 9, 32, 11–17, 52, 18–23, 53, 45–50, 82–90, 98, 99 của server 0, 13, 14, 15 chuyển tới server 12.
+- **NPC cổng event:** Messenger of Archangel 233 (Devias) dùng chung cửa Blood Castle với 719, dump không có. Charon 237 (Noria) và 233 xem trạng thái event của cả nhóm server (`CEventMapPoint::IsEventStateOpen`).
+- **Rà NPC:** bấm thử 191 vị trí NPC trên 6 loại server. Không có NPC nào thiếu tên ở client hay chồng lên nhau. Đã bỏ 6 Lumen ở map 114 vì đứng trong tường.
+- **Không trả lời, giống bản gốc:** Mirage 385 / 722, Mait 643, Spirit Nixie 748, cây anh đào 451 và 6 vật thể Crywolf 204–209.

@@ -138,7 +138,8 @@ namespace
 		}
 		Timed(L"Ferea (chefe)", g_FereaBossZone.IsEnable(), L"Ligado", GSP_NORMAL, false, 0);
 		Timed(L"Nixies Lake (chefe)", g_NixiesLakeBossZone.IsEnable(), L"Ligado", GSP_NORMAL, false, 0);
-		Timed(L"Doppelganger", g_DoppelGanger.IsEventEnable(), L"Entrada livre", GSP_NORMAL, false, 0);
+		if (type != SERVER_MARKET) EventRow(L"Doppelganger", L"roda no Market", GSP_DIM, 0);
+		else Timed(L"Doppelganger", g_DoppelGanger.IsEventEnable(), L"Entrada livre", GSP_NORMAL, false, 0);
 
 		if (type != SERVER_INSTANCE) EventRow(L"Imperial Guardian", L"roda no Instance", GSP_DIM, ID_EVENTS_RELOADIF);
 		else EventRow(L"Imperial Guardian", L"Entrada livre", GSP_NORMAL, ID_EVENTS_RELOADIF);
@@ -159,12 +160,12 @@ namespace
 		{
 			bool playing = false;
 			for (int i = 0; i < MAX_BLOOD_CASTLE_LEVEL; i++) playing = playing || g_BloodCastle.GetCurrentState(i) == BC_STATE_PLAYING;
-			if (!g_BloodCastle.IsEventEnable()) EventRow(L"Blood Castle", L"Desligado", GSP_DIM, ID_EVENTS_RELOADBC);
+			if (!g_BloodCastle.IsEventEnable()) EventRow(L"Blood Castle", type != SERVER_MARKET ? L"roda no Market" : L"Desligado", GSP_DIM, ID_EVENTS_RELOADBC);
 			else EventRow(L"Blood Castle", playing ? L"Em andamento" : L"Fechado", playing ? GSP_OK : GSP_NORMAL, ID_EVENTS_RELOADBC,
 				g_BloodCastle.PanelNextOpen(iSec) ? iSec : -1);
 		}
 
-		if (!g_DevilSquare.IsEventEnable()) EventRow(L"Devil Square", L"Desligado", GSP_DIM, ID_EVENTS_RELOADDS);
+		if (!g_DevilSquare.IsEventEnable()) EventRow(L"Devil Square", type != SERVER_MARKET ? L"roda no Market" : L"Desligado", GSP_DIM, ID_EVENTS_RELOADDS);
 		else
 		{
 			eDevilSquareState s = g_DevilSquare.GetState();
@@ -176,7 +177,7 @@ namespace
 		{
 			bool playing = false;
 			for (int i = 0; i < MAX_CHAOSCASTLE_LEVEL; i++) playing = playing || g_ChaosCastle.GetCurrentState(i) == CC_STATE_PLAYING;
-			if (!g_ChaosCastle.IsEventEnabled()) EventRow(L"Chaos Castle", L"Desligado", GSP_DIM, ID_EVENTS_RELOADCC);
+			if (!g_ChaosCastle.IsEventEnabled()) EventRow(L"Chaos Castle", type != SERVER_MARKET ? L"roda no Market" : L"Desligado", GSP_DIM, ID_EVENTS_RELOADCC);
 			else EventRow(L"Chaos Castle", playing ? L"Em andamento" : L"Fechado", playing ? GSP_OK : GSP_NORMAL, ID_EVENTS_RELOADCC,
 				g_ChaosCastle.PanelNextOpen(iSec) ? iSec : -1);
 		}
@@ -599,18 +600,18 @@ namespace
 	{
 		if (which == 0)
 		{
-			if (!g_BloodCastle.IsEventEnable()) return L"O Blood Castle está desligado neste servidor.";
+			if (!g_BloodCastle.IsEventEnable()) return L"O Blood Castle está desligado neste servidor (roda no Market).";
 			for (int i = 0; i < MAX_BLOOD_CASTLE_LEVEL; i++)
 				if (g_BloodCastle.GetCurrentState(i) != BC_STATE_CLOSED) return L"O Blood Castle está em andamento. Espere terminar.";
 		}
 		else if (which == 1)
 		{
-			if (!g_DevilSquare.IsEventEnable()) return L"O Devil Square está desligado neste servidor.";
+			if (!g_DevilSquare.IsEventEnable()) return L"O Devil Square está desligado neste servidor (roda no Market).";
 			if (g_DevilSquare.GetState() != DevilSquare_CLOSE) return L"O Devil Square já está aberto ou em andamento.";
 		}
 		else
 		{
-			if (!g_ChaosCastle.IsEventEnabled()) return L"O Chaos Castle está desligado neste servidor.";
+			if (!g_ChaosCastle.IsEventEnabled()) return L"O Chaos Castle está desligado neste servidor (roda no Market).";
 			for (int i = 0; i < MAX_CHAOSCASTLE_LEVEL; i++)
 				if (g_ChaosCastle.GetCurrentState(i) != CC_STATE_CLOSED) return L"O Chaos Castle está em andamento. Espere terminar.";
 		}

@@ -108,13 +108,6 @@
 		<Shop NPCIndex="255" MapNumber="79" PosX="208" PosY="62" Dir="2" VipType="-1" GMShop="0" FileName="NPC(255)_Lumen_the_Barmaid.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
 		<Shop NPCIndex="255" MapNumber="79" PosX="190" PosY="95" Dir="1" VipType="-1" GMShop="0" FileName="NPC(255)_Lumen_the_Barmaid.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
 		<Shop NPCIndex="255" MapNumber="79" PosX="226" PosY="94" Dir="3" VipType="-1" GMShop="0" FileName="NPC(255)_Lumen_the_Barmaid.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
-	<!-- Event Square (Instance) -->
-		<Shop NPCIndex="255" MapNumber="114" PosX="231" PosY="23" Dir="5" VipType="-1" GMShop="0" FileName="NPC(255)_Lumen_the_Barmaid.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
-		<Shop NPCIndex="255" MapNumber="114" PosX="194" PosY="13" Dir="5" VipType="-1" GMShop="0" FileName="NPC(255)_Lumen_the_Barmaid.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
-		<Shop NPCIndex="255" MapNumber="114" PosX="169" PosY="53" Dir="3" VipType="-1" GMShop="0" FileName="NPC(255)_Lumen_the_Barmaid.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
-		<Shop NPCIndex="255" MapNumber="114" PosX="208" PosY="62" Dir="2" VipType="-1" GMShop="0" FileName="NPC(255)_Lumen_the_Barmaid.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
-		<Shop NPCIndex="255" MapNumber="114" PosX="190" PosY="95" Dir="1" VipType="-1" GMShop="0" FileName="NPC(255)_Lumen_the_Barmaid.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
-		<Shop NPCIndex="255" MapNumber="114" PosX="226" PosY="94" Dir="3" VipType="-1" GMShop="0" FileName="NPC(255)_Lumen_the_Barmaid.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
 	<!-- Karutan -->
 		<Shop NPCIndex="577" MapNumber="80" PosX="121" PosY="102" Dir="3" VipType="-1" GMShop="0" FileName="NPC(577)_Leina_the_Merchant.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
 		<Shop NPCIndex="578" MapNumber="80" PosX="117" PosY="126" Dir="3" VipType="-1" GMShop="0" FileName="NPC(578)_Weapons_Merchant_Bolo.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />

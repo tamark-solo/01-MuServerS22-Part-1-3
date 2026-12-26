@@ -1,6 +1,7 @@
 //////////////////////////////////////////////////////////////////////
 // NpcTalk.cpp
 #include "stdafx.h"
+#include "EventMapPoint.h"
 #include "IceWindValley.h"
 #include "HideAndSeek.h"
 #include "CustomQuest.h"
@@ -260,6 +261,7 @@ BOOL NpcTalk(LPOBJ lpNpc, LPOBJ lpObj)
 			}
 			break;
 
+		case 233:	// not in the dump: the Messenger of Archangel of Devias opens the same entrance (Webzen guide: Devias (210,29), Blood Castle)
 		case 719:	// dump 14055E38A: S22 Archangel's Spirit (Lorencia Market); the Messenger of Archangel 233 has no talk (default case)
 			if ( NpcAngelMessanger( lpNpc, lpObj ) == TRUE )
 			{
@@ -895,7 +897,10 @@ BOOL NpcChaosCardMaster(LPOBJ lpNpc, LPOBJ lpObj)
 
 BOOL NpcRusipher(LPOBJ lpNpc, LPOBJ lpObj)
 {
-	if ( g_DevilSquare.IsEventEnable() == FALSE )
+	// Devil Square runs on the market server; the Charon of Noria answers with the state shared by the server group
+	bool bEventServer = g_ConfigRead.server.GetServerType() == SERVER_MARKET;
+
+	if ( bEventServer == true && g_DevilSquare.IsEventEnable() == FALSE )
 	{
 		return TRUE;
 	}
@@ -911,7 +916,7 @@ BOOL NpcRusipher(LPOBJ lpNpc, LPOBJ lpObj)
 	{
 		GSProtocol.GCServerCmd(lpObj->m_Index, 1, 2 ,0);
 	}
-	else if ( g_DevilSquare.GetState() == 1 )
+	else if ( bEventServer ? g_DevilSquare.GetState() == DevilSquare_OPEN : g_EventMapPoint.IsEventStateOpen(EVENTMAP_STATE_DEVILSQUARE) )
 	{
 		PMSG_TALKRESULT pMsg;
 
@@ -1115,7 +1120,12 @@ BOOL NpcAngelMessanger(LPOBJ lpNpc, LPOBJ lpObj)
 	{
 		int iBridgeIndex = g_BloodCastle.GetUserBridgeIndex(lpObj);
 
-		if ( iBridgeIndex != -1 && g_BloodCastle.GetCurrentState(iBridgeIndex) == BC_STATE_CLOSED && g_BloodCastle.CheckCanEnter(iBridgeIndex) != false )
+		// not in the dump: out of the market server the state shared by the server group
+		bool bOpen = g_ConfigRead.server.GetServerType() == SERVER_MARKET ?
+			(iBridgeIndex != -1 && g_BloodCastle.GetCurrentState(iBridgeIndex) == BC_STATE_CLOSED && g_BloodCastle.CheckCanEnter(iBridgeIndex) != false) :
+			g_EventMapPoint.IsEventStateOpen(EVENTMAP_STATE_BLOODCASTLE);
+
+		if ( iBridgeIndex != -1 && bOpen == true )
 		{
 			PMSG_TALKRESULT pMsg;
 

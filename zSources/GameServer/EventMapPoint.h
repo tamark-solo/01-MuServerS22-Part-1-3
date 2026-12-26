@@ -249,6 +249,7 @@ public:
 	void SetLocalEventState(BYTE btType, BYTE btState);	// the event of this server, every user that can see it (dump 1403E95D0)
 	void SendEventStates(int aIndex);	// the open events at login and after a map move (dump 1403B513F / 14068E8DA)
 	bool IsChaosCastleOpen() { return this->m_bChaosCastleOpen; }
+	bool IsEventStateOpen(BYTE btType) { return btType < MAX_EVENTMAP_STATE_TYPE && this->m_btEventState[btType] == EVENTMAP_STATE_OPEN; }	// not in the dump: the event of the market server, for the NPCs of the other servers
 
 	void GDReqEnterCount(struct OBJECTSTRUCT * lpObj);
 	void DGAnsEnterCount(PMSG_EVENTMAP_ENTERCOUNT* lpMsg, int iSize);

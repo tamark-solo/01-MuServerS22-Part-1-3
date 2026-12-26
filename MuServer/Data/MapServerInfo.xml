@@ -108,5 +108,176 @@
 		<Server Code="480" MoveAble="0" MapNumber="92" DestServerCode="-1" Name="Stay on BattleCore (Move Disabled)"/>
 		<Server Code="480" MoveAble="0" MapNumber="96" DestServerCode="-1" Name="Stay on BattleCore (Move Disabled)"/>
 		<Server Code="480" MoveAble="0" MapNumber="114" DestServerCode="-1" Name="Stay on BattleCore (Move Disabled)"/>
+	<!-- event maps: they run on the Market server -->
+		<Server Code="0" MoveAble="0" MapNumber="9" DestServerCode="12" Name="Regular to Market: Devil Square"/>
+		<Server Code="0" MoveAble="0" MapNumber="32" DestServerCode="12" Name="Regular to Market: Devil Square"/>
+		<Server Code="0" MoveAble="0" MapNumber="11" DestServerCode="12" Name="Regular to Market: Blood Castle"/>
+		<Server Code="0" MoveAble="0" MapNumber="12" DestServerCode="12" Name="Regular to Market: Blood Castle"/>
+		<Server Code="0" MoveAble="0" MapNumber="13" DestServerCode="12" Name="Regular to Market: Blood Castle"/>
+		<Server Code="0" MoveAble="0" MapNumber="14" DestServerCode="12" Name="Regular to Market: Blood Castle"/>
+		<Server Code="0" MoveAble="0" MapNumber="15" DestServerCode="12" Name="Regular to Market: Blood Castle"/>
+		<Server Code="0" MoveAble="0" MapNumber="16" DestServerCode="12" Name="Regular to Market: Blood Castle"/>
+		<Server Code="0" MoveAble="0" MapNumber="17" DestServerCode="12" Name="Regular to Market: Blood Castle"/>
+		<Server Code="0" MoveAble="0" MapNumber="52" DestServerCode="12" Name="Regular to Market: Blood Castle"/>
+		<Server Code="0" MoveAble="0" MapNumber="18" DestServerCode="12" Name="Regular to Market: Chaos Castle"/>
+		<Server Code="0" MoveAble="0" MapNumber="19" DestServerCode="12" Name="Regular to Market: Chaos Castle"/>
+		<Server Code="0" MoveAble="0" MapNumber="20" DestServerCode="12" Name="Regular to Market: Chaos Castle"/>
+		<Server Code="0" MoveAble="0" MapNumber="21" DestServerCode="12" Name="Regular to Market: Chaos Castle"/>
+		<Server Code="0" MoveAble="0" MapNumber="22" DestServerCode="12" Name="Regular to Market: Chaos Castle"/>
+		<Server Code="0" MoveAble="0" MapNumber="23" DestServerCode="12" Name="Regular to Market: Chaos Castle"/>
+		<Server Code="0" MoveAble="0" MapNumber="53" DestServerCode="12" Name="Regular to Market: Chaos Castle"/>
+		<Server Code="0" MoveAble="0" MapNumber="45" DestServerCode="12" Name="Regular to Market: Illusion Temple"/>
+		<Server Code="0" MoveAble="0" MapNumber="46" DestServerCode="12" Name="Regular to Market: Illusion Temple"/>
+		<Server Code="0" MoveAble="0" MapNumber="47" DestServerCode="12" Name="Regular to Market: Illusion Temple"/>
+		<Server Code="0" MoveAble="0" MapNumber="48" DestServerCode="12" Name="Regular to Market: Illusion Temple"/>
+		<Server Code="0" MoveAble="0" MapNumber="49" DestServerCode="12" Name="Regular to Market: Illusion Temple"/>
+		<Server Code="0" MoveAble="0" MapNumber="50" DestServerCode="12" Name="Regular to Market: Illusion Temple"/>
+		<Server Code="0" MoveAble="0" MapNumber="82" DestServerCode="12" Name="Regular to Market: DoppelGanger"/>
+		<Server Code="0" MoveAble="0" MapNumber="83" DestServerCode="12" Name="Regular to Market: DoppelGanger"/>
+		<Server Code="0" MoveAble="0" MapNumber="84" DestServerCode="12" Name="Regular to Market: DoppelGanger"/>
+		<Server Code="0" MoveAble="0" MapNumber="85" DestServerCode="12" Name="Regular to Market: DoppelGanger"/>
+		<Server Code="0" MoveAble="0" MapNumber="86" DestServerCode="12" Name="Regular to Market: DoppelGanger"/>
+		<Server Code="0" MoveAble="0" MapNumber="87" DestServerCode="12" Name="Regular to Market: DoppelGanger"/>
+		<Server Code="0" MoveAble="0" MapNumber="88" DestServerCode="12" Name="Regular to Market: DoppelGanger"/>
+		<Server Code="0" MoveAble="0" MapNumber="89" DestServerCode="12" Name="Regular to Market: DoppelGanger"/>
+		<Server Code="0" MoveAble="0" MapNumber="90" DestServerCode="12" Name="Regular to Market: DoppelGanger"/>
+		<Server Code="0" MoveAble="0" MapNumber="98" DestServerCode="12" Name="Regular to Market: Illusion Temple League"/>
+		<Server Code="0" MoveAble="0" MapNumber="99" DestServerCode="12" Name="Regular to Market: Illusion Temple League"/>
+		<Server Code="12" MoveAble="1" MapNumber="9" DestServerCode="-1" Name="Devil Square on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="32" DestServerCode="-1" Name="Devil Square on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="11" DestServerCode="-1" Name="Blood Castle on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="12" DestServerCode="-1" Name="Blood Castle on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="13" DestServerCode="-1" Name="Blood Castle on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="14" DestServerCode="-1" Name="Blood Castle on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="15" DestServerCode="-1" Name="Blood Castle on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="16" DestServerCode="-1" Name="Blood Castle on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="17" DestServerCode="-1" Name="Blood Castle on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="52" DestServerCode="-1" Name="Blood Castle on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="18" DestServerCode="-1" Name="Chaos Castle on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="19" DestServerCode="-1" Name="Chaos Castle on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="20" DestServerCode="-1" Name="Chaos Castle on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="21" DestServerCode="-1" Name="Chaos Castle on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="22" DestServerCode="-1" Name="Chaos Castle on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="23" DestServerCode="-1" Name="Chaos Castle on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="53" DestServerCode="-1" Name="Chaos Castle on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="45" DestServerCode="-1" Name="Illusion Temple on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="46" DestServerCode="-1" Name="Illusion Temple on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="47" DestServerCode="-1" Name="Illusion Temple on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="48" DestServerCode="-1" Name="Illusion Temple on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="49" DestServerCode="-1" Name="Illusion Temple on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="50" DestServerCode="-1" Name="Illusion Temple on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="82" DestServerCode="-1" Name="DoppelGanger on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="83" DestServerCode="-1" Name="DoppelGanger on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="84" DestServerCode="-1" Name="DoppelGanger on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="85" DestServerCode="-1" Name="DoppelGanger on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="86" DestServerCode="-1" Name="DoppelGanger on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="87" DestServerCode="-1" Name="DoppelGanger on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="88" DestServerCode="-1" Name="DoppelGanger on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="89" DestServerCode="-1" Name="DoppelGanger on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="90" DestServerCode="-1" Name="DoppelGanger on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="98" DestServerCode="-1" Name="Illusion Temple League on Market"/>
+		<Server Code="12" MoveAble="1" MapNumber="99" DestServerCode="-1" Name="Illusion Temple League on Market"/>
+		<Server Code="13" MoveAble="0" MapNumber="9" DestServerCode="12" Name="Arca to Market: Devil Square"/>
+		<Server Code="13" MoveAble="0" MapNumber="32" DestServerCode="12" Name="Arca to Market: Devil Square"/>
+		<Server Code="13" MoveAble="0" MapNumber="11" DestServerCode="12" Name="Arca to Market: Blood Castle"/>
+		<Server Code="13" MoveAble="0" MapNumber="12" DestServerCode="12" Name="Arca to Market: Blood Castle"/>
+		<Server Code="13" MoveAble="0" MapNumber="13" DestServerCode="12" Name="Arca to Market: Blood Castle"/>
+		<Server Code="13" MoveAble="0" MapNumber="14" DestServerCode="12" Name="Arca to Market: Blood Castle"/>
+		<Server Code="13" MoveAble="0" MapNumber="15" DestServerCode="12" Name="Arca to Market: Blood Castle"/>
+		<Server Code="13" MoveAble="0" MapNumber="16" DestServerCode="12" Name="Arca to Market: Blood Castle"/>
+		<Server Code="13" MoveAble="0" MapNumber="17" DestServerCode="12" Name="Arca to Market: Blood Castle"/>
+		<Server Code="13" MoveAble="0" MapNumber="52" DestServerCode="12" Name="Arca to Market: Blood Castle"/>
+		<Server Code="13" MoveAble="0" MapNumber="18" DestServerCode="12" Name="Arca to Market: Chaos Castle"/>
+		<Server Code="13" MoveAble="0" MapNumber="19" DestServerCode="12" Name="Arca to Market: Chaos Castle"/>
+		<Server Code="13" MoveAble="0" MapNumber="20" DestServerCode="12" Name="Arca to Market: Chaos Castle"/>
+		<Server Code="13" MoveAble="0" MapNumber="21" DestServerCode="12" Name="Arca to Market: Chaos Castle"/>
+		<Server Code="13" MoveAble="0" MapNumber="22" DestServerCode="12" Name="Arca to Market: Chaos Castle"/>
+		<Server Code="13" MoveAble="0" MapNumber="23" DestServerCode="12" Name="Arca to Market: Chaos Castle"/>
+		<Server Code="13" MoveAble="0" MapNumber="53" DestServerCode="12" Name="Arca to Market: Chaos Castle"/>
+		<Server Code="13" MoveAble="0" MapNumber="45" DestServerCode="12" Name="Arca to Market: Illusion Temple"/>
+		<Server Code="13" MoveAble="0" MapNumber="46" DestServerCode="12" Name="Arca to Market: Illusion Temple"/>
+		<Server Code="13" MoveAble="0" MapNumber="47" DestServerCode="12" Name="Arca to Market: Illusion Temple"/>
+		<Server Code="13" MoveAble="0" MapNumber="48" DestServerCode="12" Name="Arca to Market: Illusion Temple"/>
+		<Server Code="13" MoveAble="0" MapNumber="49" DestServerCode="12" Name="Arca to Market: Illusion Temple"/>
+		<Server Code="13" MoveAble="0" MapNumber="50" DestServerCode="12" Name="Arca to Market: Illusion Temple"/>
+		<Server Code="13" MoveAble="0" MapNumber="82" DestServerCode="12" Name="Arca to Market: DoppelGanger"/>
+		<Server Code="13" MoveAble="0" MapNumber="83" DestServerCode="12" Name="Arca to Market: DoppelGanger"/>
+		<Server Code="13" MoveAble="0" MapNumber="84" DestServerCode="12" Name="Arca to Market: DoppelGanger"/>
+		<Server Code="13" MoveAble="0" MapNumber="85" DestServerCode="12" Name="Arca to Market: DoppelGanger"/>
+		<Server Code="13" MoveAble="0" MapNumber="86" DestServerCode="12" Name="Arca to Market: DoppelGanger"/>
+		<Server Code="13" MoveAble="0" MapNumber="87" DestServerCode="12" Name="Arca to Market: DoppelGanger"/>
+		<Server Code="13" MoveAble="0" MapNumber="88" DestServerCode="12" Name="Arca to Market: DoppelGanger"/>
+		<Server Code="13" MoveAble="0" MapNumber="89" DestServerCode="12" Name="Arca to Market: DoppelGanger"/>
+		<Server Code="13" MoveAble="0" MapNumber="90" DestServerCode="12" Name="Arca to Market: DoppelGanger"/>
+		<Server Code="13" MoveAble="0" MapNumber="98" DestServerCode="12" Name="Arca to Market: Illusion Temple League"/>
+		<Server Code="13" MoveAble="0" MapNumber="99" DestServerCode="12" Name="Arca to Market: Illusion Temple League"/>
+		<Server Code="14" MoveAble="0" MapNumber="9" DestServerCode="12" Name="Siege to Market: Devil Square"/>
+		<Server Code="14" MoveAble="0" MapNumber="32" DestServerCode="12" Name="Siege to Market: Devil Square"/>
+		<Server Code="14" MoveAble="0" MapNumber="11" DestServerCode="12" Name="Siege to Market: Blood Castle"/>
+		<Server Code="14" MoveAble="0" MapNumber="12" DestServerCode="12" Name="Siege to Market: Blood Castle"/>
+		<Server Code="14" MoveAble="0" MapNumber="13" DestServerCode="12" Name="Siege to Market: Blood Castle"/>
+		<Server Code="14" MoveAble="0" MapNumber="14" DestServerCode="12" Name="Siege to Market: Blood Castle"/>
+		<Server Code="14" MoveAble="0" MapNumber="15" DestServerCode="12" Name="Siege to Market: Blood Castle"/>
+		<Server Code="14" MoveAble="0" MapNumber="16" DestServerCode="12" Name="Siege to Market: Blood Castle"/>
+		<Server Code="14" MoveAble="0" MapNumber="17" DestServerCode="12" Name="Siege to Market: Blood Castle"/>
+		<Server Code="14" MoveAble="0" MapNumber="52" DestServerCode="12" Name="Siege to Market: Blood Castle"/>
+		<Server Code="14" MoveAble="0" MapNumber="18" DestServerCode="12" Name="Siege to Market: Chaos Castle"/>
+		<Server Code="14" MoveAble="0" MapNumber="19" DestServerCode="12" Name="Siege to Market: Chaos Castle"/>
+		<Server Code="14" MoveAble="0" MapNumber="20" DestServerCode="12" Name="Siege to Market: Chaos Castle"/>
+		<Server Code="14" MoveAble="0" MapNumber="21" DestServerCode="12" Name="Siege to Market: Chaos Castle"/>
+		<Server Code="14" MoveAble="0" MapNumber="22" DestServerCode="12" Name="Siege to Market: Chaos Castle"/>
+		<Server Code="14" MoveAble="0" MapNumber="23" DestServerCode="12" Name="Siege to Market: Chaos Castle"/>
+		<Server Code="14" MoveAble="0" MapNumber="53" DestServerCode="12" Name="Siege to Market: Chaos Castle"/>
+		<Server Code="14" MoveAble="0" MapNumber="45" DestServerCode="12" Name="Siege to Market: Illusion Temple"/>
+		<Server Code="14" MoveAble="0" MapNumber="46" DestServerCode="12" Name="Siege to Market: Illusion Temple"/>
+		<Server Code="14" MoveAble="0" MapNumber="47" DestServerCode="12" Name="Siege to Market: Illusion Temple"/>
+		<Server Code="14" MoveAble="0" MapNumber="48" DestServerCode="12" Name="Siege to Market: Illusion Temple"/>
+		<Server Code="14" MoveAble="0" MapNumber="49" DestServerCode="12" Name="Siege to Market: Illusion Temple"/>
+		<Server Code="14" MoveAble="0" MapNumber="50" DestServerCode="12" Name="Siege to Market: Illusion Temple"/>
+		<Server Code="14" MoveAble="0" MapNumber="82" DestServerCode="12" Name="Siege to Market: DoppelGanger"/>
+		<Server Code="14" MoveAble="0" MapNumber="83" DestServerCode="12" Name="Siege to Market: DoppelGanger"/>
+		<Server Code="14" MoveAble="0" MapNumber="84" DestServerCode="12" Name="Siege to Market: DoppelGanger"/>
+		<Server Code="14" MoveAble="0" MapNumber="85" DestServerCode="12" Name="Siege to Market: DoppelGanger"/>
+		<Server Code="14" MoveAble="0" MapNumber="86" DestServerCode="12" Name="Siege to Market: DoppelGanger"/>
+		<Server Code="14" MoveAble="0" MapNumber="87" DestServerCode="12" Name="Siege to Market: DoppelGanger"/>
+		<Server Code="14" MoveAble="0" MapNumber="88" DestServerCode="12" Name="Siege to Market: DoppelGanger"/>
+		<Server Code="14" MoveAble="0" MapNumber="89" DestServerCode="12" Name="Siege to Market: DoppelGanger"/>
+		<Server Code="14" MoveAble="0" MapNumber="90" DestServerCode="12" Name="Siege to Market: DoppelGanger"/>
+		<Server Code="14" MoveAble="0" MapNumber="98" DestServerCode="12" Name="Siege to Market: Illusion Temple League"/>
+		<Server Code="14" MoveAble="0" MapNumber="99" DestServerCode="12" Name="Siege to Market: Illusion Temple League"/>
+		<Server Code="15" MoveAble="0" MapNumber="9" DestServerCode="12" Name="Instance to Market: Devil Square"/>
+		<Server Code="15" MoveAble="0" MapNumber="32" DestServerCode="12" Name="Instance to Market: Devil Square"/>
+		<Server Code="15" MoveAble="0" MapNumber="11" DestServerCode="12" Name="Instance to Market: Blood Castle"/>
+		<Server Code="15" MoveAble="0" MapNumber="12" DestServerCode="12" Name="Instance to Market: Blood Castle"/>
+		<Server Code="15" MoveAble="0" MapNumber="13" DestServerCode="12" Name="Instance to Market: Blood Castle"/>
+		<Server Code="15" MoveAble="0" MapNumber="14" DestServerCode="12" Name="Instance to Market: Blood Castle"/>
+		<Server Code="15" MoveAble="0" MapNumber="15" DestServerCode="12" Name="Instance to Market: Blood Castle"/>
+		<Server Code="15" MoveAble="0" MapNumber="16" DestServerCode="12" Name="Instance to Market: Blood Castle"/>
+		<Server Code="15" MoveAble="0" MapNumber="17" DestServerCode="12" Name="Instance to Market: Blood Castle"/>
+		<Server Code="15" MoveAble="0" MapNumber="52" DestServerCode="12" Name="Instance to Market: Blood Castle"/>
+		<Server Code="15" MoveAble="0" MapNumber="18" DestServerCode="12" Name="Instance to Market: Chaos Castle"/>
+		<Server Code="15" MoveAble="0" MapNumber="19" DestServerCode="12" Name="Instance to Market: Chaos Castle"/>
+		<Server Code="15" MoveAble="0" MapNumber="20" DestServerCode="12" Name="Instance to Market: Chaos Castle"/>
+		<Server Code="15" MoveAble="0" MapNumber="21" DestServerCode="12" Name="Instance to Market: Chaos Castle"/>
+		<Server Code="15" MoveAble="0" MapNumber="22" DestServerCode="12" Name="Instance to Market: Chaos Castle"/>
+		<Server Code="15" MoveAble="0" MapNumber="23" DestServerCode="12" Name="Instance to Market: Chaos Castle"/>
+		<Server Code="15" MoveAble="0" MapNumber="53" DestServerCode="12" Name="Instance to Market: Chaos Castle"/>
+		<Server Code="15" MoveAble="0" MapNumber="45" DestServerCode="12" Name="Instance to Market: Illusion Temple"/>
+		<Server Code="15" MoveAble="0" MapNumber="46" DestServerCode="12" Name="Instance to Market: Illusion Temple"/>
+		<Server Code="15" MoveAble="0" MapNumber="47" DestServerCode="12" Name="Instance to Market: Illusion Temple"/>
+		<Server Code="15" MoveAble="0" MapNumber="48" DestServerCode="12" Name="Instance to Market: Illusion Temple"/>
+		<Server Code="15" MoveAble="0" MapNumber="49" DestServerCode="12" Name="Instance to Market: Illusion Temple"/>
+		<Server Code="15" MoveAble="0" MapNumber="50" DestServerCode="12" Name="Instance to Market: Illusion Temple"/>
+		<Server Code="15" MoveAble="0" MapNumber="82" DestServerCode="12" Name="Instance to Market: DoppelGanger"/>
+		<Server Code="15" MoveAble="0" MapNumber="83" DestServerCode="12" Name="Instance to Market: DoppelGanger"/>
+		<Server Code="15" MoveAble="0" MapNumber="84" DestServerCode="12" Name="Instance to Market: DoppelGanger"/>
+		<Server Code="15" MoveAble="0" MapNumber="85" DestServerCode="12" Name="Instance to Market: DoppelGanger"/>
+		<Server Code="15" MoveAble="0" MapNumber="86" DestServerCode="12" Name="Instance to Market: DoppelGanger"/>
+		<Server Code="15" MoveAble="0" MapNumber="87" DestServerCode="12" Name="Instance to Market: DoppelGanger"/>
+		<Server Code="15" MoveAble="0" MapNumber="88" DestServerCode="12" Name="Instance to Market: DoppelGanger"/>
+		<Server Code="15" MoveAble="0" MapNumber="89" DestServerCode="12" Name="Instance to Market: DoppelGanger"/>
+		<Server Code="15" MoveAble="0" MapNumber="90" DestServerCode="12" Name="Instance to Market: DoppelGanger"/>
+		<Server Code="15" MoveAble="0" MapNumber="98" DestServerCode="12" Name="Instance to Market: Illusion Temple League"/>
+		<Server Code="15" MoveAble="0" MapNumber="99" DestServerCode="12" Name="Instance to Market: Illusion Temple League"/>
 	</ServerMapping>
 </MapServer>

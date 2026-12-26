@@ -66,16 +66,21 @@ void SERVER_CONFIG::SetEventTable()
 {
 	memset(this->bEventTable, 0, sizeof(this->bEventTable));	// SERVER_INSTANCE runs its own systems only
 
-	this->bEventTable[SERVER_NORMAL][EV_TABLE_BC] = true;
-	this->bEventTable[SERVER_NORMAL][EV_TABLE_DS] = true;
-	this->bEventTable[SERVER_NORMAL][EV_TABLE_CC] = true;
+	// the entries of Blood Castle, Devil Square, Chaos Castle and DoppelGanger end on the market server (dump 1403EB180, 1403EB090,
+	// 14060BB20; DataServer dump 1400098C0: server kind 3), the 9.5 table ran them on the normal server and nobody could enter.
+	// Imperial Guardian runs on the instance server (CImperialGuardian::Run), the others only move the player to its entrance
+	this->bEventTable[SERVER_INSTANCE][EV_TABLE_IF] = true;
+
+	this->bEventTable[SERVER_NORMAL][EV_TABLE_BC] = false;
+	this->bEventTable[SERVER_NORMAL][EV_TABLE_DS] = false;
+	this->bEventTable[SERVER_NORMAL][EV_TABLE_CC] = false;
 	this->bEventTable[SERVER_NORMAL][EV_TABLE_IT] = false;
 	this->bEventTable[SERVER_NORMAL][EV_TABLE_CS] = false;
 	this->bEventTable[SERVER_NORMAL][EV_TABLE_DEEP] = false;
 	this->bEventTable[SERVER_NORMAL][EV_TABLE_CW] = false;
 	this->bEventTable[SERVER_NORMAL][EV_TABLE_KANTURU] = true;
 	this->bEventTable[SERVER_NORMAL][EV_TABLE_RAKLION] = true;
-	this->bEventTable[SERVER_NORMAL][EV_TABLE_DG] = true;
+	this->bEventTable[SERVER_NORMAL][EV_TABLE_DG] = false;
 	this->bEventTable[SERVER_NORMAL][EV_TABLE_IF] = true;
 	this->bEventTable[SERVER_NORMAL][EV_TABLE_RING] = true;
 	this->bEventTable[SERVER_NORMAL][EV_TABLE_XMAS] = true;
@@ -104,17 +109,17 @@ void SERVER_CONFIG::SetEventTable()
 	this->bEventTable[SERVER_CASTLE][EV_TABLE_DSF] = false;
 	this->bEventTable[SERVER_CASTLE][EV_TABLE_LMS] = false;
 
-	this->bEventTable[SERVER_MARKET][EV_TABLE_BC] = false;
-	this->bEventTable[SERVER_MARKET][EV_TABLE_DS] = false;
-	this->bEventTable[SERVER_MARKET][EV_TABLE_CC] = false;
+	this->bEventTable[SERVER_MARKET][EV_TABLE_BC] = true;
+	this->bEventTable[SERVER_MARKET][EV_TABLE_DS] = true;
+	this->bEventTable[SERVER_MARKET][EV_TABLE_CC] = true;
 	this->bEventTable[SERVER_MARKET][EV_TABLE_IT] = true;
 	this->bEventTable[SERVER_MARKET][EV_TABLE_CS] = false;
 	this->bEventTable[SERVER_MARKET][EV_TABLE_DEEP] = false;
 	this->bEventTable[SERVER_MARKET][EV_TABLE_CW] = false;
 	this->bEventTable[SERVER_MARKET][EV_TABLE_KANTURU] = false;
 	this->bEventTable[SERVER_MARKET][EV_TABLE_RAKLION] = false;
-	this->bEventTable[SERVER_MARKET][EV_TABLE_DG] = false;
-	this->bEventTable[SERVER_MARKET][EV_TABLE_IF] = false;
+	this->bEventTable[SERVER_MARKET][EV_TABLE_DG] = true;
+	this->bEventTable[SERVER_MARKET][EV_TABLE_IF] = true;
 	this->bEventTable[SERVER_MARKET][EV_TABLE_RING] = false;
 	this->bEventTable[SERVER_MARKET][EV_TABLE_XMAS] = false;
 	this->bEventTable[SERVER_MARKET][EV_TABLE_ARCA] = false;

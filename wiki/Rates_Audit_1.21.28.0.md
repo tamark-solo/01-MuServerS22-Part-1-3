@@ -44,7 +44,7 @@ Server dùng giờ của máy. Client không có lịch Blood Castle, Devil Squa
 - Crywolf: thứ Hai 9:30 đổi thành 21:30. `DayOfWeek` của `CryWolf.xml` đếm từ 0 là Chủ nhật, các event khác đếm từ 1.
 - Castle Siege: chu kỳ 7 ngày bắt đầu Chủ nhật, đánh thứ Bảy 20:00–21:30. Ngày bắt đầu nằm ở `MuCastle_DATA.SIEGE_START_DATE`, phải là Chủ nhật.
 - `CCastleSiege::SkipFinishedCycles` (sửa thêm, dump không có): server tắt qua lúc hết chu kỳ thì nhảy sang chu kỳ mới, trước đây báo lỗi và server Siege không chạy.
-- Event chỉ chạy khi GameServer nối được DataServer. Illusion Temple chạy ở server Market; Crywolf, Castle Siege, Loren Deep ở Siege; Acheron và Arca Battle ở Arca.
+- Event chỉ chạy khi GameServer nối được DataServer. Illusion Temple, Blood Castle, Devil Square, Chaos Castle, Doppelganger chạy ở server Market; Crywolf, Castle Siege, Loren Deep ở Siege; Acheron và Arca Battle ở Arca.
 
 ## Quà event (2026-12-26)
 - Quà vào Gremory Case giữ 7 ngày (`GremoryCase.xml`, tính bằng giây), trước là 1 giờ. Mỗi nhân vật chứa tối đa 50 món.
