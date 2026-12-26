@@ -319,17 +319,23 @@ Kết quả ghi vào `CHARACTER_ATTRIBUTE`: `+0x1C0`..`+0x1C6` sát thương tay
 - **Client tự kiểm tra zen:** `0x009500B7` tính giá mua, `0x009500CE` so với zen (`+0x2D88`). Thiếu thì báo chữ 423 "You are short of Zen." và không gửi gói mua. Câu của server là "Not enough Zen to purchase." (Lang 865).
 - **Hàm giá:** `0x014919A4` `__cdecl(item, mode)`, mode 0 giá mua, 1 giá bán (chia 3), 2 giá sửa đồ. Bảng thuộc tính là dòng `item.bmd` 708 byte: `+0x250` KindA, `+0x251` KindB, `+0x252` Type, `+0x253` TwoHand, `+0x254` DropLevel, `+0x258` skill, `+0x268` độ bền, `+0x288` Value, `+0x28C` Money, `+0x2AF` số lượng một chồng.
 - **Đối chiếu 2.049 món của mọi shop:** vũ khí, giáp, khiên, sách skill và món có giá cố định khớp hết. Server: thiếu 1 zen thì từ chối, đủ đúng giá thì bán.
-- **Đồ tiêu hao còn lệch, chưa sửa** (client chặn theo giá hiện, server trừ theo giá của nó):
+- **Đồ tiêu hao: server đã theo giá client** (`CItem::Value`, 2026-12-26; có hiệu lực từ lần mở lại GameServer kế tiếp). Lấy giá bằng cách chạy lại từng lệnh của `0x014919A4` cho mọi món trong shop:
 
-| Món | Client hiện | Server trừ |
+| Món | Giá mua mới | Server trước đây trừ |
 |---|---|---|
-| Arrow +1 / +2 / +3 | 1.200 / 2.000 / 2.800 | 110 / 240 / 470 |
-| Bolt +1 / +2 / +3 | 1.400 / 2.200 / 3.000 | 110 / 240 / 470 |
-| Town Portal Scroll | 750 | 30 |
-| Talisman Element Change (14,317) | 180.000.000 | 60.000.000 |
+| Arrow +0 / +1 / +2 / +3 | 70 / 1.200 / 2.000 / 2.800 | 80 / 110 / 240 / 470 |
+| Bolt +0 / +1 / +2 / +3 | 100 / 1.400 / 2.200 / 3.000 | 80 / 110 / 240 / 470 |
+| Town Portal Scroll, Ale | 750 | 30 |
+| Thuốc nhỏ và Antidote / thuốc vừa | 80 / 330 | 83 / 333 |
 | Scroll of Archangel, Blood Bone +0 | 15.000 | 0 |
-| Devil's Eye, Devil's Key +0 | 9.000 | 0 |
-| Mirror of Dimensions | 600.000 | 0 |
-| Thuốc nhỏ, vừa, Antidote | 80 / 330 | 83 / 333 |
+| Devil's Eye, Devil's Key +0 | 30.000 | 0 |
+| Devil's Invitation +0 / Invisibility Cloak +0 | 120.000 / 540.000 | 0 |
+| Mirror of Dimensions / Armor of Guardsman | 600.000 / 5.000 | 0 |
+| Gemstone, Jewel of Harmony, hai loại đá tinh luyện (30 viên) | 562.500 | 150 |
+| Bless of Light (Greater), Steel of Heaven (10 cái) | 1.000 | 100 |
 
-  Tên và mũi nỏ: `CItem::Value` tính đúng giá theo KindB 10 / 11 rồi bị công thức chung ghi đè.
+  - Tên và mũi nỏ trước đây tính đúng theo KindB 10 / 11 rồi bị công thức chung ghi đè. Món có Value: `Value² × 10 / 12` (`0x01492C7C`), ngọc nhân số lượng.
+  - Giá bán lại của tên, thuốc, Town Portal và ngọc cũng tăng theo, bằng 1/3 giá mua như client hiện. Vé +0, Mirror và Armor of Guardsman vẫn bán lại 1 zen (client hiện 0, `0x01494A5D`).
+  - Mua thử trên server riêng: 2.042 trên 2.049 món khớp giá client; 1.412 món zen có NPC trên server thử đều bị từ chối khi thiếu 1 zen và trừ đúng giá khi đủ.
+- **Talisman Element Change (14,317):** 7 món còn lệch đều là món này. Nó bán bằng 1.000 WCoin (`ItemPriceSystem.xml`), server không trừ zen, nên giữ nguyên giá zen 60.000.000; nâng lên chỉ làm tiền bán lại tăng từ 20 lên 60 triệu.
+- **Món bán bằng WCoin, chưa sửa:** chỗ kiểm tra zen `0x009500B2` của client không biết `ItemPriceSystem.xml`, nên người mua vẫn phải cầm đủ giá zen gốc dù không bị trừ (Talisman 180.000.000, Jewel of Kundun 10.000.000, Blessing of Spirit 3.000.000). Đọc từ mã client, chưa thử trong game. Sửa ở `IGC.dll`.

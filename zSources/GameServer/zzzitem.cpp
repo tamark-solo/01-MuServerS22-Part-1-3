@@ -2025,7 +2025,8 @@ void CItem::Value()
 		}
 	}
 
-	if (this->m_Type == ITEMGET(14,13))
+	// main.exe 1.21.28.0 014919A4 (price of the shop window): the arrows and bolts keep this price, no general formula after it
+	else if (this->m_Type == ITEMGET(14,13))
 	{
 		Gold = (UINT64)((float)g_ConfigRead.itemPrices.iJewelOfBlessPrice * this->m_Durability);	// dump: by the stack
 	}
@@ -2256,7 +2257,7 @@ void CItem::Value()
 
 	else if (this->m_Type == ITEMGET(14,111))
 	{
-		Gold = 0;
+		Gold = 600000;	// main.exe 01492114
 	}
 
 	else if (this->m_Type >= ITEMGET(12,130) && this->m_Type <= ITEMGET(12,135))
@@ -2393,7 +2394,7 @@ void CItem::Value()
 				Gold = 1000000;
 				break;
 			default:
-				Gold = 0;
+				Gold = 30000;	// main.exe 014919A4
 				break;
 		}
 	}
@@ -2424,7 +2425,7 @@ void CItem::Value()
 				Gold = 1500000;
 				break;
 			default:
-				Gold = 0;
+				Gold = 30000;	// main.exe 014919A4
 				break;
 		}
 	}
@@ -2455,7 +2456,7 @@ void CItem::Value()
 				Gold = 180000;
 				break;
 			default:
-				Gold = 0;
+				Gold = 120000;	// main.exe 014919A4
 				break;
 		}
 	}
@@ -2509,7 +2510,7 @@ void CItem::Value()
 				Gold = 1020000;
 				break;
 			default:
-				Gold = 0;
+				Gold = 540000;	// main.exe 014919A4
 				break;
 		}
 	}
@@ -2543,14 +2544,14 @@ void CItem::Value()
 				Gold = 1200000;
 				break;
 			default:
-				Gold = 0;
+				Gold = 15000;	// main.exe 014919A4
 				break;
 		}
 	}
 
 	else if (this->m_Type == ITEMGET(13,29))
 	{
-		Gold = 0;	// dump
+		Gold = 5000;	// main.exe 014919A4 (dump of the server: 0)
 	}
 
 	else if (this->m_Type == ITEMGET(13,20))
@@ -2699,11 +2700,22 @@ void CItem::Value()
 				Gold *= (__int64)(pow(2.0f, Level)) ;
 			}
 
+			Gold = Gold/10*10;	// main.exe: rounded before the stack
 			Gold *= (UINT64)this->m_Durability;
 			this->m_BuyMoney = Gold;
 			this->m_SellMoney = Gold/g_ConfigRead.itemPrices.btItemSellPriceDivisor;
 			this->m_SellMoney = this->m_SellMoney/10*10;
 			return;
+		}
+
+		if ( this->m_Type == ITEMGET(14,9) || this->m_Type == ITEMGET(14,10) || (this->m_Type >= ITEMGET(14,41) && this->m_Type <= ITEMGET(14,44)) )
+		{
+			Gold = (p->Value * p->Value * 10) / 12;	// main.exe 01492C7C: every item with a value
+
+			if ( p->ItemKindA == 9 && this->m_Durability > 1.0f )
+			{
+				Gold *= (UINT64)this->m_Durability;	// main.exe 01492CAA: the jewels by the stack
+			}
 		}
 	}
 
@@ -2921,6 +2933,11 @@ void CItem::Value()
 			else
 			{
 				Gold = Level2 * Level2 * (Level2 + 40) / 8 + 100;
+
+				if ( this->m_Type == ITEMGET(14,224) || this->m_Type == ITEMGET(14,342) )
+				{
+					Gold *= (UINT64)this->m_Durability;	// main.exe 01493B38: by the stack (it does so for every stack, only these two are sold by an NPC)
+				}
 			}
 
 			if ( Type >= 0 && Type <=  6 )
@@ -3166,6 +3183,14 @@ void CItem::Value()
 		{
 			this->m_SellMoney -= (UINT64)(this->m_SellMoney * 0.6 * persent);
 		}
+	}
+
+	// main.exe 01494A5D: no sell price for these. Their shop price must not turn into zen, so 1 zen as before the shop price was set
+	// (the tickets of level 1 and up keep the price of the server)
+	if ( this->m_Type == ITEMGET(14,111) || this->m_Type == ITEMGET(13,29) || ( this->m_Level == 0 &&
+		( ( this->m_Type >= ITEMGET(13,16) && this->m_Type <= ITEMGET(13,18) ) || ( this->m_Type >= ITEMGET(14,17) && this->m_Type <= ITEMGET(14,19) ) ) ) )
+	{
+		this->m_SellMoney = 0;
 	}
 
 	if ( this->m_SellMoney == 0 )	// dump 1406B8F7A
