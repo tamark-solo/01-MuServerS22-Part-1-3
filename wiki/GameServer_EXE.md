@@ -87,6 +87,6 @@ Dựng một bản GameServer thử (bản sao riêng, không nối DataServer) 
 
 ## Lỗi tester báo 2026-12-26 (chiều)
 
-- **Đồ nhóm 16 trở lên không di chuyển được** (cờ, ngọc `(20,500)`-`(20,508)`, Moru, hộp): `BufferItemtoConvert3` (`zzzitem.cpp`) bỏ bit 0 của byte 5, là bit 13 của mã đồ. Main đóng gói bit này tại `0x0082688A`. Log server ghi `Item information does not match. 816 / 2816`. Đã thêm `DBI_GET_TYPE_BIT13`. Thử: 4.974/4.974 món di chuyển được.
+- **Đồ nhóm 16 trở lên không di chuyển được** (cờ, ngọc `(20,500)`-`(20,508)`, Moru, hộp): `BufferItemtoConvert3` (`zzzitem.cpp`) bỏ bit 0 của byte 5, là bit 13 của mã đồ. Main đóng gói bit này tại `0x0082688A`. Log server ghi `Item information does not match. 816 / 2816`. Đã thêm `DBI_GET_TYPE_BIT13`. Thử: 4.974/4.974 món di chuyển được. Thử thêm đúng các món đang bán, kèm level và option (NPC 1.582, X-Shop 337): cả 1.919 món di chuyển được trong túi, kể cả khi mở shop, X-Shop hoặc kho. Bản cũ từ chối 141 món X-Shop và 67 món NPC. Kho vẫn từ chối 167 món `StoreWarehouse="0"` và 30 món có hạn, đúng luật.
 - **Cả pack ngọc biến mất trên màn hình tới khi vào lại**: xem `Main_EXE.md`, gói một món. Server phải gửi lại món nguồn bằng `GCInventoryItemOneSend(pos)` trước món đích. Đã sửa cho ngọc tùy chỉnh, đá tinh luyện `(14,43)`/`(14,44)` và `JewelUpgradeSystem`.
 - **Devil Square chỉ mở cửa 1 phút**: `DevilSquare_Classic.xml` `ToOpen` 1 -> 5. Giờ bắt đầu không đổi. Blood Castle đã là 5 phút (biểu tượng tắt 30 giây trước khi bắt đầu, log 09:05:01 -> 09:09:31).
