@@ -46,6 +46,7 @@ Chương trình cho nhiều nhân vật giả vào GameServer đang chạy, dùn
 | :--- | :--- | :--- | :--- |
 | 27/12 00:24-02:04 | Server thật, exe 26/12 23:16 | 24, level 1-89 | 10.444 / 298 |
 | 27/12 02:19-02:57 | Server riêng, exe đã sửa, database sao chép, 12 bot level 380 chỉ số cao | 24, đủ 16 class | 4.028 / 3 (lúc 02:41) |
+| 27/12 02:57-03:35 | Như trên, thêm bản sửa cầu Blood Castle | 24 | 3.999 / 16, đều do bot |
 
 Trong 298 lần sai của lượt đầu, lỗi thật của server là bốn mục ở [GameServer_EXE: Lỗi do bot chơi thử tìm ra](GameServer_EXE.md#lỗi-do-bot-chơi-thử-tìm-ra-2026-12-27); phần còn lại do bot hiểu sai gói tin và đã sửa trong bot. Lượt đó có 736 lần hồi sinh, 63 lần đăng nhập, 90 lần đổi server và một lần bị đuổi khỏi game (lỗi 3).
 
@@ -53,4 +54,5 @@ Trong 298 lần sai của lượt đầu, lỗi thật của server là bốn m�
 
 - **Devil Square 1:** 10 người vào, người thứ 11 và 12 bị trả mã 5 (đủ chỗ). Đánh 8 phút, bảng kết quả, zen, quà hạng 1 (Jewel of Creation, Jewel of Bless) và hạng 2 (Jewel of Soul) vào Gremory Case, 60 giây sau về Event Square.
 - **Blood Castle 1:** 400 quái, mở cầu, phá cổng, 10 quái gác, phá tượng, nhặt Absolute Weapon, trả Archangel khi còn 128 giây. Người trả nhận Jewel of Chaos và Jewel of Creation, mỗi người còn sống một Jewel of Chaos, đều vào Gremory Case.
+- **Chaos Castle 1:** 12 người vào, đánh, nhặt Jewel of Bless, rơi khỏi sàn thì bị loại. Hết 10 phút còn 1 người và 24 quái nên không có người thắng; quà của người thắng chưa thử.
 - Quái Blood Castle 1 đánh 335-581 mỗi đòn. Bot level 80 và cả level 380 mặc đồ shop, không cánh, không buff đều chết trong khoảng 10 giây đầu; bot thử trọn event được đặt 9.000 thể lực.
