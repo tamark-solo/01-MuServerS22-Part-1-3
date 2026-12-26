@@ -28,3 +28,8 @@ Ability Crystal nằm ở `ItemDrop_Character.xml`; đồ hằng tuần của qu
 
 ## Chưa sửa
 - Kubera Mine đến Kanturu Underground (123–137): khoảng 1 món Excellent mỗi 12 con, không có số gốc để so.
+
+## Mức đang dùng (chủ server chọn, dễ hơn Webzen)
+- Exp tổ đội trả về mức của bộ server: 1.3 / 1.6 / 1.9 / 2.2; 3 class khác nhau 1.7 / 2.05 / 2.4.
+- Luck / Skill đồ thường 20 / 20, Luck đồ Excellent 10.
+- Giờ vàng vẫn tắt. Hộp Kundun và đồ của map giữ theo bảng trên.
