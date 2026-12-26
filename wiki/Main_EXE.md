@@ -273,3 +273,10 @@ Verificação estática completa do sistema de Dark Spirit / Divine Spirit e ata
 | `0x00FC1D0B` | Mở `CrashLog.txt` của client gốc |
 
 **Lỗi đã sửa: Goblin không nhận đồ có option trên +16.** `Mix.bmd` của Webzen đòi option đúng `16..16` hoặc `20..20` ở 1.816 nguyên liệu; server cho tới +28 (`Common.ini` `Is28Option`, Jewel of Dark Life), nên client không khớp công thức và không gửi gì. Bản của IGC (commit `35fa90b00`) để `16..28` và `20..35`. `Tools/ClientItemTables/widen_mix_option.py` đặt lại hai khoảng đó; chạy lại sau mỗi lần cập nhật client Webzen.
+
+### Điều kiện món chính của cửa sổ ghép
+
+- `0x00A84A8D` đổi vật phẩm sang bảng 100 byte: mã `+0`, loại `+4`, KindA `+8`, KindB `+0xC`, level `+0x10`, option `+0x14`, độ bền `+0x1C`, cờ đặc biệt `+0x2C` (1 excellent, 2 đồ 380, 4 ancient, 8 harmony, 16 socket, 32 Lucky, 64 bông tai, 128 không có gì).
+- `0x00A92748` nhận món chính: phải khớp nguyên liệu đầu của một công thức cùng nhóm (`0x00A89604`), không thì cửa sổ không nhận gì. `0x00A92967` tự đếm các nguyên liệu còn lại trong túi (`0x0081ECF9`: đồ chồng tính theo độ bền, đồ rời tính 1).
+- Byte `+0x14C` của công thức là loại đồ cho phép (`0x00A850E5`): `B` trừ vũ khí Chaos, `E` vũ khí/giáp/khiên/cánh, `N` đồ Legendary ancient, `O` ngược lại.
+- Vũ khí Ruud lên bậc: excellent, từ +11, option từ +16. Khiên: option từ +20.

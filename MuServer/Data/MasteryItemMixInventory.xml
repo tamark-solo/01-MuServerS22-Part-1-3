@@ -1675,69 +1675,69 @@
 		<Material ID="1588" Cat="20" Index="298" MinLevel="0" MaxLevel="0" Option="0" Durability="3750" Type="0" Name="[Bound] Temple Guard Soul Crystal" />
 		<Material ID="1589" Cat="20" Index="419" MinLevel="0" MaxLevel="0" Option="0" Durability="4000" Type="0" Name="[Bound] Imperial Soul Crystal" />
 		<Material ID="1590" Cat="20" Index="420" MinLevel="0" MaxLevel="0" Option="0" Durability="0" Type="0" Name="[Bound] Imperial Soul" />
-		<Material ID="1591" Cat="7" Index="410" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Knight Helm" />
+		<Material ID="1591" Cat="7" Index="410" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Knight Helm" />
 		<Material ID="1592" Cat="20" Index="416" MinLevel="0" MaxLevel="0" Option="0" Durability="0" Type="0" Name="Dominion Soul" />
-		<Material ID="1593" Cat="7" Index="412" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Elf Helm" />
-		<Material ID="1594" Cat="7" Index="415" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Lord Helm" />
-		<Material ID="1595" Cat="7" Index="416" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Fighter Helm" />
-		<Material ID="1596" Cat="7" Index="417" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Lancer Helm" />
-		<Material ID="1597" Cat="7" Index="418" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Elf Helm" />
-		<Material ID="1598" Cat="7" Index="421" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Slayer Helm" />
-		<Material ID="1599" Cat="7" Index="422" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Knight Helm (Belief)" />
-		<Material ID="1600" Cat="7" Index="426" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Illusion Knight Helm" />
-		<Material ID="1601" Cat="8" Index="410" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Knight Armor" />
-		<Material ID="1602" Cat="8" Index="412" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Elf Armor" />
-		<Material ID="1603" Cat="8" Index="414" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Magic Armor" />
-		<Material ID="1604" Cat="8" Index="415" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Lord Armor" />
-		<Material ID="1605" Cat="8" Index="416" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Fighter Armor" />
-		<Material ID="1606" Cat="8" Index="417" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Lancer Armor" />
-		<Material ID="1607" Cat="8" Index="418" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Elf Armor" />
-		<Material ID="1608" Cat="8" Index="421" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Slayer Armor" />
-		<Material ID="1609" Cat="8" Index="422" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Knight Armor (Belief)" />
-		<Material ID="1610" Cat="8" Index="426" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Illusion Knight Armor" />
-		<Material ID="1611" Cat="9" Index="410" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Knight Pants" />
-		<Material ID="1612" Cat="9" Index="412" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Elf Pants" />
-		<Material ID="1613" Cat="9" Index="414" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Magic Pants" />
-		<Material ID="1614" Cat="9" Index="415" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Lord Pants" />
-		<Material ID="1615" Cat="9" Index="416" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Fighter Pants" />
-		<Material ID="1616" Cat="9" Index="417" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Lancer Pants" />
-		<Material ID="1617" Cat="9" Index="418" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Elf Pants" />
-		<Material ID="1618" Cat="9" Index="421" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Slayer Pants" />
-		<Material ID="1619" Cat="9" Index="422" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Knight Pants (Belief)" />
-		<Material ID="1620" Cat="9" Index="426" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Illusion Knight Pants" />
-		<Material ID="1621" Cat="10" Index="412" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Elf Gloves" />
-		<Material ID="1622" Cat="10" Index="414" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Magic Gloves" />
-		<Material ID="1623" Cat="10" Index="415" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Lord Gloves" />
-		<Material ID="1624" Cat="10" Index="417" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Lancer Gloves" />
-		<Material ID="1625" Cat="10" Index="418" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Elf Gloves" />
-		<Material ID="1626" Cat="10" Index="421" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Slayer Gloves" />
-		<Material ID="1627" Cat="10" Index="426" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Illusion Knight Gloves" />
-		<Material ID="1628" Cat="11" Index="410" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Knight Boots" />
-		<Material ID="1629" Cat="11" Index="414" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Magic Boots" />
-		<Material ID="1630" Cat="11" Index="416" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Fighter Boots" />
-		<Material ID="1631" Cat="11" Index="422" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Knight Boots (Belief)" />
-		<Material ID="1632" Cat="7" Index="406" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Crusader Helmet" />
-		<Material ID="1633" Cat="8" Index="406" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Crusader Armor" />
-		<Material ID="1634" Cat="9" Index="406" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Crusader Pants" />
-		<Material ID="1635" Cat="10" Index="406" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Crusader Gloves" />
-		<Material ID="1636" Cat="0" Index="135" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Sword" />
+		<Material ID="1593" Cat="7" Index="412" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Elf Helm" />
+		<Material ID="1594" Cat="7" Index="415" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Lord Helm" />
+		<Material ID="1595" Cat="7" Index="416" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Fighter Helm" />
+		<Material ID="1596" Cat="7" Index="417" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Lancer Helm" />
+		<Material ID="1597" Cat="7" Index="418" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Elf Helm" />
+		<Material ID="1598" Cat="7" Index="421" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Slayer Helm" />
+		<Material ID="1599" Cat="7" Index="422" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Knight Helm (Belief)" />
+		<Material ID="1600" Cat="7" Index="426" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Illusion Knight Helm" />
+		<Material ID="1601" Cat="8" Index="410" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Knight Armor" />
+		<Material ID="1602" Cat="8" Index="412" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Elf Armor" />
+		<Material ID="1603" Cat="8" Index="414" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Magic Armor" />
+		<Material ID="1604" Cat="8" Index="415" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Lord Armor" />
+		<Material ID="1605" Cat="8" Index="416" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Fighter Armor" />
+		<Material ID="1606" Cat="8" Index="417" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Lancer Armor" />
+		<Material ID="1607" Cat="8" Index="418" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Elf Armor" />
+		<Material ID="1608" Cat="8" Index="421" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Slayer Armor" />
+		<Material ID="1609" Cat="8" Index="422" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Knight Armor (Belief)" />
+		<Material ID="1610" Cat="8" Index="426" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Illusion Knight Armor" />
+		<Material ID="1611" Cat="9" Index="410" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Knight Pants" />
+		<Material ID="1612" Cat="9" Index="412" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Elf Pants" />
+		<Material ID="1613" Cat="9" Index="414" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Magic Pants" />
+		<Material ID="1614" Cat="9" Index="415" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Lord Pants" />
+		<Material ID="1615" Cat="9" Index="416" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Fighter Pants" />
+		<Material ID="1616" Cat="9" Index="417" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Lancer Pants" />
+		<Material ID="1617" Cat="9" Index="418" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Elf Pants" />
+		<Material ID="1618" Cat="9" Index="421" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Slayer Pants" />
+		<Material ID="1619" Cat="9" Index="422" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Knight Pants (Belief)" />
+		<Material ID="1620" Cat="9" Index="426" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Illusion Knight Pants" />
+		<Material ID="1621" Cat="10" Index="412" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Elf Gloves" />
+		<Material ID="1622" Cat="10" Index="414" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Magic Gloves" />
+		<Material ID="1623" Cat="10" Index="415" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Lord Gloves" />
+		<Material ID="1624" Cat="10" Index="417" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Lancer Gloves" />
+		<Material ID="1625" Cat="10" Index="418" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Elf Gloves" />
+		<Material ID="1626" Cat="10" Index="421" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Slayer Gloves" />
+		<Material ID="1627" Cat="10" Index="426" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Illusion Knight Gloves" />
+		<Material ID="1628" Cat="11" Index="410" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Knight Boots" />
+		<Material ID="1629" Cat="11" Index="414" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Magic Boots" />
+		<Material ID="1630" Cat="11" Index="416" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Fighter Boots" />
+		<Material ID="1631" Cat="11" Index="422" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Knight Boots (Belief)" />
+		<Material ID="1632" Cat="7" Index="406" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Crusader Helmet" />
+		<Material ID="1633" Cat="8" Index="406" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Crusader Armor" />
+		<Material ID="1634" Cat="9" Index="406" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Crusader Pants" />
+		<Material ID="1635" Cat="10" Index="406" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Crusader Gloves" />
+		<Material ID="1636" Cat="0" Index="135" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Sword" />
 		<Material ID="1637" Cat="20" Index="415" MinLevel="0" MaxLevel="0" Option="0" Durability="0" Type="0" Name="Dominion Anvil" />
-		<Material ID="1638" Cat="0" Index="136" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Magic Sword" />
-		<Material ID="1639" Cat="0" Index="137" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Claw" />
-		<Material ID="1640" Cat="0" Index="138" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Short Sword" />
-		<Material ID="1641" Cat="0" Index="139" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Magic Two-Handed Sword" />
-		<Material ID="1642" Cat="0" Index="140" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Blade" />
-		<Material ID="1643" Cat="2" Index="73" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Scepter" />
-		<Material ID="1644" Cat="3" Index="36" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Lance" />
-		<Material ID="1645" Cat="4" Index="73" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Bow" />
-		<Material ID="1646" Cat="4" Index="74" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Quiver" />
-		<Material ID="1647" Cat="6" Index="115" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Shield" />
-		<Material ID="1648" Cat="6" Index="116" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Fairy Shield" />
-		<Material ID="1649" Cat="6" Index="117" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Lancer Shield" />
-		<Material ID="1650" Cat="6" Index="118" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Lord Shield" />
-		<Material ID="1651" Cat="0" Index="141" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Faith Sword" />
-		<Material ID="1652" Cat="2" Index="71" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Hammer" />
-		<Material ID="1653" Cat="6" Index="113" MinLevel="15" MaxLevel="15" Option="4" Durability="0" Type="2" Name="Imperial Crusader Shield" />
+		<Material ID="1638" Cat="0" Index="136" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Magic Sword" />
+		<Material ID="1639" Cat="0" Index="137" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Claw" />
+		<Material ID="1640" Cat="0" Index="138" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Short Sword" />
+		<Material ID="1641" Cat="0" Index="139" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Magic Two-Handed Sword" />
+		<Material ID="1642" Cat="0" Index="140" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Blade" />
+		<Material ID="1643" Cat="2" Index="73" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Scepter" />
+		<Material ID="1644" Cat="3" Index="36" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Lance" />
+		<Material ID="1645" Cat="4" Index="73" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Bow" />
+		<Material ID="1646" Cat="4" Index="74" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Quiver" />
+		<Material ID="1647" Cat="6" Index="115" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Shield" />
+		<Material ID="1648" Cat="6" Index="116" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Fairy Shield" />
+		<Material ID="1649" Cat="6" Index="117" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Lancer Shield" />
+		<Material ID="1650" Cat="6" Index="118" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Lord Shield" />
+		<Material ID="1651" Cat="0" Index="141" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Faith Sword" />
+		<Material ID="1652" Cat="2" Index="71" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Hammer" />
+		<Material ID="1653" Cat="6" Index="113" MinLevel="15" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Imperial Crusader Shield" />
 		<Material ID="1654" Cat="7" Index="436" MinLevel="0" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Dominion Elf Helm" />
 		<Material ID="1655" Cat="8" Index="436" MinLevel="0" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Dominion Elf Armor" />
 		<Material ID="1656" Cat="9" Index="436" MinLevel="0" MaxLevel="15" Option="0" Durability="0" Type="2" Name="Dominion Elf Pants" />

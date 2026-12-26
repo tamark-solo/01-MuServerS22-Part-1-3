@@ -427,19 +427,19 @@ void CEnchantItemMix::CGReqEnchantItemMixButtonClick(PMSG_REQ_ENCHANT_ITEM_MIX *
 	{
 		this->MasterySetIngredientMix(lpObj, lpMsg);
 	}
-	else if (lpMsg->iMixID == 3138 || lpMsg->iMixID == 4004)
+	else if (lpMsg->iMixID == 3138 || lpMsg->iMixID == 4004 || lpMsg->iMixID == 4279)	// 4277..4280: Dominion, new in the 1.21.28.0 client
 	{
 		this->LegendaryItemMix(lpObj, lpMsg, false, false);	// dump 1404AE540
 	}
-	else if (lpMsg->iMixID == 3139 || lpMsg->iMixID == 4005)
+	else if (lpMsg->iMixID == 3139 || lpMsg->iMixID == 4005 || lpMsg->iMixID == 4280)
 	{
 		this->LegendaryItemMix(lpObj, lpMsg, false, true);	// dump 1404AF5E0
 	}
-	else if (lpMsg->iMixID == 4000 || lpMsg->iMixID == 4002)
+	else if (lpMsg->iMixID == 4000 || lpMsg->iMixID == 4002 || lpMsg->iMixID == 4277)
 	{
 		this->LegendaryItemMix(lpObj, lpMsg, true, false);	// dump 1404AED20
 	}
-	else if (lpMsg->iMixID == 4001 || lpMsg->iMixID == 4003)
+	else if (lpMsg->iMixID == 4001 || lpMsg->iMixID == 4003 || lpMsg->iMixID == 4278)
 	{
 		this->LegendaryItemMix(lpObj, lpMsg, true, true);	// dump 1404AFCA0
 	}
@@ -3169,6 +3169,7 @@ void CEnchantItemMix::LegendaryItemMix(LPOBJ lpObj, PMSG_REQ_ENCHANT_ITEM_MIX * 
 	{
 		case 11: iStone = bElite ? ITEMGET(20,278) : ITEMGET(20,277); break;
 		case 12: iStone = bElite ? ITEMGET(20,309) : ITEMGET(20,308); break;
+		case 13: iStone = bElite ? ITEMGET(20,418) : ITEMGET(20,417); break;	// Dominion (Mix.bmd 4277..4280)
 	}
 
 	const char * szMix = bLevelUp ? (bElite ? "LegendaryItemLevelUpElite" : "LegendaryItemLevelUp") : (bElite ? "LegendaryItemStageUpElite" : "LegendaryItemStageUp");

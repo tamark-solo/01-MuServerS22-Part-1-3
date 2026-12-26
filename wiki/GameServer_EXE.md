@@ -71,3 +71,16 @@ Endereços S22 já referenciados diretamente em `GameServer.h`, `GameServer.cpp`
 - `CGUseItemRecv`: 9 ngọc `(20,500)`-`(20,508)` xếp tới 50 viên và X-Shop bán gói x10, x50, nhưng code cũ xóa cả ô sau một lần dùng. Nay trừ một viên bằng `gObjSearchItemMinus`.
 - Bless và Soul bị từ chối nay có trả lời `0xFD` để client mở khóa dùng đồ ngay.
 - `CEnchantItemMix` ghi log mỗi yêu cầu (`Request MixType`) và mỗi lần từ chối (`Result`: 1 thất bại, 2 thiếu zen, 7 sai nguyên liệu).
+
+## Ngọc và Goblin: chạy thật toàn bộ (2026-12-26)
+
+Dựng một bản GameServer thử (bản sao riêng, không nối DataServer) có nhân vật giả, tạo đồ đúng điều kiện từng công thức `Mix.bmd` rồi gọi hàm xử lý gói tin.
+
+- **Ngọc:** 12 loại (Bless, Soul, Life, `(20,500)`-`(20,508)`) trên 12 kiểu đồ, 180 lượt: mỗi lượt trừ đúng 1 viên, món bị từ chối thì không mất viên nào.
+- **Công thức:** 3.260 dòng của client, 2.950 dòng nhận ở mọi món thử. Số còn lại bị từ chối có lý do: đồ Lucky và `[Bound]` ở +1..+15, `18` (chỉ guild giữ thành), `28` (đồ phải có option), `35` (đồ phải có Harmony), `58` và `501` chưa có trong server.
+- **Đã sửa:**
+  - `4277`-`4280` nâng đồ Dominion (loại 13) bằng đá `(20,417)` / `(20,418)`, cùng luật và tỷ lệ với Imperial.
+  - 61 công thức Imperial lên Dominion (`4070`-`4174`): server đòi option +16, client thì không.
+  - `76` (Badge of Hardships): nhận 10 Bless, Soul, Life dạng chồng, trước chỉ nhận gói ngọc cũ. `134` (búa Archangel): nhận thêm 1 Jewel of Guardian mà client luôn đòi.
+  - `6`, `15`, `16`, `46`, `47`: bỏ sai món thì `ChaosLock` không mở, mọi lần ghép sau đều báo "Already Used Chaos".
+- **Chưa thử:** ghép hàng loạt (`MixCount` khác 1), bước tạo vật phẩm của DataServer.

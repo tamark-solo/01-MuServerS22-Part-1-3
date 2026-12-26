@@ -92,7 +92,7 @@ void CArchangelWeapon::HammerMix(LPOBJ lpObj)
 {
 	lpObj->ChaosLock = TRUE;
 
-	int iSteel = 0, iBless = 0, iSoul = 0, iChaos = 0, iCreation = 0, iOther = 0;
+	int iSteel = 0, iBless = 0, iSoul = 0, iChaos = 0, iCreation = 0, iGuardian = 0, iOther = 0;
 
 	for (int n = 0; n < CHAOS_BOX_SIZE; n++)
 	{
@@ -110,11 +110,12 @@ void CArchangelWeapon::HammerMix(LPOBJ lpObj)
 			case ITEMGET(14,14):	iSoul += (int)lpItem->m_Durability; break;
 			case ITEMGET(12,15):	iChaos += (int)lpItem->m_Durability; break;
 			case ITEMGET(14,22):	iCreation += (int)lpItem->m_Durability; break;
+			case ITEMGET(14,31):	iGuardian += (int)lpItem->m_Durability; break;	// Mix.bmd 134 always asks for it
 			default:	iOther++; break;
 		}
 	}
 
-	if (iSteel != 10 || iBless != 10 || iSoul != 10 || iChaos != 1 || iCreation != 1 || iOther != 0)
+	if (iSteel != 10 || iBless != 10 || iSoul != 10 || iChaos != 1 || iCreation != 1 || iGuardian != 1 || iOther != 0)
 	{
 		this->SendResult(lpObj, CB_INCORRECT_MIX_ITEMS);
 		lpObj->ChaosLock = FALSE;

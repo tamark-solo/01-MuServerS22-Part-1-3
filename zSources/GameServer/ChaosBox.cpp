@@ -315,15 +315,17 @@ BOOL CMixSystem::CircleChaosMix(LPOBJ lpObj)	// Fruits
 		}
 	}
 
-	if ( CreatureGemCount != 1 || ChoasGemCount != 1 )
-	{
-		return FALSE;
-	}
-
 	PMSG_CHAOSMIXRESULT pMsg;
 
 	PHeadSetB((LPBYTE)&pMsg.h, S2C_CHAOS_MIX_RESULT, sizeof(PMSG_CHAOSMIXRESULT));
 	pMsg.Result = CB_ERROR;
+
+	if ( CreatureGemCount != 1 || ChoasGemCount != 1 )
+	{
+		lpObj->ChaosLock = FALSE;	// left locked before: every later mix was refused
+		IOCP.DataSend(lpObj->m_Index, (LPBYTE)&pMsg, pMsg.h.size);
+		return FALSE;
+	}
 
 	if ( iCharmOfLuckCount > g_EnchantItemMix.GetTalismanMaxPercent() )	// dump 14035670F: ChaosBox.ini [Common] TOLMaxPercent
 	{
@@ -1263,11 +1265,13 @@ void CMixSystem::BlessPotionChaosMix(LPOBJ lpObj)
 		}
 	}
 
-	if ( iBlessGemCount == 0 )
-		return;
+	if ( iBlessGemCount == 0 || iInvalidItemCount > 0 )
+	{
+		IOCP.DataSend(lpObj->m_Index, (LPBYTE)&pMsg, pMsg.h.size);
+		lpObj->ChaosLock = FALSE;	// left locked before: every later mix was refused
 
-	if ( iInvalidItemCount > 0 )
 		return;
+	}
 
 	if ( iBlessGemCount > 25 )
 	{
@@ -1367,11 +1371,13 @@ void CMixSystem::SoulPotionChaosMix(LPOBJ lpObj)
 		}
 	}
 
-	if ( iSoulGemCount == 0 )
-		return;
+	if ( iSoulGemCount == 0 || iInvalidItemCount > 0 )
+	{
+		IOCP.DataSend(lpObj->m_Index, (LPBYTE)&pMsg, pMsg.h.size);
+		lpObj->ChaosLock = FALSE;	// left locked before: every later mix was refused
 
-	if ( iInvalidItemCount > 0 )
 		return;
+	}
 
 	if ( iSoulGemCount > 25 )
 	{
@@ -2893,6 +2899,7 @@ void CMixSystem::SecromiconMix(LPOBJ lpObj)
 	{
 		pMsg.Result = CB_INCORRECT_MIX_ITEMS;
 		IOCP.DataSend(lpObj->m_Index, (LPBYTE)&pMsg, pMsg.h.size);
+		lpObj->ChaosLock = FALSE;
 		return;
 	}
 
@@ -2955,6 +2962,7 @@ void CMixSystem::PremiumBoxMix(LPOBJ lpObj)
 	{
 		pMsg.Result = CB_INCORRECT_MIX_ITEMS;
 		IOCP.DataSend(lpObj->m_Index, (LPBYTE)&pMsg, pMsg.h.size);
+		lpObj->ChaosLock = FALSE;
 		return;
 	}
 	LogChaosItem(lpObj, "PremiumBoxMix");
@@ -2982,6 +2990,7 @@ void CMixSystem::PremiumBoxMix(LPOBJ lpObj)
 	{
 		pMsg.Result = CB_INCORRECT_MIX_ITEMS;
 		IOCP.DataSend(lpObj->m_Index, (LPBYTE)&pMsg, pMsg.h.size);
+		lpObj->ChaosLock = FALSE;
 		return;
 	}
 }
@@ -3464,28 +3473,45 @@ void CMixSystem::DSFRewardMix(LPOBJ lpObj)
 	int JewelOfLife10BundleCount = 0;
 	int InvalidItemCount = 0;
 
+	// Mix.bmd 76: 10 Jewels of Bless, Soul and Life as stacks; the bundles 12,30 / 12,31 / 12,136 of older clients count as 10
+
 	for (int i = 0; i < CHAOS_BOX_SIZE; i++)
 	{
 		if (lpObj->pChaosBox[i].IsItem() == TRUE)
 		{
 			if (lpObj->pChaosBox[i].m_Type == ITEMGET(12,15))
 			{
-				ChaosItemCount++;
+				ChaosItemCount += (int)lpObj->pChaosBox[i].m_Durability;
+			}
+
+			else if (lpObj->pChaosBox[i].m_Type == ITEMGET(14,16))
+			{
+				JewelOfLife10BundleCount += (int)lpObj->pChaosBox[i].m_Durability;
+			}
+
+			else if (lpObj->pChaosBox[i].m_Type == ITEMGET(14,13))
+			{
+				JewelOfBless10BundleCount += (int)lpObj->pChaosBox[i].m_Durability;
+			}
+
+			else if (lpObj->pChaosBox[i].m_Type == ITEMGET(14,14))
+			{
+				JewelOfSoul10BundleCount += (int)lpObj->pChaosBox[i].m_Durability;
 			}
 
 			else if (lpObj->pChaosBox[i].m_Type == ITEMGET(12,136))
 			{
-				JewelOfLife10BundleCount++;
+				JewelOfLife10BundleCount += 10;
 			}
 
 			else if (lpObj->pChaosBox[i].m_Type == ITEMGET(12,30))
 			{
-				JewelOfBless10BundleCount++;
+				JewelOfBless10BundleCount += 10;
 			}
 
 			else if (lpObj->pChaosBox[i].m_Type == ITEMGET(12,31))
 			{
-				JewelOfSoul10BundleCount++;
+				JewelOfSoul10BundleCount += 10;
 			}
 
 			else if (lpObj->pChaosBox[i].m_Type == ITEMGET(13,277))
@@ -3504,7 +3530,7 @@ void CMixSystem::DSFRewardMix(LPOBJ lpObj)
 	PHeadSetB((LPBYTE)&pMsg, S2C_CHAOS_MIX_RESULT, sizeof(pMsg));
 	pMsg.Result = CB_ERROR;
 
-	if (ChaosItemCount != 1 || JewelOfLife10BundleCount != 1 || JewelOfBless10BundleCount != 1 || JewelOfSoul10BundleCount != 1 || BadgeItemCount != 1 || InvalidItemCount != 0)
+	if (ChaosItemCount != 1 || JewelOfLife10BundleCount != 10 || JewelOfBless10BundleCount != 10 || JewelOfSoul10BundleCount != 10 || BadgeItemCount != 1 || InvalidItemCount != 0)
 	{
 		lpObj->ChaosLock = FALSE;
 		pMsg.Result = CB_INCORRECT_MIX_ITEMS;
