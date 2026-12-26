@@ -45,3 +45,7 @@ Server dùng giờ của máy. Client không có lịch Blood Castle, Devil Squa
 - Castle Siege: chu kỳ 7 ngày bắt đầu Chủ nhật, đánh thứ Bảy 20:00–21:30. Ngày bắt đầu nằm ở `MuCastle_DATA.SIEGE_START_DATE`, phải là Chủ nhật.
 - `CCastleSiege::SkipFinishedCycles` (sửa thêm, dump không có): server tắt qua lúc hết chu kỳ thì nhảy sang chu kỳ mới, trước đây báo lỗi và server Siege không chạy.
 - Event chỉ chạy khi GameServer nối được DataServer. Illusion Temple chạy ở server Market; Crywolf, Castle Siege, Loren Deep ở Siege; Acheron và Arca Battle ở Arca.
+
+## Quà event (2026-12-26)
+- Quà vào Gremory Case giữ 7 ngày (`GremoryCase.xml`, tính bằng giây), trước là 1 giờ. Mỗi nhân vật chứa tối đa 50 món.
+- Devil Square: đảo 5 túi quà để hạng 1 nhận đồ tốt nhất. Code dùng số hạng làm mã túi (`DevilSquareGround.cpp`).
