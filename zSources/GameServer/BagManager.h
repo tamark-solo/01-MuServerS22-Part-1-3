@@ -83,6 +83,7 @@ enum EVENTBAG_TYPE
 	EVENTBAG_NIXIES = 57,	// monster 746 Knicks
 	EVENTBAG_GOD_OF_DARKNESS = 58,	// monster 794
 	EVENTBAG_MAPLELEAF = 82,	// S22 ItemBagScript.lua, MapleLeafMix
+	EVENTBAG_RUUD_BOX = 910,	// server addition: Event_Ruud_Box.xml, a Ruud Box with the event rewards
 };
 
 #pragma once
@@ -99,6 +100,7 @@ public:
 
 	bool IsBag(int aIndex, int BagType, int iParam1, int iParam2);
 	bool SearchAndUseBag(int aIndex, int BagType, int iParam1, int iParam2);
+	void GiveRuudBox(int aIndex);	// server addition
 	int GetItemFromBag(int aIndex, int BagType, int iParam1, int iParam2, bool bZenAllowed, CItem & Item, time_t & DurationItem);	// dump 1402EFF20
 	bool UseBag_GremoryCase(int aIndex, int BagType, int iParam1, int iParam2, BYTE btStorageType, BYTE btRewardSource, int iExpireDays);
 

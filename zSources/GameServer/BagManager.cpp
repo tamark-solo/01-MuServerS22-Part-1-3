@@ -143,6 +143,17 @@ bool CBagManager::IsBag(int aIndex, int BagType, int iParam1, int iParam2)
 	return false;
 }
 
+// server addition: the Ruud Box of an event reward, sent to the Gremory Case (rates by level in Event_Ruud_Box.xml)
+void CBagManager::GiveRuudBox(int aIndex)
+{
+	if (ObjectMaxRange(aIndex) == false || gObjIsConnected(aIndex) == FALSE)
+	{
+		return;
+	}
+
+	this->SearchAndUseBag(aIndex, BAG_EVENT, EVENTBAG_RUUD_BOX, aIndex);
+}
+
 bool CBagManager::SearchAndUseBag(int aIndex, int BagType, int iParam1, int iParam2)
 {
 	EnterCriticalSection(&this->m_criti);

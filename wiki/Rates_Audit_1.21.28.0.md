@@ -49,3 +49,4 @@ Server dùng giờ của máy. Client không có lịch Blood Castle, Devil Squa
 ## Quà event (2026-12-26)
 - Quà vào Gremory Case giữ 7 ngày (`GremoryCase.xml`, tính bằng giây), trước là 1 giờ. Mỗi nhân vật chứa tối đa 50 món.
 - Devil Square: đảo 5 túi quà để hạng 1 nhận đồ tốt nhất. Code dùng số hạng làm mã túi (`DevilSquareGround.cpp`).
+- Hộp Ruud (sửa thêm, dump không có): `ItemBags/Event_Ruud_Box.xml`, túi event 910, gọi bằng `CBagManager::GiveRuudBox`. Mỗi lần nhận quà của Blood Castle, Chaos Castle, Devil Square, Doppelganger, Boss Battle và khi mở bình quà Illusion Temple được một hộp: 80% thường, 16% hiếm, 4% 10.000 Ruud. Event mới chỉ cần gọi lại hàm này.

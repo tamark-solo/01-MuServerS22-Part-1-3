@@ -645,6 +645,7 @@ void CDevilSquareGround::SendScore()
 		if(count >= 1 && count <= 5)
 		{
 			g_BagManager.SearchAndUseBag(lpObj->m_Index, BAG_EVENT, count, lpObj->m_Index);
+			g_BagManager.GiveRuudBox(lpObj->m_Index);
 		}
 
 		this->m_DevilSquareScoreInfoTOP10.MyRank = count;

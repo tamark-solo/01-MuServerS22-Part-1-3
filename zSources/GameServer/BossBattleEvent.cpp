@@ -2,6 +2,7 @@
 // BossBattleEvent.cpp
 #include "stdafx.h"
 #include "BossBattleEvent.h"
+#include "BagManager.h"
 #include "user.h"
 #include "GameMain.h"
 #include "winutil.h"
@@ -885,6 +886,7 @@ void CBossBattleEvent::GiveRewards()
 		g_SeasonPassMng.MissionProgress(iIndex, SEASONPASS_MISSION_BOSS_BATTLE_DAMAGE, 1);	// dump 1402C5E13: one per successful user
 
 		this->GiveReward(iIndex, BOSSBATTLE_MISSION_DAMAGE);
+		g_BagManager.GiveRuudBox(iIndex);
 
 		if (iIndex == this->m_iMissionUser[BOSSBATTLE_MISSION_TOP_DAMAGE])
 		{
