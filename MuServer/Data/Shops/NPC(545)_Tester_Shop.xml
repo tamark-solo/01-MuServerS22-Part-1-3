@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-// Shop of the test server (Lorencia, next to the arrival area). Remove its line from ShopList.xml before the server opens to the public.
-// Tab 1: jewels in stacks of 30, Tab 2: mix materials, Tab 3: event tickets, Tab 4: consumables
+// Shop of the test server (Noria, beside the Chaos Goblin). Remove its line from ShopList.xml before the server opens to the public.
+// Tab 1: jewels in stacks of 30, Tab 2: mix materials, Tab 3: event tickets, Tab 4: consumables, bag and vault expansion (right click to use)
 // Tab 5: class boxes made by Tools/build_tester_boxes.py (the gear goes to the Gremory Case), Ancient Hero's Soul for the sealed Ruud sets
 // Serial="1": the item gets its own serial from the DataServer
 //
@@ -80,6 +80,8 @@
 		<Item Cat="4" Index="7" Level="3" Durability="255" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="0" /> <!-- Bolt +3 -->
 		<Item Cat="14" Index="10" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="0" /> <!-- Town Portal Scroll -->
 		<Item Cat="14" Index="224" Level="0" Durability="10" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Bless of Light (Greater) x10 -->
+		<Item Cat="14" Index="162" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Magic Backpack: 4 more rows of the bag, two uses at most -->
+		<Item Cat="14" Index="163" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- Vault Expansion Certificate: second page of the vault, one use -->
 	</Tab>
 	<Tab Id="5">
 		<Item Cat="20" Index="72" Level="0" Durability="1" Skill="0" Luck="0" Option="0" Exc="-1" SetItem="0" SocketCount="0" Elemental="0" Serial="1" /> <!-- [TEST] Gear Lv 1 -->

@@ -84,3 +84,9 @@ Dựng một bản GameServer thử (bản sao riêng, không nối DataServer) 
   - `76` (Badge of Hardships): nhận 10 Bless, Soul, Life dạng chồng, trước chỉ nhận gói ngọc cũ. `134` (búa Archangel): nhận thêm 1 Jewel of Guardian mà client luôn đòi.
   - `6`, `15`, `16`, `46`, `47`: bỏ sai món thì `ChaosLock` không mở, mọi lần ghép sau đều báo "Already Used Chaos".
 - **Chưa thử:** ghép hàng loạt (`MixCount` khác 1), bước tạo vật phẩm của DataServer.
+
+## Lỗi tester báo 2026-12-26 (chiều)
+
+- **Đồ nhóm 16 trở lên không di chuyển được** (cờ, ngọc `(20,500)`-`(20,508)`, Moru, hộp): `BufferItemtoConvert3` (`zzzitem.cpp`) bỏ bit 0 của byte 5, là bit 13 của mã đồ. Main đóng gói bit này tại `0x0082688A`. Log server ghi `Item information does not match. 816 / 2816`. Đã thêm `DBI_GET_TYPE_BIT13`. Thử: 4.974/4.974 món di chuyển được.
+- **Cả pack ngọc biến mất trên màn hình tới khi vào lại**: xem `Main_EXE.md`, gói một món. Server phải gửi lại món nguồn bằng `GCInventoryItemOneSend(pos)` trước món đích. Đã sửa cho ngọc tùy chỉnh, đá tinh luyện `(14,43)`/`(14,44)` và `JewelUpgradeSystem`.
+- **Devil Square chỉ mở cửa 1 phút**: `DevilSquare_Classic.xml` `ToOpen` 1 -> 5. Giờ bắt đầu không đổi. Blood Castle đã là 5 phút (biểu tượng tắt 30 giây trước khi bắt đầu, log 09:05:01 -> 09:09:31).

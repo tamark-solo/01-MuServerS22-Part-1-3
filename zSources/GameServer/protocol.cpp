@@ -14804,6 +14804,10 @@ void GameProtocol::CGUseItemRecv(PMSG_USEITEM* lpMsg, int aIndex)
 				gObj[aIndex].pInventory[pos].Clear();
 				GCInventoryItemDeleteSend(aIndex, pos, 1);
 			}
+			else
+			{
+				GCInventoryItemOneSend(aIndex, pos);	// UseJewel sent the target: see the custom jewels below
+			}
 
 			return;
 		}
@@ -15429,6 +15433,10 @@ void GameProtocol::CGUseItemRecv(PMSG_USEITEM* lpMsg, int aIndex)
 					gObj[aIndex].pInventory[pos].Clear();
 					GCInventoryItemDeleteSend(aIndex, pos, 1);
 				}
+				else
+				{
+					GCInventoryItemOneSend(aIndex, pos);	// see the custom jewels below
+				}
 
 				GCInventoryItemOneSend(aIndex, lpMsg->invenrotyTarget);
 			}
@@ -15492,15 +15500,21 @@ void GameProtocol::CGUseItemRecv(PMSG_USEITEM* lpMsg, int aIndex)
 			}
 			else
 			{
-				GCInventoryItemOneSend(aIndex, lpMsg->invenrotyTarget);
-
-				// the jewels stack up to 50 (ItemList.xml Overlap, X-Shop sells x10 / x50): one is used, not the whole stack
+				// the jewels stack up to 50 (ItemList.xml Overlap, X-Shop sells x10 / x50): one is used, not the whole stack.
+				// The one item packet drops the item in the hand of the client (main 0x0102DE5E -> 0x00969568), so the rest of the
+				// stack is sent as an item too: the durability packet alone finds nothing to change and the stack looks lost
 				if (gObjSearchItemMinus(&gObj[aIndex], pos, 1) == FALSE)
 				{
 					gObjInventoryItemSet(aIndex, pos, -1);
 					gObj[aIndex].pInventory[pos].Clear();
 					GCInventoryItemDeleteSend(aIndex, pos, 1);
 				}
+				else
+				{
+					GCInventoryItemOneSend(aIndex, pos);
+				}
+
+				GCInventoryItemOneSend(aIndex, lpMsg->invenrotyTarget);
 			}
 		}
 		else if ((citem->m_Type >= ITEMGET(14,269) && citem->m_Type <= ITEMGET(14,276)) || citem->m_Type == ITEMGET(14,279) || citem->m_Type == ITEMGET(14,280))	// EXP potions (GenericItemSettings.xml)

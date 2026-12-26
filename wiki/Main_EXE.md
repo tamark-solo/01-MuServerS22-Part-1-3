@@ -280,3 +280,14 @@ Verificação estática completa do sistema de Dark Spirit / Divine Spirit e ata
 - `0x00A92748` nhận món chính: phải khớp nguyên liệu đầu của một công thức cùng nhóm (`0x00A89604`), không thì cửa sổ không nhận gì. `0x00A92967` tự đếm các nguyên liệu còn lại trong túi (`0x0081ECF9`: đồ chồng tính theo độ bền, đồ rời tính 1).
 - Byte `+0x14C` của công thức là loại đồ cho phép (`0x00A850E5`): `B` trừ vũ khí Chaos, `E` vũ khí/giáp/khiên/cánh, `N` đồ Legendary ancient, `O` ngược lại.
 - Vũ khí Ruud lên bậc: excellent, từ +11, option từ +16. Khiên: option từ +20.
+
+## Món đang cầm trên tay và pet cưỡi
+
+| VA | Vai trò |
+| :--- | :--- |
+| `0x0102DCFF` | S2C gói một món. Việc đầu tiên là gọi `0x00969568`, xóa món đang cầm (`+0x7C`). Gói độ bền `0x2A` gửi sau đó không còn món để sửa |
+| `0x0096935C` / `0x009696B9` | Cầm món lên / trả món về chỗ cũ |
+| `0x0082676A` | C2S di chuyển đồ. Byte 5: `F0` = bit 9-12 của mã, `01` = bit 13, `08` = 380, `02`/`04` = đồ có hạn |
+| `0x01173ED0` | Ẩn pet cưỡi khi ra skill: byte 0 của thuộc tính skill (`0x0069E115`) bằng 1 thì giữ pet, còn lại đặt `CHARACTER+0x31F0` = 1 và giờ ở `+0x31F4` |
+| `0x00E154CD` | Hiện lại pet khi quá 3.000 ms kể từ skill cuối |
+| `0x00E15556` | Đang cưỡi hay không: trả 0 khi `+0x31F0` khác 0. Server không được báo, nên chỉ số của pet vẫn giữ |

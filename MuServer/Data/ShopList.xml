@@ -67,8 +67,6 @@
 		<Shop NPCIndex="254" MapNumber="0" PosX="118" PosY="113" Dir="3" VipType="-1" GMShop="0" FileName="NPC(254)_Pasi_the_Mage.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
 		<Shop NPCIndex="891" MapNumber="0" PosX="119" PosY="111" Dir="3" VipType="-1" GMShop="0" FileName="NPC(891)_Wizard_Gillard.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
 		<Shop NPCIndex="255" MapNumber="0" PosX="123" PosY="135" Dir="1" VipType="-1" GMShop="0" FileName="NPC(255)_Lumen_the_Barmaid.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
-	<!-- Lorencia, test server only: jewels x30, mix materials, event tickets -->
-		<Shop NPCIndex="545" MapNumber="0" PosX="134" PosY="127" Dir="3" VipType="-1" GMShop="0" FileName="NPC(545)_Tester_Shop.xml" SpeakTexts="6" SpeakInterval="15000" RandomText="0" />
 	<!-- Devias -->
 		<Shop NPCIndex="231" MapNumber="2" PosX="8"  PosY="77" Dir="3" VipType="-1" GMShop="0" FileName="NPC(231)_Thompson_Kenel.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
 		<Shop NPCIndex="244" MapNumber="2" PosX="226" PosY="25" Dir="3" VipType="-1" GMShop="0" FileName="NPC(244)_Caren_the_Barmaid.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
@@ -79,6 +77,8 @@
 	<!-- Noria -->
 		<Shop NPCIndex="242" MapNumber="3" PosX="173" PosY="125" Dir="1" VipType="-1" GMShop="0" FileName="NPC(242)_Elf_Lala.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
 		<Shop NPCIndex="243" MapNumber="3" PosX="195" PosY="124" Dir="2" VipType="-1" GMShop="0" FileName="NPC(243)_Eo_the_Craftsman.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
+	<!-- Noria beside the Chaos Goblin, test server only: jewels x30, mix materials, event tickets -->
+		<Shop NPCIndex="545" MapNumber="3" PosX="176" PosY="103" Dir="1" VipType="-1" GMShop="0" FileName="NPC(545)_Tester_Shop.xml" SpeakTexts="6" SpeakInterval="15000" RandomText="0" />
 	<!-- Arena -->
 		<Shop NPCIndex="239" MapNumber="6"	PosX="72" PosY="164" Dir="1" VipType="-1" GMShop="0" FileName="NPC(239)_Arena_Guard.xml" SpeakTexts="-1" SpeakInterval="6400" RandomText="0" />
 	<!-- Kalima 1-7 -->
@@ -142,6 +142,6 @@
 		<Text ID="3" Text="Doing business with you will be a pleasure for me!" />
 		<Text ID="4" Text="You bloody bastard! Let me show you what I have for you." />
 		<Text ID="5" Text="Like my items? I like your money!" />
-		<Text ID="6" Text="Shop test: ngoc cum 30 vien, ve event, nguyen lieu ghep" />
+		<Text ID="6" Text="Shop test: ngoc x30, ve event, nguyen lieu, mo rong tui" />
 	</TextList>
 </Shops>

@@ -4704,7 +4704,7 @@ int CItem::GetMuunItemRank()
 
 void BufferItemtoConvert3(unsigned char* buf, int& type, BYTE& level, BYTE& op1, BYTE& op2, BYTE& op3, BYTE& dur)
 {
-	type = buf[0] + ((buf[3]&0x80)*2)+((buf[5]&0xF0)<<5);
+	type = buf[0] + ((buf[3]&0x80)*2)+((buf[5]&0xF0)<<5)+DBI_GET_TYPE_BIT13(buf[5]);	// main 0x0082688A: groups 16 and up
 	level = (buf[1]>>3) & 15;
 	op1 = (buf[1]>>7) & 1;
 	op2 = (buf[1]>>2) & 1;
