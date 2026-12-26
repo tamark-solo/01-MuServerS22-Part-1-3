@@ -9,6 +9,7 @@ using System.Drawing.Drawing2D;
 using System.IO;
 using System.Linq;
 using System.Net.NetworkInformation;
+using System.Runtime.InteropServices;
 using System.ServiceProcess;
 using System.Text;
 using System.Windows.Forms;
@@ -145,6 +146,69 @@ class Server : Panel
         using (var b = new SolidBrush(Status == State.Error ? Theme.Red : Theme.Dim))
             g.DrawString(info.Length > 0 ? info : "cổng " + Port, f, b, 85, 40);
         using (var p = new Pen(Theme.Line)) g.DrawRectangle(p, 0, 0, Width - 1, Height - 1);
+    }
+}
+
+// "Vao Game": maior janela 16:9/16:10/4:3 que cabe na tela principal e aviso com o fim do MuCrash.log quando o jogo fecha com erro
+static class GameDebug
+{
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi)]
+    struct DevMode
+    {
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string DeviceName;
+        public short SpecVersion, DriverVersion, Size, DriverExtra;
+        public int Fields, X, Y, Orientation, FixedOutput;
+        public short Color, Duplex, YResolution, TTOption, Collate;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string FormName;
+        public short LogPixels;
+        public int BitsPerPel, Width, Height, Flags, Frequency, R1, R2, R3, R4, R5, R6, R7, R8;
+    }
+
+    [DllImport("user32.dll", CharSet = CharSet.Ansi)] static extern bool EnumDisplaySettingsA(string device, int index, ref DevMode mode);
+
+    // o indice do LauncherOption.if conta os modos como o main.exe (mesma lista de Tools\Launcher\Core.cs)
+    public static string BigWindow(string root)
+    {
+        var modes = new List<Size>();
+        var m = new DevMode { Size = (short)Marshal.SizeOf(typeof(DevMode)) };
+        for (int i = 0; EnumDisplaySettingsA(null, i, ref m); i++)
+        {
+            var size = new Size(m.Width, m.Height);
+            if (m.Width >= 800 && m.Height >= 600 && m.BitsPerPel == 32 && !modes.Contains(size) &&
+                (m.Width / 4 * 3 == m.Height || m.Width / 16 * 9 == m.Height || m.Width / 16 * 10 == m.Height)) modes.Add(size);
+        }
+        var area = Screen.PrimaryScreen.WorkingArea.Size;
+        var best = modes.Where(x => x.Width <= area.Width && x.Height + 40 <= area.Height).OrderByDescending(x => (long)x.Width * x.Height).FirstOrDefault();
+        if (best.IsEmpty) return "như cũ";
+        string path = Path.Combine(root, "LauncherOption.if"), index = modes.IndexOf(best).ToString();
+        var lines = (File.Exists(path) ? File.ReadAllLines(path) : new string[0])
+            .Where(l => !l.StartsWith("DevModeIndex:") && !l.StartsWith("DevModeRDPIndex:") && !l.StartsWith("WindowMode:")).ToList();
+        lines.AddRange(new[] { "DevModeRDPIndex:" + index, "DevModeIndex:" + index, "WindowMode:1" });
+        File.WriteAllLines(path, lines, new UTF8Encoding(true));
+        return best.Width + "x" + best.Height;
+    }
+
+    public static void Watch(Form owner, Process game, string root, Action<string> say)
+    {
+        string log = Path.Combine(root, "MuCrash.log");
+        long before = File.Exists(log) ? new FileInfo(log).Length : 0;
+        game.SynchronizingObject = owner;
+        game.Exited += delegate
+        {
+            string code = "?";
+            try { code = game.ExitCode.ToString("X8"); } catch (Exception) { }
+            try
+            {
+                string text = "";
+                if (File.Exists(log) && new FileInfo(log).Length > before)
+                    using (var f = new FileStream(log, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                    using (var r = new StreamReader(f)) { f.Position = before; text = r.ReadToEnd().Trim(); }
+                say(text != "" ? "GAME CÓ LỖI, mã thoát " + code + ". Ghi trong MuCrash.log:\n" + text
+                    : "Game đã đóng, mã thoát " + code + (code == "00000000" ? "." : ". Không có gì mới trong MuCrash.log."));
+            }
+            catch (IOException ex) { say("Không đọc được MuCrash.log: " + ex.Message); }
+        };
+        game.EnableRaisingEvents = true;
     }
 }
 
@@ -320,8 +384,10 @@ class MainForm : Form
         }
         try
         {
-            Process.Start(new ProcessStartInfo(client) { WorkingDirectory = Path.GetDirectoryName(client), UseShellExecute = true });
-            Say("Đang mở game. Chọn server Regular.");
+            string size = GameDebug.BigWindow(Path.GetDirectoryName(client));
+            var game = Process.Start(new ProcessStartInfo(client) { WorkingDirectory = Path.GetDirectoryName(client), UseShellExecute = true });
+            Say("Đang mở game, cửa sổ " + size + ". Chọn server Regular.");
+            if (game != null) GameDebug.Watch(this, game, Path.GetDirectoryName(client), Say);
         }
         catch (Exception ex) { Say("LỖI khi mở game: " + ex.Message); client = ""; }
     }
