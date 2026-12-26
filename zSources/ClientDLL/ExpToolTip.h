@@ -34,9 +34,8 @@
 
 #define MAIN_EXPTOOLTIP_FUNC	0x009B79D4	// experience tooltip of the main: jmp RenderTooltip
 #define MAIN_EXPTOOLTIP_FUNC2	0x009B6941	// other tooltip function of the main: ret
-#define MAIN_GFX_GET_TOOLTIP	0x00698C8E	// int* __thiscall (framework, int* out): frame of the tooltips (movie at +0xF0)
-#define MAIN_GFX_GET_PARTY		0x00698D18	// int* __thiscall CGFxFramework::GetPartyFrame(int* out)
-#define MAIN_GFX_DEREF			0x0069B9A1	// int __thiscall (int* this): *this
+#define MAIN_GFX_GET_TOOLTIP	0x00698C8E	// thiscall (framework, CMainGFxFrame* out): frame of the tooltips (movie at +0xF0)
+#define MAIN_GFX_GET_PARTY		0x00698D18	// thiscall CGFxFramework::GetPartyFrame(CMainGFxFrame* out)
 #define MAIN_GFX_PARTY_COUNT	0x0069C258	// int __thiscall (frame): members of the party
 #define MAIN_GFX_CREATE_OBJECT	0x009FA12F	// __stdcall (value*): object value
 #define MAIN_GFX_SET_STRING		0x00835685	// __stdcall (value*, name, const char*)

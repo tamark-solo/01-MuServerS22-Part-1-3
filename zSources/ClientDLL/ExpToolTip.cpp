@@ -117,11 +117,12 @@ void CExpToolTip::GCExpToolTipRecv(PMSG_EXP_TOOLTIP_RECV* lpMsg, int iSize)
 
 	LeaveCriticalSection(&this->m_Lock);
 
-	int iFrame = 0;
+	CMainGFxFrame Frame(MAIN_GFX_GET_TOOLTIP);
 
-	((int*(__thiscall*)(void*, int*))MAIN_GFX_GET_TOOLTIP)((void*)MAIN_GFX_FRAMEWORK, &iFrame);
-
-	CExpToolTip::RenderTooltip((BYTE*)(iFrame + 0xF0));
+	if (Frame.Get() != NULL)
+	{
+		CExpToolTip::RenderTooltip(Frame.Get() + 0xF0);
+	}
 }
 
 // dump 10D339D0 (jmp at 0x9B53BD and from C2 FA:1A, cdecl): the whole text and its rate to "setExpTooltip" of the movie
@@ -271,11 +272,9 @@ std::string CExpToolTip::BuildBase(const std::string& strText, double* lpBase)
 // dump 10D320F9..10D32120: members of the party of the party frame of the main
 int CExpToolTip::GetPartyCount()
 {
-	int iFrame = 0;
-	int* lpFrame = ((int*(__thiscall*)(void*, int*))MAIN_GFX_GET_PARTY)((void*)MAIN_GFX_FRAMEWORK, &iFrame);
-	int iObject = ((int(__thiscall*)(void*))MAIN_GFX_DEREF)(lpFrame);
+	CMainGFxFrame Frame(MAIN_GFX_GET_PARTY);
 
-	return ((int(__thiscall*)(void*))MAIN_GFX_PARTY_COUNT)((void*)iObject);
+	return (Frame.Get() != NULL) ? ((int(__thiscall*)(void*))MAIN_GFX_PARTY_COUNT)(Frame.Get()) : 0;
 }
 
 // dump 10D31F90: "-------(B)Additional EXP-------", a line for each bonus of the map in type order (bonuses 2 / 8: the

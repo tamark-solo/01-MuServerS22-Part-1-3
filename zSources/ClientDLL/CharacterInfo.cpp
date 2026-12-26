@@ -3,6 +3,7 @@
 #include "stdafx.h"
 #include "protocol.h"
 #include "CharacterInfo.h"
+#include "MainGFx.h"
 #include "HookManager.h"
 #include "WindowProc.h"
 #include "NewUIManager.h"
@@ -19,7 +20,6 @@ typedef void (__stdcall * tLuaTableSetInt)(void* lpTable, const char* lpszKey, i
 typedef void (__stdcall * tLuaTableSetString)(void* lpTable, const char* lpszKey, const char* lpszValue);	// 0x8332A4
 typedef void (__stdcall * tLuaTableSetBool)(void* lpTable, const char* lpszKey, bool bValue);		// 0x837082
 typedef void (__thiscall * tLuaCall)(void* lpObject, const char* lpszFunction, void* lpTable);		// 0x9F7F31
-typedef void (__thiscall * tGetUIRoot)(void* lpManager, DWORD* lpRoot);					// 0x698ABD
 typedef BYTE (__thiscall * tIsBuff)(void* lpBuffList, int iBuff);						// 0x9B95FA
 typedef BOOL (__cdecl * tClassCheck)(int iClass);										// 0x115A1DC / 0x115976A / 0x1159744
 typedef void* (__cdecl * tGetFormulaManager)();											// 0x6A3745
@@ -719,10 +719,13 @@ void CCharacterInfo::UpdateExpData()
 		lpSetInt(btTable, "rate", iRate);
 	}
 
-	DWORD dwRoot = 0;
+	CMainGFxFrame Root(0x00698C8E);
 
-	((tGetUIRoot)0x00698C8E)((void*)MAIN_UI_MANAGER, &dwRoot);
-	((tLuaCall)0x009FA68D)((void*)(dwRoot + 0xF0), "setExpData", btTable);
+	if (Root.Get() != NULL)
+	{
+		((tLuaCall)0x009FA68D)(Root.Get() + 0xF0, "setExpData", btTable);
+	}
+
 	((tLuaTableDestroy)0x007F6C5D)(btTable);
 }
 

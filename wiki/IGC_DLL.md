@@ -290,3 +290,12 @@ Confirmados em `IGC_dump.dll` (`22.13.0+13`: `RecvParse` `0x12640A80`, `SendPack
 **Văng khi di chuột vào cờ (2026-12-26, đã sửa):** `CustomText.bmd`, mục `OptionText` ID 18 có `(%d%/10000)`. `%/` là định dạng sai, và `CItemStaticOption::GetOptionText` đưa chuỗi này vào `_snprintf_s`. Đúng 24 cờ quốc gia có `OptionIndex="18"`. Đã đổi thành `(%d/10000)`. `Lang.template` và `lang_mpr_editor.py` chỉ so số tham số nên không bắt được lỗi này.
 
 **Cách thử tooltip không cần server:** ở màn hình đăng nhập, trên luồng cửa sổ (`0x07484300`), tạo vật phẩm bằng `0x00A3A042` + `0x00A3A6FA`, ghi mã vào `+0x10`, độ bền vào `+0x38`, gọi `0x00A3AAD4`, rồi gọi tooltip `0x00CA4B01` với `this` = `0x00CC68B9(0x00CC62DF())`. Kết quả: 4.984 vật phẩm không món nào làm client đóng.
+
+## Con trỏ cửa sổ GFx dài 8 byte (2026-12-26)
+
+**Văng khi dùng Party EXP Scroll, đã sửa.** `MuCrash.log`: `C0000005 at IGC.dll+62B10`, `ebp` chứa một địa chỉ heap. Các hàm lấy cửa sổ của `CGFxFramework` (`0x00698C8E` tooltip, `0x00698D18` nhóm) ghi 8 byte: `+0` cửa sổ, `+4` khối đếm tham chiếu. Mã cũ nhận vào biến 4 byte, nên phần thừa đè `ebp` đã lưu.
+
+- Chỉ loại thưởng 2 (Party EXP Scroll) và 8 (Ferea) của gói `FA:1A` gọi `GetPartyCount`.
+- Dùng `CMainGFxFrame` (`MainGFx.h`) cho mọi lần gọi. Hàm hủy trả tham chiếu bằng `0x0069B3C4`, như main làm tại `0x00E1571F`.
+- Đã thay ở `ExpToolTip.cpp` (2 chỗ) và `CharacterInfo.cpp` (thanh EXP).
+- Thử ở màn hình đăng nhập với cả 28 loại thưởng: bản cũ văng ở loại 2 và 8, bản mới không văng.

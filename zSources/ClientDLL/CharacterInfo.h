@@ -24,7 +24,6 @@
 #define MAIN_MOUSE_Y				0x0C280254
 #define MAIN_SKILL_VALUE			0x0209A030	// written by the stub 10D1AE50 (2 / 15)
 #define MAIN_BUFF_LIST				0x020CD6AC	// this of IsBuff 0x9B95FA
-#define MAIN_UI_MANAGER				0x020D23B8	// this of 0x698ABD (Lua UI root)
 
 #define CHARACTERINFO_SKILL_TABLE	0x10000	// dump 10EEB648: one byte per skill number
 #define CHARACTERINFO_SKILL_DEFAULT	0x0F	// dump 10D1AFE8
