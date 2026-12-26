@@ -325,4 +325,4 @@ Hook `0x00CA4EDB` thay 5 byte đầu của phép so `[ebp+14h]`; không có giá
 - Sau `glPopAttrib`, `CMapFog::SyncBlendState` (dump `0x125F47B0`) đọc lại kiểu trộn màu.
 - Texture của 8 skin đang bán đều có trong client. Đọc được tên texture trong `.bmd` bản 15 bằng LEA-256 ECB, khóa `cc504513c2a6574ed69a4589bf2fbcd939b3b3bd50bdccb68546d1d61654e087`, sau 8 byte đầu.
 - **Còn thiếu:** thẻ `Model` của `SkinShop.xml` (skin lấy model ngoài) mới đọc và vẽ được loại Player; phần tạo nhân vật (dump khoảng `0x125F0040`, dùng `0x125F00B0`) chưa chuyển sang. Danh sách hiện tại không dùng thẻ này.
-- Chưa xem trong client thật.
+- Chủ server đã xem trong game: hình hiện đúng. Phát hành cho tester lúc 23:25 ngày 2026-12-26 (bản 20261226232515).

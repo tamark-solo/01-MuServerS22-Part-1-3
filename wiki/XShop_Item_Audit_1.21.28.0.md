@@ -53,7 +53,7 @@ Client không gửi loại tiền. Cấu trúc gói mua cũ của server đọc 
 Quy định của chủ server: X-Shop là nơi duy nhất bán bằng WCoin, món có trong X-Shop thì NPC không bán, làm theo cấu trúc client Webzen.
 
 - **Bỏ khỏi NPC:** Talisman Element Change (14,317) ở Lala, Silvia, Christine, Leina và hai Jin; Elemental Rune (12,288) ở Arena Guard, Izabel, Amy, Layla, Pamela, Angela; 24 cờ quốc gia (20,15)-(20,38) ở tab 2 của Lorence (241). Lorence còn 15 cờ class ở tab 1.
-- **Tắt giá WCoin ở NPC:** `ItemBuy Enable="0"` trong `Plugins/ItemPriceSystem.xml`, và cùng nội dung ở `MuClient/Data/Local/ItemPriceSystem.bmd` (XOR 32 byte, hai file phải giống nhau). Bản client này chưa phát hành; tới lúc đó chỉ sai chữ giá của Large Complex Potion ở NPC Battle Core (hiện 8 WCoin, server thu zen).
+- **Tắt giá WCoin ở NPC:** `ItemBuy Enable="0"` trong `Plugins/ItemPriceSystem.xml`, và cùng nội dung ở `MuClient/Data/Local/ItemPriceSystem.bmd` (XOR 32 byte, hai file phải giống nhau). Đã phát hành cho tester cùng bản 20261226232515.
 - **Elemental Rune:** `main.exe` ghi cứng giá mua 80.000.000 và giá bán 1.000 zen (`0x01492BC2`), tức Webzen có tính đến việc bán ở NPC. Đã bỏ theo quy định trên. Nguồn trong game còn lại: Elemental Capsule, hộp Soul Converter, Boss Battle Bonus Box, nhiệm vụ.
 - **Còn trùng, cố ý:** Bless, Soul, Guardian, Harmony và Elemental Rune ở `NPC(545)_Tester_Shop.xml`, shop thử sẽ gỡ trước khi mở server.
 - **Nếu bật lại `ItemBuy`:** thuốc (14,35)-(14,40) và Elemental Rune mua lẻ khi trong túi đã có chồng cùng loại sẽ bị trừ zen thay vì coin, thiếu zen vẫn mua được (`CGBuyRequestRecv`, nhánh `gObjSearchItem`). Phải sửa nhánh đó trước.
