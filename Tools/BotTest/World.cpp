@@ -161,6 +161,12 @@ bool CWorld::Load(const std::string& strData)
 		Info.y1 = Gate.attribute("StartY").as_int();
 		Info.x2 = Gate.attribute("EndX").as_int();
 		Info.y2 = Gate.attribute("EndY").as_int();
+
+		if (Info.iMap == 30 || Info.strName.find("Icarus") != std::string::npos)	// "Loren Deep" is for the owners of the castle, Icarus needs wings
+		{
+			continue;
+		}
+
 		this->m_Warps.push_back(Info);
 	}
 
@@ -180,7 +186,7 @@ bool CWorld::Load(const std::string& strData)
 		Info.strFile = Shop.attribute("FileName").as_string();
 		this->m_Npcs.insert(Info.iNpc);
 
-		if (Shop.attribute("BattleCore").as_bool() == false && Info.iNpc > 0)
+		if (Shop.attribute("BattleCore").as_bool() == false && Info.iNpc > 0 && Info.iNpc != 241)	// Lorence only answers members of a gens family
 		{
 			pugi::xml_document List;
 

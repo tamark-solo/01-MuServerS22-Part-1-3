@@ -7,6 +7,7 @@
 #include "protocol.h"
 #include "DSProtocol.h"
 #include "Shop.h"
+#include "KeyGenerater.h"
 #include "Bot.h"
 
 int ItemType(const BYTE* p);
@@ -90,6 +91,11 @@ void CBot::Play()
 		{
 			if (this->Login())
 			{
+				if (g_Config.bCheck && this->m_iNumber <= 2)
+				{
+					this->RepeatOldErrors();
+				}
+
 				while (true)
 				{
 					if (this->VisitEvent())
@@ -112,8 +118,8 @@ void CBot::Play()
 					if (iAction < 16) this->VisitShop();
 					else if (iAction < 24) this->VisitWarehouse();
 					else if (iAction < 36) this->Travel();
-					else if (iAction < 54) this->MakeParty();
-					else if (iAction < 62) this->FightPlayer();
+					else if (iAction < 50) this->MakeParty();
+					else if (iAction < 61) this->FightPlayer();
 					else if (iAction < 69) this->Duel();
 					else if (iAction < 77) this->Trade();
 					else if (iAction < 84) this->TalkAround();
@@ -217,6 +223,13 @@ bool CBot::Login()
 		bool bAnswer = this->Answer(iCreated, S2C_CHARACTER, 8000, S2C_CHARACTER_CREATE_RESULT);
 		int iCode = bAnswer ? this->Last(S2C_CHARACTER, S2C_CHARACTER_CREATE_RESULT)[4] : -1;
 
+		if (iCode == 0 && (iClass == 3 || iClass == 4 || iClass == 6 || iClass == 7) && this->m_strLastNotice.find("minimum level") != std::string::npos)
+		{
+			this->Say("class này cần một nhân vật level 200 trở lên trong tài khoản; chạy lại Chay-Bot để mở");
+			this->Wait(600000);
+			return false;
+		}
+
 		if (this->Check("Tạo nhân vật", iCode == 1, strName + ", mã class " + std::to_string(iClass) + ", kết quả " + std::to_string(iCode) + (iCode == 1 ? "" : ". " + this->m_strLastNotice)) == false)
 		{
 			return false;
@@ -253,7 +266,8 @@ bool CBot::Login()
 			strBag += " " + std::to_string(Pair.first) + "=" + g_World.ItemName(Pair.second.iType) + ";";
 		}
 
-		this->Check("Quà nhân vật mới", iTickets == 5 && this->m_Bag.count(8) != 0 && this->m_iMoney >= 300000, std::to_string(iTickets) + " vé Lucky 2, pet " + (this->m_Bag.count(8) ? g_World.ItemName(this->m_Bag[8].iType) : "không có") +
+		int iWanted = (this->m_iWantedClass == 3 || this->m_iWantedClass == 6) ? 4 : 5;	// no helm for a Magic Gladiator, no gloves for a Rage Fighter
+		this->Check("Quà nhân vật mới", iTickets == iWanted && this->m_Bag.count(8) != 0 && this->m_iMoney >= 300000, std::to_string(iTickets) + " vé Lucky 2, pet " + (this->m_Bag.count(8) ? g_World.ItemName(this->m_Bag[8].iType) : "không có") +
 			", " + Num(this->m_iMoney) + " zen. Túi:" + strBag);
 	}
 
@@ -480,6 +494,14 @@ void CBot::Hunt(int iMsec)
 
 	if (this->NeedsAmmo())
 	{
+		int iAmmo = AmmoOf(this->m_Bag[0].iType);
+
+		if (this->m_Bag.count(1) && this->m_Bag[1].iType != iAmmo && this->FindBagItem(iAmmo) >= 0 && this->FindFreePlace(this->m_Bag[1].iType) >= 0)
+		{
+			this->MoveItem(1, this->FindFreePlace(this->m_Bag[1].iType));
+			this->Wait(400);
+		}
+
 		this->PutOnItems();
 
 		if (this->NeedsAmmo())
@@ -493,6 +515,7 @@ void CBot::Hunt(int iMsec)
 
 	while (GetTickCount() - dwStart < (DWORD)iMsec || this->m_bHold)
 	{
+		this->Wait(20);	// every round gives the time back, also when no way is found
 		this->Hold();
 		this->StayAlive();
 
@@ -574,6 +597,12 @@ void CBot::Hunt(int iMsec)
 			int iMap = this->m_iMap;
 			std::vector<BYTE> Path = g_World.FindPath(this->m_iMap, { this->m_iX, this->m_iY }, Point, 2);
 			this->Log("goes to %s (%d,%d), %d steps", g_World.MonsterName(lpBest->iMonster).c_str(), Point.x, Point.y, (int)Path.size());
+
+			if (Path.empty())
+			{
+				this->Wait(500);
+				continue;
+			}
 
 			for (int iDone = 0; iDone < (int)Path.size() && this->m_iMap == iMap && this->m_bDead == false;)
 			{
@@ -672,7 +701,11 @@ void CBot::Hunt(int iMsec)
 		if (this->m_iKills > iMyKills)
 		{
 			bool bExp = this->WaitFor([&] { return this->m_i64Exp != i64Exp; }, 2000);
-			this->Check("Giết quái nhận EXP", bExp, strTarget + " chết sau " + std::to_string(iHits) + " đòn" + (bExp ? "" : " nhưng không có EXP"));
+			if (bExp == false && iHits < 4)
+			{
+				this->Log("no experience: only the last hit was mine");
+			}
+			else this->Check("Giết quái nhận EXP", bExp, strTarget + " chết sau " + std::to_string(iHits) + " đòn" + (bExp ? "" : " nhưng không có EXP"));
 			this->Wait(RandomInt(300, 900));
 			this->PickUp();
 		}
@@ -774,6 +807,51 @@ void CBot::SpendPoints()
 
 // ---------------------------------------------------------------- town
 
+// what was picked up or replaced goes to the open shop
+int CBot::SellJunk()
+{
+	int iSold = 0;
+	std::vector<int> Sell;
+
+	for (auto& Pair : this->m_Bag)
+	{
+		int iGroup = Pair.second.iType / 512;
+
+		if (Pair.first >= 12 && Pair.first < 76 && (iGroup < 12 || iGroup == 15 || (iGroup == 12 && Pair.second.iType % 512 >= 7 && Pair.second.iType % 512 != 15)) && Pair.second.iType != ITEMGET(4, 7) && Pair.second.iType != ITEMGET(4, 15) && g_World.m_Items[Pair.second.iType].bSellToNPC && (Pair.second.iLevel < 5 || CanWear(*this, Pair.second.iType) == false || this->m_Bag.size() > 38))
+		{
+			Sell.push_back(Pair.first);
+		}
+	}
+
+	for (int iPos : Sell)
+	{
+		int iMoney = this->m_iMoney;
+		int iType = this->m_Bag[iPos].iType;
+		PMSG_SELLREQUEST Msg{};
+		Msg.Pos = iPos;
+		int iBefore = this->Count(S2C_SELL_RESULT);
+		this->Send(Msg, C2S_SELL, true);
+		bool bAnswer = this->Answer(iBefore, S2C_SELL_RESULT, 3000);
+		bool bSold = bAnswer && this->Last(S2C_SELL_RESULT)[3] == 1;
+
+		if (bSold)
+		{
+			this->m_Bag.erase(iPos);
+			iSold++;
+		}
+
+		this->Check("Bán đồ cho NPC", bSold && this->m_iMoney > iMoney, g_World.ItemName(iType) + ": zen " + Num(iMoney) + " -> " + Num(this->m_iMoney) + (bAnswer ? "" : ", server không trả lời"));
+		this->Wait(RandomInt(300, 700));
+
+		if (iSold >= 30)
+		{
+			break;
+		}
+	}
+
+	return iSold;
+}
+
 void CBot::VisitShop()
 {
 	this->m_strDoing = "mua bán ở NPC";
@@ -826,45 +904,7 @@ void CBot::VisitShop()
 
 	this->Wait(RandomInt(800, 2000));
 
-	// sell what was picked up
-	int iSold = 0;
-	std::vector<int> Sell;
-
-	for (auto& Pair : this->m_Bag)
-	{
-		int iGroup = Pair.second.iType / 512;
-
-		if (Pair.first >= 12 && Pair.first < 76 && iGroup < 12 && g_World.m_Items[Pair.second.iType].bSellToNPC && Pair.second.iLevel < 5)
-		{
-			Sell.push_back(Pair.first);
-		}
-	}
-
-	for (int iPos : Sell)
-	{
-		int iMoney = this->m_iMoney;
-		int iType = this->m_Bag[iPos].iType;
-		PMSG_SELLREQUEST Msg{};
-		Msg.Pos = iPos;
-		int iBefore = this->Count(S2C_SELL_RESULT);
-		this->Send(Msg, C2S_SELL, true);
-		bool bAnswer = this->Answer(iBefore, S2C_SELL_RESULT, 3000);
-		bool bSold = bAnswer && this->Last(S2C_SELL_RESULT)[3] == 1;
-
-		if (bSold)
-		{
-			this->m_Bag.erase(iPos);
-			iSold++;
-		}
-
-		this->Check("Bán đồ cho NPC", bSold && this->m_iMoney > iMoney, g_World.ItemName(iType) + ": zen " + Num(iMoney) + " -> " + Num(this->m_iMoney) + (bAnswer ? "" : ", server không trả lời"));
-		this->Wait(RandomInt(300, 700));
-
-		if (iSold >= 10)
-		{
-			break;
-		}
-	}
+	int iSold = this->SellJunk();
 
 	// potions
 	std::vector<BYTE> vtList = this->Last(0x31);
@@ -1006,7 +1046,8 @@ void CBot::VisitWarehouse()
 
 	for (int iType = 0; iType < 2; iType++)	// 0 in, 1 out
 	{
-		int iAmount = 1000 + RandomInt(0, 9) * 100;
+		int iAmount = (iType == 0) ? 1000 + RandomInt(0, 9) * 100 : 1000;
+		int iMoney = this->m_iMoney;
 		PMSG_WAREHOUSEMONEYINOUT Msg{};
 		Msg.Type = iType;
 		Msg.Money = iAmount;
@@ -1014,12 +1055,7 @@ void CBot::VisitWarehouse()
 		this->Send(Msg, C2S_WAREHOUSE_MONEY);
 		bool bAnswer = this->Answer(iBefore, S2C_WAREHOUSE_MONEY, 3000);
 		int iResult = bAnswer ? this->Last(S2C_WAREHOUSE_MONEY)[3] : -1;
-		this->Check(iType == 0 ? "Gửi zen vào kho" : "Rút zen khỏi kho", iResult == 1, Num(iAmount) + " zen, kết quả " + std::to_string(iResult));
-
-		if (iResult == 1)
-		{
-			this->m_iMoney += (iType == 0) ? -iAmount : iAmount;
-		}
+		this->Check(iType == 0 ? "Gửi zen vào kho" : "Rút zen khỏi kho", iResult == 1, Num(iAmount) + " zen, kết quả " + std::to_string(iResult) + ", túi " + Num(iMoney) + " -> " + Num(this->m_iMoney));
 
 		this->Wait(900);
 	}
@@ -1031,6 +1067,11 @@ void CBot::VisitWarehouse()
 
 void CBot::Travel()
 {
+	if (this->m_iLevel < 10)	// Lorencia, Noria and Elbeland ask level 10: no warp back from the Event Square
+	{
+		return;
+	}
+
 	this->m_strDoing = "dạo bản đồ";
 	std::vector<int> Maps;
 
@@ -1095,12 +1136,18 @@ CBot* CBot::Partner(bool bSameMap, int iMaxLevelGap)
 
 bool CBot::Meet(CBot* lpOther)
 {
-	if (this->WarpTo(lpOther->m_iMap) == false || this->WalkTo(lpOther->m_iX, lpOther->m_iY, 2, 120000) == false)
+	if (this->WarpTo(lpOther->m_iMap) == false || this->WalkTo(lpOther->m_iX, lpOther->m_iY, 1, 120000) == false)
 	{
 		return false;
 	}
 
 	bool bSeen = this->WaitFor([&] { return this->FindPlayer(lpOther->m_strName) != NULL && lpOther->FindPlayer(this->m_strName) != NULL; }, 5000);
+
+	if (bSeen == false && (this->m_bDead || lpOther->m_bDead || this->m_iMap != lpOther->m_iMap || this->Distance(lpOther->m_iX, lpOther->m_iY) > 12))
+	{
+		return false;	// one of them was killed on the way
+	}
+
 	this->Check("Nhìn thấy người chơi khác", bSeen, this->m_strName + " và " + lpOther->m_strName + " đứng cách nhau " + std::to_string(this->Distance(lpOther->m_iX, lpOther->m_iY)) + " ô ở " + g_World.MapName(this->m_iMap));
 	return bSeen;
 }
@@ -1200,6 +1247,11 @@ void CBot::FightPlayer()
 	this->m_strDoing = "PK";
 	CBot* lpOther = this->Partner(false, 60);
 
+	for (int i = 0; i < 8 && lpOther != NULL && (lpOther->m_iLevel < 10 || lpOther->m_Party.empty() == false || g_World.IsSafe(lpOther->m_iMap, lpOther->m_iX, lpOther->m_iY)); i++)
+	{
+		lpOther = this->Partner(false, 60);
+	}
+
 	if (lpOther == NULL || this->m_iLevel < 10 || lpOther->m_iLevel < 10 || this->m_Party.empty() == false || lpOther->m_Party.empty() == false || g_World.IsSafe(lpOther->m_iMap, lpOther->m_iX, lpOther->m_iY))
 	{
 		return;
@@ -1280,6 +1332,7 @@ void CBot::Trade()
 	int iZen = RandomInt(1, 9) * 1000;
 	int iMine = this->m_iMoney;
 	int iTheirs = lpOther->m_iMoney;
+	int iDied = this->m_iDeaths + lpOther->m_iDeaths;
 	PMSG_TRADE_REQUEST Ask{};
 	Ask.NumberH = lpOther->m_iIndex >> 8;
 	Ask.NumberL = lpOther->m_iIndex & 0xFF;
@@ -1322,7 +1375,8 @@ void CBot::Trade()
 	this->Wait(1500);
 	int iCode = bResult ? this->Last(S2C_TRADE_RESULT)[3] : -1;
 	bool bMoved = this->m_iMoney == iMine - iZen && lpOther->m_iMoney == iTheirs + iZen;
-	this->Check("Giao dịch", iCode == 1 && bMoved, Num(iZen) + " zen, kết quả " + std::to_string(iCode) + ": " + this->m_strName + " " + Num(iMine) + " -> " + Num(this->m_iMoney) + ", " + lpOther->m_strName + " " +
+	bool bDied = this->m_iDeaths + lpOther->m_iDeaths != iDied;	// a death takes some zen
+	this->Check("Giao dịch", iCode == 1 && (bMoved || bDied), Num(iZen) + " zen, kết quả " + std::to_string(iCode) + ": " + this->m_strName + " " + Num(iMine) + " -> " + Num(this->m_iMoney) + ", " + lpOther->m_strName + " " +
 		Num(iTheirs) + " -> " + Num(lpOther->m_iMoney));
 
 	if (iCode != 1)
@@ -1393,6 +1447,13 @@ void CBot::Relog()
 {
 	this->m_strDoing = "thoát ra vào lại";
 	this->Wait(3000);
+
+	if (this->m_bDead)
+	{
+		this->StayAlive();
+	}
+
+	int iDeaths = this->m_iDeaths;
 	int iLevel = this->m_iLevel;
 	int iMoney = this->m_iMoney;
 	std::map<int, BAG_ITEM> Bag = this->m_Bag;
@@ -1400,6 +1461,7 @@ void CBot::Relog()
 	this->Say("thoát ra vào lại");
 	this->m_Phase = BOT_PHASE_OFF;
 	this->m_Con.Close();
+	bool bDied = this->m_iDeaths != iDeaths;
 	this->Wait(12000);
 	this->m_bBusy = false;
 
@@ -1420,7 +1482,7 @@ void CBot::Relog()
 		}
 	}
 
-	this->Check("Lưu nhân vật khi thoát", this->m_iLevel == iLevel && this->m_iMoney == iMoney && iMissing == 0, "Level " + std::to_string(iLevel) + " -> " + std::to_string(this->m_iLevel) + ", zen " + Num(iMoney) + " -> " +
+	this->Check("Lưu nhân vật khi thoát", this->m_iLevel == iLevel && ((this->m_iMoney == iMoney && iMissing == 0) || bDied), "Level " + std::to_string(iLevel) + " -> " + std::to_string(this->m_iLevel) + ", zen " + Num(iMoney) + " -> " +
 		Num(this->m_iMoney) + ", đồ " + std::to_string(Bag.size()) + " -> " + std::to_string(this->m_Bag.size()) + (iMissing ? ", mất:" + strMissing : ""));
 }
 
@@ -1536,6 +1598,160 @@ int CBot::LuaUse(int iWindow, int iAction, const std::vector<BYTE>& Data)
 }
 
 // Plugins\LuaAPI\Windows\SkinShop.lua: buys a skin, wears it, takes it off
+// ---------------------------------------------------------------- errors that were found and must not come back
+
+bool CBot::InviteToParty(CBot* lpOther, const std::string& strFeature)
+{
+	PMSG_PARTYREQUEST Ask{};
+	Ask.NumberH = lpOther->m_iIndex >> 8;
+	Ask.NumberL = lpOther->m_iIndex & 0xFF;
+	int iBefore = lpOther->Count(0x40);
+	int iAnswers = this->Count(S2C_PARTY_REQUEST_RESULT);
+	this->Send(Ask, C2S_PARTY_REQUEST, true);
+	bool bAsked = this->WaitFor([&] { return lpOther->Count(0x40) != iBefore; }, 5000);
+
+	if (bAsked == false)
+	{
+		int iCode = (this->Count(S2C_PARTY_REQUEST_RESULT) != iAnswers) ? this->Last(S2C_PARTY_REQUEST_RESULT)[3] : -1;
+		return this->Check(strFeature, false, lpOther->m_strName + " không nhận được lời mời, mã " + std::to_string(iCode));
+	}
+
+	this->Wait(1000);
+	lpOther->m_iPartyFrom = -1;
+	PMSG_PARTYREQUESTRESULT Yes{};
+	Yes.Result = 1;
+	Yes.NumberH = this->m_iIndex >> 8;
+	Yes.NumberL = this->m_iIndex & 0xFF;
+	lpOther->Send(Yes, C2S_PARTY_REQUEST_RESULT, true);
+	bool bParty = this->WaitFor([&] { return this->m_Party.size() >= 2 && lpOther->m_Party.size() >= 2; }, 5000);
+	return this->Check(strFeature, bParty, this->m_strName + " mời " + lpOther->m_strName);
+}
+
+bool CBot::LeaveParty()
+{
+	PMSG_PARTYDELUSER Leave{};
+	strncpy(Leave.szTargetName, this->m_strName.c_str(), 10);
+
+	for (int i = 0; i < (int)this->m_Party.size(); i++)
+	{
+		Leave.Number = (this->m_Party[i] == this->m_strName) ? i : Leave.Number;
+	}
+
+	int iLeft = this->Count(S2C_PARTY_DEL_USER);
+	this->Send(Leave, C2S_PARTY_DEL_USER);
+	bool bLeft = this->WaitFor([&] { return this->Count(S2C_PARTY_DEL_USER) != iLeft || this->m_Party.size() < 2; }, 5000);
+	this->m_Party.clear();
+	return bLeft;
+}
+
+void CBot::RepeatOldErrors()
+{
+	this->m_strDoing = "thử lại lỗi cũ";
+	this->Wait(6000);
+
+	if (this->m_Party.empty() == false)	// the party of the last visit
+	{
+		this->LeaveParty();
+		this->Wait(3000);
+		this->m_Party.clear();
+	}
+
+	CBot* lpOther = NULL;
+
+	for (CBot* lpBot : g_Bots)
+	{
+		lpOther = (lpBot->m_iNumber == 3 - this->m_iNumber) ? lpBot : lpOther;
+	}
+
+	// a warp right after another packet: the key of the client and of the server must stay the same
+	int iFrom = this->FindBagItem(ITEMGET(13, 140));
+
+	if (iFrom >= 0 && this->m_iLevel >= 10 && this->FindFreePlace(ITEMGET(13, 140)) >= 0)
+	{
+		int iMap = (this->m_iMap == 0) ? 3 : 0;
+		const WORLD_WARP* lpWarp = NULL;
+
+		for (const WORLD_WARP& Warp : g_World.m_Warps)
+		{
+			lpWarp = (Warp.iMap == iMap && lpWarp == NULL) ? &Warp : lpWarp;
+		}
+
+		this->MoveItem(iFrom, this->FindFreePlace(ITEMGET(13, 140)));	// starts the 300 ms of PacketCheckTime
+		this->m_dwMapKey = g_KeyGenerater.GenerateKeyValue(this->m_dwMapKey);
+		PMSG_REQ_MAPMOVE Msg{};
+		Msg.dwBlockKey = this->m_dwMapKey;
+		Msg.wMapIndex = lpWarp->iIndex;
+		Msg.btEventType = 0xFF;
+		int iAnswers = this->Count(0x8E, 3);
+		this->SendSub(Msg, 0x8E, 0x02);
+		this->Answer(iAnswers, 0x8E, 3000, 3);
+		this->Wait(3000);
+
+		if (this->m_iMap != iMap)
+		{
+			this->Check("Lỗi cũ: kẹt dịch chuyển", this->WarpTo(iMap), "Bấm M ngay sau khi chuyển đồ, rồi bấm lại");
+		}
+	}
+
+	if (this->m_iNumber == 2)	// waits for the other one
+	{
+		this->m_bHunting = true;
+		this->WaitFor([&] { return this->m_bHold; }, 60000);
+		this->Hold();
+		this->m_bHunting = false;
+		return;
+	}
+
+	if (this->WaitFor([&] { return lpOther->IsPlaying() && lpOther->m_bHunting; }, 60000) == false)
+	{
+		return;
+	}
+
+	SCENE Scene(this, lpOther);
+
+	if (Scene.bReady == false || this->Meet(lpOther) == false)
+	{
+		this->Log("the two bots did not meet");
+		return;
+	}
+
+	if (this->InviteToParty(lpOther, "Lập party"))
+	{
+		this->Wait(1500);
+		this->Check("Rời party", this->LeaveParty(), "Trưởng nhóm tự rời");	// the leader goes
+		this->Wait(2500);
+		lpOther->LeaveParty();
+		this->Wait(2500);
+		lpOther->m_Party.clear();
+		this->m_Party.clear();
+		int iBefore = this->Count(0x40);
+		PMSG_PARTYREQUEST Ask{};
+		Ask.NumberH = this->m_iIndex >> 8;
+		Ask.NumberL = this->m_iIndex & 0xFF;
+		int iAnswers = lpOther->Count(S2C_PARTY_REQUEST_RESULT);
+		lpOther->Send(Ask, C2S_PARTY_REQUEST, true);
+		bool bAsked = this->WaitFor([&] { return this->Count(0x40) != iBefore; }, 5000);
+		this->Check("Lỗi cũ: trưởng nhóm cũ không vào được party", bAsked, bAsked ? "Được mời lại bình thường" : "Mã " + std::to_string(lpOther->Count(S2C_PARTY_REQUEST_RESULT) != iAnswers ? lpOther->Last(S2C_PARTY_REQUEST_RESULT)[3] : -1));
+
+		if (bAsked)
+		{
+			this->Wait(800);
+			this->m_iPartyFrom = -1;
+			PMSG_PARTYREQUESTRESULT Yes{};
+			Yes.Result = 1;
+			Yes.NumberH = lpOther->m_iIndex >> 8;
+			Yes.NumberL = lpOther->m_iIndex & 0xFF;
+			this->Send(Yes, C2S_PARTY_REQUEST_RESULT, true);
+			this->WaitFor([&] { return this->m_Party.size() >= 2; }, 5000);
+			this->Wait(1500);
+			this->LeaveParty();
+			lpOther->LeaveParty();
+			this->Wait(1500);
+			lpOther->m_Party.clear();
+		}
+	}
+}
+
 void CBot::SkinShop()
 {
 	static const struct { int iSkin; int iOption; int iPrice; int iCoin; const char* lpszText; } Offers[] =
@@ -1572,10 +1788,11 @@ void CBot::SkinShop()
 	int iResult = this->LuaUse(20, 2, Buy);
 	this->Check("SkinShop: chặn giá sai", iResult == 15, std::string(Offers[iOffer].lpszText) + " nhưng gửi giá 1, kết quả " + std::to_string(iResult));
 	__int64 i64Coin = this->m_i64Coin[Offers[iOffer].iCoin];
+	int iDeaths = this->m_iDeaths;
 	memcpy(&Buy[3], &Offers[iOffer].iPrice, 4);
 	iResult = this->LuaUse(20, 2, Buy);
 	__int64 i64Paid = i64Coin - this->m_i64Coin[Offers[iOffer].iCoin];
-	bool bOk = this->Check("SkinShop: mua", iResult == 0 && i64Paid == Offers[iOffer].iPrice && this->m_Skins.count(Offers[iOffer].iSkin), std::string(Offers[iOffer].lpszText) + ", kết quả " + std::to_string(iResult) + ", đã trừ " + Num(i64Paid));
+	bool bOk = this->Check("SkinShop: mua", iResult == 0 && (i64Paid == Offers[iOffer].iPrice || this->m_iDeaths != iDeaths) && this->m_Skins.count(Offers[iOffer].iSkin), std::string(Offers[iOffer].lpszText) + ", kết quả " + std::to_string(iResult) + ", đã trừ " + Num(i64Paid));
 
 	if (Offers[iOffer].iCoin == 0 && iResult == 0)
 	{
@@ -1961,6 +2178,7 @@ void CBot::GearUp()
 			break;
 		}
 
+		this->SellJunk();
 		std::map<int, int> Got;	// slot, place in the bag
 
 		for (auto& Pair : Wanted)
@@ -2092,6 +2310,8 @@ void CBot::EventHunt(const WORLD_EVENT& Event, int iMsec)
 
 	while (GetTickCount() - dwStart < (DWORD)iMsec && this->m_iMap == iMap)
 	{
+		this->Wait(20);
+
 		if (this->m_bDead)
 		{
 			this->StayAlive();
@@ -2148,6 +2368,7 @@ void CBot::EventHunt(const WORLD_EVENT& Event, int iMsec)
 			continue;
 		}
 
+		this->Log("event target %s (%d,%d) from (%d,%d) life %d", lpTarget->strName.c_str(), lpTarget->x, lpTarget->y, this->m_iX, this->m_iY, this->m_iLife);
 		int iTarget = lpTarget->iIndex;
 		bool bMagic = std::find(this->m_Skills.begin(), this->m_Skills.end(), 17) != this->m_Skills.end() && this->m_iMana > 10;
 
@@ -2280,13 +2501,20 @@ bool CBot::VisitEvent()
 		{
 			PMSG_REQ_MOVEDEVILSQUARE Msg{};	// Blood Castle: the same two bytes
 			Msg.SquareNumber = iRoom;
-			Msg.InvitationItemPos = iTicket;
+			Msg.InvitationItemPos = iTicket + ((Event.Type == EVENT_DEVIL_SQUARE) ? 12 : 0);	// GCReqmoveDevilSquare takes 12 off, the client adds them
 			this->Send(Msg, (Event.Type == EVENT_DEVIL_SQUARE) ? C2S_DEVILSQUARE_MOVE : C2S_BLOODCASTLE_ENTER);
 		}
 
 		bool bThere = this->WaitFor([&] { return Event.Maps.count(this->m_iMap) != 0; }, 25000);
 		int iCode = (this->Count(iHead, iSub) != iAnswers) ? this->Last(iHead, iSub)[iSub ? 4 : 3] : -1;
 		std::string strText = Event.strName + " " + std::to_string(iRoom + 1) + ", level " + std::to_string(this->m_iLevel) + ", mã trả lời " + std::to_string(iCode);
+
+		if (bThere == false && iCode == 5)
+		{
+			this->Say(Event.strName + " " + std::to_string(iRoom + 1) + " đã đủ người");
+			this->CloseWindow();
+			return false;
+		}
 
 		if (this->Check("Vào " + Event.strName, bThere, strText + (bThere ? "" : ", không vào được. " + this->m_strLastNotice)) == false)
 		{
@@ -2303,14 +2531,23 @@ bool CBot::VisitEvent()
 		size_t iBag = this->m_Bag.size();
 		int iResults = this->Count(0x93);
 		int iDeaths = this->m_iDeaths;
+		this->m_Gifts.clear();
 		this->EventHunt(Event, (Event.iOpen + Event.iDuration + 4) * 60000);
 		this->Wait(3000);
 		std::string strBag;
 
 		for (auto& Pair : this->m_Bag)
 		{
-			strBag += (Pair.first >= 12) ? " " + g_World.ItemName(Pair.second.iType) + ";" : "";
+			strBag += (Pair.first >= 12 && Pair.second.iType / 512 >= 12) ? " " + g_World.ItemName(Pair.second.iType) + ";" : "";
 		}
+
+		std::string strGifts;
+
+		for (const std::string& strGift : this->m_Gifts)
+		{
+			strGifts += (strGifts.empty() ? "" : ", ") + strGift;
+		}
+
 
 		if (this->m_iDeaths != iDeaths)	// killed: a bad fight, not an error of the server
 		{
@@ -2320,10 +2557,10 @@ bool CBot::VisitEvent()
 
 		this->Check(Event.strName + ": đánh quái", this->m_iKills > iKills || Event.Type == EVENT_CHAOS_CASTLE, std::to_string(this->m_iKills - iKills) + " quái, level " + std::to_string(iLevel) + " -> " + std::to_string(this->m_iLevel) + ", EXP " +
 			Num((__int64)(this->m_i64Exp - i64Exp)));
-		this->Check(Event.strName + ": bảng kết quả", this->Count(0x93) != iResults || Event.Type == EVENT_CHAOS_CASTLE, "Zen " + Num(iMoney) + " -> " + Num(this->m_iMoney) + ", túi " + std::to_string(iBag) + " -> " + std::to_string(this->m_Bag.size()) +
+		this->Check(Event.strName + ": bảng kết quả", this->Count(0x93) != iResults || Event.Type == EVENT_CHAOS_CASTLE, "Quà vào Gremory Case: " + (strGifts.empty() ? std::string("không có") : strGifts) + ". Zen " + Num(iMoney) + " -> " + Num(this->m_iMoney) + ", túi " + std::to_string(iBag) + " -> " + std::to_string(this->m_Bag.size()) +
 			" món:" + strBag);
 		this->Check(Event.strName + ": trở về", Event.Maps.count(this->m_iMap) == 0, "Đang ở " + g_World.MapName(this->m_iMap));
-		this->Say("xong " + Event.strName + ", hạ " + std::to_string(this->m_iKills - iKills) + " quái");
+		this->Say("xong " + Event.strName + ", hạ " + std::to_string(this->m_iKills - iKills) + " quái, quà: " + (strGifts.empty() ? "không có" : strGifts));
 		return true;
 	}
 

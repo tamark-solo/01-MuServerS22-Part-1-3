@@ -14,7 +14,7 @@ Số bot và thời gian khác: `.\Chay-Bot.ps1 -Bots 24 -Minutes 0` (0 là ch�
 
 | Việc | Điều được kiểm |
 | :--- | :--- |
-| Đăng nhập, tạo nhân vật (12 class mở sẵn), thoát ra vào lại | Vào được bản đồ; quà nhân vật mới đủ; level, zen, đồ còn nguyên sau khi vào lại |
+| Đăng nhập, tạo nhân vật (đủ 16 class từ 16 bot trở lên), thoát ra vào lại | Vào được bản đồ; quà nhân vật mới đủ; level, zen, đồ còn nguyên sau khi vào lại |
 | Cày level | Đánh có sát thương, quái chết có EXP, nhặt được zen và đồ, cộng điểm, uống máu, hồi sinh |
 | Đồ | Mặc đồ nhặt được khi đủ class và chỉ số |
 | Thành phố | Mở shop, mua, bán, gửi và rút zen ở kho; zen trừ và cộng đúng |
@@ -22,6 +22,8 @@ Số bot và thời gian khác: `.\Chay-Bot.ps1 -Bots 24 -Minutes 0` (0 là ch�
 | Người chơi khác | Nhìn thấy nhau, chat, chat riêng, party 2 đến 5 người, chat party, rời party, giao dịch zen |
 | PK và thách đấu | Gây sát thương, tính bậc PK khi giết; thách đấu: lời mời, vào sàn, tính điểm, rời sàn |
 | SkinShop | Mở cửa sổ, chặn giá sai, trừ đúng tiền, mặc, cởi |
+| Lỗi cũ | Hai bot đầu thử lại các lỗi đã sửa: kẹt dịch chuyển, trưởng nhóm rời party không vào lại được |
+| Với người thật | Nhận lời mời party, giao dịch (bấm OK sau bạn, không đặt gì), thách đấu; trả lời tin nhắn riêng |
 | Event | Devil Square, Blood Castle, Chaos Castle theo lịch server: mua vé, vào, đánh quái, bảng kết quả, trở về |
 
 Bot chưa làm: ép đồ ở Chaos Machine, guild, Castle Siege, chợ cá nhân, X-Shop, nhiệm vụ và các event khác.
@@ -34,9 +36,11 @@ Bot chưa làm: ép đồ ở Chaos Machine, guild, Castle Siege, chợ cá nhâ
 
 Gửi cả thư mục báo cáo khi cần sửa lỗi.
 
+Vài dòng dễ hiểu nhầm: chết thì mất khoảng 4 % zen và có thể rơi đồ, đó là luật của server; bot yếu thường chết ngay trong Blood Castle, báo cáo chỉ ghi "chết trong…" chứ không tính là lỗi.
+
 ## Tài khoản
 
-`Tao-TaiKhoan-Bot.ps1` thêm tài khoản `bottest01`, `bottest02`, … vào database của server; mật khẩu tạo ngẫu nhiên, chỉ nằm trong `bin\matkhau-bot.txt`. Nhân vật tên `Bot<class><số>`, nhân vật mồi để mở class là `BotMo<số>`.
+`Tao-TaiKhoan-Bot.ps1` thêm tài khoản `bottest01`, `bottest02`, … vào database của server; mật khẩu tạo ngẫu nhiên, chỉ nằm trong `bin\matkhau-bot.txt`. Nhân vật tên `Bot<class><số>`, nhân vật mồi để mở class là `BotMo<số>`. Magic Gladiator, Dark Lord, Rage Fighter và Grow Lancer cần tài khoản có nhân vật cấp cao, nên bốn class này vào game từ lần chạy thứ hai, sau khi script nâng nhân vật mồi lên level 260.
 
 **Trước khi mở server cho người chơi**, xóa hết bằng:
 

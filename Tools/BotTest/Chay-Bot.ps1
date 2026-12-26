@@ -26,4 +26,4 @@ if (-not $NoReport) {
 }
 
 "Bot đang chạy, báo cáo: $report\bao-cao.html. Bấm Ctrl+C để dừng."
-& $exe -bots $Bots -minutes $Minutes -root $ServerRoot -report $report
+& $exe -bots $Bots -minutes $Minutes -root $ServerRoot -report $report -check 1

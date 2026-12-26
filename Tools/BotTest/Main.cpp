@@ -70,7 +70,7 @@ static BOOL WINAPI OnConsole(DWORD)
 static void WatchServerLogs(const std::string& strServerRoot)
 {
 	static std::map<std::string, __int64> Position;
-	static const char* Words[] = { "rror", "ERROR", "ANTI-HACK", "Anti-HACK", "Anti-Hack", "INVALID", "Exception", "exception", "UNKNOWN", "Failed", "failed", "FAILED", "[Lua]" };
+	static const char* Words[] = { "rror", "ERROR", "ANTI-HACK", "Anti-HACK", "Anti-Hack", "INVALID", "Exception", "exception", "UNKNOWN", "Failed", "failed", "FAILED", "attempt to ", "traceback" };
 	WIN32_FIND_DATAA Folder;
 	HANDLE hFolder = FindFirstFileA((strServerRoot + "\\*").c_str(), &Folder);
 
@@ -101,7 +101,7 @@ static void WatchServerLogs(const std::string& strServerRoot)
 
 		do
 		{
-			if (CompareFileTime(&File.ftCreationTime, &Newest) > 0 && strstr(File.cFileName, "start") != NULL)
+			if (CompareFileTime(&File.ftCreationTime, &Newest) > 0)	// a new file at every start and at midnight
 			{
 				Newest = File.ftCreationTime;
 				strNewest = strLog + "\\" + File.cFileName;
@@ -142,7 +142,7 @@ static void WatchServerLogs(const std::string& strServerRoot)
 			{
 				for (const char* lpszWord : Words)
 				{
-					if (strLine.find(lpszWord) != std::string::npos && strLine.find("Terror") == std::string::npos && strLine.find("ErrorLevel") == std::string::npos &&
+					if (strLine.find(lpszWord) != std::string::npos && strLine.find("Terror") == std::string::npos && strLine.find("ErrorLevel") == std::string::npos && strLine.find("error-Level1") == std::string::npos &&
 						strLine.find("gObjCalDistance INVALID") == std::string::npos)	// a monster walked on: every player makes these
 					{
 						g_Report.ServerProblem(strName, strLine.substr(0, 260));
@@ -180,6 +180,7 @@ int main(int argc, char** argv)
 		if (strName == "-bots") iBots = max(1, min(60, atoi(argv[i + 1])));
 		else if (strName == "-first") iFirst = max(1, atoi(argv[i + 1]));
 		else if (strName == "-minutes") iMinutes = atoi(argv[i + 1]);
+		else if (strName == "-check") g_Config.bCheck = atoi(argv[i + 1]) != 0;
 		else if (strName == "-root") strRoot = argv[i + 1];
 		else if (strName == "-server") g_Config.strServer = argv[i + 1];
 		else if (strName == "-port") g_Config.iPort = atoi(argv[i + 1]);
@@ -204,11 +205,12 @@ int main(int argc, char** argv)
 	WatchServerLogs(strRoot);
 	g_lpMainFiber = ConvertThreadToFiber(NULL);
 
-	static const int iClasses[12] = { 0, 1, 2, 5, 8, 9, 10, 11, 12, 13, 14, 15 };	// Magic Gladiator, Dark Lord, Rage Fighter and Grow Lancer need an account with level 200
+	// the last four need an account with a character of level 220, 250, 200 and 200: Tao-TaiKhoan-Bot.ps1 raises the first one
+	static const int iClasses[16] = { 0, 1, 2, 5, 8, 9, 10, 11, 12, 13, 14, 15, 3, 4, 6, 7 };
 
 	for (int i = 0; i < iBots; i++)
 	{
-		g_Bots.push_back(new CBot(iFirst + i, iClasses[(iFirst + i - 1) % 12]));
+		g_Bots.push_back(new CBot(iFirst + i, iClasses[(iFirst + i - 1) % 16]));
 	}
 
 	DWORD dwStart = GetTickCount();
@@ -218,7 +220,13 @@ int main(int argc, char** argv)
 	{
 		for (CBot* lpBot : g_Bots)
 		{
+			DWORD dwTick = GetTickCount();
 			lpBot->Tick();
+
+			if (GetTickCount() - dwTick > 1000)	// one slow bot stops all of them
+			{
+				lpBot->Log("this step took %d ms", GetTickCount() - dwTick);
+			}
 		}
 
 		if (GetTickCount() - dwReport > 10000)

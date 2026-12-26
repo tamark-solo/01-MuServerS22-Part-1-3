@@ -66,7 +66,7 @@ static bool HasSubCode(BYTE btHead)
 	switch (btHead)
 	{
 		case 0x41: case 0x90: case 0xFA: case 0x8E: case 0xF6: case 0x26: case 0xAA: case 0xD0: case 0xD2: case 0xEC: case 0xC5: case 0xC3:
-		case 0xBF: case 0xAE: case 0xEF: case 0xED: case 0x7C: case 0x95: case 0x10: case 0x3A: case 0x34: case 0x4E: case 0x71: case 0xF8:
+		case 0xBF: case 0xAE: case 0xEF: case 0xED: case 0x7C: case 0x95: case 0x10: case 0x3A: case 0x34: case 0x4E: case 0x4F: case 0x71: case 0xF8:
 			return true;
 	}
 
@@ -109,6 +109,8 @@ CBot::CBot(int iNumber, int iClass)
 	this->m_bMoving = this->m_bServerMove = this->m_bLoginSent = false;
 	this->m_iPositionSets = 0;
 	this->m_iWatch = -1;
+	this->m_bLoading = false;
+	this->m_dwLoaded = 0;
 	this->m_iGearLevel = -100;
 	this->m_iWalkX = this->m_iWalkY = 0;
 	this->m_dwNextPotion = 0;
@@ -206,6 +208,7 @@ bool CBot::OpenConnection()
 	this->m_View.clear();
 	this->m_Ground.clear();
 	this->m_bLoginSent = false;
+	this->m_bLoading = false;
 	this->m_Phase = BOT_PHASE_HANDSHAKE;
 
 	if (this->m_Con.Open(g_Config.strServer.c_str(), this->m_iPort, this->m_strOwnIP.c_str()) == false)
@@ -251,6 +254,13 @@ void CBot::Tick()
 		}
 	}
 
+	if (this->m_bLoading && this->m_Con.IsOpen() && (int)(GetTickCount() - this->m_dwLoaded) >= 0)
+	{
+		BYTE btLoaded[4] = { 0xC1, 4, C2S_CHARACTER, C2S_CHARACTER_MOVE_DATA_LOADING_OK };
+		this->m_bLoading = false;
+		this->SendRaw(btLoaded, 4, false);
+	}
+
 	if ((int)(GetTickCount() - this->m_dwWake) >= 0)
 	{
 		SwitchToFiber(this->m_lpFiber);
@@ -272,8 +282,8 @@ void CBot::SetMap(int iMap, int x, int y)
 	this->m_View.clear();
 	this->m_Ground.clear();
 
-	BYTE btLoaded[4] = { 0xC1, 4, C2S_CHARACTER, C2S_CHARACTER_MOVE_DATA_LOADING_OK };
-	this->SendRaw(btLoaded, 4, false);
+	this->m_bLoading = true;	// sent at once it could overtake the server, which marks the move after the packet (gObjTeleport)
+	this->m_dwLoaded = GetTickCount() + 400;
 }
 
 void CBot::SendHandshake(const BYTE* lpNonce)
@@ -677,6 +687,20 @@ void CBot::OnPacket(BYTE* p, int iSize)
 			}
 			break;
 
+		case 0x35:	// zen of the warehouse and of the bag
+			if (btSub == 0x01 && iSize >= 12)
+			{
+				this->m_iMoney = *(int*)(p + 8);
+			}
+			break;
+
+		case S2C_ITEM_DROP_RESULT:	// also a piece lost by a death
+			if (p[3] == 1)
+			{
+				this->m_Bag.erase(p[4]);
+			}
+			break;
+
 		case 0x28:
 			this->m_Bag.erase(p[3]);
 			break;
@@ -690,6 +714,13 @@ void CBot::OnPacket(BYTE* p, int iSize)
 
 		case 0x40:	// somebody invites to a party
 			this->m_iPartyFrom = Number(p + 3);
+			break;
+
+		case 0x4F:	// GremoryCase.h PMSG_RECEIVE_GREMORYCASE_ITEM
+			if (btSub == 0x01 && iSize >= 27)
+			{
+				this->m_Gifts.push_back(g_World.ItemName(ItemType(p + 12)));
+			}
 			break;
 
 		case 0x02:	// whisper

@@ -27,6 +27,10 @@ Chương trình cho nhiều nhân vật giả vào GameServer đang chạy, dùn
 - **Khóa dịch chuyển (M)** đổi sau mỗi lần xin (`KeyGenerater.cpp`), bắt đầu từ S2C `8E:01`. Nhân vật đang chết: server trả mã 0 nhưng không chuyển.
 - **Shop:** nói chuyện với NPC chỉ nhận tab 1; tab khác phải xin bằng `C2S_SHOP_OPEN` (C3). Mua được kiểm theo tab xin cuối cùng.
 - **Khi shop còn mở, không mặc hay chuyển đồ trong túi được** (`gObjCanItemTouch`).
+- **Yêu cầu để mặc đồ** là đúng số trong `ItemList.xml` (không có công thức theo cấp của 9.5), cộng 5 sức mạnh cho mỗi cấp option thêm của vũ khí và giáp (`zzzitem.cpp`, dump `1406B5DE0`).
+- **Nhặt đồ** trả lời `FF` khi người khác nhặt trước.
+- **Tạo class:** Summoner và các class mới cần tài khoản đã có một nhân vật bất kỳ; Magic Gladiator 220, Dark Lord 250, Rage Fighter và Grow Lancer 200 (`1. DataServer/config.ini CreateMinLevel`).
+- **Event Square (map 79)** cho dịch chuyển từ level 1, còn Lorencia, Noria, Elbeland cần level 10. Nhân vật dưới level 10 muốn về phải sang Loren Market (10.000 zen) tìm NPC Julia.
 - **Kho của tài khoản chưa từng gửi đồ:** trả lời `A7` mã 2 và tiền `35`, không có danh sách `31`.
 - **Uống bình** cách nhau dưới 100 ms bị từ chối bằng `26` với byte 3 là `FD`.
 - **Thách đấu:** cần level 30 và 15.000 zen; vào sàn (map 64) rồi đếm 5 giây; gói bắt đầu hiệp `AA:0D` chỉ gửi cho người xem.

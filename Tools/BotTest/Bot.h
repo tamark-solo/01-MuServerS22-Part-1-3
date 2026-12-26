@@ -59,6 +59,7 @@ struct BOT_CONFIG
 	std::string strVersion;		// Common.ini ClientVersion / ClientSerial
 	std::string strSerial;
 	std::string strPassword;
+	bool bCheck = false;		// -check 1: the first two bots repeat the errors found so far, then play on
 };
 
 extern BOT_CONFIG g_Config;
@@ -142,6 +143,7 @@ public:
 	void PickUp();
 	void SpendPoints();
 	void VisitShop();
+	int SellJunk();
 	void VisitWarehouse();
 	void Travel();
 	void MakeParty();
@@ -150,6 +152,9 @@ public:
 	void TalkAround();
 	void UseCommands();
 	void Relog();
+	void RepeatOldErrors();
+	bool InviteToParty(CBot* lpOther, const std::string& strFeature);
+	bool LeaveParty();
 	void SkinShop();
 	void Duel();
 	bool VisitEvent();
@@ -200,6 +205,7 @@ public:
 	std::map<int, BAG_ITEM> m_Bag;
 	std::vector<int> m_Skills;
 	std::vector<std::string> m_Party;
+	std::vector<std::string> m_Gifts;	// what came into the Gremory Case
 	DWORD m_dwNextPotion;
 	int m_iPotionRefused;	// 0x26 with FD: the use was refused
 	int m_iGearLevel;		// level of the last visit to the smiths
@@ -231,6 +237,7 @@ public:
 	bool m_bAcceptParty;
 	bool m_bAcceptTrade;
 	int m_iLastAttacker;
+	DWORD m_dwMapKey;
 	int m_iWatch;			// object whose packets go into the log
 
 private:
@@ -248,9 +255,10 @@ private:
 	DWORD m_dwNextLive;
 	bool m_bMoving;
 	int m_iPositionSets;
+	bool m_bLoading;		// a map was just loaded: the answer goes out some 100 ms later, as from a client
+	DWORD m_dwLoaded;
 	int m_iWalkX, m_iWalkY;	// end of the last walk sent
 	DWORD m_dwAttackKey;
-	DWORD m_dwMapKey;
 	DWORD m_dwNextAttack;
 	BYTE m_btSession[16];
 	char m_szHWID[41];

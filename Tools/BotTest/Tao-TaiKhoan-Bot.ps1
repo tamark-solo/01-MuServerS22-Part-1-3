@@ -70,5 +70,11 @@ IF OBJECT_ID('[$characters].dbo.T_CGuid') IS NOT NULL INSERT #Id SELECT g.GUID F
         $command.Parameters.Add("@pwd", [Data.SqlDbType]::VarBinary, 32).Value = $sha.ComputeHash([Text.Encoding]::GetEncoding(1252).GetBytes($password + $id + $salt))
         if ($command.ExecuteNonQuery() -gt 0) { $new++ }
     }
+
+    # Magic Gladiator, Dark Lord, Rage Fighter và Grow Lancer chỉ mở khi tài khoản có nhân vật cấp cao: nâng nhân vật mồi của các tài khoản đó
+    $open = $sql.CreateCommand()
+    $open.CommandText = "UPDATE [$characters].dbo.Character SET cLevel = 260 WHERE AccountID LIKE 'bottest[0-9][0-9]' AND (CAST(RIGHT(AccountID, 2) AS int) - 1) % 16 >= 12 AND cLevel < 260 AND Name NOT LIKE 'BotMG%' AND Name NOT LIKE 'BotDL%' AND Name NOT LIKE 'BotRF%' AND Name NOT LIKE 'BotGL%'"
+    $raised = $open.ExecuteNonQuery()
+    if ($raised -gt 0) { "Đã nâng $raised nhân vật mồi để mở Magic Gladiator, Dark Lord, Rage Fighter, Grow Lancer." }
     "Đã tạo $new tài khoản mới trong $database (tổng $Count tài khoản bot)."
 } finally { $sql.Close() }
