@@ -109,3 +109,16 @@ Chạy thật trên server thử, 16 class, chỉ số thấp và rất cao:
 - **Kết quả đo** (chỉ số 1.000, cùng vũ khí, trung vị mọi skill): Light Wizard x2,3, Alchemist x2,3. Rune Wizard, Gun Crusher và Lemuria Mage tăng ít hơn trong phép đo vì vũ khí thử có Auto Combo cộng khoảng 3.500 mỗi đòn. Các class khác không đổi.
 - **Đã thử đúng:** thủ 100 trừ đúng 100; đòn hoàn hảo = tối đa x 1,2; PvP chia 90 % SD, 10 % HP ở cả 16 class; 745 cặp class và skill đều gây sát thương. Chain Lightning (215 / 455) cần số thứ tự mục tiêu 1..3 ở tham số `bCombo`.
 - **Auto Combo (option 4 của `ItemOptionSystem_Exc.xml`):** 347 món có tỷ lệ 100 %, client và server giống nhau.
+
+## Đồ khởi đầu trong shop NPC (2026-12-26)
+
+- **Client không có danh sách hàng của shop.** Client chỉ hiện danh sách server gửi (`S2C 0x31`, tối đa 5 tab), nên chỉ sửa `MuServer/Data/Shops/*.xml`.
+- **Trước khi sửa:** nhân vật mới có hành trang trống (`DefaultClassType`, cả 16 class). Chỉ Grow Lancer và Crusader mua được bộ giáp đầu tiên. Nhiệm vụ phát giáp sớm nhất ở level 91. Sách skill của Gun Crusher và Illusion Knight không bán ở đâu.
+- **Đã thêm** (đồ +0, tab 2 và 3, món cũ giữ nguyên):
+  - Hanzo (251): Leather, Bronze, Slayer Red Wing, Illusion Knight Scale, Crusader Leather và vũ khí.
+  - Pasi (254): Pad, Mage Pad, Glimmer, gậy, sách phép, orb, 26 sách skill. Gillard (891): 26 sách skill đó.
+  - Lala (242): Vine, Silk, Rune Pad, Rune Spink, Mage Pad, vũ khí, thuốc, tên, sách skill của Elf, Rune Wizard, Lemuria Mage.
+  - Rhea (416): Violent Wind, Leather Gunner, Alchemist Spirit và vũ khí. Marce (417): sách skill của Summoner, Gun Crusher, Alchemist.
+- **Cơ sở:** [trang NPC của Webzen](https://muonline.webzen.com/en/gameinfo/guide/detail/56) ghi Hanzo bán vũ khí và giáp cho knight, Pasi bán đồ cơ bản cho Dark Wizard, Lala bán giáp và thuốc. Webzen không công bố danh sách từng món, nên món cụ thể là lựa chọn của server này.
+- **Không bán:** Orb of Impale (12,13) vì skill 47 không có trong `SkillList.xml` và client; Death Scythe Parchment (15,45) vì cần Summoner bậc 3.
+- **Thử trên server riêng:** mua được mọi món mới ở 6 shop, 26 sách skill đều học được ở class bậc 1. Shop 241 (cờ) chỉ bán cho chủ guild.
