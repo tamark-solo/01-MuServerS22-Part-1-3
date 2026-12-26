@@ -133,6 +133,15 @@ Chạy thật trên server thử, 16 class, chỉ số thấp và rất cao:
 - **Rà NPC:** bấm thử 191 vị trí NPC trên 6 loại server. Không có NPC nào thiếu tên ở client hay chồng lên nhau. Đã bỏ 6 Lumen ở map 114 vì đứng trong tường.
 - **Không trả lời, giống bản gốc:** Mirage 385 / 722, Mait 643, Spirit Nixie 748, cây anh đào 451 và 6 vật thể Crywolf 204–209.
 
+## Rà tỷ lệ đồ excellent và đồ boss (2026-12-26, chỉ kiểm tra, chưa sửa)
+
+- **Client không quyết định tỷ lệ.** `Lang.mpr` `EventmapAndBossSetup.txt` nhóm 1 chỉ ghi loại phần thưởng hiển thị của 9 boss (Lang 6612-6622, 6230, 6641); tên boss suy ra từ vé và phần thưởng: Kundun, Medusa, Nightmare, Selupan, Lord Silvester, Core Magriffy, Lord of Ferea, Nix, God of Darkness. Guide của Webzen không công bố phần trăm.
+- **Quái thường, đồ excellent:** 0,01-0,02 % mỗi quái ở gần hết các map tới level 300 (đo 200.000 lượt: Death Knight 0,013 %, Hell Maine 0,012 %, Bloody Orc 0,010 %); Devil Square 0,04-0,17 %, Blood Castle 0,4-1 %, map 122-137 và 142 khoảng 7-8 %, map 138, 140, 141, 143-146 khoảng 0,75 %, map 147 không có.
+- **Boss, giết thử 4.000 lần mỗi con:** Gorgon, Ice Queen, Balrog, Hydra, Death King, Zaikan 70-90 % được một món excellent; Kundun 100 % có đồ, 56 % kèm đồ thần, 27 % kèm excellent; Nightmare 50 %, Maya 42 %, Selupan 26 % excellent; God of Darkness 41 % có đồ, 16 % excellent.
+- **`ItemRate` 1000 (10 %):** Erohim, Dark Elf, Balgass, Medusa: 90 % số lần chỉ được zen. Medusa ra đồ excellent hoặc thần 0,05 %.
+- **Sai mã đồ:** `Monster_(55)_Death_King.xml` ghi `Cat="8" Index="5"` (Leather Armor), chú thích là Staff of Destruction (5,8). Đối chiếu mã và chú thích của mọi túi đồ: chỉ có một chỗ này.
+- **Selupan:** client ghi có Nixie's spirit fragment (14,390, vé vào khu Nix, `NixiesLake.cpp`). Món đó chỉ nằm trong `Monster_459_Selupan.xml`, còn `ItemBagScript.lua` nạp `Monster_(459)_Selupan.xml`.
+
 ## Rơi ngọc và level của MU Helper (2026-12-26)
 
 - **Ngọc:** Chaos, Bless, Soul, Life, Creation rơi từ `Items/Drop/AllMonsterBag.xml`, nhóm `All` (180 trên 2.396 lần quay của `MainItemDropControl`). Mỗi level quái (13 đến 149) có dòng riêng. Bản gốc chỉ cho 0,03–0,17 % mỗi quái ở map thường (1 viên trên 600 đến 3.000 quái); log thật: khoảng 460 quái, 0 viên.
