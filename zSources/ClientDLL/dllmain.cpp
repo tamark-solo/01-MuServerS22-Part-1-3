@@ -38,6 +38,7 @@
 #include "ChatExt.h"
 #include "PlayerSkin.h"
 #include "IGCDashboard.h"
+#include "CrashRecorder.h"
 
 #define MAIN_INIT_CHECK		0x02099FF8	// first version byte of the main: '1' + 1 once the protector unpacked the main data
 #define MAIN_INIT_VALUE		0x32
@@ -54,6 +55,7 @@ static BYTE GetMainInitByte()
 // dump 10D71BD0
 static void Setup()
 {
+	CCrashRecorder::Init();	// not in the dump: MuCrash.log
 	gDllConsole.Init(DLLCONSOLE_TITLE);	// dump 10D2EE60 (10F95F20)
 	DLL_DBG_INFO("Setup() started (MAIN_INIT_CHECK=0x%02X)", GetMainInitByte());
 	g_ServerInfo.Load(SERVERINFO_FILE);	// dump 10D7F610 (10FDAF68)

@@ -315,6 +315,11 @@ void CEnchantItemMix::GCSendResult(int aIndex, BYTE btResult)
 	pMsg.btResult = btResult;
 
 	IOCP.DataSend(aIndex, (LPBYTE)&pMsg, sizeof(pMsg));
+
+	if (btResult != ENCHANT_MIX_SUCCESS)	// a refused mix left no trace in the log
+	{
+		g_Log.Add("[EnchantItemMix] [%s][%s] Result:[%d]", gObj[aIndex].AccountID, gObj[aIndex].Name, btResult);
+	}
 }
 
 // E8:01 dump CGReqEnchantItemMixButtonClick 14049FDF0
@@ -375,6 +380,9 @@ void CEnchantItemMix::CGReqEnchantItemMixButtonClick(PMSG_REQ_ENCHANT_ITEM_MIX *
 			return;
 		}
 	}
+
+	g_Log.Add("[EnchantItemMix] [%s][%s] Request MixType:[%d] Pos:[%d] Materials:[%d]", lpObj->AccountID, lpObj->Name, lpMsg->iMixID,
+		lpMsg->btMainPos, lpMsg->btItemCount);
 
 	MASTERY_MIX_DATA * lpMasteryMix = this->GetMasteryMix(lpMsg->iMixID);
 

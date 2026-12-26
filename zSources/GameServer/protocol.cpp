@@ -15492,10 +15492,15 @@ void GameProtocol::CGUseItemRecv(PMSG_USEITEM* lpMsg, int aIndex)
 			}
 			else
 			{
-				gObjInventoryItemSet(aIndex, pos, -1);
-				gObj[aIndex].pInventory[pos].Clear();
 				GCInventoryItemOneSend(aIndex, lpMsg->invenrotyTarget);
-				GCInventoryItemDeleteSend(aIndex, pos, 1);
+
+				// the jewels stack up to 50 (ItemList.xml Overlap, X-Shop sells x10 / x50): one is used, not the whole stack
+				if (gObjSearchItemMinus(&gObj[aIndex], pos, 1) == FALSE)
+				{
+					gObjInventoryItemSet(aIndex, pos, -1);
+					gObj[aIndex].pInventory[pos].Clear();
+					GCInventoryItemDeleteSend(aIndex, pos, 1);
+				}
 			}
 		}
 		else if ((citem->m_Type >= ITEMGET(14,269) && citem->m_Type <= ITEMGET(14,276)) || citem->m_Type == ITEMGET(14,279) || citem->m_Type == ITEMGET(14,280))	// EXP potions (GenericItemSettings.xml)
@@ -15553,6 +15558,10 @@ void GameProtocol::CGUseItemRecv(PMSG_USEITEM* lpMsg, int aIndex)
 				}
 				GCInventoryItemOneSend(aIndex, lpMsg->invenrotyTarget);
 			}
+			else
+			{
+				GCReFillSend(aIndex, gObj[aIndex].Life, 0xFD, 1, gObj[aIndex].iShield);	// frees the item lock of the client (0x074846C8)
+			}
 		}
 		else if (citem->m_Type == ITEMGET(12, 30))
 		{
@@ -15584,6 +15593,10 @@ void GameProtocol::CGUseItemRecv(PMSG_USEITEM* lpMsg, int aIndex)
 					GCInventoryItemDeleteSend(aIndex, pos, 1);
 				}
 				GCInventoryItemOneSend(aIndex, lpMsg->invenrotyTarget);
+			}
+			else
+			{
+				GCReFillSend(aIndex, gObj[aIndex].Life, 0xFD, 1, gObj[aIndex].iShield);	// frees the item lock of the client (0x074846C8)
 			}
 		}
 		else if (citem->m_Type == ITEMGET(14, 160))	//1.01.00 update

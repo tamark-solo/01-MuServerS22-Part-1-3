@@ -65,3 +65,9 @@ Endereços S22 já referenciados diretamente em `GameServer.h`, `GameServer.cpp`
 - C++ phải gọi `g_LuaSkill.Call` với chữ ký bắt đầu bằng `uu` cho các hàm này (`uul>l`, `uuli>l`, `uulii>l`). Gọi thiếu mục tiêu gây lỗi `InDamage` nil, hoặc trả về 0/nil khiến sát thương bằng 0.
 - Các hàm không nhận `oTarget`: Burst, Demolish, Dignity, Evasion, Expansion of Wizardry, Fixed Fire, Ignore Defense, Solid Protection, Illusion Avatar.
 - Kiểm tra 2026-12-25 bằng Lua 5.4.8 của dự án (API giả lập): 559/559 hàm sát thương trả về giá trị dương; kiểu gọi cũ chỉ được 34.
+
+## Ngọc xếp chồng (2026-12-26)
+
+- `CGUseItemRecv`: 9 ngọc `(20,500)`-`(20,508)` xếp tới 50 viên và X-Shop bán gói x10, x50, nhưng code cũ xóa cả ô sau một lần dùng. Nay trừ một viên bằng `gObjSearchItemMinus`.
+- Bless và Soul bị từ chối nay có trả lời `0xFD` để client mở khóa dùng đồ ngay.
+- `CEnchantItemMix` ghi log mỗi yêu cầu (`Request MixType`) và mỗi lần từ chối (`Result`: 1 thất bại, 2 thiếu zen, 7 sai nguyên liệu).

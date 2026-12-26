@@ -71,3 +71,4 @@ MuClient/IGCLauncherOption.ini
 MuClient/option.ini
 MuClient/Data/launcher/Temp/RESTORE.dmm
 *.txt
+MuCrash.log

@@ -256,3 +256,20 @@ Verificação estática completa do sistema de Dark Spirit / Divine Spirit e ata
 | **`ChatRecvLenHook`** | `0x009C831F` → ret `0x009C832D` | Substitui o cálculo do comprimento de chat recebido (até `121` bytes via `GetChatTextLength`). |
 | **`ChatRecvCopyHook`** | `0x009C86F4` → ret `0x009C86FE` | Copia o texto estendido recebido (`CopyChatText`, buffer `122` bytes). |
 | **`SendExtendedChat` (`IGC.dll`)** | `zSources/ClientDLL/ChatExt.cpp:49` | Assinatura obrigatória **`__cdecl (const BYTE* lpPacket, const char* lpszText)`** (argumentos empilhados da direita para a esquerda). Ordem invertida corrompia `btBuf[2]` com `lpszText[2]` (ex.: `"/zen"` enviava `HEAD:65` `'e'`, causando desconexão). |
+
+## Goblin (cửa sổ ghép), khóa dùng đồ và nạp model vật phẩm (`1.21.28.0`, 2026-12-26)
+
+Đọc tĩnh trên `MuClient/unpacked_main.exe`, base `0x00400000`.
+
+| Địa chỉ | Nội dung |
+| :--- | :--- |
+| `0x00A84390` | So một món với một nguyên liệu của công thức `Mix.bmd` (bản ghi 72 byte): level `+0x1C/+0x20`, option `+0x24/+0x28` (option x4), độ bền `+0x2C/+0x30`. So khoảng bằng `0x00698DA2` |
+| `0x00A9FCB2` | Tạo gói `E8:01`: mã ghép (4), mã món (4), ô món chính (1), `WORD` = 1, số nguyên liệu (1), mỗi nguyên liệu 7 byte. 10 nơi gọi |
+| `0x00940A94`, `0x00940B38` | Gửi `E8:04` (đóng) và `E8:03` (mở); `0x008A99E8` gửi `E8:00` (tách chồng) |
+| `0x010571F8` | Nhận `E8`: `00` → `0x00FF9EDE`, `01` → `0x00FEE129`, `02` → `0x01012C83` |
+| `0x074846C8` | Khóa dùng đồ: đặt 10 khi gửi yêu cầu dùng hoặc ghép, bằng 0 mới được gửi tiếp. Server trả lời thì mở; `0x009D9E0A` tự mở sau 1 giây |
+| `0x014C3FB6` | Vẽ vật phẩm trong cửa sổ; `0x00C425FD` tìm model, `0x00A43DB0` nạp model và ảnh ở lần vẽ đầu. Thiếu ảnh hoặc model: hiện `MessageBox` rồi thoát game |
+| `0x014D0FBC` | Giải mã BMD số 14 (`& 7`: TEA, 3-Way, CAST-128, RC5, RC6, MARS, IDEA, GOST) |
+| `0x00FC1D0B` | Mở `CrashLog.txt` của client gốc |
+
+**Lỗi đã sửa: Goblin không nhận đồ có option trên +16.** `Mix.bmd` của Webzen đòi option đúng `16..16` hoặc `20..20` ở 1.816 nguyên liệu; server cho tới +28 (`Common.ini` `Is28Option`, Jewel of Dark Life), nên client không khớp công thức và không gửi gì. Bản của IGC (commit `35fa90b00`) để `16..28` và `20..35`. `Tools/ClientItemTables/widen_mix_option.py` đặt lại hai khoảng đó; chạy lại sau mỗi lần cập nhật client Webzen.

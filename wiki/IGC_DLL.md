@@ -280,3 +280,9 @@ Confirmados em `IGC_dump.dll` (`22.13.0+13`: `RecvParse` `0x12640A80`, `SendPack
 - **Opcodes:** **`0` mudanças** S2C/C2S entre `1.21.25.0` e `1.21.28.0` (`GameServer/ProtocolTranslate.cpp` inalterado).
 - **Build `MuClient/IGC.dll` (`Release|Win32`, `/MD`, `NDEBUG`, `IGC_DEBUG_CONSOLE`):** `0` erros (`1` aviso `LNK4075`), `1.805.824` bytes, SHA-256 **`8F2238BB9FE2D26F7E229C0AC3B17260A5F89289D15D316EAFF3FCBD92AF2E73`**.
 - **Banco SigMaker regenerado (`Tools/MainSigDB.json` `1.21.28.0`):** `844` `code_unique`, `10` `code_multi`, `95` `data_xref`, `6` `derived_data`, `2` `data_failed`; autoteste **`954 / 957` (`99,69%`)**.
+
+## `CrashRecorder` (không có trong dump)
+
+`zSources/ClientDLL/CrashRecorder.cpp` ghi `MuCrash.log` cạnh `main.exe` khi client văng: địa chỉ lỗi, thanh ghi, các địa chỉ trả về. Tối đa 8 lần mỗi lần chạy, không ghi tên người chơi hay đường dẫn. Dò địa chỉ trong `MuClient/unpacked_main.exe`.
+
+**Lá cờ (20,0)-(20,38), chưa tìm ra:** một tester báo văng khi di chuột vào cờ mới mua (2026-12-26 09:27). Đã loại trừ: 42 model và ảnh đều đọc được, dòng tooltip `1159`/`1160` có đủ, các hook `FlagSystem` giống logic của dump. Cần `MuCrash.log` hoặc `CrashLog.txt` của máy bị văng.
