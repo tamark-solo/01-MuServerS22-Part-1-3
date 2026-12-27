@@ -61,6 +61,8 @@ Vài dòng dễ hiểu nhầm: chết thì mất khoảng 4 % zen và có thể 
 .\Tao-TaiKhoan-Bot.ps1 -Remove
 ```
 
+`Them-Canh-Bot.sql` đeo cánh cấp 1 (bản Small +7, không hạn) cho nhân vật bot tạo trước khi quà nhân vật mới có cánh. Tắt bot trước; script chỉ ghi vào ô cánh đang trống của tài khoản không online.
+
 ## Mã nguồn
 
 | File | Nội dung |

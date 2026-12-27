@@ -231,7 +231,7 @@ Thay cho phần đồ và sách skill thêm vào Hanzo, Pasi, Gillard, Lala, Rhe
 |---|---|
 | Buff 7 ngày | Seal of Ascension (+50 % exp), Scroll of Quickness, Defense, Health, Mana; Wrath cho class vật lý, Wizardry cho class phép, Magic Gladiator có cả hai |
 | Pet Panda (13,80) | đeo sẵn, 7 ngày, tính từ lúc vào game lần đầu |
-| Cánh cấp 1 theo class (27/12) | đeo sẵn, 7 ngày, +7, Luck, option +12; bảng bên dưới |
+| Cánh cấp 1 theo class (27/12) | đeo sẵn, 7 ngày, +7; bảng bên dưới |
 | Vé Lucky 2 (13,140-144) | 5 vé; Magic Gladiator 4 (không có mũ), Rage Fighter 4 (không có găng) |
 | Zen | 300.000, để mua giáp, sách và vũ khí đầu tiên |
 
@@ -252,6 +252,7 @@ Thay cho phần đồ và sách skill thêm vào Hanzo, Pasi, Gillard, Lala, Rhe
 
   - Công thức: `Scripts/Misc/ItemCalc.lua` `Wings_CalcIncAttack`, `Wings_CalcAbsorb` (12 hoặc 20, cộng 2 mỗi cấp).
   - Crusader không có bản Small trong client. Cloak of Protection thật đòi level 178 ở +7: đeo sẵn thì server vẫn tính sát thương (`gObjWingSprite` không xét level), nhưng tháo ra trước level đó thì không mặc lại được.
+  - Cánh Small không nhận Luck (`IsLuckOptionKind` không có KindB 22), dù file quà ghi `Luck="1"`; option +12 chỉ có ở 12,130-134. Riêng Cloak of Protection có đủ Luck và option. Đọc từ dữ liệu nhân vật đã lưu.
   - Cánh Small không giao dịch, không bày chợ, không ép ngọc, không sửa được. Có hạn nên không hao độ bền (`user.cpp`, `IsPeriodItem`). Nếu bỏ hạn thì cánh sẽ mòn dần mà không sửa được, nên giữ `Duration`.
   - Thử trên server riêng: 16/16 class nhận đúng cánh, còn nguyên sau khi thoát ra vào lại. 12 phút từ level 1, 16 bot mỗi nhóm: có cánh trung bình level 35, 511 quái; không cánh level 30, 476 quái.
   - Đổi cấp cộng hoặc số ngày: `Level` và `Duration` (giây) của `Item ID="191"` tới `"200"`.
