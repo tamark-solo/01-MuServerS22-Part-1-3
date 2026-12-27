@@ -491,6 +491,8 @@ int InstanceSystemMgr::RequestAllocInstanceResource(int aIndex, int nContentsTyp
 
 int InstanceSystemMgr::RequestFreeInstanceResource(int nInstanceIdx, int aIndex, int nContentsType)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	LPOBJ lpObj = &gObj[aIndex];
 	_INSTANCE_SYSTEM_INFO stInstanceSystemInfo;
 
@@ -547,6 +549,8 @@ int InstanceSystemMgr::SearchInstanceIndex()
 // 1 s: a reserved instance nobody entered in 5 minutes is freed, a playing one without users too
 void InstanceSystemMgr::StateSetInstanceMap()
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	EnterCriticalSection(&this->m_csInstanceSystem);
 
 	std::map<std::string, _INSTANCE_REG_LIST>::iterator it = this->m_mapRegisterList.begin();

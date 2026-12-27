@@ -66,7 +66,9 @@ private:
 	int g_ServerPort;
 	HANDLE g_IocpThreadHandle;
 	HANDLE g_ThreadHandles[MAX_IO_THREAD_HANDLES];
+	friend class CNetLock;
 	CRITICAL_SECTION criti;
+	bool m_bLockReady;	// criti exists (CreateGIocp)
 	enum SOCKET_FLAG;
 	DWORD g_dwThreadCount;
 	HANDLE g_CompletionPort;	
@@ -90,6 +92,42 @@ private:
 };
 
 extern CIOCP IOCP;
+
+// The network threads hold criti while they handle a packet and while they take a character out of the game (CloseClient -> gObjDel),
+// and enter the locks of the features from there. Any other thread (timer, DataServer answers) that sends a packet while it holds such a
+// lock waits for criti in the opposite order: both threads stood still, and the whole GameServer with them (2026-12-27: DGAnsLoad of the
+// recovery potion against GDReqSave of a character that left). So: criti first, then the lock of the feature. criti can be entered again.
+class CNetLock
+{
+public:
+	CNetLock() : m_bEntered(Enter()) {}
+	~CNetLock() { Leave(this->m_bEntered); }
+
+	// for the functions with __try, which cannot have objects with a destructor
+	static bool Enter()
+	{
+		if (IOCP.m_bLockReady == false)
+		{
+			return false;
+		}
+
+		EnterCriticalSection(&IOCP.criti);
+		return true;
+	}
+
+	static void Leave(bool bEntered)
+	{
+		if (bEntered)
+		{
+			LeaveCriticalSection(&IOCP.criti);
+		}
+	}
+
+private:
+	CNetLock(const CNetLock &);
+	CNetLock & operator=(const CNetLock &);
+	bool m_bEntered;
+};
 
 #endif
 

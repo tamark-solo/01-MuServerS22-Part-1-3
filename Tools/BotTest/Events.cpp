@@ -345,6 +345,195 @@ void CBot::Arca()
 	}
 }
 
+// "/move <name> <map> <x> <y>" of a Game Master
+bool CBot::GmMove(int iMap, int x, int y)
+{
+	for (int i = 0; i < 3; i++)
+	{
+		this->Chat("/move " + this->m_strName + " " + Text(iMap) + " " + Text(x) + " " + Text(y));
+
+		if (this->WaitFor([&] { return this->m_iMap == iMap && this->Distance(x, y) <= 4; }, 6000))
+		{
+			this->Wait(1200);
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// the siege of a castle without a lord: registration, marks, the four Guardian Statues, both switches, the crown, then the work of the lord.
+// The cycle of the private server runs in minutes; the masters are the first bot of each ten.
+void CBot::CastleSiege()
+{
+	int iMe = this->m_iNumber - g_Config.iFirst + 1;
+	int iFirst = g_Config.iFirst + (iMe <= 10 ? 0 : 10);
+	int iPlace = this->m_iNumber - iFirst;	// 0 is the master
+	bool bMaster = iPlace == 0;
+	DWORD dwStart = GetTickCount();
+
+	for (int i = iFirst; i < iFirst + 10; i++)
+	{
+		CBot* lpOther = BotByNumber(i);
+
+		if (lpOther != NULL)
+		{
+			this->m_Friends.insert(lpOther->m_strName);
+		}
+	}
+
+	if (this->WarpTo(34) == false)	// Crywolf: the siege server
+	{
+		this->Check("Event Công thành: tới server Siege", false, g_World.MapName(this->m_iMap));
+		return;
+	}
+
+	int iState = -1;
+
+	auto State = [&] {	// 43:05 asks, 95:17 has the stage at 5
+		int iBefore = this->Count(0x95, S2C_CS_STATE);
+		BYTE btAsk[4] = { 0xC1, 4, C2S_CASTLESIEGE, C2S_CS_STATE };
+		this->SendRaw(btAsk, 4, false);
+		int iNew = this->Answer(iBefore, 0x95, 3000, S2C_CS_STATE) && this->Last(0x95, S2C_CS_STATE).size() > 5 ? this->Last(0x95, S2C_CS_STATE)[5] : -1;
+
+		if (iNew != iState)
+		{
+			this->Log("siege stage %d: %s", iNew, Hex(this->Last(0x95, S2C_CS_STATE), 60).c_str());
+			iState = iNew;
+		}
+
+		return iNew;
+	};
+
+	bool bReg = false, bMark = false;
+
+	while (GetTickCount() - dwStart < 900000 && State() < 7)
+	{
+		if (bMaster && iState == 1 && bReg == false)
+		{
+			BYTE btReg[4] = { 0xC1, 4, C2S_CASTLESIEGE, C2S_CS_REG_CASTLESIEGE };
+			int iBefore = this->Count(0x95, S2C_CS_REG_CASTLESIEGE);
+			this->SendRaw(btReg, 4, false);
+			this->WaitFor([&] { return this->Count(0x95, S2C_CS_REG_CASTLESIEGE) != iBefore; }, 5000);
+			bReg = true;
+			this->Check("Event Công thành: guild đăng ký", this->Last(0x95, S2C_CS_REG_CASTLESIEGE).size() > 4 && this->Last(0x95, S2C_CS_REG_CASTLESIEGE)[4] == 1, "trả lời " + Hex(this->Last(0x95, S2C_CS_REG_CASTLESIEGE)));
+		}
+
+		if (bMaster && iState == 3 && bMark == false)
+		{
+			ITEM_WISH Wish;
+			Wish.iType = ITEMGET(14, 21);
+			Wish.iLevel = 3;
+			Wish.iCount = iMe <= 10 ? 5 : 3;
+			this->MakeItem(Wish);
+			int iPos = this->FindBagItem(ITEMGET(14, 21));
+			BYTE btMark[5] = { 0xC1, 5, C2S_CASTLESIEGE, C2S_CS_REG_GUILD_MARK, (BYTE)(iPos - 12) };
+			int iBefore = this->Count(0x95, S2C_CS_REG_GUILD_MARK);
+			this->Pace();
+			this->SendRaw(btMark, 5, false);
+			this->WaitFor([&] { return this->Count(0x95, S2C_CS_REG_GUILD_MARK) != iBefore; }, 5000);
+			bMark = true;
+			this->Check("Event Công thành: nộp ấn", this->Last(0x95, S2C_CS_REG_GUILD_MARK).size() > 4 && this->Last(0x95, S2C_CS_REG_GUILD_MARK)[4] == 1, "trả lời " + Hex(this->Last(0x95, S2C_CS_REG_GUILD_MARK)));
+		}
+
+		this->Wait(5000);
+	}
+
+	if (this->Check("Event Công thành: khai chiến", iState == 7, "giai đoạn " + Text(iState) + " sau " + Text((GetTickCount() - dwStart) / 1000) + " giây") == false)
+	{
+		return;
+	}
+
+	this->Wait(5000);
+
+	if (iMe <= 10)	// the first guild takes the castle
+	{
+		static const int s_iStatue[4][2] = { { 94, 225 }, { 94, 180 }, { 82, 128 }, { 107, 128 } };
+
+		if (iPlace >= 3)
+		{
+			const int* lpStatue = s_iStatue[iPlace % 4];
+			bool bThere = this->GmMove(30, lpStatue[0], lpStatue[1]);
+			VIEW_OBJECT* lpGoal = NULL;
+			bThere = bThere && this->WaitFor([&] { lpGoal = this->FindNpc(283); return lpGoal != NULL; }, 6000);
+			int iStatue = lpGoal ? lpGoal->iIndex : -1;
+
+			if (bThere)
+			{
+				this->WalkTo(lpGoal->x, lpGoal->y, 2, 15000);
+			}
+
+			for (int i = 0; i < 200 && iStatue >= 0; i++)
+			{
+				VIEW_OBJECT* lpNow = this->Find(iStatue);
+
+				if (lpNow == NULL || lpNow->bDead || this->Attack(iStatue) == false)
+				{
+					break;
+				}
+			}
+
+			this->Check("Event Công thành: phá tượng", bThere && (this->Find(iStatue) == NULL || this->Find(iStatue)->bDead), "tượng (" + Text(lpStatue[0]) + "," + Text(lpStatue[1]) + ") từ (" + Text(this->m_iX) + "," + Text(this->m_iY) + "). " + this->m_strLastNotice);
+		}
+		else
+		{
+			this->Wait(60000);	// the statues first
+			static const int s_iGoal[3][3] = { { 216, 176, 209 }, { 217, 167, 197 }, { 218, 184, 197 } };
+			const int* lpGoal = s_iGoal[iPlace];
+			bool bThere = this->GmMove(30, lpGoal[1], lpGoal[2]) && this->WaitFor([&] { return this->FindNpc(lpGoal[0]) != NULL; }, 6000);
+			this->Check("Event Công thành: tới công tắc và vương miện", bThere, g_World.MonsterName(lpGoal[0]) + ", đang ở (" + Text(this->m_iX) + "," + Text(this->m_iY) + ")");
+
+			if (bThere)
+			{
+				VIEW_OBJECT* lpNpc = this->FindNpc(lpGoal[0]);
+				this->WalkTo(lpNpc->x, lpNpc->y, 2, 15000);
+				this->Wait(bMaster ? 8000 : 500);
+
+				for (int i = 0; i < 30 && State() == 7; i++)
+				{
+					this->TalkTo(lpGoal[0]);
+					this->Wait(1500);
+					std::string strAnswer = "vương miện " + Hex(this->Last(0x95, S2C_CS_ACCESS_CROWN_STATE)) + "công tắc " + Hex(this->Last(0x95, S2C_CS_ACCESS_SWITCH_STATE));
+
+					if (i % 5 == 0)
+					{
+						this->Log("%s: %s", g_World.MonsterName(lpGoal[0]).c_str(), strAnswer.c_str());
+					}
+
+					this->Wait(3000);
+				}
+			}
+		}
+	}
+
+	this->WaitFor([&] { this->Wait(4000); return State() != 7; }, 600000);
+	this->Wait(6000);
+	State();
+	this->Check("Event Công thành: hết trận", iState != 7, "giai đoạn " + Text(iState) + ", 95:17 " + Hex(this->Last(0x95, S2C_CS_STATE), 60));
+
+	if (iMe == 1)	// the lord: the tax of the Chaos Goblin, then a gate
+	{
+		static const struct { const char* szWhat; int iAnswer; BYTE btMsg[24]; } s_Work[] = {
+			{ "đổi thuế Goblin 1 %", S2C_CS_TAX_RATE_CHANGE, { 0xC1, 9, C2S_CASTLESIEGE, C2S_CS_TAX_RATE_CHANGE, 1, 0, 0, 0, 1 } },
+			{ "xem thuế và ngân khố", S2C_CS_TAX_MONEY_INFO, { 0xC1, 4, C2S_CASTLESIEGE, C2S_CS_TAX_MONEY_INFO } },
+		};
+
+		if (this->GoToNpc(223) || this->GmMove(30, 179, 211))
+		{
+			this->TalkTo(223);
+			this->Wait(1000);
+		}
+
+		for (auto& Work : s_Work)
+		{
+			int iBefore = this->Count(0x95, Work.iAnswer);
+			this->SendRaw((BYTE*)Work.btMsg, Work.btMsg[1], false);
+			this->WaitFor([&] { return this->Count(0x95, Work.iAnswer) != iBefore; }, 4000);
+			this->Check("Event Công thành: việc của chủ thành", this->Last(0x95, Work.iAnswer).size() > 4 && this->Last(0x95, Work.iAnswer)[4] == 1, std::string(Work.szWhat) + ": " + Hex(this->Last(0x95, Work.iAnswer), 40));
+		}
+	}
+}
+
 void CBot::EventLab()
 {
 	std::string strWeapon;
@@ -377,6 +566,12 @@ void CBot::EventLab()
 			this->PlayEvent("Raklion", s_Maps, false, 420000);
 		}
 
+		return;
+	}
+
+	if (g_Config.Skip.count(11) != 0)
+	{
+		this->CastleSiege();
 		return;
 	}
 

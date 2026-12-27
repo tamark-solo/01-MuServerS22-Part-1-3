@@ -604,6 +604,8 @@ void CRaffleEvent::AddCoupon(OBJECTSTRUCT * lpObj, int iType, int * lpNumbers, i
 // The dump checks and charges before taking the lock at +0x138; ours keeps the whole purchase inside it.
 void CRaffleEvent::BuyRaffleTicket(int aIndex)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if (ObjectMaxRange(aIndex) == false || gObj[aIndex].Type != OBJ_USER || gObjIsConnectedGP(aIndex) == FALSE)
 	{
 		return;
@@ -625,6 +627,8 @@ void CRaffleEvent::BuyRaffleTicket(int aIndex)
 // S22 IGC.GameServer_R_dump.exe sub_140474F40: as sub_140474AE0 with a NULL numbers check and the lotto numbers (text 20)
 void CRaffleEvent::BuyLottoTicket(int aIndex, int * lpNumbers, int iCount)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if (ObjectMaxRange(aIndex) == false || gObj[aIndex].Type != OBJ_USER || lpNumbers == NULL || gObjIsConnectedGP(aIndex) == FALSE)
 	{
 		return;
@@ -646,6 +650,8 @@ void CRaffleEvent::BuyLottoTicket(int aIndex, int * lpNumbers, int iCount)
 // S22 IGC.GameServer_R_dump.exe sub_140475490: as sub_140474F40 for the hit order coupon (text 22)
 void CRaffleEvent::BuyHitOrderTicket(int aIndex, int * lpNumbers, int iCount)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if (ObjectMaxRange(aIndex) == false || gObj[aIndex].Type != OBJ_USER || lpNumbers == NULL || gObjIsConnectedGP(aIndex) == FALSE)
 	{
 		return;
@@ -700,6 +706,8 @@ int CRaffleEvent::CountMatches(RAFFLE_CONFIG * lpConfig, int iType, RAFFLE_COUPO
 // dump 1404759E0: raffle draws WinnerCount players, lotto / hit order draw the numbers; one reward per character
 void CRaffleEvent::Draw()
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	EnterCriticalSection(&this->m_Lock);
 
 	this->m_mapWinner.clear();
@@ -815,6 +823,8 @@ void CRaffleEvent::Draw()
 // dump 140476B20: winners (28 / 29 / 30) or no winners (25 / 26 / 27)
 void CRaffleEvent::AnnounceWinners()
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	EnterCriticalSection(&this->m_Lock);
 
 	if (this->m_mapWinner.empty() == true)
@@ -833,6 +843,8 @@ void CRaffleEvent::AnnounceWinners()
 // dump 140477130: the bag goes to the winners connected to this server
 void CRaffleEvent::GiveRewards()
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	EnterCriticalSection(&this->m_Lock);
 
 	for (std::map<std::string, RAFFLE_WINNER>::iterator It = this->m_mapWinner.begin(); It != this->m_mapWinner.end(); It++)

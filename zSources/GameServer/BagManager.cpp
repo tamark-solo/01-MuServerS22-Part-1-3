@@ -157,6 +157,8 @@ void CBagManager::GiveRuudBox(int aIndex)
 
 bool CBagManager::SearchAndUseBag(int aIndex, int BagType, int iParam1, int iParam2)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	EnterCriticalSection(&this->m_criti);
 
 	std::pair <std::multimap<int, CBag *>::iterator, std::multimap<int, CBag *>::iterator> ret = this->m_multimapBags.equal_range(BagType);
@@ -244,6 +246,8 @@ bool CBagManager::SearchAndUseBag(int aIndex, int BagType, int iParam1, int iPar
 // player (only with bZenAllowed: the Lord mix, the reset reward and Imperial Guardian take only 1 as an item)
 int CBagManager::GetItemFromBag(int aIndex, int BagType, int iParam1, int iParam2, bool bZenAllowed, CItem & Item, time_t & DurationItem)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	EnterCriticalSection(&this->m_criti);
 
 	std::pair <std::multimap<int, CBag *>::iterator, std::multimap<int, CBag *>::iterator> ret = this->m_multimapBags.equal_range(BagType);
@@ -284,6 +288,8 @@ int CBagManager::GetItemFromBag(int aIndex, int BagType, int iParam1, int iParam
 
 bool CBagManager::UseBag_GremoryCase(int aIndex, int BagType, int iParam1, int iParam2, BYTE btStorageType, BYTE btRewardSource, int iExpireDays)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	EnterCriticalSection(&this->m_criti);
 
 	std::pair <std::multimap<int, CBag *>::iterator, std::multimap<int, CBag *>::iterator> ret = this->m_multimapBags.equal_range(BagType);

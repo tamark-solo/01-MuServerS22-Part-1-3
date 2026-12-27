@@ -1109,6 +1109,8 @@ bool ItemDropControl::IsCrywolfJewelPenalty(int iItemType)
 // drop when they return true; then Apple / Heart, the top hitter bonus on the rates and the draw 0..NoItemRate (LegendaryRand)
 void ItemDropControl::MainItemDropControl(LPOBJ lpObj, LPOBJ lpTargetObj)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	EnterCriticalSection(&this->m_csDrop);
 
 	int iMaxHitUser = gObjMonsterTopHitDamageUser(lpObj);

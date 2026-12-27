@@ -1980,6 +1980,8 @@ void CCastleSiege::SkipFinishedCycles(const _SYSTEMTIME & tmToDay)
 
 int CCastleSiege::CheckSync()
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if(this->m_bFileDataLoadOK == FALSE)
 	{
 		g_Log.AddC(TColor::Red, "[CastleSiege] CCastleSiege::CheckSync() - m_bFileDataLoadOK == FALSE");
@@ -2795,6 +2797,8 @@ int CCastleSiege::AddDbNPC(int iNpcType, int iNpcIndex)
 
 BOOL CCastleSiege::DelNPC(int iIndex, int iNpcType, int iMonsterExistVal, int bDbSave)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if( !ObjectMaxRange(iIndex) )
 	{
 		return FALSE;
@@ -3624,6 +3628,8 @@ int CCastleSiege::CheckLeverAlive(int iLeverIndex)
 
 void CCastleSiege::CheckCsDbNpcAlive()
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if( m_iCastleSiegeState != CASTLESIEGE_STATE_STARTSIEGE )
 	{
 		return;
@@ -4157,6 +4163,8 @@ void CCastleSiege::SaveCsTotalGuildInfo()
 
 void CCastleSiege::SetCsTotalGuildInfo(CSP_CSLOADTOTALGUILDINFO* lpMsg, int iCOUNT)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if( lpMsg == NULL )
 	{
 		return;
@@ -4260,6 +4268,8 @@ int CCastleSiege::GetCsJoinSide(char* lpszGuildName, BYTE * btCsJoinSide, bool *
 
 void CCastleSiege::SetAllUserCsJoinSide()
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if(this->m_bCsTotalGuildInfoLoadOK == FALSE)
 	{
 		return;
@@ -4296,6 +4306,8 @@ void CCastleSiege::SetAllUserCsJoinSide()
 
 void CCastleSiege::ResetAllUserCsJoinSide()
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	EnterCriticalSection(&this->m_critCsTotalGuildInfo);
 
 	for(int iUSER = g_ConfigRead.server.GetObjectStartUserIndex(); iUSER < g_ConfigRead.server.GetObjectMax(); iUSER++)
@@ -4418,6 +4430,8 @@ void CCastleSiege::NotifySelfCsJoinSide(int iIndex)
 
 int CCastleSiege::OperateGate(int iObjIndex, int iMonsterExistVal, int bOpenType)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if( gObjIsConnected(iObjIndex) == FALSE )
 	{
 		return FALSE;
@@ -4456,6 +4470,8 @@ int CCastleSiege::OperateGate(int iObjIndex, int iMonsterExistVal, int bOpenType
 
 int CCastleSiege::OperateGate(int iNpcIndex, int bOpenType)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	BOOL bRETVAL = FALSE;
 
 	EnterCriticalSection(&this->m_critNpcData);
@@ -5122,6 +5138,8 @@ void CCastleSiege::CheckReviveNonDbNPC()
 // guild / 31 alliance guild, attack 28 main guild / 29 alliance guild (m_bGuildInvolved TRUE is the registered guild)
 void CCastleSiege::GiveSiegeGuildMasterReward()
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	EnterCriticalSection(&this->m_critCsTotalGuildInfo);	// guard: the dump walks the map without its lock
 
 	for (std::map<std::string, _CS_TOTAL_GUILD_DATA>::iterator it = this->m_mapCsTotalGuildInfo.begin(); it != this->m_mapCsTotalGuildInfo.end(); it++)
@@ -5359,6 +5377,8 @@ void CCastleSiege::ClearCastleTowerBarrier()
 
 void CCastleSiege::SetAllCastleGateState(BOOL bOpenType)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	EnterCriticalSection(&this->m_critNpcData);
 
 	std::vector<_CS_NPC_DATA>::iterator it = this->m_vtNpcData.begin();
@@ -5394,6 +5414,8 @@ void CCastleSiege::SetAllCastleGateState(BOOL bOpenType)
 
 void CCastleSiege::OperateMiniMapWork()
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if( this->m_bCsBasicGuildInfoLoadOK == FALSE )
 	{
 		return;

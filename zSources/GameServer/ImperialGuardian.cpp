@@ -1541,6 +1541,8 @@ void CImperialGuardian::CGReqNpcTalk(int aIndex)
 // 31:01 enter with the event level: a private instance of the map of the day (types 3..6), zone 1 waits for the player
 void CImperialGuardian::CGReqEnterEvent(int aIndex, int iEventLevel)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if (this->m_bEnableEvent == false || ObjectMaxRange(aIndex) == false || gObj[aIndex].Type != OBJ_USER)
 	{
 		return;
@@ -1818,6 +1820,8 @@ void CImperialGuardian::CGEnterPortal(int aIndex, int iDestZone)
 // the player left the instance (map move, death, logout): the instance is freed
 void CImperialGuardian::LeaveUser(int aIndex)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if (ObjectMaxRange(aIndex) == false || gObj[aIndex].Type != OBJ_USER)
 	{
 		return;

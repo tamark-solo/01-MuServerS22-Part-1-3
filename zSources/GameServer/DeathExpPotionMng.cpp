@@ -120,6 +120,8 @@ void CDeathExpPotionMng::InsertEntry(LPOBJ lpObj, UINT64 ui64Exp, INT64 i64Time)
 // sub_1400A21F0 insertion and sub_1400A2C70 notification, called by death66B285.
 void CDeathExpPotionMng::AddEntry(LPOBJ lpObj, UINT64 ui64Exp)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	std::lock_guard<std::mutex> lock(this->m_DataLock);
 
 	if (this->m_bEnable == false || lpObj == NULL || lpObj->Type != OBJ_USER || lpObj->m_PlayerData == NULL || ui64Exp == 0)
@@ -162,6 +164,8 @@ void CDeathExpPotionMng::GDReqLoad(int aIndex)
 // recorded while this load was pending; duplicate replies do not reload used EXP.
 void CDeathExpPotionMng::DGAnsLoad(LPBYTE aRecv, int iSize)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if (aRecv == NULL || iSize < sizeof(SDHP_ANS_DEATHEXP_LOAD))
 	{
 		return;
@@ -278,6 +282,8 @@ void CDeathExpPotionMng::GCSendResult(int aIndex, BYTE btResult)
 // layout/expiry/free flag. A consumed slot is never listed as recoverable.
 void CDeathExpPotionMng::GCSendList(int aIndex)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	std::lock_guard<std::mutex> lock(this->m_DataLock);
 
 	if (ObjectMaxRange(aIndex) == FALSE)
@@ -355,6 +361,8 @@ void CDeathExpPotionMng::CGReqOpen(int aIndex)
 // entries before either payment; add without UINT64 wrap and send actual EXP.
 void CDeathExpPotionMng::CGReqUse(LPBYTE aRecv, int aIndex, int iSize)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if (aRecv == NULL || iSize < sizeof(PMSG_REQ_DEATHEXP_USE) || aRecv[0] != 0xC1 || aRecv[1] != iSize || aRecv[2] != 0x97 || aRecv[3] != 0x01 || ObjectMaxRange(aIndex) == FALSE || gObjIsConnectedGP(aIndex) == FALSE)
 	{
 		return;

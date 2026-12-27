@@ -987,6 +987,8 @@ void CNixiesLakeBossZone::SendInvitePartyMemberToBossZone(int aIndex)
 
 void CNixiesLakeBossZone::RecvReqEnterBossZoneByInvite(LPPMSG_ANS_INVITE_ON_NIXIES_NIX_BOSS_ZONE_WITH_PARTYMEMBER lpMsg, int aIndex)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if (lpMsg == NULL)
 	{
 		return;

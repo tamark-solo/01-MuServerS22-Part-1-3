@@ -561,6 +561,8 @@ void CPersonalStore::CGReqOffer(PMSG_REQ_PSTORE_SELLER * lpMsg, int aIndex)
 // before send and releases it on queue rejection.
 void CPersonalStore::CGReqBuy(PMSG_REQ_PSTORE_BUY * lpMsg, int aIndex)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if (this->CheckUser(aIndex, false) == false)
 	{
 		return;
@@ -1862,6 +1864,8 @@ void CPersonalStore::DGAnsWithdraw(SDHP_ANS_PSTORE_WITHDRAW * lpMsg)
 // operation using the same transaction flag. Keep that flag until processing ends.
 void CPersonalStore::DGAnsBuy(SDHP_ANS_PSTORE_BUY* lpMsg, int iSize)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if (lpMsg == NULL || iSize != sizeof(SDHP_ANS_PSTORE_BUY) || lpMsg->h.c != 0xC2 || lpMsg->h.headcode != 0x7C || lpMsg->h.subcode != 0x0C || ((lpMsg->h.sizeH << 8) | lpMsg->h.sizeL) != iSize)
 	{
 		return;

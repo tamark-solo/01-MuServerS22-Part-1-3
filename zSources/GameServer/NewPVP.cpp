@@ -70,6 +70,8 @@ static int g_GateResponsor[DUEL_CHANNEL_MAX] = {	296,298,300,302 };
 
 void CNewPVP::Run()
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	EnterCriticalSection(&this->m_csWaiting);
 	std::map<int, _tagWaiting>::iterator iter = m_Waiting.begin();
 
@@ -897,6 +899,8 @@ void CNewPVP::GetObserverList(int nId, PMSG_DUEL_OBSERVERLIST_BROADCAST& res)
 
 int CNewPVP::JoinChannel(int nId,OBJECTSTRUCT& obj)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if( IsDuel(obj) ){ g_Log.Add("%s\t%s\t%s\t%s\t%d","!IsDuel(obj)","ENEWPVP::E_ALREADY_DUELLING", "NULL", __FILE__,  __LINE__); return ENEWPVP::E_ALREADY_DUELLING; }
 	if( IsDuelRequested(obj) ){ g_Log.Add("%s\t%s\t%s\t%s\t%d","!IsDuelRequested(obj)","ENEWPVP::E_ALREADY_DUELREQUESTED","NULL",  __FILE__,  __LINE__); return ENEWPVP::E_ALREADY_DUELREQUESTED; }
 	if( IsDuelReserved(obj) ){ g_Log.Add("%s\t%s\t%s\t%s\t%d","!IsDuelReserved(obj)","ENEWPVP::E_ALREADY_DUELRESERVED","NULL", __FILE__,  __LINE__); return ENEWPVP::E_ALREADY_DUELRESERVED; }
@@ -1053,6 +1057,8 @@ int CNewPVP::LeaveChannel(int nId,OBJECTSTRUCT& obj)
 
 void CNewPVP::LeaveChannelObserver(int nId)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	EnterCriticalSection(&this->m_csObserver);
 	std::map<int, _tagObserverInfo>::iterator iter = m_ObserverInfoList.begin();
 

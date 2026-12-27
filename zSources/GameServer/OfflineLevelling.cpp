@@ -1396,6 +1396,8 @@ bool COfflineLevelling::ChargePlayer(int aIndex)
 // dump COffLevel::Run 14053B660: charge every ChargeInterval, stop out of the Timing hours or the max duration
 void COfflineLevelling::Run()
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if (this->b_Enabled == false)
 	{
 		return;

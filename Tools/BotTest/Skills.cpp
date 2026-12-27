@@ -409,11 +409,26 @@ bool CBot::HoldPet(int iSkill)
 {
 	int iType = (iSkill == 76) ? ITEMGET(13, 37) : (iSkill == 62 ? ITEMGET(13, 4) : ITEMGET(13, 3));
 
+	std::vector<int> Old;	// one that is still switched on from the last time refuses the next
+
+	for (auto& Pair : this->m_Bag)
+	{
+		if (Pair.first >= 12 && Pair.second.iType == iType)
+		{
+			Old.push_back(Pair.first);
+		}
+	}
+
+	for (int iPos : Old)
+	{
+		this->Ride(iPos, false);
+	}
+
 	ITEM_WISH Wish;
 	Wish.iType = iType;
 	Wish.iSkill = 1;
 
-	if (this->MakeItem(Wish) == false)
+	if (Old.empty() && this->MakeItem(Wish) == false)
 	{
 		return false;
 	}

@@ -223,6 +223,8 @@ void CGodOfDarkness::UserLeave(int aIndex)
 
 void CGodOfDarkness::KickUsers()
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	EnterCriticalSection(&this->m_criUser);
 
 	for (int i = 0; i < GOD_OF_DARKNESS_MAX_USER; i++)
@@ -500,6 +502,8 @@ void CGodOfDarkness::CheckUsers()
 // 76:21 -> 76:21 [4] 0 closed / failed, 1 ok, 2 full
 void CGodOfDarkness::CGReqEnter(BYTE * aRecv, int aIndex)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if (ObjectMaxRange(aIndex) == false)
 	{
 		g_Log.Add("return %s %d", __FILE__, __LINE__);

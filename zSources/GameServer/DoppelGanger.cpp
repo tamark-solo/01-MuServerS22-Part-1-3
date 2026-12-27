@@ -3394,6 +3394,8 @@ void CDoppelGanger::LastTreasureAct(LPOBJ lpNpc, LPOBJ lpObj)
 // lane's preceding set; preserve positions, RNG and sixty-second lifetime.
 BOOL CDoppelGanger::AddMiddleTreasureBoxAll(int iRoom, int iParty, BYTE btX, BYTE btY)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	DOPPELGANGER_PARTY* lpParty = this->GetParty(iRoom, iParty);
 
 	if(lpParty == NULL)

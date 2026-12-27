@@ -568,6 +568,8 @@ int CEventMapPoint::GetUserPoint(LPOBJ lpObj)
 // account; the small reward of a survivor (Blood Castle) has a count of its own and leaves the rounds of a winner alone
 bool CEventMapPoint::TakeReward(LPOBJ lpObj, int iEvent, int iPoint, bool bPlayed, bool bSurvivor)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	std::map<int, EVENTMAP_REWARD_LIMIT>::iterator Limit = this->m_mapRewardLimit.find(iEvent);
 
 	if (Limit == this->m_mapRewardLimit.end() || lpObj == NULL || lpObj->Type != OBJ_USER || lpObj->m_PlayerData == NULL)
@@ -676,6 +678,8 @@ int CEventMapPoint::GetEnterLimit(LPOBJ lpObj, int iType)
 // lifetime guarantee or new persistence protocol is implied.
 int CEventMapPoint::CheckEnterLimit(LPOBJ lpObj, int iType, int* lpPassPos)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	std::lock_guard<std::recursive_mutex> lock(this->m_CountLock);
 
 	if(lpObj == NULL || iType < 0 || iType >= MAX_EVENTMAP_TYPE || lpObj->Type != OBJ_USER || lpObj->m_PlayerData == NULL)
@@ -728,6 +732,8 @@ int CEventMapPoint::CheckEnterLimit(LPOBJ lpObj, int iType, int* lpPassPos)
 // lifetime guarantee or new persistence protocol is implied.
 void CEventMapPoint::AddEnterCount(LPOBJ lpObj, int iType)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	std::lock_guard<std::recursive_mutex> lock(this->m_CountLock);
 
 	if(iType < 0 || iType >= MAX_EVENTMAP_TYPE || lpObj->Type != OBJ_USER || lpObj->m_PlayerData->m_bEventMapEnterLoaded == false)
@@ -801,6 +807,8 @@ void CEventMapPoint::GDReqEnterCount(LPOBJ lpObj)
 // lifetime guarantee or new persistence protocol is implied.
 void CEventMapPoint::DGAnsEnterCount(PMSG_EVENTMAP_ENTERCOUNT* lpMsg, int iSize)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	std::lock_guard<std::recursive_mutex> lock(this->m_CountLock);
 
 	if(lpMsg == NULL || iSize != sizeof(*lpMsg) || lpMsg->h.c != 0xC1 || lpMsg->h.size != iSize || lpMsg->h.headcode != 0xFD || lpMsg->h.subcode != 0xFB || ObjectMaxRange(lpMsg->aIndex) == FALSE || gObjIsConnected(lpMsg->aIndex) == FALSE)
@@ -853,6 +861,8 @@ void CEventMapPoint::GDSaveEnterCount(LPOBJ lpObj)
 // lifetime guarantee or new persistence protocol is implied.
 void CEventMapPoint::GCSendEnterCount(LPOBJ lpObj, BYTE btType)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	std::lock_guard<std::recursive_mutex> lock(this->m_CountLock);
 
 	if(lpObj == NULL || lpObj->Type != OBJ_USER || lpObj->m_PlayerData == NULL)
@@ -894,6 +904,8 @@ void CEventMapPoint::GCSendEnterCount(LPOBJ lpObj, BYTE btType)
 // lifetime guarantee or new persistence protocol is implied.
 void CEventMapPoint::DayChange()
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	std::lock_guard<std::recursive_mutex> lock(this->m_CountLock);
 
 	for(int n = g_ConfigRead.server.GetObjectStartUserIndex(); n < g_ConfigRead.server.GetObjectMax(); n++)
@@ -939,6 +951,8 @@ void CEventMapPoint::UseEventItem(LPOBJ lpObj, int iPos)
 // requests cannot create multiple debits, and a rejected send clears ownership.
 void CEventMapPoint::GDReqEventMapEnter(LPOBJ lpObj, BYTE btEvent, BYTE btLevel, BYTE btTicketPos, int iPassPos)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if(lpObj == NULL || btLevel >= 7 || this->ValidateEnterItems(lpObj, btEvent, btTicketPos, iPassPos) == false)
 	{
 		return;
@@ -1099,6 +1113,8 @@ static void EventMapEnterUseItems(int aIndex, BYTE btTicketPos, BYTE btPassPos, 
 // inventory, party, Lua and map-move callbacks can call the close owner.
 void CEventMapPoint::DGAnsEventMapEnter(SDHP_ANS_EVENTMAP_ENTER* lpMsg, int iSize)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	if(lpMsg == NULL || iSize != sizeof(*lpMsg) || lpMsg->h.c != 0xC1 || lpMsg->h.size != iSize || lpMsg->h.headcode != 0xFD || lpMsg->h.subcode != 0x04 || ObjectMaxRange(lpMsg->aIndex) == FALSE)
 	{
 		return;

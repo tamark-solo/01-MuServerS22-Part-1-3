@@ -754,6 +754,8 @@ void CDarkSpirit::SetAutoModeIfActive()
 
 void CDarkSpirit::SetMode(ePetItem_Mode mode, int iTargetindex, bool bForceSend)
 {
+	CNetLock NetLock;	// the network lock first, see giocp.h
+
 	EnterCriticalSection(&this->m_SpiritCriti);
 
 	if ( this->m_iMasterIndex == -1 )

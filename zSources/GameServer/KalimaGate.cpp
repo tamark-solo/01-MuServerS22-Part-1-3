@@ -43,6 +43,7 @@ BOOL CKalimaGate::CreateKalimaGate(int iIndex, BYTE btLevel, BYTE cTX, BYTE cTY)
 	BOOL bKalimaGateCreateSucceed = FALSE;
 	int iMonsterIndex = -1;
 
+	bool bNet = CNetLock::Enter();	// the network lock first, see giocp.h
 	EnterCriticalSection(&this->m_critKalimaGate);
 
 	__try
@@ -209,6 +210,7 @@ BOOL CKalimaGate::CreateKalimaGate(int iIndex, BYTE btLevel, BYTE cTX, BYTE cTY)
 	__finally
 	{
 		LeaveCriticalSection(&this->m_critKalimaGate);
+		CNetLock::Leave(bNet);
 	}
 
 	return true;
@@ -441,6 +443,7 @@ int CKalimaGate::GetKalimaGateLevel(int iIndex)
 
 BOOL CKalimaGate::DeleteKalimaGate(int iKalimaGateIndex, int iCallOwnerIndex)
 {
+	bool bNet = CNetLock::Enter();	// the network lock first, see giocp.h
 	EnterCriticalSection(&this->m_critKalimaGate);
 
 	__try
@@ -461,6 +464,7 @@ BOOL CKalimaGate::DeleteKalimaGate(int iKalimaGateIndex, int iCallOwnerIndex)
 	__finally
 	{
 		LeaveCriticalSection(&this->m_critKalimaGate);
+		CNetLock::Leave(bNet);
 	}
 	return true;
 }
@@ -500,6 +504,7 @@ BOOL CKalimaGate::CreateKalimaGate2(int iIndex, int iMonMapNumber, BYTE cTX, BYT
 	BOOL bKalimaGateCreateSucceed = FALSE;
 	int iMonsterIndex = -1;
 
+	bool bNet = CNetLock::Enter();	// the network lock first, see giocp.h
 	EnterCriticalSection(&this->m_critKalimaGate);
 
 	__try
@@ -608,6 +613,7 @@ BOOL CKalimaGate::CreateKalimaGate2(int iIndex, int iMonMapNumber, BYTE cTX, BYT
 	__finally
 	{
 		LeaveCriticalSection(&this->m_critKalimaGate);
+		CNetLock::Leave(bNet);
 	}
 
 	return TRUE;

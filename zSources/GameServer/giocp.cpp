@@ -41,6 +41,7 @@ bool CIOCP::CreateGIocp(int server_port)
 	g_ServerPort=server_port;
 
 	InitializeCriticalSection(&criti);
+	m_bLockReady = true;
 
 	g_IocpThreadHandle=CreateThread( NULL, 0, (LPTHREAD_START_ROUTINE)IocpServerWorkerEP, this, 0, &ThreadID);
 
