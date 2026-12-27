@@ -19,6 +19,7 @@
 //		~ 5: Illusion Temple
 //		~ 6: Doppelganger
 //		~ 7: Boss Battle Together
+//		~ 9: Labyrinth of Dimensions (without this line the limit is 0 and nobody can enter)
 //
 //	Count: Maximum daily entries count
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -72,6 +73,7 @@
 		<Event Type="5" Count="1" Name="Illusion Temple" />
 		<Event Type="6" Count="4" Name="Doppelganger" />
 		<Event Type="7" Count="1" Name="Boss Battle Together" />
+		<Event Type="9" Count="1" Name="Labyrinth of Dimensions" />
 	</EntryDailyLimit>
 
 	<RewardLimit>

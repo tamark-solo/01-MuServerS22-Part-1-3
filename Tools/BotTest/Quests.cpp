@@ -451,17 +451,7 @@ bool CBot::DoQuest(const WORLD_QUEST& Quest, bool bLab)
 		}
 	}
 
-	if (Classes.empty() == false && bArea)
-	{
-		if (this->EnterQuestArea(Quest) == false)
-		{
-			return false;
-		}
-
-		BYTE btStart[4] = { 0xC1, 4, C2S_QUEST_ZONE, (BYTE)(Quest.iNpc == 941 ? 0x3A : 0x33) };
-		this->SendRaw(btStart, 4, false);
-	}
-	else if (Classes.empty() == false)
+	if (Classes.empty() == false && bArea == false)
 	{
 		int iMap = (Classes.count(412)) ? 42 : 41;
 
@@ -502,7 +492,27 @@ bool CBot::DoQuest(const WORLD_QUEST& Quest, bool bLab)
 		BYTE btAsk[4] = { 0xC1, 4, C2S_QUEST_EXP, 0x1C };	// what counts already
 		this->SendRaw(btAsk, 4, false);
 		this->Wait(800);
-		bool bAll = this->HuntFor(Classes, Killed, bArea ? 330000 : 600000);
+		bool bAll = false;
+
+		for (int iTry = 0; iTry < (bArea ? 4 : 1) && bAll == false; iTry++)	// killed or out of time in the area: once more from the lobby
+		{
+			if (bArea)
+			{
+				this->StayAlive();
+
+				if (this->EnterQuestArea(Quest) == false)
+				{
+					return false;
+				}
+
+				BYTE btStart[4] = { 0xC1, 4, C2S_QUEST_ZONE, (BYTE)(Quest.iNpc == 941 ? 0x3A : 0x33) };
+				this->Wait(iTry ? 3000 : 1500);
+				this->SendRaw(btStart, 4, false);
+			}
+
+			bAll = this->HuntFor(Classes, Killed, bArea ? 120000 * (Quest.iIndex == 8 ? 3 : 1) : 600000);
+		}
+
 		std::string strHex;
 
 		for (BYTE bt : this->Last(0xF6, 0x1C))

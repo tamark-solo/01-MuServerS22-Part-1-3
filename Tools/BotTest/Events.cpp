@@ -41,8 +41,15 @@ static CBot* BotByNumber(int iNumber)
 }
 
 // the bots iFirst .. iFirst + iCount - 1 meet at a place; the first one invites the others
-bool CBot::FormParty(int iFirst, int iCount, int iMap, int x, int y)
+bool CBot::FormParty(int iFirst, int iCount, int iMap, int x, int y, std::vector<BYTE> Ask)
 {
+	if (Ask.empty() == false)	// the button of the event brings a player to its platform first (gates 697, 698)
+	{
+		this->SendRaw(Ask.data(), (int)Ask.size(), false);
+		this->WaitFor([&] { return this->m_iMap == iMap && this->Distance(x, y) < 14; }, 20000);
+		this->Wait(1500);
+	}
+
 	int iPlace = this->m_iNumber - iFirst;
 
 	if (this->GoToMapPoint(iMap, x + iPlace % 3, y + iPlace / 3, 1) == false)
@@ -143,10 +150,35 @@ void CBot::PlayEvent(const std::string& strEvent, const std::set<int>& Maps, boo
 	while (GetTickCount() - dwStart < (DWORD)iMsec && Maps.count(this->m_iMap))
 	{
 		int iBefore = this->m_iKills;
-		this->EventHunt(Event, 15000);
+		bool bFort = this->m_iMap >= 69 && this->m_iMap <= 72;
+		this->EventHunt(Event, bFort ? 6000 : 15000);
 
-		if (this->m_iMap < 69 || this->m_iMap > 72 || this->m_iKills != iBefore)
+		if (bFort == false || this->m_iMap < 69 || this->m_iMap > 72 || this->m_iKills != iBefore)
 		{
+			continue;
+		}
+
+		// a gate of the fortress in the way: it is a monster and has to be broken
+		VIEW_OBJECT* lpDoor = NULL;
+
+		for (auto& Pair : this->m_View)
+		{
+			VIEW_OBJECT& Object = Pair.second;
+			bool bDoor = Object.iClass >= 524 && Object.iClass <= 528 && Object.iClass != 526 && Object.bDead == false && Object.bPlayer == false;
+			lpDoor = (bDoor && (lpDoor == NULL || this->Distance(Object.x, Object.y) < this->Distance(lpDoor->x, lpDoor->y))) ? &Object : lpDoor;
+		}
+
+		if (lpDoor != NULL)
+		{
+			int iDoor = lpDoor->iIndex;
+			this->Log("door %s (%d,%d) from (%d,%d)", lpDoor->strName.c_str(), lpDoor->x, lpDoor->y, this->m_iX, this->m_iY);
+			this->WalkTo(lpDoor->x, lpDoor->y, 2, 12000);
+
+			for (int i = 0; i < 40 && this->Find(iDoor) != NULL && this->Find(iDoor)->bDead == false && this->Attack(iDoor); i++)
+			{
+				this->StayAlive();
+			}
+
 			continue;
 		}
 
@@ -534,6 +566,31 @@ void CBot::CastleSiege()
 	}
 }
 
+// Kanturu: Moonstone Pendant, the gate of the Relics, Maya and the Nightmare
+void CBot::Kanturu()
+{
+	ITEM_WISH Wish;
+	Wish.iType = ITEMGET(13, 38);
+	this->MakeItem(Wish);
+	this->MoveItem(this->FindBagItem(ITEMGET(13, 38)), 10);
+
+	if (this->GoToNpc(367) == false)
+	{
+		this->Check("Event Kanturu: tới cổng", false, "đang ở " + g_World.MapName(this->m_iMap));
+		return;
+	}
+
+	static const std::set<int> s_Maps = { 39 };
+	this->TalkTo(367);
+	this->Wait(1500);
+	this->Check("Event Kanturu: cổng trả lời", this->Count(0xD1, 0x00) > 0, "D1:00 " + Hex(this->Last(0xD1, 0x00)));
+
+	if (this->EnterTogether("Kanturu", { 0xC1, 4, 0xD1, 0x01 }, 0xD1, 0x01, {}, true, s_Maps, 420000))
+	{
+		this->PlayEvent("Kanturu", s_Maps, false, 1500000);
+	}
+}
+
 void CBot::EventLab()
 {
 	std::string strWeapon;
@@ -543,6 +600,12 @@ void CBot::EventLab()
 	this->m_bReady = false;
 	int iMe = this->m_iNumber - g_Config.iFirst + 1;	// place among the bots of this run
 	auto Want = [&](int iEvent) { return g_Config.Skip.empty() || g_Config.Skip.count(iEvent) != 0; };	// -skip file: here the only events to try
+
+	if (g_Config.Skip.size() == 1 && g_Config.Skip.count(6) != 0)
+	{
+		this->Kanturu();
+		return;
+	}
 
 	if (g_Config.Skip.count(7) != 0)	// all bots together, only when it is asked for
 	{
@@ -601,8 +664,8 @@ void CBot::EventLab()
 		if (Want(1))	// two parties, the platform of Lugard in Loren Market
 		{
 			static const std::set<int> s_Maps = { 65, 66, 67, 68 };
-			this->FormParty(iFirst, 5, MAP_LOREN, iFirst == g_Config.iFirst ? 58 : 64, 238);
 			std::vector<BYTE> Ask = { 0xC1, 5, 0xBF, 0x0E, 0 };
+			this->FormParty(iFirst, 5, MAP_LOREN, iFirst == g_Config.iFirst ? 58 : 64, 234, Ask);
 
 			if (this->EnterTogether("Doppelganger", Ask, 0xBF, 0x0E, {}, bLeader, s_Maps, 400000))
 			{
@@ -615,8 +678,8 @@ void CBot::EventLab()
 		{
 			static const std::set<int> s_Maps = { 45, 46, 47, 48, 49 };
 			this->m_bReady = false;
-			this->FormParty(iFirst, 5, MAP_LOREN, iFirst == g_Config.iFirst ? 22 : 28, 236);
 			std::vector<BYTE> Ask = { 0xC1, 4, 0xBF, 0x70 };
+			this->FormParty(iFirst, 5, MAP_LOREN, iFirst == g_Config.iFirst ? 22 : 27, 235, Ask);
 			std::vector<BYTE> Accept = { 0xC1, 5, 0xBF, 0x71, 0 };
 
 			if (this->EnterTogether("Illusion Temple", Ask, 0xBF, 0x70, Accept, bLeader, s_Maps, 500000))
@@ -630,7 +693,7 @@ void CBot::EventLab()
 		{
 			static const std::set<int> s_Maps = { 103, 104, 105, 106 };
 			this->m_bReady = false;
-			this->FormParty(iFirst, 5, MAP_LOREN, iFirst == g_Config.iFirst ? 58 : 64, 238);
+			this->FormParty(iFirst, 5, MAP_LOREN, iFirst == g_Config.iFirst ? 58 : 64, 234, { 0xC1, 5, 0xBF, 0x0E, 0 });
 			int iLevel = this->m_iLevel + this->m_iMasterLevel;
 			std::vector<BYTE> Ask = { 0xC1, 8, C2S_DSN, 0x01, (BYTE)(iLevel <= 400 ? 0 : iLevel <= 500 ? 1 : iLevel <= 650 ? 2 : 3), 0, 0, 0 };
 			std::vector<BYTE> Accept = { 0xC1, 5, C2S_DSN, 0x02, 0 };
@@ -722,27 +785,8 @@ void CBot::EventLab()
 			this->Check("Event Labyrinth: rời", true, "đã ra " + g_World.MapName(this->m_iMap) + " sau " + Text(iZones) + " khu");
 		}
 	}
-	else if ((iMe >= 17 || (iMe <= 13 && Want(4) == false)) && Want(6))	// Kanturu: Moonstone Pendant, the gate of the Relics
+	else if ((iMe >= 17 || (iMe <= 13 && Want(4) == false)) && Want(6))
 	{
-		ITEM_WISH Wish;
-		Wish.iType = ITEMGET(13, 38);
-		this->MakeItem(Wish);
-		this->MoveItem(this->FindBagItem(ITEMGET(13, 38)), 10);
-
-		if (this->GoToNpc(367) == false)
-		{
-			this->Check("Event Kanturu: tới cổng", false, "đang ở " + g_World.MapName(this->m_iMap));
-			return;
-		}
-
-		static const std::set<int> s_Maps = { 39 };
-		this->TalkTo(367);
-		this->Wait(1500);
-		this->Check("Event Kanturu: cổng trả lời", this->Count(0xD1, 0x00) > 0, "D1:00 " + Hex(this->Last(0xD1, 0x00)));
-
-		if (this->EnterTogether("Kanturu", { 0xC1, 4, 0xD1, 0x01 }, 0xD1, 0x01, {}, true, s_Maps, 420000))
-		{
-			this->PlayEvent("Kanturu", s_Maps, false, 1500000);
-		}
+		this->Kanturu();
 	}
 }

@@ -270,10 +270,11 @@ public:
 	// --- events for parties (Events.cpp)
 	void EventLab();
 	void Crywolf();
+	void Kanturu();
 	void Arca();
 	void CastleSiege();
 	bool GmMove(int iMap, int x, int y);
-	bool FormParty(int iFirst, int iCount, int iMap, int x, int y);
+	bool FormParty(int iFirst, int iCount, int iMap, int x, int y, std::vector<BYTE> Ask = {});
 	bool EnterTogether(const std::string& strEvent, std::vector<BYTE> Ask, int iHead, int iSub, std::vector<BYTE> Accept, bool bLeader, const std::set<int>& Maps, int iMsec);
 	void PlayEvent(const std::string& strEvent, const std::set<int>& Maps, bool bPlayers, int iMsec);
 

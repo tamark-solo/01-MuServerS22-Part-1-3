@@ -1313,7 +1313,7 @@ bool CBot::AttackNow(int iTarget)
 
 	this->m_dwNextAttack = GetTickCount() + 900;
 
-	if (this->m_bPlainAttack == false && g_Config.bLab == false && this->ChooseSkill() != 0)
+	if (this->m_bPlainAttack == false && (g_Config.bLab == false || g_Config.iLabStep == 7) && this->ChooseSkill() != 0)
 	{
 		const WORLD_SKILL& Skill = g_World.m_Skills[this->m_iFightSkill];
 
