@@ -91,7 +91,7 @@ struct BOT_CONFIG
 	bool bLab = false;			// -lab 1: private server only, the bots are Game Masters and test everything with items they make
 	int iLabStep = -1;			// -step n: only this one
 	std::set<int> Skip;			// -skip file: numbers of the recipes that need no test any more
-	int iFocus = 0;				// -focus 1 Goblin, 2 Moss, 3 store, 4 bosses: every time this one
+	int iFocus = 0;				// -focus 1 Goblin, 2 Moss, 3 store, 4 bosses: every time this one, 5 only monsters
 	int iBots = 0;
 	int iFirst = 1;
 };
@@ -199,6 +199,7 @@ public:
 	bool OpenGoblin(bool bInventory);
 	void CloseGoblin(bool bInventory);
 	bool TestMix(int iMix, int iTries);
+	bool AddOption(int iFlag, const ITEM_WISH& Wish);
 	int EnchantMix(const WORLD_MIX& Mix, int iMain, const std::vector<std::pair<int, int>>& List);	// result of the server, -1 no answer
 	int ChaosMix(const WORLD_MIX& Mix, const std::vector<int>& Places, int iTimes, BAG_ITEM& Result);
 	bool MoveToBox(int iFrom);

@@ -53,6 +53,7 @@ enum WORLD_MIX_FLAG			// last field of a material of mix.bmd
 {
 	MIX_FLAG_EXCELLENT = 1,
 	MIX_FLAG_380 = 2,
+	MIX_FLAG_TAKES_380 = 3,		// ours: an item that can have the 380 option and does not have it yet
 	MIX_FLAG_ANCIENT = 4,
 	MIX_FLAG_HARMONY = 8,
 	MIX_FLAG_SOCKET = 16,

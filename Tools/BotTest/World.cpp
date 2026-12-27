@@ -222,7 +222,7 @@ bool CWorld::Load(const std::string& strData)
 		return false;
 	}
 
-	if (LoadXml(Doc, strData + "\\Items\\ItemSetType.xml") == false)
+	if (LoadXml(Doc, strData + "\\Items\\Ancient\\ItemSetType.xml") == false)
 	{
 		return false;
 	}
@@ -456,6 +456,11 @@ bool CWorld::LoadMixes(const std::string& strFile, const std::string& strData)
 			{
 				const int* m = &iValue[87 + n * 18];
 				Mix.Materials.push_back({ m[0] & 0xFFFF, (m[0] >> 16) & 0xFFFF, m[1], m[3], m[5], m[7], m[8], m[9], m[10], m[11], m[12], m[15], m[16], m[17] });
+			}
+
+			if (Mix.iCode == 36 && Mix.Materials.empty() == false)	// the item gets its 380 option here
+			{
+				Mix.Materials[0].iFlags = MIX_FLAG_TAKES_380;
 			}
 
 			if (Mix.iCode == 2004)	// one range over the three chaos weapons and all that lies between them

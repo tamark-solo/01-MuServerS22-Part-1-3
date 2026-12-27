@@ -137,8 +137,14 @@ void CBot::Moss()
 	}
 
 	int iDone = 0;
+	int iLarge = 0;	// something of 2 x 4 cells: the server wants that much room for every box
 
-	for (int i = 0; i < 12 && iDone < 3 && this->m_iMoney > 40000000; i++)
+	for (auto& Pair : g_World.m_Items)
+	{
+		iLarge = (Pair.second.iWidth == 2 && Pair.second.iHeight == 4) ? Pair.first : iLarge;
+	}
+
+	for (int i = 0; i < 12 && iDone < 3 && this->m_iMoney > 40000000 && this->FindFreePlace(iLarge) >= 0; i++)
 	{
 		const WORLD_MOSS& Section = g_World.m_Moss[RandomInt(0, (int)g_World.m_Moss.size() - 1)];
 		bool bPay = true;
@@ -762,7 +768,7 @@ bool CBot::FightBoss(int iIndex, int iMsec)
 void CBot::BossHunt()
 {
 	bool bInvasion = this->InvasionTime();
-	static std::map<int, DWORD> Seen;	// place of a boss: not again for half an hour
+	static std::map<int, DWORD> Seen;	// place of a boss: not again for half an hour (-focus 4: 3 minutes, to see it come back on a private server with short times)
 	std::vector<const WORLD_BOSS*> Bosses;
 
 	for (const WORLD_BOSS& Boss : g_World.m_Bosses)
@@ -776,7 +782,7 @@ void CBot::BossHunt()
 			bWarp = bWarp || (Warp.iMap == Boss.iMap && this->m_iLevel >= Warp.iMinLevel && (Warp.iMaxLevel < 0 || this->m_iLevel <= Warp.iMaxLevel) && this->m_iMoney >= Warp.iMoney * 3);
 		}
 
-		if (Boss.iMap >= 0 && bWarp && Boss.bInvasion == bInvasion && iLevel <= this->m_iLevel + 10 && g_World.m_Monsters[Boss.iMonster].iLife < 200000 && (Seen.count(iKey) == 0 || GetTickCount() - Seen[iKey] > 1800000))
+		if (Boss.iMap >= 0 && bWarp && Boss.bInvasion == bInvasion && iLevel <= this->m_iLevel + 10 && g_World.m_Monsters[Boss.iMonster].iLife < 200000 && (Seen.count(iKey) == 0 || GetTickCount() - Seen[iKey] > (DWORD)(g_Config.iFocus == 4 ? 180000 : 1800000)))
 		{
 			Bosses.push_back(&Boss);
 		}

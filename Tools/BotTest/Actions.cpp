@@ -104,7 +104,7 @@ void CBot::Play()
 					}
 
 					this->m_strDoing = "đi săn";
-					this->Hunt(g_Config.iFocus ? 5000 : RandomInt(60, 150) * 1000);
+					this->Hunt(g_Config.iFocus && g_Config.iFocus < 5 ? 5000 : RandomInt(60, 150) * 1000);
 					this->SpendPoints();
 					this->PutOnItems();
 
@@ -116,6 +116,11 @@ void CBot::Play()
 					if (this->InvasionTime() && RandomInt(0, 2) != 0)
 					{
 						this->BossHunt();
+						continue;
+					}
+
+					if (g_Config.iFocus == 5)
+					{
 						continue;
 					}
 
@@ -667,6 +672,7 @@ void CBot::Hunt(int iMsec)
 		}
 
 		UINT64 i64Exp = this->m_i64Exp;
+		int iFightLevel = this->m_iLevel;
 		int iMyKills = this->m_iKills;
 		this->m_iWatch = iTarget;
 		this->Log("attacks %s from (%d,%d), it is at (%d,%d)", strTarget.c_str(), this->m_iX, this->m_iY, this->Find(iTarget) ? this->Find(iTarget)->x : 0, this->Find(iTarget) ? this->Find(iTarget)->y : 0);
@@ -717,7 +723,8 @@ void CBot::Hunt(int iMsec)
 
 		if (this->m_iKills > iMyKills)
 		{
-			bool bExp = this->WaitFor([&] { return this->m_i64Exp != i64Exp; }, 2000);
+			// a kill that gives a level sends the 9C packet without experience (gObjLevelUp 140668D70)
+			bool bExp = this->WaitFor([&] { return this->m_i64Exp != i64Exp || this->m_iLevel != iFightLevel; }, 2000);
 			if (bExp == false && iHits < 4)
 			{
 				this->Log("no experience: only the last hit was mine");

@@ -152,6 +152,7 @@ static bool Fits(const BAG_ITEM& Item, const WORLD_MIX_MATERIAL& Material)
 		case MIX_FLAG_EXCELLENT: return Item.IsExcellent();
 		case MIX_FLAG_ANCIENT: return Item.IsAncient();
 		case MIX_FLAG_380: return Item.Is380();
+		case MIX_FLAG_TAKES_380: return Info.b380 && Item.Is380() == false;
 		case MIX_FLAG_SOCKET: return Info.iCategory == 2;
 		case MIX_FLAG_PENTAGRAM: return bPentagram;
 		case MIX_FLAG_EARRING: return Info.iKindA == 19;
@@ -652,8 +653,17 @@ int CBot::ChaosMix(const WORLD_MIX& Mix, const std::vector<int>& Places, int iTi
 	this->Pace();
 	this->Send(Msg, C2S_CHAOS_MIX);
 
-	if (this->Answer(iBefore, S2C_CHAOS_MIX_RESULT, 6000) == false)
+	this->WaitFor([&] { return this->Count(S2C_CHAOS_MIX_RESULT) != iBefore || this->Count(0x31) != iLists; }, 6000);
+
+	if (this->Answer(iBefore, S2C_CHAOS_MIX_RESULT, 600) == false)
 	{
+		// the 380 option mix (36) sends only the list of the box: main 0x0104EDD9 ends the mix with type 3 as a success
+		if (this->Count(0x31) != iLists && this->m_iMoney != iMoney && this->m_Box.empty() == false)
+		{
+			Result = this->m_Box.begin()->second;
+			return 1;
+		}
+
 		return -1;
 	}
 
@@ -975,9 +985,10 @@ bool CBot::WishFor(const WORLD_MIX& Mix, size_t iMaterial, ITEM_WISH& Wish)
 				case MIX_FLAG_NORMAL: bOk = bOk && bPlain; break;
 				case MIX_FLAG_EXCELLENT: bOk = bOk && bBound == false && (bPlain || Material.iKindA != 0); break;
 				case MIX_FLAG_ANCIENT: bOk = bOk && bBound == false && Info.iSetOption != 0 && (iIndex < 40 || Material.iCategory != 0); break;
-				case MIX_FLAG_380: bOk = bOk && Info.b380; break;
+				case MIX_FLAG_380:
+				case MIX_FLAG_TAKES_380: bOk = bOk && Info.b380; break;
 				case MIX_FLAG_SOCKET: bOk = bOk && Info.iCategory == 2 && iGroup <= 11 && bBound == false; break;
-				case MIX_FLAG_HARMONY: bOk = false; break;
+				case MIX_FLAG_HARMONY: bOk = bOk && bPlain; break;
 				case MIX_FLAG_EARRING: bOk = bOk && Info.iKindA == 19; break;
 				default: bOk = bOk && (Material.iKindA != 0 || Material.iCategory != 0 || bPlain); break;
 			}
@@ -1017,6 +1028,11 @@ bool CBot::WishFor(const WORLD_MIX& Mix, size_t iMaterial, ITEM_WISH& Wish)
 	Wish.iLuck = (Info.iSlot >= 0 && Info.iSlot <= 7) ? 1 : 0;
 	Wish.iOption = (Material.iOptionMin > 0) ? 4 : (Material.iStageMax != 255) ? RandomInt(Material.iStageMin, Material.iStageMax) : (Mix.iCode == 28) ? 1 : 0;	// the Fenrir wants an option, the client does not say so
 
+	if (Material.iFlags == MIX_FLAG_380)
+	{
+		Wish.iOption = 4;
+	}
+
 	if (Material.iFlags == MIX_FLAG_EXCELLENT)
 	{
 		Wish.strExc = "-3;2";
@@ -1037,12 +1053,95 @@ bool CBot::WishFor(const WORLD_MIX& Mix, size_t iMaterial, ITEM_WISH& Wish)
 	return true;
 }
 
+// /item makes no 380 and no Harmony option: the way of a player, Jewel of Guardian mix (36) and Jewel of Harmony
+bool CBot::AddOption(int iFlag, const ITEM_WISH& Wish)
+{
+	if (iFlag != MIX_FLAG_380 && iFlag != MIX_FLAG_HARMONY)
+	{
+		return true;
+	}
+
+	int iMix36 = 0;
+
+	while (iMix36 < (int)g_World.m_Mixes.size() && g_World.m_Mixes[iMix36].iCode != 36)
+	{
+		iMix36++;
+	}
+
+	for (int iTry = 0; iTry < 8; iTry++)
+	{
+		int iPos = this->FindBagItem(Wish.iType);
+
+		if (iPos < 0 && this->MakeItem(Wish))
+		{
+			iPos = this->FindBagItem(Wish.iType);
+		}
+
+		if (iPos < 0)
+		{
+			return false;
+		}
+
+		if (iFlag == MIX_FLAG_HARMONY)
+		{
+			if (this->Ensure(ITEMGET(14, 42), 0, 1, false) == false)
+			{
+				return false;
+			}
+
+			this->UseOn(ITEMGET(14, 42), iPos);
+			this->Wait(300);
+
+			if (this->m_Bag[iPos].btInfo[6] != 0 && this->m_Bag[iPos].btInfo[6] != 0xFF)
+			{
+				return true;
+			}
+
+			continue;
+		}
+
+		if (iMix36 >= (int)g_World.m_Mixes.size() || Wish.iLevel < 4)	// the recipe wants +4
+		{
+			return false;
+		}
+
+		for (size_t i = 1; i < g_World.m_Mixes[iMix36].Materials.size(); i++)
+		{
+			if (this->Ensure(g_World.m_Mixes[iMix36].Materials[i].iFrom, 0, 1, true) == false)
+			{
+				return false;
+			}
+		}
+
+		RunMix(this, iMix36, iPos);
+		iPos = this->FindBagItem(Wish.iType);
+
+		if (iPos >= 0 && this->m_Bag[iPos].Is380())
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
 bool CBot::TestMix(int iMix, int iTries)
 {
 	const WORLD_MIX& Mix = g_World.m_Mixes[iMix];
 
 	for (int iTry = 0; iTry < iTries; iTry++)
 	{
+		if (this->m_iMoney < Mix.iMoney + 100000000LL && this->m_iMoney < 1000000000)	// the free command of the test phase, 100 million each time
+		{
+			for (int n = 0; n < 12 && this->m_iMoney < 1500000000; n++)
+			{
+				int iHad = this->m_iMoney;
+				this->Chat("/zen");
+				this->WaitFor([&] { return this->m_iMoney != iHad; }, 1500);
+				this->Wait(1100);	// more than 6 lines less than a second apart: the server ends the game (PChatProc m_ChatFloodCount)
+			}
+		}
+
 		if (this->m_iMoney < Mix.iMoney)
 		{
 			s_State[iMix].strNote = "bot het zen";
@@ -1083,7 +1182,7 @@ bool CBot::TestMix(int iMix, int iTries)
 					this->ClearBag();
 				}
 
-				if (this->MakeItem(Wish))
+				if (this->MakeItem(Wish) && this->AddOption(Mix.Materials[0].iFlags, Wish))
 				{
 					iMain = this->FindMaterial(Mix.Materials[0], None);
 				}
@@ -1439,6 +1538,12 @@ void CBot::OpenTestBoxes()
 			return iNew >= 0 || this->m_Case.size() > iCase;
 		}, 4000);
 		this->Wait(500);
+
+		if (this->Count(0xD0, 0xF2) && this->Last(0xD0, 0xF2)[4] == 0xFE)	// no free 4 x 4 cells: the rule of the server
+		{
+			return;
+		}
+
 		bool bGone = this->m_Bag.count(iPos) == 0 || this->m_Bag[iPos].iType != iBox;
 		bool bInside = this->m_Bag.size() > iBag || this->m_Case.size() > iCase || (bGone && this->m_Bag.size() == iBag);
 		this->Check("Mở hộp đồ thử", bGone && (iNew >= 0 || bInside), g_World.ItemName(iBox) + (this->Count(0xD0, 0xF2) ? " (mã " + Text(this->Last(0xD0, 0xF2)[4]) + ")" : "") + (bGone ? "" : ": hộp vẫn còn trong túi") + (bInside ? ": đồ vào thẳng túi" : iNew >= 0 ? " ra " + g_World.ItemName(this->m_Ground[iNew].iType) + " +" + Text(this->m_Ground[iNew].iLevel) : ", không có gì rơi ra. " + this->m_strLastNotice));
