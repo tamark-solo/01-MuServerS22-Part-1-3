@@ -284,6 +284,8 @@ public:
 	int m_iGearLevel;		// level of the last visit to the smiths
 	int m_iLabStep;
 	int m_iKills;
+	int m_iFear = 0;	// levels a bot looks lower after deaths, one less with every kill
+	int HuntLevel() const { return max(1, this->m_iLevel - this->m_iFear); }
 	int m_iDeaths;
 	int m_iDisconnects;
 	std::string m_strDoing;

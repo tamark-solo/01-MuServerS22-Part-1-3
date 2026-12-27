@@ -567,6 +567,7 @@ void CBot::OnPacket(BYTE* p, int iSize)
 				this->m_bDead = true;
 				this->m_iLife = 0;
 				this->m_iDeaths++;
+				this->m_iFear = min(this->m_iFear + 6, this->m_iLevel * 2 / 3);
 				this->m_iLastAttacker = iKiller;
 				this->Log("killed by %s", this->m_View.count(iKiller) ? this->m_View[iKiller].strName.c_str() : std::to_string(iKiller).c_str());
 			}

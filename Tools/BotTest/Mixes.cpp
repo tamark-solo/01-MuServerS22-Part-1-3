@@ -948,7 +948,7 @@ static int RunMix(CBot* p, int iMix, int iMain)
 		{
 			strGot = g_World.ItemName(Result.iType) + " +" + Text(Result.iLevel) + (StackSize(Result.iType) ? " x" + Text(Result.iDurability) : "");
 
-			if (p->CountType(Result.iType) == 0)
+			if (p->CountType(Result.iType) == 0 && p->FindFreePlace(Result.iType) >= 0)	// no room: it stays in the box
 			{
 				strWrong += " " + g_World.ItemName(Result.iType) + " không vào túi;";
 			}

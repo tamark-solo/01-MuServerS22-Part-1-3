@@ -571,7 +571,7 @@ void CBot::Hunt(int iMsec)
 		{
 			VIEW_OBJECT& Object = Pair.second;
 
-			if (Object.bPlayer || Object.bNpc || Object.bDead || Object.iLevel > this->m_iLevel + 8 + this->m_iLevel / 8 || (Object.iLevel * 5 < this->m_iLevel * 2 && this->m_iLevel < 120) || g_World.IsSafe(this->m_iMap, this->m_iX, this->m_iY) ||
+			if (Object.bPlayer || Object.bNpc || Object.bDead || Object.iLevel > this->HuntLevel() + 8 + this->HuntLevel() / 8 || (Object.iLevel * 5 < this->HuntLevel() * 2 && this->m_iLevel < 120) || g_World.IsSafe(this->m_iMap, this->m_iX, this->m_iY) ||
 				this->Distance(Object.x, Object.y) > 9)
 			{
 				continue;
@@ -594,7 +594,7 @@ void CBot::Hunt(int iMsec)
 				int iMonster = g_World.m_Monsters[Spawn.iMonster].iLevel;
 				bool bHere = Spawn.iMap == this->m_iMap;
 
-				if (iMonster <= 0 || iMonster > this->m_iLevel + 3 + this->m_iLevel / 10 || (bHere == false && RandomInt(0, 9) != 0))
+				if (iMonster <= 0 || iMonster > this->HuntLevel() + 3 + this->HuntLevel() / 10 || (bHere == false && RandomInt(0, 9) != 0))
 				{
 					continue;
 				}
@@ -670,7 +670,7 @@ void CBot::Hunt(int iMsec)
 				for (auto& Pair : this->m_View)
 				{
 					VIEW_OBJECT& Object = Pair.second;
-					bSeen = bSeen || (Object.bPlayer == false && Object.bNpc == false && Object.bDead == false && Object.iLevel <= this->m_iLevel + 5 && Object.iLevel * 2 >= this->m_iLevel &&
+					bSeen = bSeen || (Object.bPlayer == false && Object.bNpc == false && Object.bDead == false && Object.iLevel <= this->HuntLevel() + 5 && Object.iLevel * 2 >= this->HuntLevel() &&
 						this->Distance(Object.x, Object.y) < 8);
 				}
 
@@ -746,6 +746,7 @@ void CBot::Hunt(int iMsec)
 
 		if (this->m_iKills > iMyKills)
 		{
+			this->m_iFear = max(0, this->m_iFear - 1);
 			// a kill that gives a level sends the 9C packet without experience (gObjLevelUp 140668D70)
 			bool bExp = this->WaitFor([&] { return this->m_i64Exp != i64Exp || this->m_iLevel != iFightLevel; }, 2000);
 			if (bExp == false && iHits < 4)

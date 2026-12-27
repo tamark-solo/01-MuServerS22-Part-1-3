@@ -67,6 +67,7 @@ Chương trình cho nhiều nhân vật giả vào GameServer đang chạy, dùn
 | 27/12 09:53-10:26 | Server riêng, `-lab 1`, 40 bot Game Master level 400 | 40 | xem dưới |
 | 27/12 10:32-11:32 | Server thật, exe `8ffe7066`, đủ việc mới (Goblin, Moss, chợ, boss) | 24, level 1-89 | 7.595 / 125: 79 lần là một nhân vật đứng hình khi chuyển server (lỗi 12, đã sửa), 38 lần túi đầy ở Moss và hộp quà, 8 lần lẻ (5 do bot chết giữa chừng nên mất thêm 4 % zen, 1 túi đầy, 1 câu chat không nghe thấy, 1 lần ép `2001` server không trả lời chưa rõ vì sao) |
 | 27/12 10:40-11:15 | Server riêng, exe mới, lịch boss rút ngắn, 207 công thức còn lại | tới 60 | xem dưới |
+| 27/12 11:53-12:54 | Server thật, exe `b4bdbda4`, tỷ lệ mới (exp x50, exc x10) | 24, level 13-101 | 9.502 / 13: 6 lần ép món đã mòn hết (GameServer_EXE lỗi 13), 4 lần đánh quái đứng sát khu an toàn Crywolf, 1 túi đầy, 1 người nghe đang chết, 1 đứng xa 12 ô. 185 lần chuyển server, không mất nhân vật nào |
 
 Trong 298 lần sai của lượt đầu, lỗi thật của server là bốn mục ở [GameServer_EXE: Lỗi do bot chơi thử tìm ra](GameServer_EXE.md#lỗi-do-bot-chơi-thử-tìm-ra-2026-12-27); phần còn lại do bot hiểu sai gói tin và đã sửa trong bot. Lượt đó có 736 lần hồi sinh, 63 lần đăng nhập, 90 lần đổi server và một lần bị đuổi khỏi game (lỗi 3).
 
@@ -86,6 +87,7 @@ Trong 298 lần sai của lượt đầu, lỗi thật của server là bốn m�
 - **Chợ cá nhân:** 19/19 lượt trọn vẹn sau khi sửa bảng `IGC_PersonalStore_Log`.
 - **Boss:** 45 loại gọi ra và hạ được, loại có túi đồ riêng đều rơi đồ. Bot level 120 tự đi tìm và hạ được Ice Queen.
 - **Boss hồi sinh (server riêng, `RegenTime` rút còn 2 phút):** Zaikan bị hạ lúc 11:10:33, 11:13:28, 11:16:28, 11:22:40; Hydra 11:14:02, 11:16:37, 11:19:53; Balrog 11:16:00, 11:19:05, 11:22:00. Bảng giờ của từng boss: [Rates_Audit](Rates_Audit_1.21.28.0.md).
+- **Exp mới trên server thật (27/12 11:53):** 479 con quái cho 441 lần lên cấp. Bot level 86-89 chết 780 lần ở Crywolf (quái level 97-118) nên không lên cấp; từ nay bot chết thì tìm quái yếu hơn 6 level, mỗi con hạ được thì lên lại 1.
 - **Tỷ lệ rơi mới (khoảng 1.800 quái, server riêng):** 13 món Excellent (0,72 %, đặt 1 %), 2 Jewel of Life, 3 Bless, 2 Soul, 3 Creation.
 
 **Event chạy trọn vẹn trên server riêng, lịch dời lại cho gần:**
