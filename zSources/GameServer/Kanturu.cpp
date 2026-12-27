@@ -509,17 +509,11 @@ int CKanturu::CheckEnterKanturu(int iUserIndex)
 
 		if (g_ConfigRead.server.GetServerType() != SERVER_CASTLE)
 		{
-			if ((gObj[iUserIndex].pInventory[7].m_Type < ITEMGET(12, 0) || gObj[iUserIndex].pInventory[7].m_Type > ITEMGET(12, 6) && gObj[iUserIndex].pInventory[7].m_Type < ITEMGET(12, 36)) &&
-				gObj[iUserIndex].pInventory[7].m_Type != ITEMGET(13, 30) &&
+			// every wing (ItemKindA 6, as gObjMoveGateCanFly): the 9.5 list of numbers knew 25 of the 126 wings, so the wings of the classes
+			// since Season 12 and of the 4th class were refused with "no wings"
+			if (GetItemKindA(gObj[iUserIndex].pInventory[7].m_Type) != ITEM_KIND_A_WING &&
 				gObj[iUserIndex].pInventory[gObj[iUserIndex].m_btInvenPetPos].m_Type != ITEMGET(13, 3) &&
-				gObj[iUserIndex].pInventory[gObj[iUserIndex].m_btInvenPetPos].m_Type != ITEMGET(13, 37) &&
-				gObj[iUserIndex].pInventory[7].m_Type != ITEMGET(12, 49) &&
-				gObj[iUserIndex].pInventory[7].m_Type != ITEMGET(12, 50) &&
-				!(gObj[iUserIndex].pInventory[7].m_Type >= ITEMGET(12, 36) && gObj[iUserIndex].pInventory[7].m_Type <= ITEMGET(12, 43)) &&
-				!(gObj[iUserIndex].pInventory[7].m_Type >= ITEMGET(12, 262) && gObj[iUserIndex].pInventory[7].m_Type <= ITEMGET(12, 265)) &&
-				gObj[iUserIndex].pInventory[7].m_Type != ITEMGET(12, 266) &&
-				gObj[iUserIndex].pInventory[7].m_Type != ITEMGET(12, 267) &&
-				gObj[iUserIndex].pInventory[7].m_Type != ITEMGET(12, 268))
+				gObj[iUserIndex].pInventory[gObj[iUserIndex].m_btInvenPetPos].m_Type != ITEMGET(13, 37))
 			{
 				g_Log.Add("[Kanturu][Core Gate] Fail: Wing Item is not exist [%s][%s] State(%d)-(%d)",
 					gObj[iUserIndex].AccountID, gObj[iUserIndex].Name,

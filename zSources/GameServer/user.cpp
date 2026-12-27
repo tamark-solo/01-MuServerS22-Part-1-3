@@ -9643,7 +9643,9 @@ BOOL gObjWingSprite(LPOBJ lpObj)
 
 	CItem * Wing = &lpObj->pInventory[7];
 
-	if (GetWingType(lpObj->pInventory[7].m_Type, WCF_ITEMNUMBER) != NONE_WING)
+	// ItemKindA 6, as gObjMoveGateCanFly (dump 14068D136): GetWingType knows the 25 wings of Season 9 only, so the wings of the 4th class, of
+	// the classes since Season 12 and the [Bound] ones gave no damage, no absorption and no option (ItemCalc.lua has their formulas)
+	if (GetItemKindA(lpObj->pInventory[7].m_Type) == ITEM_KIND_A_WING)
 	{
 		if ( Wing->m_Durability > 0.0f )
 		{

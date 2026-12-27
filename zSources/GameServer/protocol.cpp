@@ -4840,7 +4840,7 @@ bool GameProtocol::CGItemDropRequest(PMSG_ITEMTHROW * lpMsg, int aIndex, BOOL dr
 		pResult.Result = false;
 	}
 
-	if (GetWingType(lpObj->pInventory[lpMsg->Ipos].m_Type, WCF_ITEMNUMBER) != NONE_WING && g_ConfigRead.pk.bPkPenaltyDisable== FALSE)
+	if (GetItemKindA(lpObj->pInventory[lpMsg->Ipos].m_Type) == ITEM_KIND_A_WING && g_ConfigRead.pk.bPkPenaltyDisable== FALSE)
 	{
 		pResult.Result = false;
 	}

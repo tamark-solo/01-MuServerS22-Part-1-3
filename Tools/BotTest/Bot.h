@@ -233,6 +233,7 @@ public:
 
 	// --- skills (Skills.cpp)
 	void SkillLab();
+	void WingLab(std::vector<int>& Dummies);
 	bool HasSkill(int iSkill) const;
 	bool Cast(int iSkill, int iTarget, const std::vector<int>& Others, int iTurn = 0);
 	bool LearnSkill(int iSkill, std::string& strNote);

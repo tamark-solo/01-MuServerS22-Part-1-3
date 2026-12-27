@@ -718,6 +718,12 @@ void CBot::SkillLab()
 
 	this->MeasurePlain(strWeapon, Dummies);
 
+	if (g_Config.Skip.size() == 1 && g_Config.Skip.count(999) != 0)	// -skip with the number 999: the wings only
+	{
+		this->WingLab(Dummies);
+		return;
+	}
+
 	if (this->m_iNumber > 16)	// the second set of bots: master tree and the tree of the 4th class
 	{
 		this->MasterLab(Dummies, strWeapon);
@@ -832,6 +838,56 @@ void CBot::SkillLab()
 
 	WriteRows();
 	this->Say("thử xong " + std::string(s_szClass[this->m_iWantedClass]));
+}
+
+// what every wing of the class does for the plain attack (ItemCalc.lua Wings_CalcIncAttack)
+void CBot::WingLab(std::vector<int>& Dummies)
+{
+	double dBase = s_Normal[this->m_iNumber];
+	std::map<int, int> Kinds;	// one of each ItemKindB
+
+	for (auto& Pair : g_World.m_Items)
+	{
+		const WORLD_ITEM& Item = Pair.second;
+
+		if (Item.iSlot == 7 && Item.iKindA == 6 && Item.iClass[this->m_iWantedClass] != 0 && Item.iReqLevel <= this->m_iLevel && Item.strName.find("[PC]") == std::string::npos && Kinds.count(Item.iKindB) == 0)
+		{
+			Kinds[Item.iKindB] = Pair.first;
+		}
+	}
+
+	for (auto& Pair : Kinds)
+	{
+		ITEM_WISH Wish;
+		Wish.iType = Pair.second;
+
+		if (this->MakeItem(Wish) == false)
+		{
+			this->Log("no wing %s", g_World.ItemName(Wish.iType).c_str());
+			continue;
+		}
+
+		bool bOn = this->MoveItem(this->FindBagItem(Wish.iType), 7);
+		this->Wait(800);
+		std::string strWing = g_World.ItemName(Wish.iType);
+
+		if (bOn)
+		{
+			this->MeasurePlain(strWing, Dummies);
+			double dRate = dBase > 0 ? s_Normal[this->m_iNumber] / dBase * 100 - 100 : 0;
+			char szRate[32];
+			sprintf_s(szRate, "%.1f", dRate);
+			this->Check("Cánh: tăng sát thương", dRate > 8, std::string(s_szClass[this->m_iWantedClass]) + ", " + strWing + " (loại " + Text(Pair.first) + "): " + szRate + " %");
+			this->MoveItem(7, this->FindFreePlace(Wish.iType));
+			this->Wait(400);
+		}
+		else
+		{
+			this->Check("Cánh: đeo được", false, std::string(s_szClass[this->m_iWantedClass]) + ", " + strWing + ". " + this->m_strLastNotice);
+		}
+
+		this->ClearBag();
+	}
 }
 
 // a weapon skill, then two different combo skills in time: the blow of the combo comes on top (ComboAttack.cpp)
