@@ -141,4 +141,15 @@ Trong 298 lần sai của lượt đầu, lỗi thật của server là bốn m�
 - **Devil Square 1:** 10 người vào, người thứ 11 và 12 bị trả mã 5 (đủ chỗ). Đánh 8 phút, bảng kết quả, zen, quà hạng 1 (Jewel of Creation, Jewel of Bless) và hạng 2 (Jewel of Soul) vào Gremory Case, 60 giây sau về Event Square.
 - **Blood Castle 1:** 400 quái, mở cầu, phá cổng, 10 quái gác, phá tượng, nhặt Absolute Weapon, trả Archangel khi còn 128 giây. Người trả nhận Jewel of Chaos và Jewel of Creation, mỗi người còn sống một Jewel of Chaos, đều vào Gremory Case.
 - **Chaos Castle 1:** 12 người vào, đánh, nhặt Jewel of Bless, rơi khỏi sàn thì bị loại. Hết 10 phút còn 1 người và 24 quái nên không có người thắng; quà của người thắng chưa thử.
+- **Doppelganger:** quái nguyên sức thì hai đội level 1200 đều thua (con thứ ba vào vòng phép sau 1-5 phút). Hạ sức quái còn 3 % để thử nhánh thắng: một đội thắng ở phút thứ 10, quái canh rơi rương giữa trận, có rương cuối và 160.000.000 exp mỗi người.
+- **Illusion Temple:** hai đội năm người vào, lấy thánh vật ở Cursed Statue, đặt vào tượng, sang hiệp mới, bảng kết quả `BF:04`, về Event Square.
+- **Imperial Guardian:** đi hết ba khu ở bản đồ 69, 70 và 71, 28 quái, khoảng 3 tỷ exp, mỗi người một Jewel of Bless và một mảnh Artifact.
+- **Labyrinth of Dimensions:** ba bot đi qua 21-25 khu, 17 nhiệm vụ xong (gây sát thương, không dùng bình máu, không dùng bình mana). Nút rời chỉ chạy khi xong nhiệm vụ chính, trước đó ra bằng dịch chuyển.
+- **Kanturu:** ba trận Maya, Nightmare, Tower of Refinement, rồi server đưa ra Kanturu Remain.
+- **Raklion:** 15 trứng, Selupan qua các dạng và chết sau 21 giây với sáu bot chỉ số 30.000.
+- **Crywolf:** nếu không Elf nào nhận bàn thờ ở bước 3 thì thua ngay. Một Elf nhận bàn thờ thì trận mở, tượng cạn máu sau 33 giây vì chỉ có một Elf. Nhánh thắng (hạ Balgass) chưa thử.
+- **Acheron:** vào, tháp và quái ra theo giờ, hết giờ được đưa ra. Bot không có Pentagram nên không hạ được quái.
+- **Công thành:** đăng ký, nộp dấu, phá bốn tượng canh, hai công tắc và vương miện 60 giây, guild BotDo chiếm thành, đổi thuế Goblin và xem ngân khố. Chưa thử: phá cổng, mua cổng và tượng, thuế khu săn.
+- **Chưa thử được:** Tormented Square, Tormented Square Battle và Chaos Castle Survival chỉ chạy trên server BattleCore (DataServer riêng); Illusion Temple League đang tắt.
+- **Cánh (đo tay không, server riêng):** cánh nhỏ +12 đến 20 %, cánh 1 khoảng +12 %, cánh 2 +32 %, cánh 3 +39 %, Wings of Conqueror +70 %, đúng `ItemCalc.lua`. Vũ khí Blood Angel cộng thêm 3,5 lần điểm chỉ số vào mọi đòn (tùy chọn combo tự động 100 % trong `ItemOptionSystem_Exc.xml`), nên cầm chúng thì phần của cánh trông nhỏ đi.
 - Quái Blood Castle 1 đánh 335-581 mỗi đòn. Bot level 80 và cả level 380 mặc đồ shop, không cánh, không buff đều chết trong khoảng 10 giây đầu; bot thử trọn event được đặt 9.000 thể lực.

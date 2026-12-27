@@ -561,8 +561,18 @@ void CBot::GoToTower()
 {
 	static const int s_iTower[3][3] = { { 92, 89, 41 }, { 92, 188, 101 }, { 96, 162, 54 } };
 
-	for (const int* lpTower : s_iTower)
+	DWORD dwStart = GetTickCount();
+	int iMap = this->m_iMap;
+
+	for (int i = 0; GetTickCount() - dwStart < 150000; i++)	// the towers stand when the fight begins
 	{
+		const int* lpTower = s_iTower[i % 3];
+
+		if (this->m_iMap != iMap && this->m_iMap != 92 && this->m_iMap != 96)
+		{
+			return;
+		}
+
 		if (this->GmMove(lpTower[0], lpTower[1] - 2 + this->m_iNumber % 5, lpTower[2] + 3 + this->m_iNumber % 2) == false)
 		{
 			continue;
