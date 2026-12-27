@@ -40,6 +40,20 @@ Chương trình cho nhiều nhân vật giả vào GameServer đang chạy, dùn
 - **Quà event** (hạng Devil Square) vào kho Gremory Case, báo bằng S2C `4F:01`, món đồ ở byte 12.
 - **Sau khi chuyển bản đồ** client phải gửi `41`/`MOVE_DATA_LOADING_OK`. Gửi ngay lập tức thì gói này có thể tới trước lúc server ghi `RegenOk = 1` và nhân vật đứng kẹt; bot chờ 400 ms.
 
+## Ép đồ, Moss, chợ cá nhân
+
+- **`GameProtocol::PacketCheckTime`:** server chỉ nhận một gói thao tác đồ (chuyển đồ, ép, tách chồng, nhặt) mỗi 300 ms; gói tới sớm hơn bị trả `D3` mã 255 hoặc bỏ qua.
+- **Goblin:** nói chuyện với NPC 238 trả cửa sổ 3 (`m_IfState.type` 7). Công thức nhóm 12, 14–21 của `mix.bmd` đi qua `E8:03` (mở), `E8:01` (ép, nguyên liệu nằm trong túi), `E8:04` (đóng). Các nhóm khác bỏ đồ vào hộp bằng gói chuyển đồ (cờ đích 3, kết quả 3 là được), rồi `C2S 71`; hộp cần chồng đúng số lượng nên phải tách chồng trước (`E8:00`).
+- **Trả lời `E8:01`:** 0 thành công, 1 thất bại, 2 thiếu zen, 7 sai nguyên liệu. Mã 1 mà zen không đổi là bị từ chối (nhẫn, dây chuyền, đồ `[Bound]` với ngọc), giống dump.
+- **Trả lời `S2C 1C`:** 1 thành công kèm món đồ (ô 0 của hộp), 0 thất bại: server xóa hộp mà không gửi lại danh sách, client tự xóa. Ghép nhiều lần một lượt (`MixCount` 2–32, hỏi chỗ trống bằng `88` trước): đầu tiên mã 16 với một bit cho mỗi lần, sau đó mỗi món một gói mã 1 có vị trí ở byte 19; thuốc gộp thành một chồng.
+- **Zen của `mix.bmd`:** byte thấp của `int32 [15]` là loại: `A` giá cố định, `B` nhân với tỷ lệ (vũ khí Chaos, cánh 2.5), `C`, `D` ở công thức 15, 16, 35. Cờ nguyên liệu (`int32 [17]` của mỗi nguyên liệu): 1 hoàn hảo, 2 đồ 380, 4 đồ thần, 8 Harmony, 16 socket, 32 pentagram, 64 bông tai, 128 đồ thường; `[1..6]` là khoảng `Type`, `KindA`, `KindB`.
+- **Thẻ Ability** (3001–3009) vào kho thẻ (`71:18`), kết quả ở `71:02`; cần class bậc 5.
+- **Hộp quà trong túi** mở bằng `C2S D0:F2` (vị trí `WORD`), đồ vào Gremory Case hoặc túi. Lấy đồ khỏi Gremory Case (`4F:02`) cần một khoảng trống 4x4 trong túi (mã 4).
+- **Moss (NPC 492, Elbeland):** trả lời bằng `70:11` (số rương mở), quay bằng `C2S 70:10`, đồ về bằng `70:12`; hai lần quay cách nhau 500 ms.
+- **Chợ cá nhân (`7C`):** bày hàng `08`, mở/đóng `0A` (chỉ trong khu an toàn), danh sách `00`, hàng của một shop `02`, chi tiết `04`, mua `05`, hàng của mình `06`/`07`, rút `09` (chỉ khi cửa hàng đã đóng). Đồ mua và tiền bán đều vào Gremory Case; tiền là món `(14,15)` với số zen trong `serial`.
+- **Tầm nhìn tối đa 75 đối tượng** (`MAX_VIEWPORT`), tính cả đồ dưới đất và đồ được thêm trước: quá nhiều đồ rơi quanh một chỗ thì không thấy NPC. Bản gốc cũng vậy.
+- **Quái đang đi khi vào tầm nhìn:** gói `13` có vị trí hiện tại và vị trí đích; phải dùng đích, nếu không mọi đòn đánh ở xa bị bỏ.
+
 ## Kết quả các lượt chạy
 
 | Lượt | Server | Bot | Lần kiểm đúng / sai |
@@ -47,8 +61,19 @@ Chương trình cho nhiều nhân vật giả vào GameServer đang chạy, dùn
 | 27/12 00:24-02:04 | Server thật, exe 26/12 23:16 | 24, level 1-89 | 10.444 / 298 |
 | 27/12 02:19-02:57 | Server riêng, exe đã sửa, database sao chép, 12 bot level 380 chỉ số cao | 24, đủ 16 class | 4.028 / 3 (lúc 02:41) |
 | 27/12 02:57-03:35 | Như trên, thêm bản sửa cầu Blood Castle | 24 | 3.999 / 16, đều do bot |
+| 27/12 09:14-10:14 | Server thật, exe `59433e29` (đã sửa năm lỗi đầu) | 24, level 1-89 | 10.977 / 7, đều do bot |
+| 27/12 09:53-10:26 | Server riêng, `-lab 1`, 40 bot Game Master level 400 | 40 | xem dưới |
 
 Trong 298 lần sai của lượt đầu, lỗi thật của server là bốn mục ở [GameServer_EXE: Lỗi do bot chơi thử tìm ra](GameServer_EXE.md#lỗi-do-bot-chơi-thử-tìm-ra-2026-12-27); phần còn lại do bot hiểu sai gói tin và đã sửa trong bot. Lượt đó có 736 lần hồi sinh, 63 lần đăng nhập, 90 lần đổi server và một lần bị đuổi khỏi game (lỗi 3).
+
+**Ép đồ, Moss, chợ, boss trên server riêng (27/12, exe `8ffe7066`):**
+
+- **Goblin:** 2.833 trong 3.332 dòng công thức của client ra đúng món, trừ đúng nguyên liệu và zen; 2.392 dòng là đồ Ruud. Tỷ lệ thành công khớp với client (đo ở các mức có từ 12 lần ép trở lên). Đăng nhập lại sau mỗi 25 công thức: 234/234 lần túi đồ trên màn hình giống server.
+- **Chưa ra món (499 dòng):** 240 dòng mã `501` (chưa có trong server) và mã `58` (client không có tên); mã `18` chỉ guild giữ thành; đồ option 380 và Harmony vì `/item` không tạo được; tinh thể gom theo số đếm (608, 634, 635); phần còn lại chủ yếu là đồ Imperial, Temple Guard, Dominion mà bot chưa tạo được món chính.
+- **Ghép 3 lần một lượt:** 13 mã, 46/46 lần đúng (trước đây chưa thử).
+- **Moss:** 845/845 lần quay đúng ở cả 11 rương.
+- **Chợ cá nhân:** 19/19 lượt trọn vẹn sau khi sửa bảng `IGC_PersonalStore_Log`.
+- **Boss:** 45 loại gọi ra và hạ được, loại có túi đồ riêng đều rơi đồ. Bot level 120 tự đi tìm và hạ được Ice Queen.
 
 **Event chạy trọn vẹn trên server riêng, lịch dời lại cho gần:**
 

@@ -1,6 +1,6 @@
 //////////////////////////////////////////////////////////////////////
 // Main.cpp
-// BotTest.exe [-bots 8] [-first 1] [-minutes 60] [-root C:\MuServer] [-server 127.0.0.1] [-port 56900] [-report folder]
+// BotTest.exe [-bots 8] [-first 1] [-minutes 60] [-root C:\MuServer] [-client MuClient] [-server 127.0.0.1] [-port 56900] [-report folder]
 // Simulated players for the running server; see README.md.
 #include "stdafx.h"
 #include <deque>
@@ -56,6 +56,8 @@ static std::string BotPassword(const std::string& strFile)
 
 	return strPassword;
 }
+
+void WriteMixTable();	// Mixes.cpp
 
 static volatile bool g_bStop = false;
 
@@ -170,6 +172,7 @@ int main(int argc, char** argv)
 	std::string strFolder = szModule;
 	strFolder.resize(strFolder.rfind('\\'));
 	std::string strReport = strFolder + "\\..\\BaoCao";
+	std::string strClient = strFolder + "\\..\\..\\..\\MuClient";
 	SetConsoleOutputCP(CP_UTF8);
 	setvbuf(stdout, NULL, _IONBF, 0);
 
@@ -179,8 +182,21 @@ int main(int argc, char** argv)
 
 		if (strName == "-bots") iBots = max(1, min(60, atoi(argv[i + 1])));
 		else if (strName == "-first") iFirst = max(1, atoi(argv[i + 1]));
-		else if (strName == "-minutes") iMinutes = atoi(argv[i + 1]);
+		else if (strName == "-minutes") iMinutes = max(atoi(argv[i + 1]), atof(argv[i + 1]) > 0 ? 1 : 0);
 		else if (strName == "-check") g_Config.bCheck = atoi(argv[i + 1]) != 0;
+		else if (strName == "-lab") g_Config.bLab = atoi(argv[i + 1]) != 0;
+		else if (strName == "-step") g_Config.iLabStep = atoi(argv[i + 1]);
+		else if (strName == "-focus") g_Config.iFocus = max(0, min(4, atoi(argv[i + 1])));
+		else if (strName == "-skip")
+		{
+			std::ifstream In(argv[i + 1]);
+
+			for (int iMix; In >> iMix;)
+			{
+				g_Config.Skip.insert(iMix);
+			}
+		}
+		else if (strName == "-client") strClient = argv[i + 1];
 		else if (strName == "-root") strRoot = argv[i + 1];
 		else if (strName == "-server") g_Config.strServer = argv[i + 1];
 		else if (strName == "-port") g_Config.iPort = atoi(argv[i + 1]);
@@ -193,6 +209,16 @@ int main(int argc, char** argv)
 
 	if (g_World.Load(strRoot + "\\Data") == false || g_Report.Open(strReport) == false)
 	{
+		return 1;
+	}
+
+	g_World.LoadMixes(strClient + "\\Data\\Local\\mix.bmd", strRoot + "\\Data");
+	g_Config.iBots = iBots;
+	g_Config.iFirst = iFirst;
+
+	if (g_Config.bLab && g_Config.iPort == 56900)	// the bots make items for themselves: never on the server of the players
+	{
+		printf("-lab is for a private server on another port\n");
 		return 1;
 	}
 
@@ -242,6 +268,7 @@ int main(int argc, char** argv)
 
 			g_Report.SetStatus(strRows);
 			g_Report.Write();
+			WriteMixTable();
 		}
 
 		Sleep(10);
@@ -249,6 +276,7 @@ int main(int argc, char** argv)
 
 	WatchServerLogs(strRoot);
 	g_Report.Write();
+	WriteMixTable();
 	printf("%s\n", (g_Report.m_strFolder + "\\bao-cao.html").c_str());
 	return 0;
 }

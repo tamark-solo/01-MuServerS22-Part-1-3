@@ -55,6 +55,8 @@
     <ClCompile Include="Report.cpp" />
     <ClCompile Include="Bot.cpp" />
     <ClCompile Include="Actions.cpp" />
+    <ClCompile Include="Mixes.cpp" />
+    <ClCompile Include="Market.cpp" />
     <ClCompile Include="..\..\zSources\GameServer\KeyGenerater.cpp" />
     <ClCompile Include="..\..\zSources\GameServer\SessionCryptor.cpp" />
     <ClCompile Include="..\..\zSources\GameServer\ProtocolTranslate.cpp" />

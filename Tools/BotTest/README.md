@@ -26,7 +26,18 @@ Số bot và thời gian khác: `.\Chay-Bot.ps1 -Bots 24 -Minutes 0` (0 là ch�
 | Với người thật | Nhận lời mời party, giao dịch (bấm OK sau bạn, không đặt gì), thách đấu; trả lời tin nhắn riêng |
 | Event | Devil Square, Blood Castle, Chaos Castle theo lịch server: mua vé, vào, đánh quái, bảng kết quả, trở về |
 
-Bot chưa làm: ép đồ ở Chaos Machine, guild, Castle Siege, chợ cá nhân, X-Shop, nhiệm vụ và các event khác.
+| Chaos Goblin | Tự mua nguyên liệu và ép theo công thức trong `mix.bmd` của client: +1 tới +15, vũ khí Chaos, cánh, trái cây, thuốc, đồ Ruud (đồ lấy từ hộp `[TEST]`). Kiểm: server có nhận công thức không, trừ đúng nguyên liệu và zen, ra đúng món |
+| Moss | Quay rương bằng zen hoặc ngọc: trừ đúng giá, món ra có trong `MiracleBoxShop.xml` và vào túi |
+| Chợ cá nhân | Một bot bày hàng, bot khác tìm và mua: chặn giá sai, đồ và tiền vào Gremory Case, thuế 1 %, đóng cửa hàng, rút hàng |
+| Boss | Lập nhóm đi tìm boss vừa sức; giờ Golden Invasion thì đi săn quái vàng. Kiểm: hạ được, đồ rơi |
+
+Bot chưa làm: guild, Castle Siege, X-Shop, nhiệm vụ, pentagram, socket, Pet Trainer và các event khác.
+
+## Thử riêng từng việc
+
+`bin\BotTest.exe -focus N` cho bot làm mãi một việc: 1 ép đồ, 2 quay Moss, 3 chợ cá nhân, 4 săn boss.
+
+`-lab 1` chỉ dành cho **server riêng** với database sao chép (không chạy ở cổng 56900): bot là Game Master, tự tạo nguyên liệu bằng `/item` rồi thử hết 3.330 công thức của client, ghép nhiều lần một lượt, mọi rương Moss, chợ cá nhân và gọi từng boss ra để hạ. `-step 0..4` chọn một phần. Kết quả từng công thức nằm trong `ep-do.csv` của thư mục báo cáo.
 
 ## Đọc báo cáo
 
@@ -55,7 +66,9 @@ Vài dòng dễ hiểu nhầm: chết thì mất khoảng 4 % zen và có thể 
 | `Connection.*` | Socket, bộ lọc XOR, mã hóa phiên, bảng opcode của `ProtocolTranslate.cpp` theo chiều ngược |
 | `Bot.*` | Đọc gói tin, bước đi, đánh, dịch chuyển; mỗi bot là một fiber |
 | `Actions.cpp` | Các việc của bot và lời kiểm (`Check`) |
-| `World.*` | Bản đồ, quái, NPC, đồ, lịch event đọc từ `C:\MuServer\Data` |
+| `Mixes.cpp` | Chaos Goblin |
+| `Market.cpp` | Moss, Gremory Case, chợ cá nhân, boss |
+| `World.*` | Bản đồ, quái, NPC, đồ, lịch event đọc từ `C:\MuServer\Data`; công thức ép đọc từ `MuClient\Data\Local\mix.bmd` |
 | `Report.*` | Báo cáo |
 
 Chương trình dùng thẳng struct gói tin của `zSources/GameServer`. Khi các struct đó đổi, chạy lại `Build-Bot.ps1`. Phiên bản và serial client đọc từ `Common.ini`.

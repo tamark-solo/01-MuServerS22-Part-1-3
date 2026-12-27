@@ -1193,7 +1193,7 @@ void CEnchantItemMix::UpperWingMix(LPOBJ lpObj, PMSG_REQ_ENCHANT_ITEM_MIX * lpMs
 	int iChaosItem = ITEMGET(12,406);
 	int iMaxRate = 0;
 	int iLuckRate = 0;
-	int iMoney = 10000000;
+	int iMoney = 15000000;	// 3rd wings (2008, 39): mix.bmd of the client 1.21.28.0, the dump takes 10000000
 	int iJewels = 0;
 	int iTable = WING_TABLE_THIRD;
 	bool bForClass = false;
@@ -1492,7 +1492,19 @@ void CEnchantItemMix::BoundWingMix(LPOBJ lpObj, PMSG_REQ_ENCHANT_ITEM_MIX * lpMs
 
 	this->LogMixItems(lpObj, szMix, lpMsg->btMainPos, lpMsg->btItemCount, lpMsg->Item);	// dump 1404A8846 / 1404A8DB0
 
-	if (this->StartMix(lpObj, bSecond ? 100000 : 1000000, 100, szMix) == false)
+	// mix.bmd of the client 1.21.28.0: 100000 for the 2nd wings, 250000 for the 3rd wings and 1000000 when they are made out of a [Bound]
+	// 2nd wing (the bound 2nd wings of the table); the dump takes 1000000 for every 3rd wing
+	int iMoney = bSecond ? 100000 : 250000;
+
+	for (int i = 0; bSecond == false && i < WING_TABLE_SIZE; i++)
+	{
+		if (this->m_iWingTable[WING_TABLE_BOUND_SECOND + i] == lpItem->m_Type)
+		{
+			iMoney = 1000000;
+		}
+	}
+
+	if (this->StartMix(lpObj, iMoney, 100, szMix) == false)
 	{
 		return;
 	}

@@ -265,7 +265,7 @@ Verificação estática completa do sistema de Dark Spirit / Divine Spirit e ata
 | Địa chỉ | Nội dung |
 | :--- | :--- |
 | `0x00A84390` | So một món với một nguyên liệu của công thức `Mix.bmd` (bản ghi 72 byte): level `+0x1C/+0x20`, option `+0x24/+0x28` (option x4), độ bền `+0x2C/+0x30`. So khoảng bằng `0x00698DA2` |
-| `0x00A9FCB2` | Tạo gói `E8:01`: mã ghép (4), mã món (4), ô món chính (1), `WORD` = 1, số nguyên liệu (1), mỗi nguyên liệu 7 byte. 10 nơi gọi |
+| `0x00A9FCB2` | Tạo gói `E8:01`: mã ghép (4), mã món (4), ô món chính (1), `WORD` = 1, số nguyên liệu (1), mỗi nguyên liệu 7 byte: mã món (4), ô đầu tiên của nó trong túi (1), `WORD` tổng số lượng. Mỗi loại nguyên liệu một dòng dù nằm ở nhiều chồng (`0x00AA0C81`). 10 nơi gọi |
 | `0x00940A94`, `0x00940B38` | Gửi `E8:04` (đóng) và `E8:03` (mở); `0x008A99E8` gửi `E8:00` (tách chồng) |
 | `0x010571F8` | Nhận `E8`: `00` → `0x00FF9EDE`, `01` → `0x00FEE129`, `02` → `0x01012C83` |
 | `0x074846C8` | Khóa dùng đồ: đặt 10 khi gửi yêu cầu dùng hoặc ghép, bằng 0 mới được gửi tiếp. Server trả lời thì mở; `0x009D9E0A` tự mở sau 1 giây |

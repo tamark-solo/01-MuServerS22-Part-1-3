@@ -41,6 +41,7 @@ struct VIEW_ITEM
 	int x, y;
 	int iType;
 	int iLevel;
+	int iDurability;
 	bool bTried;
 };
 
@@ -50,6 +51,33 @@ struct BAG_ITEM
 	int iLevel;
 	int iDurability;
 	BYTE btInfo[15];	// MAX_ITEM_INFO
+
+	int Option() const { return (this->btInfo[1] & 3) + ((this->btInfo[3] & 0x40) ? 4 : 0); }
+	bool IsLucky() const { return (this->btInfo[1] & 4) != 0; }
+	bool IsExcellent() const { return (this->btInfo[3] & 0x3F) != 0; }
+	bool IsAncient() const { return this->btInfo[4] != 0 && this->btInfo[4] != 0xFF; }
+	bool Is380() const { return (this->btInfo[5] & 8) != 0; }
+};
+
+struct CASE_ITEM	// Gremory Case
+{
+	int iStorage;
+	int iType;
+	DWORD dwSerial;
+	DWORD dwDate;
+};
+
+struct ITEM_WISH	// /item of a Game Master bot on a private server
+{
+	int iType = -1;
+	int iLevel = 0;
+	int iCount = 0;			// durability / pieces, 0: as usual
+	int iSkill = 0;
+	int iLuck = 0;
+	int iOption = 0;
+	std::string strExc = "-1";
+	int iSet = 0;
+	int iSockets = 0;
 };
 
 struct BOT_CONFIG
@@ -60,6 +88,12 @@ struct BOT_CONFIG
 	std::string strSerial;
 	std::string strPassword;
 	bool bCheck = false;		// -check 1: the first two bots repeat the errors found so far, then play on
+	bool bLab = false;			// -lab 1: private server only, the bots are Game Masters and test everything with items they make
+	int iLabStep = -1;			// -step n: only this one
+	std::set<int> Skip;			// -skip file: numbers of the recipes that need no test any more
+	int iFocus = 0;				// -focus 1 Goblin, 2 Moss, 3 store, 4 bosses: every time this one
+	int iBots = 0;
+	int iFirst = 1;
 };
 
 extern BOT_CONFIG g_Config;
@@ -77,6 +111,7 @@ public:
 
 	// --- fiber side
 	void Wait(int iMsec);
+	void Pace();				// the server takes one item packet in 300 ms (GameProtocol::PacketCheckTime)
 	template <class T> bool WaitFor(T Condition, int iMsec)
 	{
 		DWORD dwStart = GetTickCount();
@@ -119,7 +154,7 @@ public:
 
 	// --- basics
 	bool WalkTo(int x, int y, int iRange, int iMsec = 90000);
-	bool WarpTo(int iMap);
+	bool WarpTo(int iMap, int iIndex = -1);	// iIndex: this line of the M window, also inside the same map
 	bool GoToMapPoint(int iMap, int x, int y, int iRange);
 	void Chat(const std::string& strText);
 	void Whisper(const std::string& strName, const std::string& strText);
@@ -157,6 +192,40 @@ public:
 	bool LeaveParty();
 	void SkinShop();
 	void Duel();
+
+	// --- the Chaos Goblin (Mixes.cpp)
+	void Craft();					// what a player can do with the things on sale
+	void CraftLab();				// every recipe of the client
+	bool OpenGoblin(bool bInventory);
+	void CloseGoblin(bool bInventory);
+	bool TestMix(int iMix, int iTries);
+	int EnchantMix(const WORLD_MIX& Mix, int iMain, const std::vector<std::pair<int, int>>& List);	// result of the server, -1 no answer
+	int ChaosMix(const WORLD_MIX& Mix, const std::vector<int>& Places, int iTimes, BAG_ITEM& Result);
+	bool MoveToBox(int iFrom);
+	void EmptyBox(bool bQuiet = false);
+	bool MakeItem(const ITEM_WISH& Wish);
+	bool Ensure(int iType, int iLevel, int iCount, bool bExact);
+	bool WishFor(const WORLD_MIX& Mix, size_t iMaterial, ITEM_WISH& Wish);
+	int FindMaterial(const WORLD_MIX_MATERIAL& Material, const std::set<int>& Used) const;
+	int CountType(int iType, int iLevel = -1) const;	// in the bag only
+	void ClearBag();
+	bool SplitStack(int iPos, int iCount);
+	bool TryLiveMix(int iMix);
+	bool UseOn(int iJewel, int iTarget);
+	void MassMixLab();
+
+	// --- Moss, personal store, bosses (Market.cpp)
+	void Moss();
+	void MossLab();
+	bool GambleMoss(const WORLD_MOSS& Section);
+	void PersonalStore();
+	void StoreLab();
+	int CollectCase(const std::string& strWhat);
+	void BossHunt();
+	void BossLab();
+	bool InvasionTime() const;
+	bool FightBoss(int iIndex, int iMsec);
+	void OpenTestBoxes();
 	bool VisitEvent();
 	void EventHunt(const WORLD_EVENT& Event, int iMsec);
 	void PutOnItems();
@@ -203,12 +272,16 @@ public:
 	std::map<int, VIEW_OBJECT> m_View;
 	std::map<int, VIEW_ITEM> m_Ground;
 	std::map<int, BAG_ITEM> m_Bag;
+	std::map<int, BAG_ITEM> m_Box;		// chaos box
+	std::vector<std::vector<BYTE>> m_MixAnswers;	// S2C_CHAOS_MIX_RESULT since the last mix
+	std::vector<CASE_ITEM> m_Case;
 	std::vector<int> m_Skills;
 	std::vector<std::string> m_Party;
 	std::vector<std::string> m_Gifts;	// what came into the Gremory Case
 	DWORD m_dwNextPotion;
 	int m_iPotionRefused;	// 0x26 with FD: the use was refused
 	int m_iGearLevel;		// level of the last visit to the smiths
+	int m_iLabStep;
 	int m_iKills;
 	int m_iDeaths;
 	int m_iDisconnects;
@@ -253,6 +326,7 @@ private:
 	LPVOID m_lpFiber;
 	DWORD m_dwWake;
 	DWORD m_dwNextLive;
+	DWORD m_dwLastSend;
 	bool m_bMoving;
 	int m_iPositionSets;
 	bool m_bLoading;		// a map was just loaded: the answer goes out some 100 ms later, as from a client
@@ -269,6 +343,30 @@ private:
 	bool m_bLoginSent;
 	std::deque<std::string> m_Recent;
 	FILE* m_lpLog;
+};
+
+std::string Num(__int64 iValue);
+int ItemType(const BYTE* p);
+
+// two bots in one scene; both are free again when it ends, also after a lost connection
+struct SCENE
+{
+	CBot* a;
+	CBot* b;
+	bool bReady;
+
+	SCENE(CBot* lpA, CBot* lpB) : a(lpA), b(lpB)
+	{
+		a->m_bBusy = b->m_bBusy = true;
+		b->m_bHold = true;
+		bReady = a->WaitFor([&] { return b->m_bHolding; }, 25000);	// it ends its walk or its fight first
+	}
+
+	~SCENE()
+	{
+		a->m_bBusy = b->m_bBusy = false;
+		b->m_bHold = false;
+	}
 };
 
 extern std::vector<CBot*> g_Bots;

@@ -10,9 +10,7 @@
 #include "KeyGenerater.h"
 #include "Bot.h"
 
-int ItemType(const BYTE* p);
-
-static std::string Num(__int64 iValue)
+std::string Num(__int64 iValue)
 {
 	std::string s = std::to_string(iValue < 0 ? -iValue : iValue);
 
@@ -23,27 +21,6 @@ static std::string Num(__int64 iValue)
 
 	return (iValue < 0) ? "-" + s : s;
 }
-
-// two bots in one scene; both are free again when it ends, also after a lost connection
-struct SCENE
-{
-	CBot* a;
-	CBot* b;
-	bool bReady;
-
-	SCENE(CBot* lpA, CBot* lpB) : a(lpA), b(lpB)
-	{
-		a->m_bBusy = b->m_bBusy = true;
-		b->m_bHold = true;
-		bReady = a->WaitFor([&] { return b->m_bHolding; }, 25000);	// it ends its walk or its fight first
-	}
-
-	~SCENE()
-	{
-		a->m_bBusy = b->m_bBusy = false;
-		b->m_bHold = false;
-	}
-};
 
 // the arrows of a bow, the bolts of a crossbow, 0 for the other weapons
 static int AmmoOf(int iType)
@@ -81,7 +58,7 @@ static bool CanWear(const CBot& Bot, int iType, int iOption = 7)
 
 void CBot::Play()
 {
-	this->Wait(1500 * this->m_iNumber);
+	this->Wait((g_Config.bLab ? 400 : 1500) * (this->m_iNumber - g_Config.iFirst + 1));
 
 	for (;;)
 	{
@@ -94,6 +71,24 @@ void CBot::Play()
 				if (g_Config.bCheck && this->m_iNumber <= 2)
 				{
 					this->RepeatOldErrors();
+				}
+
+				if (g_Config.bLab && this->m_iLabStep >= 0)	// one step after the other, also over a lost connection
+				{
+					static void (CBot::*Steps[])() = { &CBot::CraftLab, &CBot::MassMixLab, &CBot::MossLab, &CBot::StoreLab, &CBot::BossLab };
+
+					while (this->m_iLabStep < 5)
+					{
+						int iStep = this->m_iLabStep++;
+
+						if (g_Config.iLabStep < 0 || g_Config.iLabStep == iStep)
+						{
+							(this->*Steps[iStep])();
+						}
+					}
+
+					this->m_iLabStep = -1;
+					this->Say("xong phần thử riêng");
 				}
 
 				while (true)
@@ -109,22 +104,38 @@ void CBot::Play()
 					}
 
 					this->m_strDoing = "đi săn";
-					this->Hunt(RandomInt(60, 150) * 1000);
+					this->Hunt(g_Config.iFocus ? 5000 : RandomInt(60, 150) * 1000);
 					this->SpendPoints();
 					this->PutOnItems();
 
-					int iAction = RandomInt(0, 99);
+					if (this->m_Case.empty() == false && this->m_Bag.size() < 40)	// gifts of an event, things bought in a store
+					{
+						this->CollectCase("quà đang chờ");
+					}
 
-					if (iAction < 16) this->VisitShop();
-					else if (iAction < 24) this->VisitWarehouse();
-					else if (iAction < 36) this->Travel();
-					else if (iAction < 50) this->MakeParty();
-					else if (iAction < 61) this->FightPlayer();
-					else if (iAction < 69) this->Duel();
-					else if (iAction < 77) this->Trade();
-					else if (iAction < 84) this->TalkAround();
-					else if (iAction < 90) this->UseCommands();
-					else if (iAction < 96) this->SkinShop();
+					if (this->InvasionTime() && RandomInt(0, 2) != 0)
+					{
+						this->BossHunt();
+						continue;
+					}
+
+					static const int iFocus[5] = { 0, 70, 83, 89, 94 };
+					int iAction = g_Config.iFocus ? iFocus[g_Config.iFocus] : RandomInt(0, 99);
+
+					if (iAction < 11) this->VisitShop();
+					else if (iAction < 16) this->VisitWarehouse();
+					else if (iAction < 24) this->Travel();
+					else if (iAction < 34) this->MakeParty();
+					else if (iAction < 42) this->FightPlayer();
+					else if (iAction < 48) this->Duel();
+					else if (iAction < 54) this->Trade();
+					else if (iAction < 59) this->TalkAround();
+					else if (iAction < 63) this->UseCommands();
+					else if (iAction < 67) this->SkinShop();
+					else if (iAction < 81) this->Craft();
+					else if (iAction < 87) this->Moss();
+					else if (iAction < 92) this->PersonalStore();
+					else if (iAction < 97) this->BossHunt();
 					else this->Relog();
 				}
 			}
@@ -1275,7 +1286,7 @@ void CBot::FightPlayer()
 	int iDeaths = lpOther->m_iDeaths;
 	int iMyDeaths = this->m_iDeaths;
 
-	if (this->m_bDead || lpOther->m_bDead)
+	if (this->m_bDead || lpOther->m_bDead || g_World.IsSafe(this->m_iMap, this->m_iX, this->m_iY) || g_World.IsSafe(lpOther->m_iMap, lpOther->m_iX, lpOther->m_iY))	// it may have come back to the town meanwhile
 	{
 		return;
 	}
@@ -1492,10 +1503,25 @@ void CBot::Relog()
 			iMissing++;
 			strMissing += " " + g_World.ItemName(Pair.second.iType) + " ô " + std::to_string(Pair.first) + ";";
 		}
+		else if (Pair.first >= 12 && (this->m_Bag[Pair.first].iLevel != Pair.second.iLevel || this->m_Bag[Pair.first].Option() != Pair.second.Option() || (g_World.m_Items[Pair.second.iType].iOverlap && this->m_Bag[Pair.first].iDurability != Pair.second.iDurability)))
+		{
+			iMissing++;
+			strMissing += " " + g_World.ItemName(Pair.second.iType) + " ô " + std::to_string(Pair.first) + " đổi +" + std::to_string(Pair.second.iLevel) + "/" + std::to_string(Pair.second.Option()) + "/" + std::to_string(Pair.second.iDurability) + " thành +" +
+				std::to_string(this->m_Bag[Pair.first].iLevel) + "/" + std::to_string(this->m_Bag[Pair.first].Option()) + "/" + std::to_string(this->m_Bag[Pair.first].iDurability) + ";";
+		}
+	}
+
+	for (auto& Pair : this->m_Bag)	// the server has something the client did not show
+	{
+		if (Bag.count(Pair.first) == 0)
+		{
+			iMissing++;
+			strMissing += " thừa " + g_World.ItemName(Pair.second.iType) + " ô " + std::to_string(Pair.first) + ";";
+		}
 	}
 
 	this->Check("Lưu nhân vật khi thoát", this->m_iLevel == iLevel && ((this->m_iMoney == iMoney && iMissing == 0) || bDied), "Level " + std::to_string(iLevel) + " -> " + std::to_string(this->m_iLevel) + ", zen " + Num(iMoney) + " -> " +
-		Num(this->m_iMoney) + ", đồ " + std::to_string(Bag.size()) + " -> " + std::to_string(this->m_Bag.size()) + (iMissing ? ", mất:" + strMissing : ""));
+		Num(this->m_iMoney) + ", đồ " + std::to_string(Bag.size()) + " -> " + std::to_string(this->m_Bag.size()) + (iMissing ? ", khác:" + strMissing : ""));
 }
 
 // ---------------------------------------------------------------- equipment
@@ -2020,6 +2046,13 @@ bool CBot::BuyItem(const WORLD_SHOP& Shop, int iType, int iLevel, int iTab)
 			return false;
 		}
 
+		if (bGot == false && this->m_strLastNotice.find("Not enough Zen") != std::string::npos)
+		{
+			this->Log("cannot pay for %s with %d zen", g_World.ItemName(iType).c_str(), this->m_iMoney);
+			this->m_strLastNotice.clear();
+			return false;
+		}
+
 		return this->Check("Mua đồ ở NPC", bGot && this->m_iMoney < iMoney, g_World.ItemName(iType) + " +" + std::to_string(iLevel) + " ở " + g_World.MonsterName(Shop.iNpc) + " tab " + std::to_string(iTab) + ": " +
 			std::to_string(iHad) + " -> " + std::to_string(this->CountItem(iType)) + ", zen " + Num(iMoney) + " -> " + Num(this->m_iMoney) + (bGot ? "" : ". " + this->m_strLastNotice));
 	}
@@ -2099,6 +2132,7 @@ bool CBot::MoveItem(int iFrom, int iTo)
 	Move.source_item_num = iFrom;
 	memcpy(Move.sItemInfo, Item.btInfo, MAX_ITEM_INFO);
 	Move.target_item_num = iTo;
+	this->Pace();
 	int iBefore = this->Count(S2C_ITEM_MOVE_RESULT);
 	this->Send(Move, C2S_INVENTORY_ITEM_MOVE);
 

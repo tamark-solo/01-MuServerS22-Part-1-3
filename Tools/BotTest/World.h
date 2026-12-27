@@ -38,8 +38,68 @@ struct WORLD_ITEM
 	int iReqEne;
 	int iReqLevel;
 	bool bClass[16];
+	int iClass[16];				// 0: never, else the evolution it takes
 	bool bTwoHand;
 	bool bSellToNPC;
+	int iCategory;				// ItemList Type
+	int iKindB;
+	int iOverlap;				// pieces in one stack, 0: no stack
+	bool bPersonalStore;
+	int iSetOption;				// an ancient option the item can have (ItemSetType.xml), 0 none
+	bool b380;					// Item380Option.xml
+};
+
+enum WORLD_MIX_FLAG			// last field of a material of mix.bmd
+{
+	MIX_FLAG_EXCELLENT = 1,
+	MIX_FLAG_380 = 2,
+	MIX_FLAG_ANCIENT = 4,
+	MIX_FLAG_HARMONY = 8,
+	MIX_FLAG_SOCKET = 16,
+	MIX_FLAG_PENTAGRAM = 32,
+	MIX_FLAG_EARRING = 64,
+	MIX_FLAG_NORMAL = 128,
+};
+
+struct WORLD_MIX_MATERIAL	// 72 bytes of mix.bmd
+{
+	int iFrom, iTo;
+	int iCategory, iKindA, iKindB;	// 0: any
+	int iLevelMin, iLevelMax;
+	int iOptionMin, iOptionMax;		// additional option in points (level x 4, shields x 5)
+	int iStageMin, iStageMax;		// legendary items: the option level is their stage
+	int iCountMin, iCountMax;
+	int iFlags;
+};
+
+struct WORLD_MIX	// 928 bytes of mix.bmd
+{
+	int iGroup;
+	int iCode;
+	int iMoney;
+	bool bMoneyPerRate;	// zen type B: for every percent of the rate
+	int iMaxRate;
+	std::vector<WORLD_MIX_MATERIAL> Materials;
+	int iResult;		// MasteryItemMix*.xml, -1 not known or drawn
+	bool bInventory;	// the window that takes the materials from the inventory (E8:01), else the chaos box
+};
+
+struct WORLD_MOSS	// MiracleBoxShop.xml
+{
+	int iId;
+	std::string strName;
+	int iZen;
+	std::vector<std::pair<int, int>> Cost;	// item, count
+	std::set<int> Rewards;
+};
+
+struct WORLD_BOSS
+{
+	int iMonster;
+	int iMap;			// -1: only comes with an event
+	int x, y;
+	bool bBag;			// has a bag in ItemBags, Monster_(n)
+	bool bInvasion;		// walks around in this map during an invasion
 };
 
 struct WORLD_WARP
@@ -112,8 +172,14 @@ public:
 	std::vector<WORLD_WARP> m_Warps;
 	std::vector<WORLD_SHOP> m_Shops;
 	std::vector<WORLD_EVENT> m_Events;
+	std::vector<WORLD_MIX> m_Mixes;
+	std::vector<WORLD_MOSS> m_Moss;
+	std::vector<WORLD_BOSS> m_Bosses;
+	std::vector<int> m_Invasions;			// minute of the day of the golden invasion
+	bool LoadMixes(const std::string& strFile, const std::string& strData);
 
 private:
+	bool LoadBosses(const std::string& strData);
 	bool LoadEvent(const std::string& strFile, WORLD_EVENT Event);
 	std::set<int> m_Npcs;
 	std::map<int, std::string> m_MapNames;

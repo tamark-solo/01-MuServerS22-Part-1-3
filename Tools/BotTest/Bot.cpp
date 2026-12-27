@@ -66,7 +66,7 @@ static bool HasSubCode(BYTE btHead)
 	switch (btHead)
 	{
 		case 0x41: case 0x90: case 0xFA: case 0x8E: case 0xF6: case 0x26: case 0xAA: case 0xD0: case 0xD2: case 0xEC: case 0xC5: case 0xC3:
-		case 0xBF: case 0xAE: case 0xEF: case 0xED: case 0x7C: case 0x95: case 0x10: case 0x3A: case 0x34: case 0x4E: case 0x4F: case 0x71: case 0xF8:
+		case 0xBF: case 0xAE: case 0xEF: case 0xED: case 0x7C: case 0x95: case 0x10: case 0x3A: case 0x34: case 0x4E: case 0x4F: case 0x71: case 0xF8: case 0xE8: case 0x70:
 			return true;
 	}
 
@@ -101,11 +101,12 @@ CBot::CBot(int iNumber, int iClass)
 	memset(this->m_i64Coin, 0, sizeof(this->m_i64Coin));
 	this->m_i64Exp = 0;
 	this->m_bDead = this->m_bBusy = this->m_bHold = this->m_bHolding = this->m_bHunting = false;
+	this->m_iLabStep = 0;
 	this->m_iKills = this->m_iDeaths = this->m_iDisconnects = 0;
 	this->m_iPartyFrom = this->m_iLastAttacker = this->m_iDuelFrom = -1;
 	this->m_bReacting = false;
 	this->m_bAcceptParty = this->m_bAcceptTrade = true;
-	this->m_dwWake = this->m_dwNextLive = this->m_dwNextAttack = 0;
+	this->m_dwWake = this->m_dwNextLive = this->m_dwNextAttack = this->m_dwLastSend = 0;
 	this->m_bMoving = this->m_bServerMove = this->m_bLoginSent = false;
 	this->m_iPositionSets = 0;
 	this->m_iWatch = -1;
@@ -196,6 +197,7 @@ bool CBot::SendRaw(BYTE* lpMsg, int iSize, bool bEncrypt)
 	if (lpMsg[iHead] != C2S_LIVE_CLIENT && lpMsg[iHead] != C2S_ATTACK && lpMsg[iHead] != C2S_MOVE && lpMsg[iHead] != C2S_MAGIC_ATTACK)
 	{
 		this->Log("> %02X %02X (%d)", lpMsg[iHead], (iSize > iHead + 1) ? lpMsg[iHead + 1] : 0, iSize);
+		this->m_dwLastSend = (lpMsg[iHead] != C2S_CHAT) ? GetTickCount() : this->m_dwLastSend;
 	}
 
 	return this->m_Con.Send(lpMsg, iSize, bEncrypt);
@@ -207,6 +209,8 @@ bool CBot::OpenConnection()
 {
 	this->m_View.clear();
 	this->m_Ground.clear();
+	this->m_Box.clear();
+	this->m_Case.clear();
 	this->m_bLoginSent = false;
 	this->m_bLoading = false;
 	this->m_Phase = BOT_PHASE_HANDSHAKE;
@@ -664,7 +668,21 @@ void CBot::OnPacket(BYTE* p, int iSize)
 			break;
 
 		case 0x31:
-			if (bWord && iSize >= 7)
+			if (bWord && iSize >= 7 && (p[4] == 3 || p[4] == 5))	// what lies in the chaos box
+			{
+				this->m_Box.clear();
+
+				for (int i = 0; i < p[5] && 7 + i * 16 + 16 <= iSize; i++)
+				{
+					BYTE* e = p + 7 + i * 16;
+					BAG_ITEM& Item = this->m_Box[e[0]];
+					Item.iType = ItemType(e + 1);
+					Item.iLevel = (e[2] >> 3) & 15;
+					Item.iDurability = e[3];
+					memcpy(Item.btInfo, e + 1, MAX_ITEM_INFO);
+				}
+			}
+			else if (bWord && iSize >= 7)
 			{
 				this->m_ShopTabs[p[6]].assign(p, p + iSize);
 			}
@@ -717,9 +735,29 @@ void CBot::OnPacket(BYTE* p, int iSize)
 			break;
 
 		case 0x4F:	// GremoryCase.h PMSG_RECEIVE_GREMORYCASE_ITEM
-			if (btSub == 0x01 && iSize >= 27)
+			if (btSub == 0x01 && iSize >= 0x20)
 			{
 				this->m_Gifts.push_back(g_World.ItemName(ItemType(p + 12)));
+				this->m_Case.push_back({ p[4], ItemType(p + 12), *(DWORD*)(p + 8), *(DWORD*)(p + 0x1C) });
+			}
+			else if (btSub == 0x00 && bWord)
+			{
+				for (int i = 0; i < p[5] && 6 + i * 48 + 48 <= iSize; i++)
+				{
+					BYTE* e = p + 6 + i * 48;
+					this->m_Case.push_back({ e[0], ItemType(e + 8), *(DWORD*)(e + 4), *(DWORD*)(e + 0x18) });
+				}
+			}
+			else if (btSub == 0x03 && iSize >= 20)	// taken out, or too old
+			{
+				for (size_t i = 0; i < this->m_Case.size(); i++)
+				{
+					if (this->m_Case[i].dwSerial == *(DWORD*)(p + 12) && this->m_Case[i].dwDate == *(DWORD*)(p + 16))
+					{
+						this->m_Case.erase(this->m_Case.begin() + i);
+						break;
+					}
+				}
 			}
 			break;
 
@@ -761,6 +799,10 @@ void CBot::OnPacket(BYTE* p, int iSize)
 			{
 				this->m_dwMapKey = *(DWORD*)(p + 4);
 			}
+			break;
+
+		case S2C_CHAOS_MIX_RESULT:
+			this->m_MixAnswers.push_back(std::vector<BYTE>(p, p + iSize));
 			break;
 
 		case S2C_MAPSERVER:	// 0x26
@@ -846,6 +888,11 @@ void CBot::OnView(BYTE btHead, BYTE* p, int iSize)
 		{
 			if (btHead == 0x14)
 			{
+				if (this->m_View.count(Number(e)) && this->m_View[Number(e)].bNpc)
+				{
+					this->Log("npc %s (%d) goes out of view at (%d,%d)", this->m_View[Number(e)].strName.c_str(), Number(e), this->m_iX, this->m_iY);
+				}
+
 				this->m_View.erase(Number(e));
 			}
 			else
@@ -876,6 +923,7 @@ void CBot::OnView(BYTE btHead, BYTE* p, int iSize)
 			Item.y = e[3];
 			Item.iType = ItemType(e + 4);
 			Item.iLevel = (e[5] >> 3) & 15;
+			Item.iDurability = e[6];
 			this->m_Ground[Item.iIndex] = Item;
 			iOfs += 4 + MAX_ITEM_INFO;
 			continue;
@@ -913,13 +961,14 @@ void CBot::OnView(BYTE btHead, BYTE* p, int iSize)
 
 			if (iOfs + iFixed > iSize)
 			{
+				this->Log("view packet 13 cut: %d of %d objects, %d bytes", i, p[4], iSize);
 				break;
 			}
 
 			PMSG_MONSTER_VIEWPORTCREATE* m = (PMSG_MONSTER_VIEWPORTCREATE*)e;
 			Object.iClass = (m->Type_HI & 0x7F) << 8 | m->Type_LO;
-			Object.x = m->X;
-			Object.y = m->Y;
+			Object.x = m->TX ? m->TX : m->X;	// it may be on its way
+			Object.y = m->TY ? m->TY : m->Y;
 			Object.iLevel = g_World.m_Monsters.count(Object.iClass) ? g_World.m_Monsters[Object.iClass].iLevel : 0;	// only sent to the mobile client
 			Object.iMaxLife = Big32(&m->MaxLifeHH);
 			Object.iLife = Big32(&m->CurLifeHH);
@@ -948,6 +997,11 @@ void CBot::OnView(BYTE btHead, BYTE* p, int iSize)
 		{
 			Object.strName = g_World.MonsterName(Object.iClass);
 			Object.bNpc = Object.bNpc || g_World.IsNpc(Object.iClass);
+		}
+
+		if (Object.bNpc)
+		{
+			this->Log("npc %s (%d) at (%d,%d)", Object.strName.c_str(), Object.iIndex, Object.x, Object.y);
 		}
 
 		this->m_View[Object.iIndex] = Object;
@@ -990,6 +1044,16 @@ void CBot::Wait(int iMsec)
 		}
 
 		this->Check("Chuyển server theo bản đồ", true, "Vào " + g_World.MapName(this->m_iMap) + " ở cổng " + std::to_string(this->m_iPort));
+	}
+}
+
+void CBot::Pace()
+{
+	int iWait = 370 - (int)(GetTickCount() - this->m_dwLastSend);
+
+	if (iWait > 0)
+	{
+		this->Wait(iWait);
 	}
 }
 
@@ -1222,14 +1286,14 @@ void CBot::CloseWindow()
 }
 
 // warp with the M window: the key of the server changes with every request
-bool CBot::WarpTo(int iMap)
+bool CBot::WarpTo(int iMap, int iIndex)
 {
 	if (this->m_bDead)
 	{
 		this->StayAlive();
 	}
 
-	if (this->m_iMap == iMap)
+	if (this->m_iMap == iMap && iIndex < 0)
 	{
 		return true;
 	}
@@ -1238,7 +1302,7 @@ bool CBot::WarpTo(int iMap)
 
 	for (const WORLD_WARP& Warp : g_World.m_Warps)
 	{
-		if (Warp.iMap == iMap && this->m_iLevel >= Warp.iMinLevel && (Warp.iMaxLevel < 0 || this->m_iLevel <= Warp.iMaxLevel) && this->m_iMoney >= Warp.iMoney)
+		if (Warp.iMap == iMap && (iIndex < 0 || Warp.iIndex == iIndex) && this->m_iLevel >= Warp.iMinLevel && (Warp.iMaxLevel < 0 || this->m_iLevel <= Warp.iMaxLevel) && this->m_iMoney >= Warp.iMoney)
 		{
 			lpWarp = &Warp;
 			break;
@@ -1250,6 +1314,7 @@ bool CBot::WarpTo(int iMap)
 		return false;
 	}
 
+	auto There = [&] { return this->m_iMap == iMap && (iIndex < 0 || this->Distance((lpWarp->x1 + lpWarp->x2) / 2, (lpWarp->y1 + lpWarp->y2) / 2) < 14); };
 	int iMoney = this->m_iMoney;
 	this->m_dwMapKey = g_KeyGenerater.GenerateKeyValue(this->m_dwMapKey);
 
@@ -1259,7 +1324,7 @@ bool CBot::WarpTo(int iMap)
 	Msg.btEventType = 0xFF;
 	this->SendSub(Msg, 0x8E, 0x02);
 
-	bool bThere = this->WaitFor([&] { return this->m_iMap == iMap; }, 4000);
+	bool bThere = this->WaitFor(There, 4000);
 
 	if (bThere == false)	// too early after another packet: a person presses again
 	{
@@ -1271,7 +1336,7 @@ bool CBot::WarpTo(int iMap)
 		this->m_dwMapKey = g_KeyGenerater.GenerateKeyValue(this->m_dwMapKey);
 		Msg.dwBlockKey = this->m_dwMapKey;
 		this->SendSub(Msg, 0x8E, 0x02);
-		bThere = this->WaitFor([&] { return this->m_iMap == iMap; }, 12000);
+		bThere = this->WaitFor(There, 12000);
 	}
 
 	char szText[200];

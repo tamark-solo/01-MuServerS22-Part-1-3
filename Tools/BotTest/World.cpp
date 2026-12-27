@@ -3,6 +3,7 @@
 #include "stdafx.h"
 #include "World.h"
 #include <queue>
+#include <numeric>
 
 CWorld g_World;
 
@@ -123,11 +124,18 @@ bool CWorld::Load(const std::string& strData)
 			Info.iReqEne = Item.attribute("ReqEnergy").as_int();
 			Info.iReqLevel = Item.attribute("ReqLevel").as_int();
 			Info.bTwoHand = Item.attribute("TwoHand").as_bool();
+			Info.iCategory = Item.attribute("Type").as_int();
+			Info.iKindB = Item.attribute("KindB").as_int();
+			Info.iOverlap = Item.attribute("Overlap").as_int();
+			Info.bPersonalStore = Item.attribute("PersonalStore").as_bool();
+			Info.iSetOption = 0;
+			Info.b380 = false;
 			static const char* Classes[16] = { "DarkWizard", "DarkKnight", "FairyElf", "MagicGladiator", "DarkLord", "Summoner", "RageFighter", "GrowLancer", "RuneWizard", "Slayer",
 				"GunCrusher", "LightWizard", "LemuriaMage", "IllusionKnight", "Alchemist", "Crusader" };
 
 			for (int i = 0; i < 16; i++)
 			{
+				Info.iClass[i] = Item.attribute(Classes[i]).as_int();
 				Info.bClass[i] = Item.attribute(Classes[i]).as_int() == 1;	// 2 and more: a later class evolution
 			}
 		}
@@ -214,9 +222,259 @@ bool CWorld::Load(const std::string& strData)
 		return false;
 	}
 
+	if (LoadXml(Doc, strData + "\\Items\\ItemSetType.xml") == false)
+	{
+		return false;
+	}
+
+	for (pugi::xpath_node Section : Doc.select_nodes("//Section"))
+	{
+		for (pugi::xml_node Item : Section.node().children("Item"))
+		{
+			static const char* Tiers[4] = { "TierI", "TierII", "TierIII", "TierIV" };
+			static const int iOption[4] = { 5, 6, 20, 24 };	// Commands.xml setitem
+
+			for (int i = 3; i >= 0; i--)
+			{
+				std::map<int, WORLD_ITEM>::iterator It = this->m_Items.find(Section.node().attribute("Index").as_int() * 512 + Item.attribute("Index").as_int());
+
+				if (It != this->m_Items.end() && Item.attribute(Tiers[i]).as_int() > 0)
+				{
+					It->second.iSetOption = iOption[i];
+				}
+			}
+		}
+	}
+
+	if (LoadXml(Doc, strData + "\\Items\\Item380Option.xml") == false)
+	{
+		return false;
+	}
+
+	for (pugi::xpath_node Node : Doc.select_nodes("//*[@Cat and @Index]"))
+	{
+		std::map<int, WORLD_ITEM>::iterator It = this->m_Items.find(Node.node().attribute("Cat").as_int() * 512 + Node.node().attribute("Index").as_int());
+
+		if (It != this->m_Items.end())
+		{
+			It->second.b380 = true;
+		}
+	}
+
+	if (LoadXml(Doc, strData + "\\MiracleBoxShop.xml") == false)
+	{
+		return false;
+	}
+
+	for (pugi::xpath_node Node : Doc.select_nodes("//Section[Input]"))
+	{
+		WORLD_MOSS Moss;
+		Moss.iId = Node.node().attribute("ID").as_int();
+		Moss.strName = Node.node().attribute("Name").as_string();
+		Moss.iZen = 0;
+
+		for (pugi::xml_node Item : Node.node().child("Input").children("Item"))
+		{
+			if (Item.attribute("ItemCat").as_int(-1) < 0)
+			{
+				Moss.iZen = Item.attribute("Cost").as_int();
+			}
+			else
+			{
+				Moss.Cost.push_back(std::make_pair(Item.attribute("ItemCat").as_int() * 512 + Item.attribute("ItemIndex").as_int(), Item.attribute("Cost").as_int()));
+			}
+		}
+
+		for (pugi::xml_node Item : Node.node().child("Reward").children("Item"))
+		{
+			Moss.Rewards.insert(Item.attribute("Cat").as_int() * 512 + Item.attribute("Index").as_int());
+		}
+
+		if (Node.node().attribute("Active").as_bool() && Moss.Rewards.empty() == false)
+		{
+			this->m_Moss.push_back(Moss);
+		}
+	}
+
+	if (this->LoadBosses(strData) == false)
+	{
+		return false;
+	}
+
 	printf("maps %d, monsters %d, places %d, items %d, warps %d, shops %d\n", (int)this->m_Tiles.size(), (int)this->m_Monsters.size(),
 		(int)this->m_Spawns.size(), (int)this->m_Items.size(), (int)this->m_Warps.size(), (int)this->m_Shops.size());
 	return true;
+}
+
+// the monsters with an item bag of their own, where they stand and which ones come with the golden invasion
+bool CWorld::LoadBosses(const std::string& strData)
+{
+	WIN32_FIND_DATAA File;
+	HANDLE hFile = FindFirstFileA((strData + "\\ItemBags\\Monster_(*").c_str(), &File);
+	std::set<int> Bags;
+
+	if (hFile != INVALID_HANDLE_VALUE)
+	{
+		do
+		{
+			Bags.insert(atoi(strchr(File.cFileName, '(') + 1));
+		}
+		while (FindNextFileA(hFile, &File));
+
+		FindClose(hFile);
+	}
+
+	for (const WORLD_SPAWN& Spawn : this->m_Spawns)
+	{
+		if (Bags.count(Spawn.iMonster) && Spawn.iCount == 1 && this->m_Monsters[Spawn.iMonster].iLevel < 400)
+		{
+			this->m_Bosses.push_back({ Spawn.iMonster, Spawn.iMap, (Spawn.x1 + Spawn.x2) / 2, (Spawn.y1 + Spawn.y2) / 2, true, false });
+		}
+	}
+
+	pugi::xml_document Doc;
+
+	if (LoadXml(Doc, strData + "\\Events\\GoldenInvasion.xml") == false)
+	{
+		return false;
+	}
+
+	for (pugi::xpath_node Node : Doc.select_nodes("//Spawn"))
+	{
+		for (int i = 1; i <= 4; i++)
+		{
+			int iMap = Node.node().attribute(("MapNumber" + std::to_string(i)).c_str()).as_int(-1);
+			int iMonster = Node.node().attribute("Index").as_int();
+
+			if (iMap >= 0)
+			{
+				this->m_Bosses.push_back({ iMonster, iMap, 0, 0, Bags.count(iMonster) != 0, true });
+			}
+		}
+	}
+
+	std::set<int> Known;
+
+	for (const WORLD_BOSS& Boss : this->m_Bosses)
+	{
+		Known.insert(Boss.iMonster);
+	}
+
+	for (int iMonster : Bags)
+	{
+		if (Known.count(iMonster) == 0 && this->m_Monsters.count(iMonster))
+		{
+			this->m_Bosses.push_back({ iMonster, -1, 0, 0, true, false });
+		}
+	}
+
+	if (LoadXml(Doc, strData + "\\Events\\InvasionManager.xml") == false)
+	{
+		return false;
+	}
+
+	for (pugi::xpath_node Node : Doc.select_nodes("//Invasion[@Type='2']/Start"))
+	{
+		if (Node.node().attribute("DayOfWeek").as_int(-1) == -1)
+		{
+			this->m_Invasions.push_back(Node.node().attribute("Hour").as_int() * 60 + Node.node().attribute("Minute").as_int());
+		}
+	}
+
+	return true;
+}
+
+// the recipes as the client knows them: 88 bytes of counts per group, then 928 bytes each, XOR FC CF AB from the start of every part
+bool CWorld::LoadMixes(const std::string& strFile, const std::string& strData)
+{
+	std::ifstream In(strFile, std::ios::binary);
+	std::vector<char> Raw((std::istreambuf_iterator<char>(In)), std::istreambuf_iterator<char>());
+
+	if (Raw.size() < 88 + 928)
+	{
+		printf("%s: not found, the bots will not use the Chaos Goblin\n", strFile.c_str());
+		return false;
+	}
+
+	static const BYTE btKey[3] = { 0xFC, 0xCF, 0xAB };
+	std::map<int, int> Results;
+	std::set<int> Groups = { 12, 14, 15, 16, 17, 18, 19, 20, 21 };
+
+	for (const char* lpszFile : { "\\MasteryItemMix.xml", "\\MasteryItemMixInventory.xml" })
+	{
+		pugi::xml_document Doc;
+
+		if (LoadXml(Doc, strData + lpszFile) == false)
+		{
+			return false;
+		}
+
+		for (pugi::xpath_node Node : Doc.select_nodes("//CombinationResult/Mix"))
+		{
+			Results[Node.node().attribute("ID").as_int()] = Node.node().attribute("RandomID") && Node.node().attribute("RandomID").as_int(-1) >= 0 ? -1 :
+				Node.node().attribute("Cat").as_int() * 512 + Node.node().attribute("Index").as_int();
+		}
+	}
+
+	int iCounts[22];
+	memcpy(iCounts, &Raw[0], sizeof(iCounts));
+
+	if ((size_t)std::accumulate(iCounts, iCounts + 22, 0) * 928 + 88 != Raw.size())
+	{
+		for (int i = 0; i < 88; i++)
+		{
+			Raw[i] ^= btKey[i % 3];
+		}
+
+		memcpy(iCounts, &Raw[0], sizeof(iCounts));
+	}
+
+	size_t iPos = 88;
+
+	for (int iGroup = 0; iGroup < 22; iGroup++)
+	{
+		for (int i = 0; i < iCounts[iGroup] && iPos + 928 <= Raw.size(); i++, iPos += 928)
+		{
+			int iValue[232];
+
+			for (int n = 0; n < 928; n++)
+			{
+				Raw[iPos + n] ^= btKey[n % 3];
+			}
+
+			memcpy(iValue, &Raw[iPos], sizeof(iValue));
+			WORLD_MIX Mix;
+			Mix.iGroup = iGroup;
+			Mix.iCode = iValue[1];
+			Mix.iMoney = iValue[16];
+			Mix.bMoneyPerRate = (iValue[15] & 0xFF) == 'B';
+			Mix.iMaxRate = iValue[82];
+			Mix.iResult = Results.count(Mix.iCode) ? Results[Mix.iCode] : -1;
+			Mix.bInventory = Groups.count(iGroup) != 0;
+
+			for (int n = 0; n < iValue[231] && n < 8; n++)
+			{
+				const int* m = &iValue[87 + n * 18];
+				Mix.Materials.push_back({ m[0] & 0xFFFF, (m[0] >> 16) & 0xFFFF, m[1], m[3], m[5], m[7], m[8], m[9], m[10], m[11], m[12], m[15], m[16], m[17] });
+			}
+
+			if (Mix.iCode == 2004)	// one range over the three chaos weapons and all that lies between them
+			{
+				for (int iWeapon : { 2 * 512 + 6, 4 * 512 + 6, 5 * 512 + 7 })
+				{
+					Mix.Materials[0].iFrom = Mix.Materials[0].iTo = iWeapon;
+					this->m_Mixes.push_back(Mix);
+				}
+
+				continue;
+			}
+
+			this->m_Mixes.push_back(Mix);
+		}
+	}
+
+	printf("mixes %d, Moss %d, bosses %d\n", (int)this->m_Mixes.size(), (int)this->m_Moss.size(), (int)this->m_Bosses.size());
+	return this->m_Mixes.empty() == false;
 }
 
 bool CWorld::LoadEvent(const std::string& strFile, WORLD_EVENT Event)
