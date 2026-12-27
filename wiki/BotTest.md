@@ -56,6 +56,34 @@ Chương trình cho nhiều nhân vật giả vào GameServer đang chạy, dùn
 - **Hộp quà `D0:F2`:** mã `FE` là túi thiếu ô trống 4x4, `FD` là đang mang từ 1.900.000.000 zen. Moss cần ô trống 2x4.
 - **Quái đang đi khi vào tầm nhìn:** gói `13` có vị trí hiện tại và vị trí đích; phải dùng đích, nếu không mọi đòn đánh ở xa bị bỏ.
 
+## Skill, cây Master, cây bậc 4
+
+Mã trong `Skills.cpp`. Cột `Handlers` của `SkillList.xml` cho biết skill đi bằng gói nào; bot gửi đúng các gói đó.
+
+- **`C1` (`MagicAttack`):** một mục tiêu. **`1B` (`Duration`):** một vị trí và một hướng, rồi **`40` (`BeAttack`)** cho tối đa 5 mục tiêu trong 8 giây. **`50`:** đòn liên hoàn của Rage Fighter. **`59:01`:** báo trước khi lao tới.
+- **Góc bắn:** `(atan2(dy, dx) + 90 + 180) / 360 * 255`. Penetration (52), Multi-Shot (235), Shining Bird (241), Wind Glaive (2029) lấy góc từ byte `TargetPos`, không phải `Dir`. Electric Spike (65) lấy `TargetPos` là vị trí: `(8 + dx) | (8 + dy) << 4`.
+- **Penetration (52)** không tự trúng: mũi tên chạm ai thì client gửi `40` cho người đó.
+- **Nova (40):** gửi `C1` với mục tiêu 58 để tụ lực, sau đó `C1` với mục tiêu thật. Sách chỉ dùng được khi đã xong nhiệm vụ 2.
+- **Charge Slash (2028):** tầm 1 ô, client chạy tới sát mục tiêu trước.
+- **Cần đồ đúng loại, nếu không chỉ mất mana:** Strong Belief (1502) cần khiên; Spiral Charge (2014) vũ khí hai tay, Crusher Charge (2015) một tay, Elemental Charge (2016) gậy.
+- **Thú cưỡi** nằm trong túi, bật và tắt bằng `C2S BF:20` (vị trí, `FE` bật, `FF` tắt); bật rồi mới có skill 76, 49, 62. Con đang bật không bị `/clearbag` xóa và chặn con khác.
+- **Đòn loại 5 trong gói sát thương** là chất độc, 3 % máu hiện tại mỗi nhịp; đừng tính vào sát thương skill.
+- **Cây Master:** `C2S 41:30` (số skill), trả lời `41:07`. **Cây bậc 4:** `C2S 7E:01` (nhóm, skill, ô), trả lời `7E:01`. ID class trong `SkillTreeData_3rd.xml` là bit (1 Dark Knight, 2 Dark Wizard, 4 Elf, 8 Summoner, 16 Magic Gladiator, 32 Dark Lord, rồi theo thứ tự); trong `SkillTreeData_4th.xml` là số class + 1.
+- **Poison Storm, Frozen Slayer, Bloodying Hit (1125-1135, 1196-1201)** chỉ nổ trên quái đang có hiệu ứng 277, 278, 279 của skill cường hóa.
+
+**Kết quả 27/12 trên server riêng** (hình nộm không thủ, mọi chỉ số 3.000): 16 class, 176 lượt skill thường và 60 loại skill cường hóa bậc 4 đều ra sát thương hoặc buff; mana, AG đúng file. Cùng một class, các skill lệch nhau dưới 15 % mỗi hit, trừ skill nhiều hit cố ý yếu hơn. 16 cây Master cộng được hết ô, trừ ô cần skill của vũ khí hoặc thú cưỡi đang không mang. Combo của Dark Knight và Slayer ra đủ.
+
+## Nhiệm vụ lên bậc
+
+Mã trong `Quests.cpp`; bảng nhiệm vụ ở [GameServer_EXE](GameServer_EXE.md#nhiệm-vụ-nâng-bậc-chạy-thử-toàn-bộ-2026-12-26).
+
+- Trạng thái mọi nhiệm vụ: `C2S 4B`, trả lời `51`, 2 bit mỗi nhiệm vụ (1 đang làm, 2 xong, 0 và 3 chưa nhận). Nhận và trả cùng một gói `C2S 57`; trả lời `F1`: 0 là được, 255 bị từ chối, số khác là câu thoại lý do.
+- `Condition Type` là nhóm điều kiện nối với `LinkConditionIndex`, `Index` là nhiệm vụ phải xong trước. `MinLevel` 10000 nghĩa là class đó không làm nhiệm vụ này (Magic Gladiator, Dark Lord, Rage Fighter bắt đầu từ nhiệm vụ 4; Grow Lancer từ 3).
+- Số quái đã hạ: `S2C F6:1C` sau mỗi con (mỗi mục 4 byte: quái, số đếm); `A4:00` chỉ gửi khi nói chuyện với NPC.
+- Doanh trại Balgass: nói chuyện với Werewolf (407, Crywolf), `C2S D0:07`; Gatekeeper (408), `D0:08`.
+- Bậc 4: `C2S B1:08` tới sảnh (map 114), `B1:34` vào khu riêng, `B1:33` bắt đầu. Bậc 5: `B1:22`, `B1:36`, `B1:3A`.
+- Phoenix of Darkness ở Icarus: cần cánh, Dinorant hoặc Fenrir.
+
 ## Kết quả các lượt chạy
 
 | Lượt | Server | Bot | Lần kiểm đúng / sai |
