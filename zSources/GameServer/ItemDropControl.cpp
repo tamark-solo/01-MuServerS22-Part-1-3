@@ -83,6 +83,8 @@ ItemDropControl::ItemDropControl()
 	this->m_fQuestZenMultipler = 1.0f;
 	this->m_nZenMultiSpotDropRate = 25;
 	this->m_nZenExtraDropRate = 0;
+	this->m_fExcItemDropMultipler = 1.0f;
+	this->m_nExcItemDropMaxRate = 20000;
 	memset(this->m_bEventEnable, 0, sizeof(this->m_bEventEnable));
 	InitializeCriticalSection(&this->m_csDrop);
 }
@@ -127,6 +129,8 @@ void ItemDropControl::Load_ItemDropControl(char* chFileName)
 	this->m_fQuestZenMultipler = Ini.ReadFloat("ItemDropControl", "QuestZenMultipler", 1.0f);
 	this->m_nZenMultiSpotDropRate = Ini.ReadInt("ItemDropControl", "ZenMultiSpotDropRate", 3);
 	this->m_nZenExtraDropRate = Ini.ReadInt("ItemDropControl", "ZenExtraDropRate", 0);	// not in the dump
+	this->m_fExcItemDropMultipler = Ini.ReadFloat("ItemDropControl", "ExcItemDropMultipler", 1.0f);	// not in the dump
+	this->m_nExcItemDropMaxRate = Ini.ReadInt("ItemDropControl", "ExcItemDropMaxRate", 20000);	// not in the dump
 
 	if (this->m_nItemLootingTime != 0)	// dump 14043FE60
 	{
@@ -340,7 +344,66 @@ void ItemDropControl::Load_EachMobMapList(char* chFileName, char* chBagFolder)
 		this->Load_EachMobDropList(szBag, iMapNumber);
 	}
 
+	this->ApplyExcItemDropMultipler();
+
 	g_Log.Add("[ItemDropControl] Load %s file OK (%d maps, %d items)", chFileName, this->m_vtEachMobDropMap.size(), this->m_vtEachMobDropList.size());
+}
+
+// not in the dump: ExcItemDropMultipler of ItemDropRateControl.ini raises the excellent entries of every monster of
+// EachMonsterMapDrop, up to ExcItemDropMaxRate (n/1000000) for all the excellent entries of one monster. A monster that is
+// already over it (bosses, 100 % excellent bags) keeps its rates. When the entries of the monster would pass ITEMDROP_MAX_RATE,
+// the normal ones give the room, otherwise the last entries of the list could never drop
+void ItemDropControl::ApplyExcItemDropMultipler()
+{
+	if (this->m_fExcItemDropMultipler <= 1.0f)
+	{
+		return;
+	}
+
+	int nMonsters = 0;
+
+	for (std::map<DWORD, std::vector<size_t> >::iterator it = this->m_mapEachMobDropIndex.begin(); it != this->m_mapEachMobDropIndex.end(); ++it)
+	{
+		INT64 i64Exc = 0;
+		INT64 i64Normal = 0;
+
+		for (size_t n = 0; n < it->second.size(); n++)
+		{
+			const _tagEachMonsterDropItemList& Entry = this->m_vtEachMobDropList[it->second[n]];
+			(Entry.Excellent.nMode != ITEMDROP_EXC_NONE ? i64Exc : i64Normal) += Entry.nProbability;
+		}
+
+		double dRate = this->m_fExcItemDropMultipler;
+
+		if (i64Exc <= 0 || i64Exc >= this->m_nExcItemDropMaxRate)
+		{
+			continue;
+		}
+
+		if (i64Exc * dRate > this->m_nExcItemDropMaxRate)
+		{
+			dRate = (double)this->m_nExcItemDropMaxRate / i64Exc;
+		}
+
+		double dNormal = 1.0;
+		double dRoom = ITEMDROP_MAX_RATE - i64Exc * dRate;
+
+		if (i64Normal > dRoom)
+		{
+			dNormal = dRoom / i64Normal;
+		}
+
+		for (size_t n = 0; n < it->second.size(); n++)
+		{
+			_tagEachMonsterDropItemList& Entry = this->m_vtEachMobDropList[it->second[n]];
+			Entry.nProbability = (int)(Entry.nProbability * (Entry.Excellent.nMode != ITEMDROP_EXC_NONE ? dRate : dNormal));
+		}
+
+		nMonsters++;
+	}
+
+	g_Log.Add("[ItemDropControl] ExcItemDropMultipler %.1f (max %d/%d): %d monsters", this->m_fExcItemDropMultipler, this->m_nExcItemDropMaxRate,
+		ITEMDROP_MAX_RATE, nMonsters);
 }
 
 // dump 140441680

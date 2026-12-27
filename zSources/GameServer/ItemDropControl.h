@@ -215,6 +215,7 @@ public:
 	void Load_EventItemDropConfig(char* chFileName);	// EventItemDrop.ini
 	void Load_EachMobMapList(char* chFileName, char* chBagFolder);
 	void Load_EachMobDropList(char* chFileName, int nMapNumber);
+	void ApplyExcItemDropMultipler();
 	void Load_AllMobDropList(char* chFileName);
 	void Load_EventDropList(char* chFileName);
 	void Load_SetDropList(char* chFileName);
@@ -319,6 +320,8 @@ private:
 	float m_fQuestZenMultipler;
 	int m_nZenMultiSpotDropRate;
 	int m_nZenExtraDropRate;	// n/10000
+	float m_fExcItemDropMultipler;	// excellent entries of EachMonsterMapDrop
+	int m_nExcItemDropMaxRate;	// n/1000000 for one monster
 
 	bool m_bEventEnable[MAX_ITEMDROP_EVENT_TYPE];
 
