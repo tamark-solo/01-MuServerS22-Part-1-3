@@ -83,6 +83,24 @@ Mã trong `Quests.cpp`; bảng nhiệm vụ ở [GameServer_EXE](GameServer_EXE.
 - Doanh trại Balgass: nói chuyện với Werewolf (407, Crywolf), `C2S D0:07`; Gatekeeper (408), `D0:08`.
 - Bậc 4: `C2S B1:08` tới sảnh (map 114), `B1:34` vào khu riêng, `B1:33` bắt đầu. Bậc 5: `B1:22`, `B1:36`, `B1:3A`.
 - Phoenix of Darkness ở Icarus: cần cánh, Dinorant hoặc Fenrir.
+- Đã chạy tới bậc 5 cho 12 class (MG, SL, SU, IK, CR, RW, DK, GC, GL, LW, LM, AL) và vẫn còn sau khi vào lại; nhiệm vụ 6 (Into the Realm of 'Darkness') lên bậc 3 đã thử với Grow Lancer. DW, ELF, RF, DL chưa đi hết chuỗi: dừng ở nhiệm vụ 11 vì bot chết hoặc sai nhịp, đã sửa trong bot nhưng chưa chạy lại.
+
+## Event cho tổ đội, guild và server Instance
+
+Mã trong `Events.cpp`, chạy bằng `-lab 1 -step 7` trên server riêng (`-skip <file>` chứa số của event cần thử).
+
+| Số | Event | Gói tin chính | Điều cần biết |
+| :--- | :--- | :--- | :--- |
+| 1 | Doppelganger | `BF:0E` + ô vé | Mirror of Dimensions (14,111) cho cả năm người, ô vé tính từ đầu túi (vị trí - 12). Bản đồ 82-85. Con quái thứ ba vào vòng phép là thua; đường đi của quái ở `DoppelGanger_PositionInfo.xml` |
+| 2 | Illusion Temple | `BF:70`, nhận lời `BF:71` | Hai đội năm người. Thánh vật: `BF:6A` (vị trí, loại tượng, bước, 0 lấy / 1 đặt), đứng yên 10 giây rồi gửi bước 1 |
+| 4 | Imperial Guardian | `3A:01` | Gaion's Order (14,102). Ba khu, sang khu bằng cổng `1C` (phải mã hóa, nếu không server ngắt kết nối) |
+| 5 | Labyrinth of Dimensions | `77:00` | Elena's Letter (14,430), khu hiện tại ở `77:01`, nhiệm vụ ở `77:03` |
+| 6 | Kanturu | `D1:00`, `D1:01` | Moonstone Pendant (13,38) và cánh; Gateway Machine (367) ở Kanturu Remain (141,191) |
+| 7 | Crywolf | bàn thờ của Elf | Mọi bot cùng tới (121,34)-(121,44) |
+| 8 | Raklion | cổng 290 | Từ chỗ dịch chuyển tới hang khoảng 200 ô |
+| 9 | Acheron | `F8:4B` | Server Arca, không cùng ngày với Arca Battle |
+| 10 | Arca Battle | dấu `F8:43`, hộp ghép mã 55; `F8:30`, `F8:32`, vào `F8:34` hai bước (0 rồi 1) | Guild từ 10 người, phải nộp Sign of Lord (14,21)+3 trước ngày đánh để vào nhóm 6 guild |
+| 11 | Công thành | đầu `95`: đăng ký, nộp dấu, trạng thái `95:17` | Hai công tắc 217, 218, vương miện 216 giữ 60 giây |
 
 ## Kết quả các lượt chạy
 

@@ -516,7 +516,7 @@ void CBot::Crywolf()
 			this->GoToMapPoint(34, 121 + this->m_iNumber % 5 - 2, bElf ? 34 : 44, 2);
 		}
 
-		if (iState != 4)
+		if (iState != 4 && (bElf == false || iState != 3))	// the contracts are made in stage 3: without one the wolf is lost at once
 		{
 			continue;
 		}
@@ -533,12 +533,13 @@ void CBot::Crywolf()
 				}
 
 				BYTE btAsk[6] = { 0xC1, 6, C2S_CRYWOLF, C2S_CRYWOLF_ALTAR_CONTRACT, (BYTE)(lpAltar->iIndex >> 8), (BYTE)lpAltar->iIndex };
-				int iBefore = this->Count(0x10, 0x09);
+				this->Wait(2500);	// the server wants the elf exactly on the place of the altar
+				int iBefore = this->Count(0x10, 0x04);
 				this->SendRaw(btAsk, 6, false);
-				bool bAnswer = this->Answer(iBefore, 0x10, 4000, 0x09);
-				bool bMine = bAnswer && this->Last(0x10, 0x09)[4] == 1;
+				bool bAnswer = this->Answer(iBefore, 0x10, 4000, 0x04);
+				bool bMine = bAnswer && this->Last(0x10, 0x04)[4] == 1;
 				iAltar = bMine ? iClass : 0;
-				this->Log("altar %d: %s", iClass, Hex(this->Last(0x10, 0x09)).c_str());
+				this->Log("altar %d: %s", iClass, Hex(this->Last(0x10, 0x04)).c_str());
 			}
 
 			this->Check("Event Crywolf: nhận bàn thờ", iAltar != 0, "bàn thờ " + Text(iAltar) + ", level " + Text(this->m_iLevel));
@@ -640,6 +641,9 @@ void CBot::Arca()
 
 	if (this->EnterTogether("Arca", { 0xC1, 5, C2S_GENS_ARCA, 0x34, 0 }, 0xF8, 0x35, { 0xC1, 5, C2S_GENS_ARCA, 0x34, 1 }, true, s_Maps, 600000))
 	{
+		this->GmMove(92, 87 + this->m_iNumber % 5, 45 + this->m_iNumber % 2);	// both guilds to the Fire Tower of Alkmaar, away from the safe place
+		this->m_iHoldX = 89;
+		this->m_iHoldY = 43;
 		this->PlayEvent("Arca", s_Maps, true, 600000);
 	}
 }
@@ -915,10 +919,13 @@ void CBot::EventLab()
 
 	if (g_Config.Skip.count(9) != 0)	// Acheron Guardian, on the Arca server
 	{
-		static const std::set<int> s_Maps = { 91 };
+		static const std::set<int> s_Maps = { 91, 92, 95, 96 };
 
-		if (this->GoToMapPoint(0, 135 + this->m_iNumber % 5, 125, 2) && this->EnterTogether("Acheron", { 0xC1, 4, C2S_GENS_ARCA, 0x4B }, 0xF8, 0x4C, {}, true, s_Maps, 300000))
+		if (this->GoToMapPoint(0, 135 + this->m_iNumber % 5, 125, 2) && this->EnterTogether("Acheron", { 0xC1, 4, C2S_GENS_ARCA, 0x4B }, 0xF8, 0x4C, {}, true, s_Maps, 600000))
 		{
+			this->GmMove(92, 87 + this->m_iNumber % 5, 45 + this->m_iNumber % 2);	// the obelisk of Alkmaar
+			this->m_iHoldX = 89;
+			this->m_iHoldY = 43;
 			this->PlayEvent("Acheron", s_Maps, false, 420000);
 		}
 
@@ -954,6 +961,15 @@ void CBot::EventLab()
 			std::vector<BYTE> Ask = { 0xC1, 4, 0xBF, 0x70 };
 			this->FormParty(iFirst, 5, MAP_LOREN, iFirst == g_Config.iFirst ? 22 : 27, 235, Ask);
 			std::vector<BYTE> Accept = { 0xC1, 5, 0xBF, 0x71, 0 };
+
+			for (int iType : { ITEMGET(13, 2), ITEMGET(13, 3), ITEMGET(13, 37) })	// nobody rides in the temple (answer 17)
+			{
+				if (this->FindBagItem(iType) >= 0)
+				{
+					this->Ride(this->FindBagItem(iType), false);
+				}
+			}
+
 
 			if (this->EnterTogether("Illusion Temple", Ask, 0xBF, 0x70, Accept, bLeader, s_Maps, 500000))
 			{
