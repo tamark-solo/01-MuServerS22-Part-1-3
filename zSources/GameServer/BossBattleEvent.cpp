@@ -461,7 +461,9 @@ bool CBossBattleEvent::TickSecond(int & iSeconds)
 		return false;
 	}
 
-	this->m_dwTick = dwNow;
+	// only the whole seconds that were counted: with m_dwTick = dwNow every call lost the rest of the second and the event came
+	// about 1 % late (20:00:55 .. 20:01:30 after 111 minutes, 26.12.2026, more than 10 minutes after a day)
+	this->m_dwTick += iSeconds * 1000;
 	return true;
 }
 
@@ -516,6 +518,11 @@ void CBossBattleEvent::Run()
 
 			if (this->m_i64Remain <= 0)
 			{
+				if (this->m_iUserCount <= 0)
+				{
+					g_Log.Add("[Boss Battle] Start time, nobody entered");
+				}
+
 				this->SetState(this->m_iUserCount > 0 ? BOSSBATTLE_STATE_READY : BOSSBATTLE_STATE_CLOSED);
 			}
 			break;

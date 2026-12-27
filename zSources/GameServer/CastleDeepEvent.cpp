@@ -398,8 +398,6 @@ void CCastleDeepEvent::ProcState_Closed()
 				}
 			}
 		}
-
-		g_Log.AddC(TColor::Green," [CastleDeep Event] ProcState_Closed()	LEFT-MIN:%d", m_iTIME_MSEC_REMAIN/60000);
 	}
 
 	if(m_iTIME_MSEC_REMAIN <= 0)
@@ -441,8 +439,6 @@ using namespace std;
 				break;
 			}
 		}
-
-		g_Log.AddC(TColor::Green, "[CastleDeep Event] ProcState_Playing() LEFT-MSEC:%d",m_iTIME_MSEC_REMAIN/60000);
 	}
 
 	if(m_mapRunCheck.size() <= 0)
@@ -451,6 +447,7 @@ using namespace std;
 		{
 			m_bCheckEnd = 1;
 			m_uCheckEndTick = GetTickCount();
+			g_Log.Add("[CastleDeep Event] - Last group spawned, the event ends in 10 minutes");
 		}
 		else
 		{
@@ -466,10 +463,10 @@ using namespace std;
 				{
 					SetState(CD_STATE_NONE);
 				}
+
+				g_Log.Add("[CastleDeep Event] - Event Ended");
 			}
 		}
-
-		g_Log.Add("[CastleDeep Event] - Event Ended");
 	}
 }
 

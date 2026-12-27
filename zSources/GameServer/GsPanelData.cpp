@@ -231,7 +231,7 @@ namespace
 		{
 			int iMin = g_EventManager.PanelNextMinutes(inv[i].kind);
 
-			// the White Wizard also has its own times (Events\WhiteWizardAttack.xml)
+			// the White Wizard has its own times (Events\WhiteWizardAttack.xml) when InvasionManager.xml has none for it
 			int iRingSec = 0;
 			if (inv[i].kind == 3 && g_RingAttackEvent.PanelNextOpen(iRingSec) && (iMin < 0 || iRingSec / 60 < iMin)) iMin = iRingSec / 60;
 			if (iMin < 0) continue;

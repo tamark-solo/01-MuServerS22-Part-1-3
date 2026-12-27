@@ -400,7 +400,8 @@ void CMiracleBoxShop::CGReqGetItem(PMSG_REQ_MIRACLEBOX_GET * lpMsg, int aIndex)
 	if (CheckInventoryEmptySpace(lpObj, 4, 2) == FALSE)
 	{
 		this->SendFail(aIndex);
-		GSProtocol.GCServerMsgStringSend(Lang.GetText(gObj[aIndex].m_iLangID, 319), aIndex, 1);
+		// text 319 is "You are not allowed to use any item as observer" in the shipped Langs files: it told nothing about the bag
+		GSProtocol.GCServerMsgStringSend("You need a free 2x4 space in your inventory.", aIndex, 1);
 		return;
 	}
 

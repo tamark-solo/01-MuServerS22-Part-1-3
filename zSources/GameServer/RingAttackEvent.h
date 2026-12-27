@@ -57,6 +57,7 @@ public:
 	bool PanelNextOpen(int & iSec)	// window only: seconds to the next scheduled start
 	{
 		int iHour = 0, iMin = 0;
+		if (m_bMenualStart != FALSE) return false;	// started by InvasionManager.xml only (CEventManagement::Init), WhiteWizardAttack.xml times do not run
 		return m_vtEventTime.empty() == false && EventScheduleFindNext(m_vtEventTime, &RINGMONSTER_EVENT_TIME::m_iHour, &RINGMONSTER_EVENT_TIME::m_iMinute, 0, iSec, iHour, iMin);
 	}
 
