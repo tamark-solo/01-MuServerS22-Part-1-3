@@ -273,3 +273,33 @@ END
 GO
 PRINT 'Castle Siege: 17 procedures';
 GO
+
+-- FIRST_CREATE was always 0: the gates and the Guardian Statues were never written to MuCastle_NPC, so every siege had an open castle
+IF OBJECT_ID(N'dbo.WZ_CS_GetCastleTotalInfo', N'P') IS NOT NULL
+    DROP PROCEDURE dbo.WZ_CS_GetCastleTotalInfo;
+GO
+CREATE PROCEDURE dbo.WZ_CS_GetCastleTotalInfo
+    @MapSvrGroup INT,
+    @SiegeCycle  INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF NOT EXISTS (SELECT 1 FROM dbo.MuCastle_DATA WHERE MAP_SVR_GROUP = @MapSvrGroup)
+    BEGIN
+        INSERT INTO dbo.MuCastle_DATA (MAP_SVR_GROUP) VALUES (@MapSvrGroup);
+    END
+    SELECT
+        YEAR(SIEGE_START_DATE) AS SYEAR, MONTH(SIEGE_START_DATE) AS SMONTH, DAY(SIEGE_START_DATE) AS SDAY,
+        YEAR(SIEGE_END_DATE) AS EYEAR, MONTH(SIEGE_END_DATE) AS EMONTH, DAY(SIEGE_END_DATE) AS EDAY,
+        CAST(SIEGE_GUILDLIST_SETTED AS INT) AS SIEGE_GUILDLIST_SETTED,
+        CAST(SIEGE_ENDED AS INT) AS SIEGE_ENDED,
+        CAST(CASTLE_OCCUPY AS INT) AS CASTLE_OCCUPY,
+        CAST(MONEY AS BIGINT) AS MONEY,
+        TAX_RATE_CHAOS, TAX_RATE_STORE, TAX_HUNT_ZONE,
+        -- 1: the GameServer writes the gates and Guardian Statues of CastleSiege.xml; only for a castle that never had any
+        CAST(CASE WHEN CASTLE_OCCUPY = 0 AND NOT EXISTS (SELECT 1 FROM dbo.MuCastle_NPC WHERE MAP_SVR_GROUP = @MapSvrGroup) THEN 1 ELSE 0 END AS INT) AS FIRST_CREATE,
+        OWNER_GUILD
+    FROM dbo.MuCastle_DATA
+    WHERE MAP_SVR_GROUP = @MapSvrGroup;
+END
+GO

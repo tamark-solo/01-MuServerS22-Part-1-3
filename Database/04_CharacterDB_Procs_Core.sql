@@ -2102,7 +2102,8 @@ BEGIN
         CAST(CASTLE_OCCUPY AS INT) AS CASTLE_OCCUPY,
         CAST(MONEY AS BIGINT) AS MONEY,
         TAX_RATE_CHAOS, TAX_RATE_STORE, TAX_HUNT_ZONE,
-        CAST(0 AS INT) AS FIRST_CREATE,
+        -- 1: the GameServer writes the gates and Guardian Statues of CastleSiege.xml; only for a castle that never had any
+        CAST(CASE WHEN CASTLE_OCCUPY = 0 AND NOT EXISTS (SELECT 1 FROM dbo.MuCastle_NPC WHERE MAP_SVR_GROUP = @MapSvrGroup) THEN 1 ELSE 0 END AS INT) AS FIRST_CREATE,
         OWNER_GUILD
     FROM dbo.MuCastle_DATA
     WHERE MAP_SVR_GROUP = @MapSvrGroup;

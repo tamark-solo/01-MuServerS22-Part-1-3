@@ -236,6 +236,7 @@ public:
 	std::vector<WORLD_WARP> m_Warps;
 	std::vector<WORLD_WARP> m_FlyWarps;		// Icarus: wings, Dinorant or Fenrir
 	std::vector<WORLD_GATE> m_Gates;
+	std::map<int, std::vector<POINT_XY>> m_Lanes;	// Doppelganger: the way of the monsters, party -> 23 places, the last one is the magic circle
 	std::vector<WORLD_SHOP> m_Shops;
 	std::vector<WORLD_EVENT> m_Events;
 	std::vector<WORLD_MIX> m_Mixes;

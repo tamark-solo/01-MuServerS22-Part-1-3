@@ -56,6 +56,15 @@ bool CWorld::Load(const std::string& strData)
 		}
 	}
 
+	if (LoadXml(Doc, strData + "\\Events\\DoppelGanger\\DoppelGanger_PositionInfo.xml"))
+	{
+		for (pugi::xpath_node Node : Doc.select_nodes("//Party/Pos"))
+		{
+			pugi::xml_node Pos = Node.node();
+			this->m_Lanes[Pos.parent().attribute("Number").as_int()].push_back({ (Pos.attribute("StartX").as_int() + Pos.attribute("EndX").as_int()) / 2, (Pos.attribute("StartY").as_int() + Pos.attribute("EndY").as_int()) / 2 });
+		}
+	}
+
 	if (LoadXml(Doc, strData + "\\Monsters\\MonsterList.xml") == false)
 	{
 		return false;

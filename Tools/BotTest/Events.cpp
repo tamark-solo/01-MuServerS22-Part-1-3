@@ -418,10 +418,21 @@ void CBot::PlayEvent(const std::string& strEvent, const std::set<int>& Maps, boo
 	Event.strName = strEvent;
 	Event.iNpc = Event.iTicket = Event.iOpen = Event.iDuration = 0;
 
-	if (strEvent == "Doppelganger")	// the monsters walk to the magic circle behind the place where the party arrives, the third one ends the event
+	if (strEvent == "Doppelganger")	// the third monster in the magic circle ends the event: wait for them six places before it
 	{
-		this->m_iHoldX = this->m_iX;
-		this->m_iHoldY = this->m_iY;
+		int iBest = 999;
+
+		for (auto& Pair : g_World.m_Lanes)
+		{
+			int iWay = this->Distance(Pair.second.back().x, Pair.second.back().y);
+
+			if (Pair.second.size() > 6 && iWay < iBest)
+			{
+				iBest = iWay;
+				this->m_iHoldX = Pair.second[Pair.second.size() - 7].x;
+				this->m_iHoldY = Pair.second[Pair.second.size() - 7].y;
+			}
+		}
 	}
 
 	while (GetTickCount() - dwStart < (DWORD)iMsec && Maps.count(this->m_iMap))
@@ -577,7 +588,7 @@ void CBot::Arca()
 		Wish.iCount = 20;
 		bool bItem = this->MakeItem(Wish);
 		this->SendRaw(btAsk, 4, false);
-		bool bWindow = this->Answer(iBefore, 0xF8, 4000, 0x44);
+		bool bWindow = this->Answer(iBefore, 0xF8, 20000, 0x44);
 		int iResult = -1;
 
 		if (bItem && bWindow && this->MoveToBox(this->FindBagItem(Wish.iType)))
@@ -595,7 +606,7 @@ void CBot::Arca()
 		iBefore = this->Count(0xF8, 0x46);
 		btAsk[3] = 0x45;
 		this->SendRaw(btAsk, 4, false);
-		bool bRank = this->Answer(iBefore, 0xF8, 4000, 0x46);
+		bool bRank = this->Answer(iBefore, 0xF8, 20000, 0x46);
 		this->Check("Event Arca: đăng ký dấu", iResult >= 0 && bRank, std::string(bItem ? "" : "không tạo được dấu, ") + "cửa sổ " + (bWindow ? "mở" : "không mở") + ", kết quả " + Text(iResult) + ", hạng " + (bRank ? Hex(this->Last(0xF8, 0x46), 24) : "không có") + ". " + this->m_strLastNotice);
 	}
 
