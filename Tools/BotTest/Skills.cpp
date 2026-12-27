@@ -163,7 +163,8 @@ bool CBot::Cast(int iSkill, int iTarget, const std::vector<int>& Others, int iTu
 	if (BaseSkill(iSkill) == 40)	// Nova loads up first: the same skill at the "target" 58 (SkillHellFire2Start)
 	{
 		PMSG_MAGICATTACK Msg{};
-		Msg.NumberL = 58;
+		Msg.NumberH = (iSkill == 40) ? 0 : 395 >> 8;	// the strengthened Nova (392) loads at the "target" 395
+		Msg.NumberL = (iSkill == 40) ? 58 : 395 & 0xFF;
 		Msg.MagicNumberH = iSkill >> 8;
 		Msg.MagicNumberL = iSkill & 0xFF;
 		this->Send(Msg, C2S_MAGIC_ATTACK, true);
@@ -582,6 +583,18 @@ void CBot::TrySkill(int iSkill, const std::string& strWeapon, std::vector<int>& 
 		if (this->Distance(this->m_View[Dummies[0]].x, this->m_View[Dummies[0]].y) > 2)
 		{
 			this->WalkTo(this->m_View[Dummies[0]].x, this->m_View[Dummies[0]].y, 2, 4000);
+		}
+
+		if (this->m_iWantedClass == 2 && this->NeedsAmmo())	// the quiver is empty
+		{
+			ITEM_WISH Ammo;
+			Ammo.iType = ITEMGET(4, 15);
+			Ammo.iCount = 255;
+
+			if (this->MakeItem(Ammo))
+			{
+				this->MoveItem(this->FindBagItem(Ammo.iType), 1);
+			}
 		}
 
 		this->WaitFor([&] { return this->m_iAG >= Skill.iAG && this->m_iMana >= Skill.iMana; }, 20000);

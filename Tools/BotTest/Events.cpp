@@ -131,6 +131,108 @@ bool CBot::EnterTogether(const std::string& strEvent, std::vector<BYTE> Ask, int
 	return this->Check("Event " + strEvent + ": vào", bIn, (bIn ? "vào " + g_World.MapName(this->m_iMap) : "không vào được, mã cuối " + Text(iCode)) + " sau " + Text((GetTickCount() - dwStart) / 1000) + " giây. " + this->m_strLastNotice);
 }
 
+// Imperial Guardian: everything near, the gates of the fortress too (monsters 524..528), then on to the portal of the next zone. A minute
+// after the last monster the server ends the event.
+void CBot::Fortress(const std::string& strEvent, int iMsec)
+{
+	DWORD dwStart = GetTickCount();
+	int iMap = this->m_iMap;
+	std::set<int> Gates;	// already behind the bot
+	std::map<int, DWORD> Ignore;
+
+	while (GetTickCount() - dwStart < (DWORD)iMsec && this->m_iMap == iMap)
+	{
+		this->Wait(20);
+		this->StayAlive();
+		VIEW_OBJECT* lpTarget = NULL;
+
+		for (auto& Pair : this->m_View)
+		{
+			VIEW_OBJECT& Object = Pair.second;
+
+			if (Object.bPlayer || Object.bNpc || Object.bDead || Object.iClass == 526 || Object.iClass == 523 || this->Distance(Object.x, Object.y) > 13 || (Ignore.count(Pair.first) && GetTickCount() - Ignore[Pair.first] < 6000))
+			{
+				continue;
+			}
+
+			lpTarget = (lpTarget == NULL || this->Distance(Object.x, Object.y) < this->Distance(lpTarget->x, lpTarget->y)) ? &Object : lpTarget;
+		}
+
+		if (lpTarget != NULL)
+		{
+			int iTarget = lpTarget->iIndex;
+
+			if (this->WalkTo(lpTarget->x, lpTarget->y, 2, 5000) == false)
+			{
+				Ignore[iTarget] = GetTickCount();
+				continue;
+			}
+
+			for (int i = 0; i < 60 && this->m_iMap == iMap && this->Find(iTarget) != NULL && this->Find(iTarget)->bDead == false; i++)
+			{
+				if (this->Distance(this->Find(iTarget)->x, this->Find(iTarget)->y) > 3 || this->Attack(iTarget) == false)
+				{
+					break;
+				}
+
+				this->StayAlive();
+			}
+
+			continue;
+		}
+
+		const WORLD_GATE* lpGate = NULL;
+
+		for (const WORLD_GATE& Gate : g_World.m_Gates)
+		{
+			lpGate = (lpGate == NULL && Gate.iMap == iMap && Gates.count(Gate.iIndex) == 0) ? &Gate : lpGate;
+		}
+
+		if (lpGate == NULL)
+		{
+			this->Wait(1000);
+			continue;
+		}
+
+		POINT_XY Goal = { (lpGate->x1 + lpGate->x2) / 2, (lpGate->y1 + lpGate->y2) / 2 };
+		std::vector<BYTE> Path = g_World.FindPath(iMap, { this->m_iX, this->m_iY }, Goal, 1);
+
+		if (Path.empty() == false)
+		{
+			POINT_XY Next = { this->m_iX, this->m_iY };
+
+			for (int i = 0; i < 7 && i < (int)Path.size(); i++)
+			{
+				Next.x += g_iDirX[Path[i]];
+				Next.y += g_iDirY[Path[i]];
+			}
+
+			this->WalkTo(Next.x, Next.y, 0, 5000);
+			continue;
+		}
+
+		PMSG_TELEPORT Move{};
+		Move.MoveNumber = lpGate->iIndex;
+		Move.MapX = this->m_iX;
+		Move.MapY = this->m_iY;
+		int iSets = this->m_iPositionSets;
+		int iFromX = this->m_iX, iFromY = this->m_iY;
+		this->Send(Move, C2S_TELEPORT);
+		bool bNext = this->WaitFor([&] { return this->m_iPositionSets != iSets && this->Distance(iFromX, iFromY) > 5; }, 5000);
+
+		if (bNext)
+		{
+			this->Check("Event " + strEvent + ": sang khu", true, "cổng " + Text(lpGate->iIndex) + ", từ (" + Text(iFromX) + "," + Text(iFromY) + ") tới (" + Text(this->m_iX) + "," + Text(this->m_iY) + ")");
+			Gates.insert(lpGate->iIndex);
+		}
+		else
+		{
+			this->Log("the portal %d is not open yet: %s", lpGate->iIndex, this->m_strLastNotice.c_str());
+			this->Wait(1500);
+		}
+	}
+}
+
 // plays until the server takes everybody out of the maps of the event
 void CBot::PlayEvent(const std::string& strEvent, const std::set<int>& Maps, bool bPlayers, int iMsec)
 {
@@ -144,77 +246,15 @@ void CBot::PlayEvent(const std::string& strEvent, const std::set<int>& Maps, boo
 	Event.strName = strEvent;
 	Event.iNpc = Event.iTicket = Event.iOpen = Event.iDuration = 0;
 
-	std::set<int> Gates;	// already behind the bot
-	int iZones = 1;
-
 	while (GetTickCount() - dwStart < (DWORD)iMsec && Maps.count(this->m_iMap))
 	{
-		int iBefore = this->m_iKills;
-		bool bFort = this->m_iMap >= 69 && this->m_iMap <= 72;
-		this->EventHunt(Event, bFort ? 6000 : 15000);
-
-		if (bFort == false || this->m_iMap < 69 || this->m_iMap > 72 || this->m_iKills != iBefore)
+		if (this->m_iMap >= 69 && this->m_iMap <= 72)
 		{
-			continue;
+			this->Fortress(strEvent, iMsec - (int)(GetTickCount() - dwStart));
 		}
-
-		// a gate of the fortress in the way: it is a monster and has to be broken
-		VIEW_OBJECT* lpDoor = NULL;
-
-		for (auto& Pair : this->m_View)
+		else
 		{
-			VIEW_OBJECT& Object = Pair.second;
-			bool bDoor = Object.iClass >= 524 && Object.iClass <= 528 && Object.iClass != 526 && Object.bDead == false && Object.bPlayer == false;
-			lpDoor = (bDoor && (lpDoor == NULL || this->Distance(Object.x, Object.y) < this->Distance(lpDoor->x, lpDoor->y))) ? &Object : lpDoor;
-		}
-
-		if (lpDoor != NULL)
-		{
-			int iDoor = lpDoor->iIndex;
-			this->Log("door %s (%d,%d) from (%d,%d)", lpDoor->strName.c_str(), lpDoor->x, lpDoor->y, this->m_iX, this->m_iY);
-			this->WalkTo(lpDoor->x, lpDoor->y, 2, 12000);
-
-			for (int i = 0; i < 40 && this->Find(iDoor) != NULL && this->Find(iDoor)->bDead == false && this->Attack(iDoor); i++)
-			{
-				this->StayAlive();
-			}
-
-			continue;
-		}
-
-		const WORLD_GATE* lpGate = NULL;	// Imperial Guardian: nothing left here, on to the next zone
-
-		for (const WORLD_GATE& Gate : g_World.m_Gates)
-		{
-			lpGate = (lpGate == NULL && Gate.iMap == this->m_iMap && Gates.count(Gate.iIndex) == 0) ? &Gate : lpGate;
-		}
-
-		if (lpGate == NULL)
-		{
-			continue;
-		}
-
-		int iFromX = this->m_iX, iFromY = this->m_iY;
-
-		if (this->WalkTo((lpGate->x1 + lpGate->x2) / 2, (lpGate->y1 + lpGate->y2) / 2, 1, 40000) == false)
-		{
-			this->Log("the way to the gate %d is closed at (%d,%d)", lpGate->iIndex, this->m_iX, this->m_iY);
-			continue;
-		}
-
-		PMSG_TELEPORT Move{};
-		Move.MoveNumber = lpGate->iIndex;
-		Move.MapX = this->m_iX;
-		Move.MapY = this->m_iY;
-		int iSets = this->m_iPositionSets;
-		this->Send(Move, C2S_TELEPORT);
-		bool bNext = this->WaitFor([&] { return this->m_iPositionSets != iSets; }, 6000);
-		this->Check("Event " + strEvent + ": sang khu", bNext, "cổng " + Text(lpGate->iIndex) + ", từ (" + Text(iFromX) + "," + Text(iFromY) + ") tới (" + Text(this->m_iX) + "," + Text(this->m_iY) + "). " + this->m_strLastNotice);
-
-		if (bNext)
-		{
-			Gates.insert(lpGate->iIndex);
-			iZones++;
+			this->EventHunt(Event, 15000);
 		}
 	}
 
@@ -666,6 +706,10 @@ void CBot::EventLab()
 			static const std::set<int> s_Maps = { 65, 66, 67, 68 };
 			std::vector<BYTE> Ask = { 0xC1, 5, 0xBF, 0x0E, 0 };
 			this->FormParty(iFirst, 5, MAP_LOREN, iFirst == g_Config.iFirst ? 58 : 64, 234, Ask);
+			ITEM_WISH Wish;	// everybody needs the Mirror of Dimensions
+			Wish.iType = ITEMGET(14, 111);
+			this->MakeItem(Wish);
+			Ask[4] = (BYTE)(max(12, this->FindBagItem(Wish.iType)) - 12);
 
 			if (this->EnterTogether("Doppelganger", Ask, 0xBF, 0x0E, {}, bLeader, s_Maps, 400000))
 			{

@@ -271,6 +271,7 @@ public:
 	void EventLab();
 	void Crywolf();
 	void Kanturu();
+	void Fortress(const std::string& strEvent, int iMsec);
 	void Arca();
 	void CastleSiege();
 	bool GmMove(int iMap, int x, int y);

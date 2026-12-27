@@ -2515,6 +2515,22 @@ void CBot::EventHunt(const WORLD_EVENT& Event, int iMsec)
 			POINT_XY Point = { this->m_iX, this->m_iY };
 			bool bPoint = false;
 
+			if (Event.Type == EVENT_TEAMS)	// towards the other side
+			{
+				CBot* lpEnemy = NULL;
+
+				for (CBot* lpBot : g_Bots)
+				{
+					bool bOther = lpBot != this && lpBot->m_iMap == iMap && lpBot->m_bDead == false && this->m_Friends.count(lpBot->m_strName) == 0 && std::find(this->m_Party.begin(), this->m_Party.end(), lpBot->m_strName) == this->m_Party.end();
+					lpEnemy = (bOther && (lpEnemy == NULL || this->Distance(lpBot->m_iX, lpBot->m_iY) < this->Distance(lpEnemy->m_iX, lpEnemy->m_iY))) ? lpBot : lpEnemy;
+				}
+
+				if (lpEnemy != NULL && this->WalkTo(lpEnemy->m_iX, lpEnemy->m_iY, 6, 9000))
+				{
+					continue;
+				}
+			}
+
 			if (Event.Type == EVENT_BLOOD_CASTLE)	// over the bridge to the gate and the statue
 			{
 				bPoint = g_World.FindFreePoint(iMap, 14, min(95, this->m_iY + 9), 3, Point);

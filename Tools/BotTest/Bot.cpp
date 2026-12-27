@@ -770,6 +770,13 @@ void CBot::OnPacket(BYTE* p, int iSize)
 			}
 			break;
 
+		case 0x77:	// Labyrinth: the zone comes with its own packet instead of a teleport (Labyrinth.h PMSG_ANS_MOVE_LABYRINTH_ZONE)
+			if (btSub == 0x01 && iSize >= 19 && p[4] == 0)
+			{
+				this->SetMap(p[5], p[6], p[7]);
+			}
+			break;
+
 		case 0xA3:	// reward of a class quest
 			if (Number(p + 3) == this->m_iIndex)
 			{
