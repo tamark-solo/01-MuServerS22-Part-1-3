@@ -845,6 +845,15 @@ void CBot::WingLab(std::vector<int>& Dummies)
 {
 	double dBase = s_Normal[this->m_iNumber];
 	std::map<int, int> Kinds;	// one of each ItemKindB
+	int iWeapon = this->m_Bag.count(0) ? this->m_Bag[0].iType : -1;
+
+	if (iWeapon >= 0 && this->MoveItem(0, this->FindFreePlace(iWeapon)))	// the Blood Angel weapons add a combo of 3.5 x the points to every hit
+	{
+		this->ClearBag();
+		this->Wait(500);
+		this->MeasurePlain("tay không", Dummies);
+		dBase = s_Normal[this->m_iNumber];
+	}
 
 	for (auto& Pair : g_World.m_Items)
 	{

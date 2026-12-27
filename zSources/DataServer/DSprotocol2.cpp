@@ -2712,8 +2712,8 @@ void CDataServerProtocol::GDReqArcaBattleMarkRegSet(int aIndex, SDHP_REQ_ARCA_MA
 // 14001EC50
 void CDataServerProtocol::GDReqArcaBattleGuildRegInit(int aIndex)
 {
-	this->m_ArcaDB.ExecQuery("DELETE IGC_ARCA_BATTLE_MEMBER_JOIN_INFO");
-	this->m_ArcaDB.ExecQuery("DELETE IGC_ARCA_BATTLE_GUILD_JOIN_INFO");
+	this->m_ArcaDB.ExecQuery("DELETE IGC_ARCA_BATTLE_MEMBER");
+	this->m_ArcaDB.ExecQuery("DELETE IGC_ARCA_BATTLE_GUILD");
 	this->m_ArcaDB.ExecQuery("DELETE IGC_ARCA_BATTLE_GUILDMARK_REG");
 }
 

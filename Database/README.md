@@ -56,6 +56,10 @@ Não execute `01..08` sobre um banco original da IGC: esses scripts recriam proc
 
 `11_Fix_PersonalStore_Log.sql` em `MuOnline`: a primeira versão de `IGC_PersonalStore_Log` tinha 7 colunas e o `DataServer` grava 16. Sem a correção, o vendedor da loja pessoal perde o item e não recebe o zen. Pode ser executado com o servidor ligado.
 
+`12_Fix_CastleSiege_Results.sql` em `MuOnline`: as rotinas `WZ_CS_*` respondiam 0 ("falhou") para tudo; agora 1 quando a operação é concluída.
+
+`13_Fix_ArcaBattle_Registration.sql` em `MuOnline`: `IGC_ArcaBattleMarkCntSelect` respondia -1 ("mais de 250 guilds registradas") para toda guild sem Signs of Lord, então nenhuma guild conseguia participar da Arca Battle.
+
 ## Observações Importantes
 
 - **`PasswordEncryptType`** em `config.ini`:

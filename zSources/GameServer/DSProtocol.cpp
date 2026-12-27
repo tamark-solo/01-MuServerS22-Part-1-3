@@ -8828,7 +8828,7 @@ void DGAnsArcaBattleGuildMemberJoin(_tagPMSG_ANS_ARCA_BATTLE_GUILD_MEMBER_JOIN_D
 		{
 			case 0:
 				g_Log.Add("[ArcaBattle] [%s][%s][%s] ArcaBattle Guild Member Join" ,gObj[aIndex].AccountID,gObj[aIndex].Name,gObj[aIndex].m_PlayerData->GuildName);
-				return;
+				break;	// the player hears of the success, as the master does with F8:31 (it said nothing before)
 
 			case 7:
 				g_Log.Add("[ArcaBattle] [%s][%s] ArcaBattle Join Fail to Not Guild Member", gObj[aIndex].AccountID, gObj[aIndex].Name);

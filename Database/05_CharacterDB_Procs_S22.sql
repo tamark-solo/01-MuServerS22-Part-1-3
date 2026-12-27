@@ -41,9 +41,15 @@ CREATE PROCEDURE dbo.[IGC_ArcaBattleGuildInsert]
 AS
 BEGIN
     SET NOCOUNT ON;
+    -- answers of the GameServer: 0 registered, 3 six guilds already, 4 this guild already (1 would be "not the guild master")
     IF EXISTS (SELECT 1 FROM dbo.IGC_ARCA_BATTLE_GUILD WHERE G_Number = @GuildNum)
     BEGIN
-        SELECT CAST(1 AS INT) AS Result;
+        SELECT CAST(4 AS INT) AS Result;
+        RETURN;
+    END
+    IF (SELECT COUNT(1) FROM dbo.IGC_ARCA_BATTLE_GUILD) >= 6
+    BEGIN
+        SELECT CAST(3 AS INT) AS Result;
         RETURN;
     END
     INSERT INTO dbo.IGC_ARCA_BATTLE_GUILD (G_Number, G_Name, MasterName, MemberCount, ObeliskIndex)
@@ -77,9 +83,15 @@ CREATE PROCEDURE dbo.[IGC_ArcaBattleGuildMemberInsert]
 AS
 BEGIN
     SET NOCOUNT ON;
+    -- answers of the GameServer: 0 registered, 7 the guild is not registered, 8 this character already
     IF EXISTS (SELECT 1 FROM dbo.IGC_ARCA_BATTLE_MEMBER WHERE CharName = @CharName)
     BEGIN
-        SELECT CAST(1 AS INT) AS Result;
+        SELECT CAST(8 AS INT) AS Result;
+        RETURN;
+    END
+    IF NOT EXISTS (SELECT 1 FROM dbo.IGC_ARCA_BATTLE_GUILD WHERE G_Number = @GuildNum)
+    BEGIN
+        SELECT CAST(7 AS INT) AS Result;
         RETURN;
     END
     INSERT INTO dbo.IGC_ARCA_BATTLE_MEMBER (G_Name, G_Number, CharName)
@@ -136,10 +148,13 @@ CREATE PROCEDURE dbo.[IGC_ArcaBattleMarkCntSelect]
 AS
 BEGIN
     SET NOCOUNT ON;
-    IF NOT EXISTS (SELECT 1 FROM dbo.IGC_ARCA_BATTLE_GUILDMARK_REG WHERE G_Number = @GuildNum)
+    -- -1 = "more than 250 guilds registered" (answer 17 of the GameServer); a guild without marks has 0 and may register
+    IF EXISTS (SELECT 1 FROM dbo.IGC_ARCA_BATTLE_GUILDMARK_REG WHERE G_Number = @GuildNum)
+        SELECT MarkCnt AS Result FROM dbo.IGC_ARCA_BATTLE_GUILDMARK_REG WHERE G_Number = @GuildNum;
+    ELSE IF (SELECT COUNT(1) FROM dbo.IGC_ARCA_BATTLE_GUILDMARK_REG) >= 250
         SELECT CAST(-1 AS INT) AS Result;
     ELSE
-        SELECT MarkCnt AS Result FROM dbo.IGC_ARCA_BATTLE_GUILDMARK_REG WHERE G_Number = @GuildNum;
+        SELECT CAST(0 AS INT) AS Result;
 END
 GO
 

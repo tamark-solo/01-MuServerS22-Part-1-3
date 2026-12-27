@@ -217,7 +217,7 @@ void CBot::Fortress(const std::string& strEvent, int iMsec)
 		Move.MapY = this->m_iY;
 		int iSets = this->m_iPositionSets;
 		int iFromX = this->m_iX, iFromY = this->m_iY;
-		this->Send(Move, C2S_TELEPORT);
+		this->Send(Move, C2S_TELEPORT, true);	// not encrypted: the server ends the connection
 		bool bNext = this->WaitFor([&] { return this->m_iPositionSets != iSets && this->Distance(iFromX, iFromY) > 5; }, 5000);
 
 		if (bNext)
@@ -229,6 +229,119 @@ void CBot::Fortress(const std::string& strEvent, int iMsec)
 		{
 			this->Log("the portal %d is not open yet: %s", lpGate->iIndex, this->m_strLastNotice.c_str());
 			this->Wait(1500);
+		}
+	}
+}
+
+// takes the relic out of a statue of the Illusion Temple (0) or gives it to one (1): ten seconds without a step in between
+bool CBot::Relic(VIEW_OBJECT* lpStone, int iAct)
+{
+	int iClass = lpStone->iClass;
+	BYTE btAsk[10] = { 0xC1, 10, 0xBF, 0x6A, (BYTE)(lpStone->iIndex >> 8), (BYTE)lpStone->iIndex, (BYTE)iClass, (BYTE)(iClass >> 8), 0, (BYTE)iAct };
+
+	for (int i = 0; i < 2; i++)
+	{
+		int iCount = this->Count(0xBF, 0x6A);
+		btAsk[8] = (BYTE)i;
+		this->SendRaw(btAsk, 10, false);
+		bool bAnswer = this->WaitFor([&] { return this->Count(0xBF, 0x6A) != iCount; }, 3000);
+		const std::vector<BYTE>& Answer = this->Last(0xBF, 0x6A);
+
+		if (bAnswer == false || Answer.size() < 5 || Answer[4] != 0)
+		{
+			this->Log("statue %d, act %d, part %d: %s", iClass, iAct, i, bAnswer ? Hex(Answer).c_str() : "no answer");
+			return false;
+		}
+
+		if (i == 0)
+		{
+			this->Wait(10400);
+		}
+	}
+
+	return true;
+}
+
+// the leader carries the relics from the Cursed Statue to a free statue, the others fight
+void CBot::Temple(int iMsec)
+{
+	static const int s_iStone[][2] = { { 136, 101 }, { 151, 119 }, { 150, 88 }, { 165, 102 }, { 173, 67 }, { 187, 81 }, { 187, 51 }, { 203, 67 }, { 133, 121 }, { 206, 48 } };
+	DWORD dwStart = GetTickCount();
+	bool bRunner = (this->m_iNumber - g_Config.iFirst) % 5 == 0;
+	std::map<int, DWORD> Tried;
+	WORLD_EVENT Event;
+	Event.Type = EVENT_TEAMS;
+	Event.strName = "Illusion Temple";
+	Event.iNpc = Event.iTicket = Event.iOpen = Event.iDuration = 0;
+
+	while (GetTickCount() - dwStart < (DWORD)iMsec && this->m_iMap >= 45 && this->m_iMap <= 49)
+	{
+		if (bRunner == false || this->m_bDead)
+		{
+			this->EventHunt(Event, 6000);
+			continue;
+		}
+
+		this->Wait(100);
+		this->StayAlive();
+		VIEW_ITEM* lpGround = NULL;
+
+		for (auto& Pair : this->m_Ground)
+		{
+			lpGround = (Pair.second.iType == ITEMGET(14, 223)) ? &Pair.second : lpGround;
+		}
+
+		bool bRelic = this->FindBagItem(ITEMGET(14, 223)) >= 0;
+
+		if (bRelic == false && lpGround != NULL)
+		{
+			this->WalkTo(lpGround->x, lpGround->y, 1, 8000);
+			lpGround->bTried = false;
+			this->PickUp();
+			this->Wait(500);
+			continue;
+		}
+
+		int iTo = -1;
+
+		for (int i = 0; i < 10 && bRelic; i++)
+		{
+			if ((Tried.count(i) == 0 || GetTickCount() - Tried[i] > 30000) && (iTo < 0 || this->Distance(s_iStone[i][0], s_iStone[i][1]) < this->Distance(s_iStone[iTo][0], s_iStone[iTo][1])))
+			{
+				iTo = i;
+			}
+		}
+
+		int iX = (iTo < 0) ? 169 : s_iStone[iTo][0];
+		int iY = (iTo < 0) ? 85 : s_iStone[iTo][1];
+
+		if (this->WalkTo(iX, iY, 2, 25000) == false)
+		{
+			this->Wait(1000);
+			continue;
+		}
+
+		VIEW_OBJECT* lpStone = this->FindNpc(iTo < 0 ? 658 : 659 + iTo);
+
+		if (lpStone == NULL)
+		{
+			this->Log("no statue %d near (%d,%d)", iTo < 0 ? 658 : 659 + iTo, iX, iY);
+			Tried[iTo] = GetTickCount();
+			this->EventHunt(Event, 3000);
+			continue;
+		}
+
+		bool bDone = this->Relic(lpStone, bRelic ? 1 : 0);
+
+		if (bDone || this->m_bDead == false)
+		{
+			this->Check(bRelic ? "Event Illusion Temple: đặt thánh vật" : "Event Illusion Temple: lấy thánh vật", bDone, "tượng (" + Text(iX) + "," + Text(iY) + "), trả lời " + Hex(this->Last(0xBF, 0x6A)));
+		}
+
+		if (bDone == false)
+		{
+			Tried[iTo] = GetTickCount();
+			this->EventHunt(Event, 5000);
 		}
 	}
 }
@@ -251,6 +364,10 @@ void CBot::PlayEvent(const std::string& strEvent, const std::set<int>& Maps, boo
 		if (this->m_iMap >= 69 && this->m_iMap <= 72)
 		{
 			this->Fortress(strEvent, iMsec - (int)(GetTickCount() - dwStart));
+		}
+		else if (this->m_iMap >= 45 && this->m_iMap <= 49)
+		{
+			this->Temple(iMsec - (int)(GetTickCount() - dwStart));
 		}
 		else
 		{
@@ -364,7 +481,7 @@ void CBot::Crywolf()
 // two guilds of ten (made in the database of the private server): the masters enter their guild, then every member, then the battle
 void CBot::Arca()
 {
-	int iFirst = (this->m_iNumber <= 10) ? 1 : 11;
+	int iFirst = g_Config.iFirst + (this->m_iNumber - g_Config.iFirst < 10 ? 0 : 10);
 	bool bMaster = this->m_iNumber == iFirst;
 	static const std::set<int> s_Maps = { 92 };
 
@@ -383,6 +500,39 @@ void CBot::Arca()
 		return;
 	}
 
+	if (bMaster)	// the guild needs a place among the six with the most Signs of Lord, before the registration opens
+	{
+		int iBefore = this->Count(0xF8, 0x44);
+		BYTE btAsk[4] = { 0xC1, 4, C2S_GENS_ARCA, 0x43 };
+		this->ClearBag();
+		ITEM_WISH Wish;
+		Wish.iType = ITEMGET(14, 21);
+		Wish.iLevel = 3;
+		Wish.iCount = 20;
+		bool bItem = this->MakeItem(Wish);
+		this->SendRaw(btAsk, 4, false);
+		bool bWindow = this->Answer(iBefore, 0xF8, 4000, 0x44);
+		int iResult = -1;
+
+		if (bItem && bWindow && this->MoveToBox(this->FindBagItem(Wish.iType)))
+		{
+			PMSG_CHAOSMIX Msg{};
+			Msg.MixID = 55;
+			Msg.MixCount = 1;
+			iBefore = this->Count(S2C_CHAOS_MIX_RESULT);
+			this->Send(Msg, C2S_CHAOS_MIX);
+			iResult = this->Answer(iBefore, S2C_CHAOS_MIX_RESULT, 6000) ? this->Last(S2C_CHAOS_MIX_RESULT)[3] : -1;
+			this->m_Box.clear();
+		}
+
+		this->CloseGoblin(false);
+		iBefore = this->Count(0xF8, 0x46);
+		btAsk[3] = 0x45;
+		this->SendRaw(btAsk, 4, false);
+		bool bRank = this->Answer(iBefore, 0xF8, 4000, 0x46);
+		this->Check("Event Arca: đăng ký dấu", iResult >= 0 && bRank, std::string(bItem ? "" : "không tạo được dấu, ") + "cửa sổ " + (bWindow ? "mở" : "không mở") + ", kết quả " + Text(iResult) + ", hạng " + (bRank ? Hex(this->Last(0xF8, 0x46), 24) : "không có") + ". " + this->m_strLastNotice);
+	}
+
 	int iSub = bMaster ? 0x30 : 0x32;
 	DWORD dwStart = GetTickCount();
 	int iCode = -1;
@@ -397,7 +547,7 @@ void CBot::Arca()
 		if (iNew != iCode)
 		{
 			this->Log("arca: registration answers %d", iNew);
-			iCode = iNew;
+			iCode = (bMaster ? iNew == 4 : iNew == 8) ? 0 : iNew;	// registered already
 		}
 
 		if (iCode != 0)
@@ -614,6 +764,8 @@ void CBot::Kanturu()
 	this->MakeItem(Wish);
 	this->MoveItem(this->FindBagItem(ITEMGET(13, 38)), 10);
 
+	this->GmMove(38, 141, 188);	// the way on foot is closed for the bots
+
 	if (this->GoToNpc(367) == false)
 	{
 		this->Check("Event Kanturu: tới cổng", false, "đang ở " + g_World.MapName(this->m_iMap));
@@ -656,12 +808,12 @@ void CBot::EventLab()
 	if (g_Config.Skip.count(8) != 0)	// Raklion: the eggs, then Selupan
 	{
 		static const std::set<int> s_Maps = { 58 };
-		bool bIn = this->GoToMapPoint(57, 171, 24, 1);
+		bool bIn = this->WarpTo(57) && this->WalkTo(171, 24, 1, 300000);	// 200 tiles from the warp
 		PMSG_TELEPORT Move{};
 		Move.MoveNumber = 290;
 		Move.MapX = this->m_iX;
 		Move.MapY = this->m_iY;
-		this->Send(Move, C2S_TELEPORT);
+		this->Send(Move, C2S_TELEPORT, true);	// not encrypted: the server ends the connection
 		bIn = bIn && this->WaitFor([&] { return this->m_iMap == 58; }, 8000);
 
 		if (this->Check("Event Raklion: vào hang", bIn, g_World.MapName(this->m_iMap) + " (" + Text(this->m_iX) + "," + Text(this->m_iY) + "). " + this->m_strLastNotice))
@@ -703,7 +855,7 @@ void CBot::EventLab()
 
 		if (Want(1))	// two parties, the platform of Lugard in Loren Market
 		{
-			static const std::set<int> s_Maps = { 65, 66, 67, 68 };
+			static const std::set<int> s_Maps = { 65, 66, 67, 68, 82, 83, 84, 85 };
 			std::vector<BYTE> Ask = { 0xC1, 5, 0xBF, 0x0E, 0 };
 			this->FormParty(iFirst, 5, MAP_LOREN, iFirst == g_Config.iFirst ? 58 : 64, 234, Ask);
 			ITEM_WISH Wish;	// everybody needs the Mirror of Dimensions

@@ -273,6 +273,8 @@ public:
 	void Crywolf();
 	void Kanturu();
 	void Fortress(const std::string& strEvent, int iMsec);
+	bool Relic(VIEW_OBJECT* lpStone, int iAct);
+	void Temple(int iMsec);
 	void Arca();
 	void CastleSiege();
 	bool GmMove(int iMap, int x, int y);
