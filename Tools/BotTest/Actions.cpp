@@ -103,6 +103,29 @@ void CBot::Play()
 						this->GearUp();
 					}
 
+					if (g_Config.iFocus == 6)	// back and forth between two GameServers
+					{
+						std::vector<int> Maps;
+
+						for (const WORLD_WARP& Warp : g_World.m_Warps)
+						{
+							bool bAway = Warp.iMap == 34 || Warp.iMap == 79;	// Crywolf and Loren Market have their own servers
+
+							if (bAway == (this->m_iMap != 34 && this->m_iMap != 79) && (bAway || Warp.iMap == 0 || Warp.iMap == 3) && this->m_iLevel >= Warp.iMinLevel && (Warp.iMaxLevel < 0 || this->m_iLevel <= Warp.iMaxLevel))
+							{
+								Maps.push_back(Warp.iMap);
+							}
+						}
+
+						if (Maps.empty() == false)
+						{
+							this->WarpTo(Maps[RandomInt(0, (int)Maps.size() - 1)]);
+						}
+
+						this->Wait(RandomInt(1000, 2500));
+						continue;
+					}
+
 					this->m_strDoing = "đi săn";
 					this->Hunt(g_Config.iFocus && g_Config.iFocus < 5 ? 5000 : RandomInt(60, 150) * 1000);
 					this->SpendPoints();

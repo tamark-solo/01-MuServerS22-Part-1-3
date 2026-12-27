@@ -186,7 +186,7 @@ int main(int argc, char** argv)
 		else if (strName == "-check") g_Config.bCheck = atoi(argv[i + 1]) != 0;
 		else if (strName == "-lab") g_Config.bLab = atoi(argv[i + 1]) != 0;
 		else if (strName == "-step") g_Config.iLabStep = atoi(argv[i + 1]);
-		else if (strName == "-focus") g_Config.iFocus = max(0, min(5, atoi(argv[i + 1])));
+		else if (strName == "-focus") g_Config.iFocus = max(0, min(6, atoi(argv[i + 1])));
 		else if (strName == "-skip")
 		{
 			std::ifstream In(argv[i + 1]);
@@ -207,7 +207,7 @@ int main(int argc, char** argv)
 	if (iBots == 0 || argc % 2 == 0)	// also -help: a typing error must not send bots to the server of the players
 	{
 		printf("BotTest [-bots 8] [-first 1] [-minutes 60] [-root C:\\MuServer] [-client folder] [-server ip] [-port 56900] [-report folder]\n"
-			"        [-check 1] [-focus 1..5] [-lab 1 -step 0..4] [-skip file]   (README.md)\n");
+			"        [-check 1] [-focus 1..6] [-lab 1 -step 0..4] [-skip file]   (README.md)\n");
 		return 1;
 	}
 

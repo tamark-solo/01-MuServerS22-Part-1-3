@@ -803,8 +803,8 @@ void JGAnsMapSvrMove(PMSG_ANS_MAPSVRMOVE * lpMsg)
 		}
 
 		GJSetCharacterInfo(lpObj, lpObj->m_Index, TRUE);
-		lpObj->m_bMapSvrMoveQuit = TRUE;
 		lpObj->m_dwMapSvrQuitTick = GetTickCount();
+		lpObj->m_bMapSvrMoveQuit = TRUE;
 
 		IOCP.DataSend(lpMsg->iIndex, (LPBYTE)&pMsg, pMsg.h.size);
 

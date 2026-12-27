@@ -52,6 +52,8 @@ Chương trình cho nhiều nhân vật giả vào GameServer đang chạy, dùn
 - **Moss (NPC 492, Elbeland):** trả lời bằng `70:11` (số rương mở), quay bằng `C2S 70:10`, đồ về bằng `70:12`; hai lần quay cách nhau 500 ms.
 - **Chợ cá nhân (`7C`):** bày hàng `08`, mở/đóng `0A` (chỉ trong khu an toàn), danh sách `00`, hàng của một shop `02`, chi tiết `04`, mua `05`, hàng của mình `06`/`07`, rút `09` (chỉ khi cửa hàng đã đóng). Đồ mua và tiền bán đều vào Gremory Case; tiền là món `(14,15)` với số zen trong `serial`.
 - **Tầm nhìn tối đa 75 đối tượng** (`MAX_VIEWPORT`), tính cả đồ dưới đất và đồ được thêm trước: quá nhiều đồ rơi quanh một chỗ thì không thấy NPC. Bản gốc cũng vậy.
+- **Chat nhanh:** hơn 6 dòng, mỗi dòng cách nhau dưới 1 giây, thì server gửi `FA:A5` và ngắt kết nối sau 5 giây (`PChatProc`, `m_ChatFloodCount`). Lệnh như `/zen` cũng tính.
+- **Hộp quà `D0:F2`:** mã `FE` là túi thiếu ô trống 4x4, `FD` là đang mang từ 1.900.000.000 zen. Moss cần ô trống 2x4.
 - **Quái đang đi khi vào tầm nhìn:** gói `13` có vị trí hiện tại và vị trí đích; phải dùng đích, nếu không mọi đòn đánh ở xa bị bỏ.
 
 ## Kết quả các lượt chạy
@@ -63,17 +65,28 @@ Chương trình cho nhiều nhân vật giả vào GameServer đang chạy, dùn
 | 27/12 02:57-03:35 | Như trên, thêm bản sửa cầu Blood Castle | 24 | 3.999 / 16, đều do bot |
 | 27/12 09:14-10:14 | Server thật, exe `59433e29` (đã sửa năm lỗi đầu) | 24, level 1-89 | 10.977 / 7, đều do bot |
 | 27/12 09:53-10:26 | Server riêng, `-lab 1`, 40 bot Game Master level 400 | 40 | xem dưới |
+| 27/12 10:32-11:32 | Server thật, exe `8ffe7066`, đủ việc mới (Goblin, Moss, chợ, boss) | 24, level 1-89 | 7.595 / 125: 79 lần là một nhân vật đứng hình khi chuyển server (lỗi 12, đã sửa), 41 lần túi đầy ở Moss và hộp quà, 5 lần lẻ do bot chết giữa chừng hoặc túi đầy |
+| 27/12 10:40-11:15 | Server riêng, exe mới, lịch boss rút ngắn, 207 công thức còn lại | tới 60 | xem dưới |
 
 Trong 298 lần sai của lượt đầu, lỗi thật của server là bốn mục ở [GameServer_EXE: Lỗi do bot chơi thử tìm ra](GameServer_EXE.md#lỗi-do-bot-chơi-thử-tìm-ra-2026-12-27); phần còn lại do bot hiểu sai gói tin và đã sửa trong bot. Lượt đó có 736 lần hồi sinh, 63 lần đăng nhập, 90 lần đổi server và một lần bị đuổi khỏi game (lỗi 3).
 
 **Ép đồ, Moss, chợ, boss trên server riêng (27/12, exe `8ffe7066`):**
 
 - **Goblin:** 2.833 trong 3.332 dòng công thức của client ra đúng món, trừ đúng nguyên liệu và zen; 2.392 dòng là đồ Ruud. Tỷ lệ thành công khớp với client (đo ở các mức có từ 12 lần ép trở lên). Đăng nhập lại sau mỗi 25 công thức: 234/234 lần túi đồ trên màn hình giống server.
-- **Chưa ra món (499 dòng):** 240 dòng mã `501` (chưa có trong server) và mã `58` (client không có tên); mã `18` chỉ guild giữ thành; đồ option 380 và Harmony vì `/item` không tạo được; tinh thể gom theo số đếm (608, 634, 635); phần còn lại chủ yếu là đồ Imperial, Temple Guard, Dominion mà bot chưa tạo được món chính.
+- **Lượt sau (27/12 10:52-11:03), 207 dòng bot chưa tạo được món chính:** 186 dòng ép đúng, gồm Imperial, Temple Guard, Dominion, đồ Crusader, nâng bậc đồ huyền thoại (`4002`-`4005`, `4277`-`4280`), thêm option 380 (`36`), gỡ Harmony (`35`), +4 đến +15 cho đồ 380. Trước đó bot không làm được vì đọc `Items/ItemSetType.xml` cũ; server dùng `Items/Ancient/ItemSetType.xml`, và bảng này trùng hoàn toàn với `itemsettype.bmd` của client.
+- **Công thức client có mà người chơi không gặp được:**
+  - `501` (240 dòng): `[Bound]` giáp +11 / +13 / +15 và Bloodangel Conversion Mark (14,417) ra Blood Angel's Soul. Lời hướng dẫn trong client (câu 6687) ghi đây là quà của Speed Server; `SpeedServerPlus.xml` đang tắt và không nơi nào phát Mark này. Server chưa có mã xử lý.
+  - `77` với Rune Legendary (7-9,118): món này không có bản thần ở cả client lẫn server.
+  - Option 380 ở +0 đến +3 (8 dòng): mã `36` đòi +4 trở lên, chỉ gặp khi ép Soul hỏng làm tụt cấp.
+  - `58` Lackluster / Luxurious Box: client không có tên.
+- **Chưa thử:** `608`-`614`, `634`, `635` cần 2.500 đến 4.000 tinh thể (Season Pass); `18` chỉ guild giữ thành.
+- **Mã `36` khi thành công chỉ gửi danh sách hộp `31` loại 3, không có gói `86`:** đúng với client, `main.exe` `0x0104EDD9` gọi `0x00934352(2)` để kết thúc lượt ép.
 - **Ghép 3 lần một lượt:** 13 mã, 46/46 lần đúng (trước đây chưa thử).
 - **Moss:** 845/845 lần quay đúng ở cả 11 rương.
 - **Chợ cá nhân:** 19/19 lượt trọn vẹn sau khi sửa bảng `IGC_PersonalStore_Log`.
 - **Boss:** 45 loại gọi ra và hạ được, loại có túi đồ riêng đều rơi đồ. Bot level 120 tự đi tìm và hạ được Ice Queen.
+- **Boss hồi sinh (server riêng, `RegenTime` rút còn 2 phút):** Zaikan bị hạ lúc 11:10:33, 11:13:28, 11:16:28, 11:22:40; Hydra 11:14:02, 11:16:37, 11:19:53; Balrog 11:16:00, 11:19:05, 11:22:00. Bảng giờ của từng boss: [Rates_Audit](Rates_Audit_1.21.28.0.md).
+- **Tỷ lệ rơi mới (khoảng 1.800 quái, server riêng):** 13 món Excellent (0,72 %, đặt 1 %), 2 Jewel of Life, 3 Bless, 2 Soul, 3 Creation.
 
 **Event chạy trọn vẹn trên server riêng, lịch dời lại cho gần:**
 

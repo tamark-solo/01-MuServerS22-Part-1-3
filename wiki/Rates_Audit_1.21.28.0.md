@@ -33,7 +33,10 @@ Ability Crystal nằm ở `ItemDrop_Character.xml`; đồ hằng tuần của qu
 - Exp tổ đội trả về mức của bộ server: 1.3 / 1.6 / 1.9 / 2.2; 3 class khác nhau 1.7 / 2.05 / 2.4.
 - Luck / Skill đồ thường 20 / 20, Luck đồ Excellent 10.
 - Giờ vàng vẫn tắt. Hộp Kundun và đồ của map giữ theo bảng trên.
-- Exp nền `StaticExp`: Normal 10 (level 1–400), Master 100 (400–800), Majestic 1000 (từ 800, class bậc 4).
+- Exp nền `StaticExp` (27/12, gấp 50 lần mức 10 / 100 / 1000 trước đó): Normal 500 (level 1–400), Master 5000 (400–800), Majestic 50000 (từ 800, class bậc 4). Exp là số 64 bit ở server, database và gói `9C` nên không tràn. Một con quái chỉ cho tối đa một cấp, phần exp dư bị bỏ (`gObjLevelUp`), nên level 1–200 gần như mỗi con một cấp.
+- Zen (27/12): `ZenDropMultipler` 10 lên 50 (mỗi lần rơi nhiều gấp 5), `ZenExtraDropRate` 4500 lên 8500 (tỷ lệ rơi 54 % lên khoảng 86 % số quái). Zen tính từ exp gốc của quái, không theo `StaticExp`. Giữ mức này vì người mang quá 1.900.000.000 zen không mở được hộp quà (`D0:F2` mã `FD`) và túi chỉ chứa 2 tỷ.
+- Đồ Excellent (27/12): khóa riêng của server `ExcItemDropMultipler = 10` trong `ItemDropRateControl.ini` nhân các dòng Excellent của `EachMonsterMapDrop`. Mọi map săn quái từ 0,10 % lên 1,00 % mỗi con (1 món mỗi 100 con). `ExcItemDropMaxRate = 20000` là trần cho mỗi loại quái; boss và map đã cao hơn trần (Kubera Mine, Abyss) giữ nguyên. Đặt `1.0` để về đúng số trong file.
+- Jewel of Life (27/12): gấp đôi ở quái level 74 trở lên (`AllMonsterBag.xml`), và thêm dòng mới cho quái level 45–73 bằng mức của Bless / Soul ở đó; trước đây dưới level 74 không bao giờ rơi Life.
 - Vật phẩm tăng exp cộng % với nhau rồi nhân lên exp nền (`CheckItemOptForGetExpExRenewal`), thêm `PremiumExpRangeList`. Đủ bộ khoảng 8,6 đến 10 lần. `MinExpPercent` đầu đổi 0 thành 1, vì mức 0 cộng dư 10% cho người không dùng vật phẩm.
 - Exp thưởng cuối event không nhân theo `StaticExp`, nên đã nhân sẵn trong file: Blood Castle, Chaos Castle, Devil Square, Doppelganger cấp 1 x10, cấp 2 x100, cấp 3–7 x1000; Crywolf x100 (cao hơn sẽ tràn số int). Nhiệm vụ, bình exp và Arca Battle giữ mức cũ.
 - Devil Square: sửa trực tiếp `ExpBonus`. Không tăng `RewardExpSettings Multiplier`, vì trong code nó nhân vào zen chứ không nhân vào exp (`SetBonus` trong `DevilSquare.cpp`).
@@ -45,6 +48,28 @@ Server dùng giờ của máy. Client không có lịch Blood Castle, Devil Squa
 - Castle Siege: chu kỳ 7 ngày bắt đầu Chủ nhật, đánh thứ Bảy 20:00–21:30. Ngày bắt đầu nằm ở `MuCastle_DATA.SIEGE_START_DATE`, phải là Chủ nhật.
 - `CCastleSiege::SkipFinishedCycles` (sửa thêm, dump không có): server tắt qua lúc hết chu kỳ thì nhảy sang chu kỳ mới, trước đây báo lỗi và server Siege không chạy.
 - Event chỉ chạy khi GameServer nối được DataServer. Illusion Temple, Blood Castle, Devil Square, Chaos Castle, Doppelganger chạy ở server Market; Crywolf, Castle Siege, Loren Deep ở Siege; Acheron và Arca Battle ở Arca.
+
+
+## Giờ boss đã kiểm (2026-12-27)
+Đối chiếu log ba ngày 25-27/12 của năm GameServer: 16 lần boss tới giờ khi server đang bật, cả 16 lần ra đúng, lệch nhiều nhất 4 giây. Riêng Boss Battle Together trễ 39-90 giây, đã sửa ([GameServer_EXE](GameServer_EXE.md) lỗi 8). Trên server riêng với lịch dời lại, từng loại dưới đây cũng ra đúng giây đã hẹn.
+
+| Boss | Giờ | Tên trong log |
+| :--- | :--- | :--- |
+| Red Dragon | 1:00, 3:00, 13:00, 15:00, 23:00 (5 phút) | `Red Dragon Event` |
+| Skeleton King (Devias, Lorencia hoặc Noria) | 8:00, 12:00, 20:00 | `Attack Event` |
+| Golden Invasion | 9:30, 16:30, 18:08 | `Eledorado Event` |
+| White Wizard (Lorencia, Devias, Noria, 30 phút) | 3:30, 5:30, 7:30, 11:30, 15:30, 19:30, 23:30 | `RingAttack Event` |
+| Santa | 21:56 | `XMasAttack Event` |
+| Medusa (Swamp of Calmness, 60 phút) | 11:08 | `MonsterSpawnGroup` |
+| Loren Deep | 20:00 | `CastleDeep Event` |
+| Boss Battle Together | 20:00, chỉ bắt đầu khi có người vào từ 19:55 (cần class bậc 4) | `Boss Battle` |
+| Crywolf | Chủ nhật 21:30 | `Crywolf` |
+
+Boss đứng sẵn ở map và hồi sinh theo giờ tính từ lúc bị hạ; mở lại server thì tất cả có mặt ngay:
+
+- **24 giờ:** Ice Queen (Devias), Gorgon (Dungeon), Balrog (Lost Tower), Hydra (Atlans), Zaikan (Tarkan), Deep Dungeon Gorgon.
+- **18-24 giờ, ngẫu nhiên:** Kundun (Kalima 7), Lord Silvester (Urk Mountain), Core Magriffy (Nars), Selupan (Raklion), Lord of Ferea, Nix, God of Darkness.
+- **12 giờ:** Erohim (Land of Trials), Pharaoh. **3 giờ:** Illusion of Kundun (Kalima 1-6). **1 giờ:** boss nguyên tố ở Acheron và Debenter.
 
 ## Quà event (2026-12-26)
 - Quà vào Gremory Case giữ 7 ngày (`GremoryCase.xml`, tính bằng giây), trước là 1 giờ. Mỗi nhân vật chứa tối đa 50 món.

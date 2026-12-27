@@ -20973,6 +20973,8 @@ void gObjSecondProc()
 			{
 				if (GetTickCount() - lpObj->m_dwMapSvrQuitTick > 30000)
 				{
+					g_Log.Add("[MapServerMng] [%s][%s] did not leave in 30 seconds, closed", lpObj->AccountID, lpObj->Name);
+					IOCP.CloseClient(lpObj->m_Index);	// without it the socket stayed open with nobody behind it
 					gObjDel(lpObj->m_Index);
 					continue;
 				}

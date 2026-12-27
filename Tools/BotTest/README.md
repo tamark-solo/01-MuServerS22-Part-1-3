@@ -35,7 +35,7 @@ Bot chưa làm: guild, Castle Siege, X-Shop, nhiệm vụ, pentagram, socket, Pe
 
 ## Thử riêng từng việc
 
-`bin\BotTest.exe -focus N` cho bot làm mãi một việc: 1 ép đồ, 2 quay Moss, 3 chợ cá nhân, 4 săn boss, 5 chỉ săn quái (đo tỷ lệ rơi đồ).
+`bin\BotTest.exe -focus N` cho bot làm mãi một việc: 1 ép đồ, 2 quay Moss, 3 chợ cá nhân, 4 săn boss, 5 chỉ săn quái (đo tỷ lệ rơi đồ), 6 chỉ chuyển qua lại giữa các GameServer.
 
 `-lab 1` chỉ dành cho **server riêng** với database sao chép (không chạy ở cổng 56900): bot là Game Master, tự tạo nguyên liệu bằng `/item` rồi thử hết 3.330 công thức của client, ghép nhiều lần một lượt, mọi rương Moss, chợ cá nhân và gọi từng boss ra để hạ. `-step 0..4` chọn một phần. Kết quả từng công thức nằm trong `ep-do.csv` của thư mục báo cáo.
 

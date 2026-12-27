@@ -91,7 +91,7 @@ struct BOT_CONFIG
 	bool bLab = false;			// -lab 1: private server only, the bots are Game Masters and test everything with items they make
 	int iLabStep = -1;			// -step n: only this one
 	std::set<int> Skip;			// -skip file: numbers of the recipes that need no test any more
-	int iFocus = 0;				// -focus 1 Goblin, 2 Moss, 3 store, 4 bosses: every time this one, 5 only monsters
+	int iFocus = 0;				// -focus 1 Goblin, 2 Moss, 3 store, 4 bosses: every time this one, 5 only monsters, 6 only from one GameServer to another
 	int iBots = 0;
 	int iFirst = 1;
 };

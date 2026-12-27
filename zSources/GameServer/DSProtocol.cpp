@@ -2304,6 +2304,10 @@ void GJSetCharacterInfo(LPOBJ lpObj, int aIndex, BOOL bMapServerMove)
 
 	if ( bMapServerMove == TRUE )
 	{
+		// the time goes before the flag: the save below takes a while and gObjSecondProc, on the timer thread, deletes a character
+		// with the flag whose time is 30 seconds old. JG 0x7A set the time only after the save (0 until then), so the check that fell
+		// into the save removed the character, the client got no new address and stood still (27.12.2026, 1 of about 150 moves)
+		lpObj->m_dwMapSvrQuitTick = GetTickCount();
 		lpObj->m_bMapSvrMoveQuit = TRUE;
 
 		g_Log.AddC(TColor::Brown,  "[MapServerMng][%s][%s] GJSetCharacterInfo() - MapServerMove Character Save Start (%d)",
