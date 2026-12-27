@@ -27,3 +27,13 @@ Catálogo de endereços, protocolos internos e estruturas do **DataServer** (`zS
 ## Funções, Globais e Opcodes a Catalogar
 
 > **Instrução:** registre aqui quaisquer endereços, structs de pacotes ou queries SQL mapeadas durante análises do `IGC.DataServer.exe` seguindo [TEMPLATE.md](TEMPLATE.md).
+
+## Chợ cá nhân: người bán mất đồ và tiền (2026-12-27)
+
+Tìm bằng [BotTest](BotTest.md).
+
+- **Hiện tượng:** người mua trả zen và nhận đồ, người bán không được báo, không có tiền trong Gremory Case; rút món hàng về cũng bị từ chối (kết quả 0) dù cửa hàng đã đóng.
+- **Nguyên nhân:** `PersonalStoreDS.cpp InsertLog` (dump `14005EC00`) ghi 16 giá trị theo thứ tự cột vào `IGC_PersonalStore_Log`. Bảng tạo từ `Database/03_CharacterDB_Tables_S22.sql` bản đầu chỉ có 7 cột, nên mọi lệnh ghi lỗi `8101`. Bước chốt mua bán và bước rút hàng chỉ chạy tiếp khi ghi nhật ký được.
+- **Sửa:** `Database/11_Fix_PersonalStore_Log.sql` tạo lại bảng đúng 16 cột (bảng cũ có dữ liệu thì đổi tên giữ lại); `03_*.sql` cũng đã sửa. Chạy được khi server đang bật.
+- **Đã thử** trên database sao chép: bán 800.000, người bán nhận 792.000 (thuế 1 %, `Common.ini ZenTaxRate`); rút hàng về Gremory Case được.
+- **Đã quét mọi câu SQL** của `zSources/DataServer` (số giá trị, tên cột, tên bảng) với database đang dùng: chỉ bảng này lệch.

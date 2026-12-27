@@ -324,18 +324,28 @@ BEGIN
 END
 GO
 
+/* DataServer PersonalStoreDS.cpp InsertLog writes the 16 columns after id by position, in this order */
 IF OBJECT_ID(N'dbo.IGC_PersonalStore_Log', N'U') IS NULL
 BEGIN
     CREATE TABLE dbo.IGC_PersonalStore_Log
     (
-        id          BIGINT       IDENTITY(1,1) NOT NULL,
-        seller      VARCHAR(10)  NOT NULL,
-        buyer       VARCHAR(10)  NOT NULL,
-        item_serial BIGINT       NOT NULL CONSTRAINT DF_PSL_Ser DEFAULT (0),
-        price_zen   INT          NOT NULL CONSTRAINT DF_PSL_Zen DEFAULT (0),
-        price_bless INT          NOT NULL CONSTRAINT DF_PSL_Bless DEFAULT (0),
-        price_soul  INT          NOT NULL CONSTRAINT DF_PSL_Soul DEFAULT (0),
-        log_date    DATETIME     NOT NULL CONSTRAINT DF_PSL_Date DEFAULT (GETDATE()),
+        id             BIGINT       IDENTITY(1,1) NOT NULL,
+        log_type       INT          NOT NULL,
+        buyer_account  VARCHAR(10)  NOT NULL,
+        buyer          VARCHAR(10)  NOT NULL,
+        seller_account VARCHAR(10)  NOT NULL,
+        seller         VARCHAR(10)  NOT NULL,
+        offer_id       INT          NOT NULL,
+        offer_type     INT          NOT NULL,
+        price_zen      INT          NOT NULL,
+        price_bless    INT          NOT NULL,
+        price_soul     INT          NOT NULL,
+        item_1         VARCHAR(512) NOT NULL,
+        item_2         VARCHAR(512) NOT NULL,
+        item_3         VARCHAR(512) NOT NULL,
+        item_4         VARCHAR(512) NOT NULL,
+        item_5         VARCHAR(512) NOT NULL,
+        log_date       DATETIME     NOT NULL,
         CONSTRAINT PK_IGC_PersonalStore_Log PRIMARY KEY (id)
     );
 END

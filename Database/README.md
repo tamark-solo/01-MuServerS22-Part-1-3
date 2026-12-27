@@ -52,6 +52,10 @@ Não execute `01..08` sobre um banco original da IGC: esses scripts recriam proc
 2. `SkinShop.sql` e `CoinExchange.sql` (`MuServer/Data/Plugins/LuaAPI/SQL Scripts/`) em `MuOnline`.
 3. `10_Grant_BattleCore_Access.sql` em `BattleCore`, com `-v LoginName="<login do DataServer>"`.
 
+## Correção para bancos criados antes de 2026-12-27
+
+`11_Fix_PersonalStore_Log.sql` em `MuOnline`: a primeira versão de `IGC_PersonalStore_Log` tinha 7 colunas e o `DataServer` grava 16. Sem a correção, o vendedor da loja pessoal perde o item e não recebe o zen. Pode ser executado com o servidor ligado.
+
 ## Observações Importantes
 
 - **`PasswordEncryptType`** em `config.ini`:
