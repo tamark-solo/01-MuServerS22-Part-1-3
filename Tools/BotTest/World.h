@@ -10,6 +10,48 @@ struct POINT_XY
 	int y;
 };
 
+struct WORLD_QUEST_JOB			// ClassQuest.xml
+{
+	int iType;					// 1 items, 2 monsters
+	int iNeed, iNeedIndex, iLevel, iCount;
+	int iMinLevel, iMaxLevel;	// of the monsters that drop the item; -1: only the monster iMaxLevel
+	int iReward, iRewardSub, iRewardCount;
+	int iLink;					// conditions with this Type, besides those with -1
+	int iClass[16];
+};
+
+struct WORLD_QUEST
+{
+	int iIndex;
+	int iNpc;
+	std::string strName;
+	struct CONDITION { int iType, iQuest, iMinLevel, iMoney; };
+	std::vector<CONDITION> Conditions;
+	std::vector<WORLD_QUEST_JOB> Jobs;
+};
+
+struct WORLD_MASTER				// SkillTreeData_3rd.xml
+{
+	int iClass;
+	int iSkill;
+	int iMinPoint, iMaxPoint;
+	int iParent1, iParent2;
+	std::string strName;
+};
+
+struct WORLD_GATE				// GateSettings.xml, Flag 1: a place to walk into
+{
+	int iIndex, iMap;
+	int x1, y1, x2, y2;
+};
+
+struct WORLD_TREE4				// SkillTreeData_4th.xml
+{
+	int iClass;
+	int iGroup, iLine, iSkill;
+	int iMinPoint, iMaxPoint;
+};
+
 struct WORLD_SPAWN
 {
 	int iMap;
@@ -47,6 +89,21 @@ struct WORLD_ITEM
 	bool bPersonalStore;
 	int iSetOption;				// an ancient option the item can have (ItemSetType.xml), 0 none
 	bool b380;					// Item380Option.xml
+	int iSkillIndex;			// skill of a weapon
+};
+
+struct WORLD_SKILL				// SkillList.xml
+{
+	std::string strName;
+	std::string strHandlers;	// the packets of the client: MagicAttack C1, Duration 1B, BeAttack 40, Monk 50, MagicAttackAction 59
+	int iBrand;					// the skill a master skill makes stronger
+	int iUseType, iReqLevel, iDamage, iMana, iAG, iDistance, iDelay, iReqEne;
+	int iDamageType;			// isDamage: 1 weapon, 2 magic, 4 on friends, 0 none
+	int iBuff;
+	int iDuration;
+	int iClass[16];
+	bool bSiege;				// only for the masters of a guild in the Castle Siege
+	bool bWeapon;				// comes with a weapon
 };
 
 enum WORLD_MIX_FLAG			// last field of a material of mix.bmd
@@ -135,6 +192,8 @@ enum WORLD_EVENT_TYPE
 	EVENT_DEVIL_SQUARE,
 	EVENT_BLOOD_CASTLE,
 	EVENT_CHAOS_CASTLE,
+	EVENT_MONSTERS,				// everything that is not a player
+	EVENT_TEAMS,				// also the players of the other party
 };
 
 struct WORLD_EVENT
@@ -168,9 +227,14 @@ public:
 	std::map<int, std::vector<BYTE>> m_Tiles;
 	std::map<int, WORLD_MONSTER> m_Monsters;
 	std::map<int, WORLD_ITEM> m_Items;
+	std::map<int, WORLD_SKILL> m_Skills;
+	std::vector<WORLD_QUEST> m_Quests;
+	std::vector<WORLD_MASTER> m_Masters;
+	std::vector<WORLD_TREE4> m_Tree4;
 	std::vector<WORLD_SPAWN> m_Spawns;		// monsters to hunt
 	std::vector<WORLD_SPAWN> m_NpcPlaces;	// Spot Type 0
 	std::vector<WORLD_WARP> m_Warps;
+	std::vector<WORLD_GATE> m_Gates;
 	std::vector<WORLD_SHOP> m_Shops;
 	std::vector<WORLD_EVENT> m_Events;
 	std::vector<WORLD_MIX> m_Mixes;
@@ -180,6 +244,7 @@ public:
 	bool LoadMixes(const std::string& strFile, const std::string& strData);
 
 private:
+	bool LoadQuests(const std::string& strData);
 	bool LoadBosses(const std::string& strData);
 	bool LoadEvent(const std::string& strFile, WORLD_EVENT Event);
 	std::set<int> m_Npcs;

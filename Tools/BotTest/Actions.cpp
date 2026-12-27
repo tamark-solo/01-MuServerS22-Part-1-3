@@ -75,9 +75,9 @@ void CBot::Play()
 
 				if (g_Config.bLab && this->m_iLabStep >= 0)	// one step after the other, also over a lost connection
 				{
-					static void (CBot::*Steps[])() = { &CBot::CraftLab, &CBot::MassMixLab, &CBot::MossLab, &CBot::StoreLab, &CBot::BossLab };
+					static void (CBot::*Steps[])() = { &CBot::CraftLab, &CBot::MassMixLab, &CBot::MossLab, &CBot::StoreLab, &CBot::BossLab, &CBot::SkillLab, &CBot::QuestLab, &CBot::EventLab };
 
-					while (this->m_iLabStep < 5)
+					while (this->m_iLabStep < 8)
 					{
 						int iStep = this->m_iLabStep++;
 
@@ -101,6 +101,17 @@ void CBot::Play()
 					if (this->m_iLevel >= this->m_iGearLevel + 15 && this->m_iMoney > 1000000)
 					{
 						this->GearUp();
+						this->LearnSkills();
+					}
+
+					if (this->m_iMasterPoint > 0 && this->Evolution() >= 3)
+					{
+						this->SpendMaster(20);
+					}
+
+					if (RandomInt(0, 2) == 0 && this->ClassQuest())
+					{
+						continue;
 					}
 
 					if (g_Config.iFocus == 6)	// back and forth between two GameServers
@@ -237,6 +248,11 @@ bool CBot::Login()
 			std::string strName = std::string(lpChar->Name, 10).c_str();
 			this->Log("character %s level %d class %d", strName.c_str(), lpChar->Level, lpChar->Class);
 			bFound = bFound || strName == this->m_strName;
+
+			if (strName == this->m_strName)
+			{
+				this->m_iChangeUp = lpChar->ChangeUp & 15;
+			}
 		}
 
 		if (bFound)
@@ -289,6 +305,8 @@ bool CBot::Login()
 	}
 
 	this->Wait(2500);
+	BYTE btQuests[3] = { 0xC1, 3, C2S_QUEST_INFO };
+	this->SendRaw(btQuests, 3, false);
 	this->Check("Vào game", true, this->m_strName + " level " + std::to_string(this->m_iLevel) + " ở " + g_World.MapName(this->m_iMap) + ", " + Num(this->m_iMoney) + " zen, " +
 		std::to_string(this->m_Bag.size()) + " món đồ");
 	this->Say("vào game, level " + std::to_string(this->m_iLevel) + " ở " + g_World.MapName(this->m_iMap));
@@ -2479,7 +2497,7 @@ void CBot::EventHunt(const WORLD_EVENT& Event, int iMsec)
 			}
 
 			VIEW_OBJECT& Object = Pair.second;
-			bool bEnemy = (Event.Type == EVENT_CHAOS_CASTLE) ? true : Object.bPlayer == false;
+			bool bEnemy = Event.Type == EVENT_CHAOS_CASTLE || Object.bPlayer == false || (Event.Type == EVENT_TEAMS && std::find(this->m_Party.begin(), this->m_Party.end(), Object.strName) == this->m_Party.end());
 
 			if (bEnemy == false || Object.bNpc || Object.bDead || Object.iClass == 232 || (Ignore.count(Object.iIndex) && GetTickCount() - Ignore[Object.iIndex] < 20000) || this->Distance(Object.x, Object.y) > 12)
 			{

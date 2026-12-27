@@ -67,6 +67,7 @@ static bool HasSubCode(BYTE btHead)
 	{
 		case 0x41: case 0x90: case 0xFA: case 0x8E: case 0xF6: case 0x26: case 0xAA: case 0xD0: case 0xD2: case 0xEC: case 0xC5: case 0xC3:
 		case 0xBF: case 0xAE: case 0xEF: case 0xED: case 0x7C: case 0x95: case 0x10: case 0x3A: case 0x34: case 0x4E: case 0x4F: case 0x71: case 0xF8: case 0xE8: case 0x70:
+		case 0x7E: case 0xD1: case 0xDB: case 0xDD: case 0x77: case 0xB1: case 0xAF: case 0x55:
 			return true;
 	}
 
@@ -276,6 +277,13 @@ void CBot::SetMap(int iMap, int x, int y)
 	if (iMap != this->m_iMap)
 	{
 		this->Log("map %s (%d,%d)", g_World.MapName(iMap).c_str(), x, y);
+	}
+
+	if (iMap >= 200 && g_World.m_Tiles.count(iMap) == 0)	// a map of the instance server: the quest areas are copies of the map 121
+	{
+		bool bQuest = (iMap >= 6000 && iMap < 7000) || (iMap >= 11000 && iMap < 12000);
+		std::vector<BYTE> vtOpen(65536, 0);
+		g_World.m_Tiles[iMap] = (bQuest && g_World.m_Tiles.count(121)) ? g_World.m_Tiles[121] : vtOpen;
 	}
 
 	this->m_iMap = iMap;
@@ -502,6 +510,20 @@ void CBot::OnPacket(BYTE* p, int iSize)
 					break;
 				}
 
+				case 0x23:	// master level, points (MasterSkillSystem.h PMSG_MASTER_INFO_SEND)
+					this->m_iMasterLevel = *(WORD*)(p + 4);
+					this->m_iMasterPoint = *(WORD*)(p + 22);
+					break;
+
+				case S2C_CHARACTER_MASTER_LEVEL_UP:
+					this->m_iMasterLevel = *(WORD*)(p + 4);
+					this->m_iMasterPoint = *(WORD*)(p + 8);
+					break;
+
+				case S2C_CHARACTER_MASTER_SKILL:
+					this->m_iMasterPoint = *(WORD*)(p + 6);
+					break;
+
 				case S2C_CHARACTER_PK_LEVEL:
 					if (Number(p + 4) == this->m_iIndex)
 					{
@@ -510,7 +532,17 @@ void CBot::OnPacket(BYTE* p, int iSize)
 					break;
 
 				case S2C_CHARACTER_MAGIC_LIST:
-					if (bWord && iSize >= 7 && p[5] < 0xFE)
+					if (bWord && iSize >= 11 && p[5] >= 0xFE)	// one skill comes (FE) or goes (FF)
+					{
+						int iSkill = *(WORD*)(p + 8);
+						this->m_Skills.erase(std::remove(this->m_Skills.begin(), this->m_Skills.end(), iSkill), this->m_Skills.end());
+
+						if (p[5] == 0xFE)
+						{
+							this->m_Skills.push_back(iSkill);
+						}
+					}
+					else if (bWord && iSize >= 7)
 					{
 						this->m_Skills.clear();
 
@@ -608,6 +640,11 @@ void CBot::OnPacket(BYTE* p, int iSize)
 			else if (this->m_View.count(iTarget))
 			{
 				this->m_View[iTarget].dwHit = GetTickCount();
+
+				if (this->m_Hits.size() < 500 && (p[0x0D] & 0x0F) != 5)	// 5: poison, 3 % of the life with every tick
+				{
+					this->m_Hits.push_back({ iTarget, iDamage, p[0x0C] << 8 | p[0x0D], GetTickCount() });
+				}
 			}
 			break;
 		}
@@ -631,6 +668,21 @@ void CBot::OnPacket(BYTE* p, int iSize)
 			if (p[3] == 0xFF)
 			{
 				this->m_iMana = *(int*)(p + 8);
+				this->m_iAG = *(int*)(p + 12);
+			}
+			break;
+
+		case S2C_MAGIC_ATTACK:
+			if (iSize >= 9 && (p[5] << 8 | p[6]) == 59 && Number(p + 3) == this->m_iIndex)	// AT_SKILL_COMBO
+			{
+				this->m_iCombo++;
+			}
+			break;
+
+		case 0x07:	// a buff comes or goes (GCStateInfoSend)
+			if (iSize >= 8 && this->m_Buffs.size() < 500)
+			{
+				this->m_Buffs.push_back({ Number(p + 4), p[3] != 0, *(WORD*)(p + 6), GetTickCount() });
 			}
 			break;
 
@@ -703,6 +755,28 @@ void CBot::OnPacket(BYTE* p, int iSize)
 						btTile = (p[5] == 0) ? (btTile | p[4]) : (btTile & ~p[4]);
 					}
 				}
+			}
+			break;
+
+		case S2C_QUEST_INFO:	// 0x51: the state of every class quest, 2 bits each
+			memset(this->m_btQuest, 0, sizeof(this->m_btQuest));
+			memcpy(this->m_btQuest, p + 4, min(iSize - 4, (int)sizeof(this->m_btQuest)));
+			break;
+
+		case S2C_QUEST_SET_STATE:	// 0xF1: number, result, the state byte
+			if (p[3] < 200)
+			{
+				this->m_btQuest[p[3] / 4] = p[5];
+			}
+			break;
+
+		case 0xA3:	// reward of a class quest
+			if (Number(p + 3) == this->m_iIndex)
+			{
+				bool bClass = p[5] == 201 || p[5] == 204 || p[5] == 206 || p[5] == 207;
+				this->m_iChangeUp = bClass ? *(WORD*)(p + 8) : this->m_iChangeUp;
+				this->m_iPoints += (p[5] == 200 || p[5] == 202) ? p[6] : 0;
+				this->m_strPrizes += " " + std::to_string(p[5]) + ":" + std::to_string(bClass ? *(WORD*)(p + 8) : p[6]);
 			}
 			break;
 
@@ -1239,7 +1313,29 @@ bool CBot::AttackNow(int iTarget)
 
 	this->m_dwNextAttack = GetTickCount() + 900;
 
-	bool bMagic = std::find(this->m_Skills.begin(), this->m_Skills.end(), 17) != this->m_Skills.end() && this->m_iMana > 10;	// Energy Ball
+	if (this->m_bPlainAttack == false && g_Config.bLab == false && this->ChooseSkill() != 0)
+	{
+		const WORLD_SKILL& Skill = g_World.m_Skills[this->m_iFightSkill];
+
+		if (this->m_iMana >= Skill.iMana && this->m_iAG >= Skill.iAG)
+		{
+			std::vector<int> Others;
+
+			for (auto& Pair : this->m_View)
+			{
+				if (Pair.first != iTarget && Pair.second.bPlayer == false && Pair.second.bNpc == false && Pair.second.bDead == false && this->Distance(Pair.second.x, Pair.second.y) <= Skill.iDistance)
+				{
+					Others.push_back(Pair.first);
+				}
+			}
+
+			this->m_dwNextAttack = GetTickCount() + max(900, Skill.iDelay + 150);
+			this->m_iFightCasts++;
+			return this->Cast(this->m_iFightSkill, iTarget, Others);
+		}
+	}
+
+	bool bMagic = std::find(this->m_Skills.begin(), this->m_Skills.end(), 17) != this->m_Skills.end() && this->m_iMana > 10 && this->m_bPlainAttack == false;	// Energy Ball
 
 	if (bMagic)
 	{

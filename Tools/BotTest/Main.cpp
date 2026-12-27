@@ -252,6 +252,11 @@ int main(int argc, char** argv)
 
 	while (g_bStop == false && (iMinutes <= 0 || GetTickCount() - dwStart < (DWORD)iMinutes * 60000))
 	{
+		if (g_Config.bLab && g_Config.iLabStep >= 0 && std::all_of(g_Bots.begin(), g_Bots.end(), [](CBot* lpBot) { return lpBot->m_iLabStep < 0; }))	// a single step: no need to play on
+		{
+			break;
+		}
+
 		for (CBot* lpBot : g_Bots)
 		{
 			DWORD dwTick = GetTickCount();

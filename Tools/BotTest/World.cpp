@@ -130,6 +130,7 @@ bool CWorld::Load(const std::string& strData)
 			Info.bPersonalStore = Item.attribute("PersonalStore").as_bool();
 			Info.iSetOption = 0;
 			Info.b380 = false;
+			Info.iSkillIndex = Item.attribute("SkillIndex").as_int();
 			static const char* Classes[16] = { "DarkWizard", "DarkKnight", "FairyElf", "MagicGladiator", "DarkLord", "Summoner", "RageFighter", "GrowLancer", "RuneWizard", "Slayer",
 				"GunCrusher", "LightWizard", "LemuriaMage", "IllusionKnight", "Alchemist", "Crusader" };
 
@@ -141,11 +142,68 @@ bool CWorld::Load(const std::string& strData)
 		}
 	}
 
+	std::set<int> WeaponSkills;
+
+	for (auto& Pair : this->m_Items)
+	{
+		if (Pair.first / 512 < 12 && Pair.second.iSkillIndex > 0)
+		{
+			WeaponSkills.insert(Pair.second.iSkillIndex);
+		}
+	}
+
+	if (LoadXml(Doc, strData + "\\Skills\\SkillList.xml") == false)
+	{
+		return false;
+	}
+
+	for (pugi::xpath_node Node : Doc.select_nodes("//Skill"))
+	{
+		pugi::xml_node Skill = Node.node();
+		int iIndex = Skill.attribute("Index").as_int();
+		WORLD_SKILL& Info = this->m_Skills[iIndex];
+		static const char* Classes[16] = { "DarkWizard", "DarkKnight", "FairyElf", "MagicGladiator", "DarkLord", "Summoner", "RageFighter", "GrowLancer", "RuneWizard", "Slayer",
+			"GunCrusher", "LightWizard", "LemuriaMage", "IllusionKnight", "Alchemist", "Crusader" };
+
+		Info.strName = Skill.attribute("Name").as_string();
+		Info.strHandlers = Skill.attribute("Handlers").as_string();
+		Info.iUseType = Skill.attribute("UseType").as_int();
+		Info.iBrand = Skill.attribute("Brand").as_int();
+		Info.iReqLevel = Skill.attribute("ReqLevel").as_int();
+		Info.iDamage = Skill.attribute("Damage").as_int();
+		Info.iMana = Skill.attribute("ManaUsage").as_int();
+		Info.iAG = Skill.attribute("BPUsage").as_int();
+		Info.iDistance = Skill.attribute("Distance").as_int();
+		Info.iDelay = Skill.attribute("Delay").as_int();
+		Info.iReqEne = Skill.attribute("ReqEnergy").as_int();
+		Info.iDamageType = Skill.attribute("isDamage").as_int();
+		Info.iBuff = Skill.attribute("BuffIndex").as_int();
+		Info.iDuration = Skill.attribute("Duration").as_int();
+		Info.bSiege = Skill.attribute("KillCount").as_int() > 0 || Skill.attribute("ReqStatus0").as_int() > 0 || Skill.attribute("ReqStatus1").as_int() > 0 || Skill.attribute("ReqStatus2").as_int() > 0;
+		Info.bWeapon = WeaponSkills.count(iIndex) != 0;
+
+		for (int i = 0; i < 16; i++)
+		{
+			Info.iClass[i] = Skill.attribute(Classes[i]).as_int();
+		}
+	}
+
+	if (this->LoadQuests(strData) == false)
+	{
+		return false;
+	}
+
 	pugi::xml_document Gates;
 
 	if (LoadXml(Gates, strData + "\\Warps\\GateSettings.xml") == false || LoadXml(Doc, strData + "\\Warps\\MoveReq.xml") == false)
 	{
 		return false;
+	}
+
+	for (pugi::xpath_node Node : Gates.select_nodes("//Gate[@Flag='1']"))
+	{
+		pugi::xml_node Gate = Node.node();
+		this->m_Gates.push_back({ Gate.attribute("Index").as_int(), Gate.attribute("MapNumber").as_int(), Gate.attribute("StartX").as_int(), Gate.attribute("StartY").as_int(), Gate.attribute("EndX").as_int(), Gate.attribute("EndY").as_int() });
 	}
 
 	for (pugi::xpath_node Node : Doc.select_nodes("//Warp"))
@@ -619,4 +677,100 @@ std::string CWorld::MapName(int iMap) const
 	std::map<int, std::string>::const_iterator It = this->m_MapNames.find(iMap);
 
 	return (It != this->m_MapNames.end()) ? It->second : "map " + std::to_string(iMap);
+}
+
+// the class quests and the master tree
+bool CWorld::LoadQuests(const std::string& strData)
+{
+	static const char* Classes[16] = { "DarkWizard", "DarkKnight", "FairyElf", "MagicGladiator", "DarkLord", "Summoner", "RageFighter", "GrowLancer", "RuneWizard", "Slayer",
+		"GunCrusher", "LightWizard", "LemuriaMage", "IllusionKnight", "Alchemist", "Crusader" };
+	pugi::xml_document Doc;
+
+	if (LoadXml(Doc, strData + "\\ClassQuest.xml") == false)
+	{
+		return false;
+	}
+
+	for (pugi::xml_node Node : Doc.child("ClassQuest").children("QuestInfo"))
+	{
+		WORLD_QUEST Quest;
+		Quest.iIndex = Node.attribute("Index").as_int();
+		Quest.iNpc = Node.attribute("SubType").as_int();
+		Quest.strName = Node.attribute("Name").as_string();
+		for (pugi::xml_node Condition : Node.child("QuestCondition").children("Condition"))
+		{
+			Quest.Conditions.push_back({ Condition.attribute("Type").as_int(), Condition.attribute("Index").as_int(), Condition.attribute("MinLevel").as_int(), Condition.attribute("ReqMoney").as_int() });
+		}
+
+		for (pugi::xml_node Job : Node.child("QuestJob").children("Job"))
+		{
+			WORLD_QUEST_JOB Info;
+			Info.iType = Job.attribute("Type").as_int();
+			Info.iNeed = Job.attribute("ReqItemCat").as_int();
+			Info.iNeedIndex = Job.attribute("ReqItemIndex").as_int();
+			Info.iLevel = Job.attribute("ItemLevel").as_int();
+			Info.iCount = Job.attribute("ItemCount").as_int();
+			Info.iMinLevel = Job.attribute("MonsterMinLevel").as_int();
+			Info.iMaxLevel = Job.attribute("MonsterMaxLevel").as_int();
+			Info.iReward = Job.attribute("RewardType").as_int();
+			Info.iRewardSub = Job.attribute("RewardSubType").as_int();
+			Info.iRewardCount = Job.attribute("RewardCount").as_int();
+			Info.iLink = Job.attribute("LinkConditionIndex").as_int();
+
+			for (int i = 0; i < 16; i++)
+			{
+				Info.iClass[i] = Job.attribute(Classes[i]).as_int();
+			}
+
+			Quest.Jobs.push_back(Info);
+		}
+
+		this->m_Quests.push_back(Quest);
+	}
+
+	if (LoadXml(Doc, strData + "\\Skills\\SkillTreeData_3rd.xml") == false)
+	{
+		return false;
+	}
+
+	static const int s_iBit[16] = { 1, 0, 2, 4, 5, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };	// Blade Master 1, Grand Master 2, High Elf 4, Dimension Master 8...
+
+	for (int i = 0; i < 16; i++)
+	{
+		for (pugi::xml_node Class : Doc.child("MasterSkillTree").children("Class"))
+		{
+			for (pugi::xml_node Tree : Class.children("Tree"))
+			{
+				for (pugi::xml_node Skill : Tree.children("Skill"))
+				{
+					if (Class.attribute("ID").as_int() >> s_iBit[i] & 1)
+					{
+						this->m_Masters.push_back({ i, Skill.attribute("MagicNumber").as_int(), Skill.attribute("ReqMinPoint").as_int(), Skill.attribute("MaxPoint").as_int(), Skill.attribute("ParentSkill1").as_int(),
+							Skill.attribute("ParentSkill2").as_int(), Skill.attribute("Name").as_string() });
+					}
+				}
+			}
+		}
+	}
+
+	if (LoadXml(Doc, strData + "\\Skills\\SkillTreeData_4th.xml") == false)
+	{
+		return false;
+	}
+
+	for (int i = 0; i < 16; i++)
+	{
+		for (pugi::xml_node Class : Doc.child("MasterSkillTree4th").children("Class"))
+		{
+			for (pugi::xml_node Skill : Class.children("Skill"))
+			{
+				if (Class.attribute("ID").as_int() == i + 1)
+				{
+					this->m_Tree4.push_back({ i, Skill.attribute("Group").as_int(), Skill.attribute("Line").as_int(), Skill.attribute("Index").as_int(), Skill.attribute("ReqMinPoint").as_int(), Skill.attribute("MaxPoint").as_int() });
+				}
+			}
+		}
+	}
+
+	return this->m_Quests.empty() == false;
 }

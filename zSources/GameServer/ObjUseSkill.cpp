@@ -7726,12 +7726,13 @@ void CObjUseSkill::SkillReflectionBarrier(int aIndex, CMagicInf * lpMagic, int a
 	GSProtocol.GCMagicAttackNumberSend(lpObj, lpMagic->m_Skill, aTargetIndex, TRUE);
 }
 
-// 240 Magical Shot (dump 14048C330), Rune Wizard / Light Wizard / Alchemist: one hit on the target
+// 240 Magical Shot (dump 14048C330), Rune Wizard / Light Wizard / Alchemist: one hit on the target. Not in the dump: the Lemuria
+// Mage, who starts with this skill (dump 14065FFEF) and has it in the skill table of the client, only lost the mana
 void CObjUseSkill::SkillMagicalShot(int aIndex, CMagicInf * lpMagic, int aTargetIndex)
 {
 	LPOBJ lpObj = &gObj[aIndex];
 
-	if ((lpObj->Class != CLASS_RUNEWIZARD && lpObj->Class != CLASS_LIGHTWIZARD && lpObj->Class != CLASS_ALCHEMIST) || ObjectMaxRange(aTargetIndex) == false)
+	if ((lpObj->Class != CLASS_RUNEWIZARD && lpObj->Class != CLASS_LIGHTWIZARD && lpObj->Class != CLASS_LEMURIAMAGE && lpObj->Class != CLASS_ALCHEMIST) || ObjectMaxRange(aTargetIndex) == false)
 	{
 		return;
 	}

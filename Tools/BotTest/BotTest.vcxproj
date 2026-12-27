@@ -57,6 +57,9 @@
     <ClCompile Include="Actions.cpp" />
     <ClCompile Include="Mixes.cpp" />
     <ClCompile Include="Market.cpp" />
+    <ClCompile Include="Skills.cpp" />
+    <ClCompile Include="Quests.cpp" />
+    <ClCompile Include="Events.cpp" />
     <ClCompile Include="..\..\zSources\GameServer\KeyGenerater.cpp" />
     <ClCompile Include="..\..\zSources\GameServer\SessionCryptor.cpp" />
     <ClCompile Include="..\..\zSources\GameServer\ProtocolTranslate.cpp" />

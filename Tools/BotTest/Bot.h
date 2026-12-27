@@ -35,6 +35,9 @@ struct VIEW_OBJECT
 	DWORD dwHit;	// tick of the last damage this bot saw on it
 };
 
+struct HIT { int iTarget; int iDamage; int iType; DWORD dwTick; };
+struct BUFF_EVENT { int iTarget; bool bOn; int iEffect; DWORD dwTick; };
+
 struct VIEW_ITEM
 {
 	int iIndex;
@@ -227,6 +230,47 @@ public:
 	bool InvasionTime() const;
 	bool FightBoss(int iIndex, int iMsec);
 	void OpenTestBoxes();
+
+	// --- skills (Skills.cpp)
+	void SkillLab();
+	bool HasSkill(int iSkill) const;
+	bool Cast(int iSkill, int iTarget, const std::vector<int>& Others, int iTurn = 0);
+	bool LearnSkill(int iSkill, std::string& strNote);
+	bool HoldWeapon(int iSkill, std::string& strName, int iTwoHand = -1, int iGroup = -1);
+	bool HoldShield();
+	bool HoldPet(int iSkill);
+	bool Ride(int iPos, bool bOn);
+	void MeasurePlain(const std::string& strWeapon, std::vector<int>& Dummies);
+	void MasterLab(std::vector<int>& Dummies, const std::string& strWeapon);
+	void ComboLab(std::vector<int>& Dummies);
+	int SpendTree4();
+	int ChooseSkill();
+	void LearnSkills();
+	bool CallDummies(std::vector<int>& Dummies);
+	void TrySkill(int iSkill, const std::string& strWeapon, std::vector<int>& Dummies);
+
+	// --- class quests and the master tree (Quests.cpp)
+	void QuestLab();
+	bool ClassQuest();
+	int Evolution() const;
+	int QuestState(int iQuest) const;
+	std::vector<WORLD_QUEST_JOB> QuestJobs(const WORLD_QUEST& Quest) const;
+	const WORLD_QUEST* NextQuest() const;
+	void QuestNeeds(const WORLD_QUEST& Quest, int& iLevel, int& iMoney) const;
+	bool DoQuest(const WORLD_QUEST& Quest, bool bLab);
+	int AskQuest(int iQuest);
+	bool GoToNpc(int iNpc);
+	bool EnterQuestArea(const WORLD_QUEST& Quest);
+	bool QuestGate(int iNpc, BYTE btSub, int iMap);
+	bool HuntFor(const std::set<int>& Classes, const std::function<bool()>& Done, int iMsec);
+	int SpendMaster(int iLimit, int iEach = 10);
+
+	// --- events for parties (Events.cpp)
+	void EventLab();
+	bool FormParty(int iFirst, int iCount, int iMap, int x, int y);
+	bool EnterTogether(const std::string& strEvent, std::vector<BYTE> Ask, int iHead, int iSub, std::vector<BYTE> Accept, bool bLeader, const std::set<int>& Maps, int iMsec);
+	void PlayEvent(const std::string& strEvent, const std::set<int>& Maps, bool bPlayers, int iMsec);
+
 	bool VisitEvent();
 	void EventHunt(const WORLD_EVENT& Event, int iMsec);
 	void PutOnItems();
@@ -259,6 +303,29 @@ public:
 	int m_iPoints;
 	int m_iLife, m_iMaxLife;
 	int m_iMana;
+	int m_iAG = 0;
+	int m_iPositionSets;
+	bool m_bReady = false;	// at the meeting place of the event
+	int m_iFightSkill = 0;	// used by Attack, 0 the plain attack
+	int m_iFightCasts = 0;
+	DWORD m_dwNextSkill = 0;
+	std::set<int> m_BadSkills;
+	std::set<int> m_NoBook;
+	int m_iCombo = 0;		// combo blows of this character
+	int m_iTree4Point = 0;
+	int m_iLabX = 0, m_iLabY = 0;
+	int m_iChangeUp = 0;	// 1 second class, 2 third, 4 fourth, 8 fifth
+	int m_iMasterLevel = 0;
+	int m_iMasterPoint = 0;
+	BYTE m_btQuest[50] = {};
+	std::string m_strPrizes;
+	std::map<int, int> m_Master;	// points in the master tree
+	std::set<int> m_MasterRefused;
+	std::vector<HIT> m_Hits;		// damage this bot saw on others since the list was emptied
+	std::vector<BUFF_EVENT> m_Buffs;
+	BYTE m_btMagicKey = 0;
+	BYTE m_btMagicSerial = 0;
+	bool m_bPlainAttack = false;	// no Energy Ball
 	UINT64 m_i64Exp;
 	int m_iMoney;
 	int m_iPkLevel;
@@ -331,7 +398,6 @@ private:
 	DWORD m_dwNextLive;
 	DWORD m_dwLastSend;
 	bool m_bMoving;
-	int m_iPositionSets;
 	bool m_bLoading;		// a map was just loaded: the answer goes out some 100 ms later, as from a client
 	DWORD m_dwLoaded;
 	int m_iWalkX, m_iWalkY;	// end of the last walk sent
