@@ -234,6 +234,7 @@ public:
 	std::vector<WORLD_SPAWN> m_Spawns;		// monsters to hunt
 	std::vector<WORLD_SPAWN> m_NpcPlaces;	// Spot Type 0
 	std::vector<WORLD_WARP> m_Warps;
+	std::vector<WORLD_WARP> m_FlyWarps;		// Icarus: wings, Dinorant or Fenrir
 	std::vector<WORLD_GATE> m_Gates;
 	std::vector<WORLD_SHOP> m_Shops;
 	std::vector<WORLD_EVENT> m_Events;

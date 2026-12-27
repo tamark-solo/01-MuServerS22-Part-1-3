@@ -428,7 +428,9 @@ bool CBot::Ride(int iPos, bool bOn)
 	int iBefore = this->Count(0xBF, 0x20);
 	this->Pace();
 	this->SendRaw(btRide, 6, false);
-	return this->Answer(iBefore, 0xBF, 3000, 0x20) && this->Last(0xBF, 0x20)[5] == btRide[5];
+	bool bDone = this->Answer(iBefore, 0xBF, 3000, 0x20) && this->Last(0xBF, 0x20)[5] == btRide[5];
+	this->m_bRiding = bDone ? bOn : this->m_bRiding;
+	return bDone;
 }
 
 // the plain attack is the measure for the skills with the same weapon

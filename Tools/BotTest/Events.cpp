@@ -200,6 +200,151 @@ void CBot::PlayEvent(const std::string& strEvent, const std::set<int>& Maps, boo
 		Text(this->m_iDeaths - iDeaths) + " lần, exp +" + Num(this->m_i64Exp - i64Exp) + ", quà:" + (strGifts.empty() ? " không" : strGifts));
 }
 
+// the elves take the altars of the wolf statue, the others keep the troops of Balgass away
+void CBot::Crywolf()
+{
+	bool bElf = this->m_iWantedClass == 2;
+
+	if (this->GoToMapPoint(34, 121 + this->m_iNumber % 5 - 2, bElf ? 34 : 44, 2) == false)
+	{
+		this->Check("Event Crywolf: tới thành", false, g_World.MapName(this->m_iMap) + " (" + Text(this->m_iX) + "," + Text(this->m_iY) + ")");
+		return;
+	}
+
+	DWORD dwStart = GetTickCount();
+	int iState = -1;
+	int iAltar = 0;
+	int iKills = this->m_iKills;
+	int iDeaths = this->m_iDeaths;
+	std::string strStates;
+	WORLD_EVENT Event;
+	Event.Type = EVENT_MONSTERS;
+	Event.strName = "Crywolf";
+	Event.iNpc = Event.iTicket = Event.iOpen = Event.iDuration = 0;
+
+	while (GetTickCount() - dwStart < 900000)
+	{
+		this->Wait(100);
+
+		if (this->m_bDead)
+		{
+			this->StayAlive();
+		}
+
+		int iNow = this->Last(0x10, 0x00).size() > 5 ? this->Last(0x10, 0x00)[5] : -1;
+
+		if (iNow != iState)
+		{
+			iState = iNow;
+			strStates += " " + Text(iState);
+			this->Log("crywolf state %d, 10:00 %s", iState, Hex(this->Last(0x10, 0x00)).c_str());
+		}
+
+		if (iState >= 5 || (iState <= 1 && strStates.size() > 5))
+		{
+			break;
+		}
+
+		if (this->m_iMap != 34 || this->Distance(121, 40) > 30)
+		{
+			this->GoToMapPoint(34, 121 + this->m_iNumber % 5 - 2, bElf ? 34 : 44, 2);
+		}
+
+		if (iState != 4)
+		{
+			continue;
+		}
+
+		if (bElf && iAltar == 0)
+		{
+			for (int iClass = 205; iClass <= 209 && iAltar == 0; iClass++)
+			{
+				VIEW_OBJECT* lpAltar = this->FindNpc(iClass);
+
+				if (lpAltar == NULL || this->WalkTo(lpAltar->x, lpAltar->y, 0, 12000) == false)
+				{
+					continue;
+				}
+
+				BYTE btAsk[6] = { 0xC1, 6, C2S_CRYWOLF, C2S_CRYWOLF_ALTAR_CONTRACT, (BYTE)(lpAltar->iIndex >> 8), (BYTE)lpAltar->iIndex };
+				int iBefore = this->Count(0x10, 0x09);
+				this->SendRaw(btAsk, 6, false);
+				bool bAnswer = this->Answer(iBefore, 0x10, 4000, 0x09);
+				bool bMine = bAnswer && this->Last(0x10, 0x09)[4] == 1;
+				iAltar = bMine ? iClass : 0;
+				this->Log("altar %d: %s", iClass, Hex(this->Last(0x10, 0x09)).c_str());
+			}
+
+			this->Check("Event Crywolf: nhận bàn thờ", iAltar != 0, "bàn thờ " + Text(iAltar) + ", level " + Text(this->m_iLevel));
+			iAltar = iAltar ? iAltar : -1;
+		}
+		else if (bElf == false)
+		{
+			this->EventHunt(Event, 8000);
+		}
+	}
+
+	this->Wait(8000);
+	this->Check("Event Crywolf: hết trận", iState >= 5 || strStates.size() > 8, "các bước" + strStates + ", " + Text(this->m_iKills - iKills) + " quái, chết " + Text(this->m_iDeaths - iDeaths) + " lần, tượng 10:03 " + Hex(this->Last(0x10, 0x03)) + ", hạng 10:07 " +
+		Hex(this->Last(0x10, 0x07)));
+}
+
+// two guilds of ten (made in the database of the private server): the masters enter their guild, then every member, then the battle
+void CBot::Arca()
+{
+	int iFirst = (this->m_iNumber <= 10) ? 1 : 11;
+	bool bMaster = this->m_iNumber == iFirst;
+	static const std::set<int> s_Maps = { 92 };
+
+	for (int i = iFirst; i < iFirst + 10; i++)
+	{
+		CBot* lpOther = BotByNumber(i);
+
+		if (lpOther != NULL)
+		{
+			this->m_Friends.insert(lpOther->m_strName);
+		}
+	}
+
+	if (this->GoToMapPoint(0, 130 + this->m_iNumber % 10, 125 + this->m_iNumber / 10, 2) == false)
+	{
+		return;
+	}
+
+	int iSub = bMaster ? 0x30 : 0x32;
+	DWORD dwStart = GetTickCount();
+	int iCode = -1;
+
+	while (iCode != 0 && GetTickCount() - dwStart < 420000)
+	{
+		BYTE btJoin[4] = { 0xC1, 4, C2S_GENS_ARCA, (BYTE)iSub };
+		int iBefore = this->Count(0xF8, iSub + 1);
+		this->SendRaw(btJoin, 4, false);
+		int iNew = this->Answer(iBefore, 0xF8, 4000, iSub + 1) ? this->Last(0xF8, iSub + 1)[4] : -1;
+
+		if (iNew != iCode)
+		{
+			this->Log("arca: registration answers %d", iNew);
+			iCode = iNew;
+		}
+
+		if (iCode != 0)
+		{
+			this->Wait(6000);
+		}
+	}
+
+	if (this->Check(bMaster ? "Event Arca: guild đăng ký" : "Event Arca: thành viên đăng ký", iCode == 0, "mã " + Text(iCode) + " sau " + Text((GetTickCount() - dwStart) / 1000) + " giây. " + this->m_strLastNotice) == false)
+	{
+		return;
+	}
+
+	if (this->EnterTogether("Arca", { 0xC1, 5, C2S_GENS_ARCA, 0x34, 0 }, 0xF8, 0x35, {}, true, s_Maps, 300000))
+	{
+		this->PlayEvent("Arca", s_Maps, true, 600000);
+	}
+}
+
 void CBot::EventLab()
 {
 	std::string strWeapon;
@@ -208,6 +353,49 @@ void CBot::EventLab()
 	this->HoldWeapon(0, strWeapon);
 	this->m_bReady = false;
 	auto Want = [&](int iEvent) { return g_Config.Skip.empty() || g_Config.Skip.count(iEvent) != 0; };	// -skip file: here the only events to try
+
+	if (g_Config.Skip.count(7) != 0)	// all bots together, only when it is asked for
+	{
+		this->Crywolf();
+		return;
+	}
+
+	if (g_Config.Skip.count(8) != 0)	// Raklion: the eggs, then Selupan
+	{
+		static const std::set<int> s_Maps = { 58 };
+		bool bIn = this->GoToMapPoint(57, 171, 24, 1);
+		PMSG_TELEPORT Move{};
+		Move.MoveNumber = 290;
+		Move.MapX = this->m_iX;
+		Move.MapY = this->m_iY;
+		this->Send(Move, C2S_TELEPORT);
+		bIn = bIn && this->WaitFor([&] { return this->m_iMap == 58; }, 8000);
+
+		if (this->Check("Event Raklion: vào hang", bIn, g_World.MapName(this->m_iMap) + " (" + Text(this->m_iX) + "," + Text(this->m_iY) + "). " + this->m_strLastNotice))
+		{
+			this->PlayEvent("Raklion", s_Maps, false, 420000);
+		}
+
+		return;
+	}
+
+	if (g_Config.Skip.count(10) != 0)
+	{
+		this->Arca();
+		return;
+	}
+
+	if (g_Config.Skip.count(9) != 0)	// Acheron Guardian, on the Arca server
+	{
+		static const std::set<int> s_Maps = { 91 };
+
+		if (this->GoToMapPoint(0, 135 + this->m_iNumber % 5, 125, 2) && this->EnterTogether("Acheron", { 0xC1, 4, C2S_GENS_ARCA, 0x4B }, 0xF8, 0x4C, {}, true, s_Maps, 300000))
+		{
+			this->PlayEvent("Acheron", s_Maps, false, 420000);
+		}
+
+		return;
+	}
 
 	if (this->m_iNumber <= 10)
 	{

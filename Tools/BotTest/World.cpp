@@ -228,6 +228,11 @@ bool CWorld::Load(const std::string& strData)
 		Info.x2 = Gate.attribute("EndX").as_int();
 		Info.y2 = Gate.attribute("EndY").as_int();
 
+		if (Info.iMap == 10)
+		{
+			this->m_FlyWarps.push_back(Info);
+		}
+
 		if (Info.iMap == 30 || Info.strName.find("Icarus") != std::string::npos)	// "Loren Deep" is for the owners of the castle, Icarus needs wings
 		{
 			continue;

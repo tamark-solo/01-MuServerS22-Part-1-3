@@ -132,6 +132,11 @@ bool CBot::HuntFor(const std::set<int>& Classes, const std::function<bool()>& Do
 					bWarp = bWarp || (Warp.iMap == Spawn.iMap && this->m_iLevel >= Warp.iMinLevel && (Warp.iMaxLevel < 0 || this->m_iLevel <= Warp.iMaxLevel) && this->m_iMoney >= Warp.iMoney * 2);
 				}
 
+				for (const WORLD_WARP& Warp : g_World.m_FlyWarps)
+				{
+					bWarp = bWarp || (Warp.iMap == Spawn.iMap && this->CanFly() && this->m_iLevel >= Warp.iMinLevel && this->m_iMoney >= Warp.iMoney * 2);
+				}
+
 				int iScore = min(Spawn.iCount, 20) + RandomInt(0, 30) + (Spawn.iMap == this->m_iMap ? 60 - max(abs(Spawn.x1 - this->m_iX), abs(Spawn.y1 - this->m_iY)) / 8 : 0);
 
 				if (bWarp && Classes.count(Spawn.iMonster) && iScore > iBest)
@@ -143,8 +148,9 @@ bool CBot::HuntFor(const std::set<int>& Classes, const std::function<bool()>& Do
 
 			if (lpBest == NULL)	// a map of its own: the monsters are close by
 			{
-				if (this->m_iMap != iMap)
+				if (this->m_iMap != iMap || this->m_iMap < 200)
 				{
+					this->Log("no way to the wanted monsters from %s", g_World.MapName(this->m_iMap).c_str());
 					return false;
 				}
 
@@ -299,6 +305,11 @@ bool CBot::DoQuest(const WORLD_QUEST& Quest, bool bLab)
 	}
 
 	std::set<int> Classes;
+
+	if (bLab && Quest.iIndex == 4 && this->CanFly() == false)	// the Phoenix of Darkness lives in Icarus
+	{
+		this->HoldPet(76);
+	}
 
 	for (const WORLD_QUEST_JOB& Job : Jobs)
 	{

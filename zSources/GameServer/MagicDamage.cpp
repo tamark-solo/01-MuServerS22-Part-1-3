@@ -880,6 +880,13 @@ BOOL CMagicDamage::CheckStatus(int iSkill, int iGuildStatus)
 		return TRUE;
 	}
 
+	// only the skills of the UseType 1 (67..72) belong to a guild status: without this the enhancement skills of the 4th class tree
+	// (UseType 8) and the skills of the legendary weapons (13, 14) were refused for everybody
+	if ( this->m_iSkillUseType[iSkill] != 1 )
+	{
+		return TRUE;
+	}
+
 	if ( iGuildStatus == 0x80 )
 	{
 		if ( this->m_iRequireStatus[iSkill][0] == 1 )

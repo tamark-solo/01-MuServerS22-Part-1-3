@@ -240,6 +240,7 @@ public:
 	bool HoldShield();
 	bool HoldPet(int iSkill);
 	bool Ride(int iPos, bool bOn);
+	bool CanFly() const { return this->m_bRiding || this->m_Bag.count(7) != 0; }
 	void MeasurePlain(const std::string& strWeapon, std::vector<int>& Dummies);
 	void MasterLab(std::vector<int>& Dummies, const std::string& strWeapon);
 	void ComboLab(std::vector<int>& Dummies);
@@ -267,6 +268,8 @@ public:
 
 	// --- events for parties (Events.cpp)
 	void EventLab();
+	void Crywolf();
+	void Arca();
 	bool FormParty(int iFirst, int iCount, int iMap, int x, int y);
 	bool EnterTogether(const std::string& strEvent, std::vector<BYTE> Ask, int iHead, int iSub, std::vector<BYTE> Accept, bool bLeader, const std::set<int>& Maps, int iMsec);
 	void PlayEvent(const std::string& strEvent, const std::set<int>& Maps, bool bPlayers, int iMsec);
@@ -305,6 +308,8 @@ public:
 	int m_iMana;
 	int m_iAG = 0;
 	int m_iPositionSets;
+	std::set<std::string> m_Friends;	// the own side in a battle of guilds
+	bool m_bRiding = false;	// on a Fenrir
 	bool m_bReady = false;	// at the meeting place of the event
 	int m_iFightSkill = 0;	// used by Attack, 0 the plain attack
 	int m_iFightCasts = 0;

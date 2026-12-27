@@ -1051,7 +1051,8 @@ BOOL CQuestInfo::QuestClear(LPOBJ lpObj, int QuestIndex, bool bKeepMasterData)
 		{
 			case QUEST_COMPENSATION_CHANGEUP:
 				lpObj->m_PlayerData->LevelUpPoint += lpSubInfo->RewardCount;
-				GSProtocol.GCSendQuestPrize(lpObj->m_Index, QUEST_COMPENSATION_CHANGEUP, lpSubInfo->RewardCount);
+				// as a stat reward: with the type of the class change the packet carries the class, and the client never showed the points
+				GSProtocol.GCSendQuestPrize(lpObj->m_Index, QUEST_COMPENSATION_STATUP, lpSubInfo->RewardCount);
 				QuestSetChangeUp(lpObj, 0x01);
 				GSProtocol.GCSendQuestPrize(lpObj->m_Index, QUEST_COMPENSATION_CHANGEUP, (lpObj->m_PlayerData->DbClass & 0xF0) | 0x08);
 				g_Log.Add("[Quest] Quest Clear (%s) : [%s][%s] Stat(%d,%d), ChangeUp", lpQuestInfo->Name, lpObj->AccountID, lpObj->Name,

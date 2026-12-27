@@ -2497,7 +2497,7 @@ void CBot::EventHunt(const WORLD_EVENT& Event, int iMsec)
 			}
 
 			VIEW_OBJECT& Object = Pair.second;
-			bool bEnemy = Event.Type == EVENT_CHAOS_CASTLE || Object.bPlayer == false || (Event.Type == EVENT_TEAMS && std::find(this->m_Party.begin(), this->m_Party.end(), Object.strName) == this->m_Party.end());
+			bool bEnemy = Event.Type == EVENT_CHAOS_CASTLE || Object.bPlayer == false || (Event.Type == EVENT_TEAMS && this->m_Friends.count(Object.strName) == 0 && std::find(this->m_Party.begin(), this->m_Party.end(), Object.strName) == this->m_Party.end());
 
 			if (bEnemy == false || Object.bNpc || Object.bDead || Object.iClass == 232 || (Ignore.count(Object.iIndex) && GetTickCount() - Ignore[Object.iIndex] < 20000) || this->Distance(Object.x, Object.y) > 12)
 			{

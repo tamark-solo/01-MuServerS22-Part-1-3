@@ -1406,6 +1406,14 @@ bool CBot::WarpTo(int iMap, int iIndex)
 		}
 	}
 
+	for (const WORLD_WARP& Warp : g_World.m_FlyWarps)
+	{
+		if (lpWarp == NULL && Warp.iMap == iMap && this->CanFly() && this->m_iLevel >= Warp.iMinLevel && (Warp.iMaxLevel < 0 || this->m_iLevel <= Warp.iMaxLevel) && this->m_iMoney >= Warp.iMoney)
+		{
+			lpWarp = &Warp;
+		}
+	}
+
 	if (lpWarp == NULL)
 	{
 		return false;
