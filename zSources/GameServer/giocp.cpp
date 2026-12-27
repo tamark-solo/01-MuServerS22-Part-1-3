@@ -916,10 +916,11 @@ bool CIOCP::DataSend(int aIndex, unsigned char* lpMsg, DWORD dwSize, bool Encryp
 
 	// not in the dump: an offline character (store / levelling) whose client is gone has nobody to send to. Every packet failed
 	// (WSASend 10038, no crypto session) with a log line and a CloseClient
-	if (lpObj->Type == OBJ_USER && lpObj->m_bOff == true && lpObj->m_socket == INVALID_SOCKET)
+	// a player that just left (party lists and delayed messages still name his index) has no socket either
+	if (lpObj->Type == OBJ_USER && lpObj->m_socket == INVALID_SOCKET)
 	{
 		LeaveCriticalSection(&criti);
-		return true;
+		return lpObj->m_bOff;
 	}
 
 	if (gStalkProtocol)
@@ -1236,6 +1237,13 @@ bool CIOCP::IoSendSecond(_PER_SOCKET_CONTEXT * lpPerSocketContext)
 		return false;
 	}
 
+	if ( gObj[aIndex].m_socket == INVALID_SOCKET )	// not in the dump: the player left while a packet was on its way (WSASend 10038)
+	{
+		lpIoCtxt->nSecondOfs = 0;
+		LeaveCriticalSection(&criti);
+		return false;
+	}
+
 	lpIoCtxt->nTotalBytes = 0;
 	if ( lpIoCtxt->nSecondOfs > 0 )
 	{
@@ -1285,7 +1293,7 @@ bool CIOCP::IoMoreSend(_PER_SOCKET_CONTEXT * lpPerSocketContext)
 	aIndex = lpPerSocketContext->nIndex;
 	lpIoCtxt = &lpPerSocketContext->IOContext[1];
 
-	if ( (lpIoCtxt->nTotalBytes - lpIoCtxt->nSentBytes) < 0 )
+	if ( (lpIoCtxt->nTotalBytes - lpIoCtxt->nSentBytes) < 0 || gObj[aIndex].m_socket == INVALID_SOCKET )
 	{
 		LeaveCriticalSection(&criti);
 		return false;

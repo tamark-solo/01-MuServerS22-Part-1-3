@@ -37,3 +37,9 @@ Tìm bằng [BotTest](BotTest.md).
 - **Sửa:** `Database/11_Fix_PersonalStore_Log.sql` tạo lại bảng đúng 16 cột (bảng cũ có dữ liệu thì đổi tên giữ lại); `03_*.sql` cũng đã sửa. Chạy được khi server đang bật.
 - **Đã thử** trên database sao chép: bán 800.000, người bán nhận 792.000 (thuế 1 %, `Common.ini ZenTaxRate`); rút hàng về Gremory Case được.
 - **Đã quét mọi câu SQL** của `zSources/DataServer` (số giá trị, tên cột, tên bảng) với database đang dùng: chỉ bảng này lệch.
+
+## Đọc log SQL (2026-12-27)
+
+- `SQL_LOG\<ngày>_SQL_DataServer*.log` ghi **mọi** câu lệnh gửi tới SQL Server, không phải danh sách lỗi. Lỗi thật có `[SQL Error]` hoặc `SQLSTATE` (`Query.cpp`), và hiện cả ở `LOG\`.
+- 27/12 16:30-17:55, 24 bot: 55.399 câu lệnh, 0 lỗi; mọi thủ tục và bảng được gọi đều có trong database.
+- Lọc nhanh: `Select-String -Path "C:\MuServer\1. DataServer\SQL_LOG\*.log" -Pattern "SQL Error|SQLSTATE"`.

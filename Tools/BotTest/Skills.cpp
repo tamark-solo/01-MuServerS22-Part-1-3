@@ -210,7 +210,11 @@ bool CBot::Cast(int iSkill, int iTarget, const std::vector<int>& Others, int iTu
 
 		for (int i : Others)
 		{
-			if (Targets.size() < 5 && i != iTarget)
+			VIEW_OBJECT* lpFirst = this->Find(iTarget);
+			VIEW_OBJECT* lpNext = this->Find(i);
+			bool bNear = lpFirst != NULL && lpNext != NULL && max(abs(lpFirst->x - lpNext->x), abs(lpFirst->y - lpNext->y)) < max(3, g_World.m_Skills[iSkill].iDistance);
+
+			if (Targets.size() < 5 && i != iTarget && bNear)	// the server drops what is farther from the first one than the skill reaches
 			{
 				Targets.push_back(i);
 			}
@@ -1090,10 +1094,11 @@ int CBot::ChooseSkill()
 			i64Sum += Hit.iDamage;
 		}
 
+		if (iHits > 0 || this->m_iWantedClass != 2 || this->CountItem(ITEMGET(4, 15)) > 0)	// a bow without arrows says nothing about the skill
 		this->Check("Skill: đánh thật", iHits > 0, std::string(s_szClass[this->m_iWantedClass]) + " level " + Text(this->m_iLevel) + ", " + Skill.strName + " (" + Text(this->m_iFightSkill) + "): " + Text(this->m_iFightCasts) + " lần, " + Text(iHits) +
 			" hit, trung bình " + Num(iHits ? i64Sum / iHits : 0));
 
-		if (iHits == 0)
+		if (iHits == 0 && (this->m_iWantedClass != 2 || this->CountItem(ITEMGET(4, 15)) > 0))
 		{
 			this->m_BadSkills.insert(this->m_iFightSkill);
 		}

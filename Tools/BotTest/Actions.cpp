@@ -93,6 +93,8 @@ void CBot::Play()
 
 				while (true)
 				{
+					this->LeaveOldParty();
+
 					if (this->VisitEvent())
 					{
 						continue;
@@ -714,6 +716,7 @@ void CBot::Hunt(int iMsec)
 
 		UINT64 i64Exp = this->m_i64Exp;
 		int iFightLevel = this->m_iLevel;
+		int iFightDeaths = this->m_iDeaths;
 		int iMyKills = this->m_iKills;
 		this->m_iWatch = iTarget;
 		this->Log("attacks %s from (%d,%d), it is at (%d,%d)", strTarget.c_str(), this->m_iX, this->m_iY, this->Find(iTarget) ? this->Find(iTarget)->x : 0, this->Find(iTarget) ? this->Find(iTarget)->y : 0);
@@ -767,9 +770,9 @@ void CBot::Hunt(int iMsec)
 			this->m_iFear = max(0, this->m_iFear - 1);
 			// a kill that gives a level sends the 9C packet without experience (gObjLevelUp 140668D70)
 			bool bExp = this->WaitFor([&] { return this->m_i64Exp != i64Exp || this->m_iLevel != iFightLevel; }, 2000);
-			if (bExp == false && iHits < 4)
+			if (bExp == false && (iHits < 4 || this->m_iDeaths != iFightDeaths || strTarget.find("Evomon") == 0))	// the level 1 monster gives nothing
 			{
-				this->Log("no experience: only the last hit was mine");
+				this->Log("no experience: only the last hit was mine, dead in between or a level 1 monster");
 			}
 			else this->Check("Giết quái nhận EXP", bExp, strTarget + " chết sau " + std::to_string(iHits) + " đòn" + (bExp ? "" : " nhưng không có EXP"));
 			this->Wait(RandomInt(300, 900));
@@ -906,7 +909,11 @@ int CBot::SellJunk()
 			iSold++;
 		}
 
-		this->Check("Bán đồ cho NPC", bSold && this->m_iMoney > iMoney, g_World.ItemName(iType) + ": zen " + Num(iMoney) + " -> " + Num(this->m_iMoney) + (bAnswer ? "" : ", server không trả lời"));
+		if (bSold == false && iMoney > 1000000000)	// nobody can carry more than 2.000.000.000
+		{
+			this->Log("too much zen to sell %s", g_World.ItemName(iType).c_str());
+		}
+		else this->Check("Bán đồ cho NPC", bSold && this->m_iMoney > iMoney, g_World.ItemName(iType) + ": zen " + Num(iMoney) + " -> " + Num(this->m_iMoney) + (bAnswer ? "" : ", server không trả lời"));
 		this->Wait(RandomInt(300, 700));
 
 		if (iSold >= 30)
@@ -1216,6 +1223,38 @@ bool CBot::Meet(CBot* lpOther)
 
 	this->Check("Nhìn thấy người chơi khác", bSeen, this->m_strName + " và " + lpOther->m_strName + " đứng cách nhau " + std::to_string(this->Distance(lpOther->m_iX, lpOther->m_iY)) + " ô ở " + g_World.MapName(this->m_iMap));
 	return bSeen;
+}
+
+// a party stays after the logout: with a leader of an earlier run nobody else can invite this bot
+void CBot::LeaveOldParty()
+{
+	if (this->m_Party.size() < 2 || this->m_Party[0].find("Bot") != 0)
+	{
+		return;
+	}
+
+	for (CBot* lpBot : g_Bots)
+	{
+		if (lpBot->m_strName == this->m_Party[0])
+		{
+			return;
+		}
+	}
+
+	PMSG_PARTYDELUSER Leave{};
+	strncpy(Leave.szTargetName, this->m_strName.c_str(), 10);
+
+	for (int i = 0; i < (int)this->m_Party.size(); i++)
+	{
+		Leave.Number = (this->m_Party[i] == this->m_strName) ? i : Leave.Number;
+	}
+
+	std::string strLeader = this->m_Party[0];
+	int iLeft = this->Count(S2C_PARTY_DEL_USER);
+	this->Send(Leave, C2S_PARTY_DEL_USER);
+	bool bLeft = this->WaitFor([&] { return this->Count(S2C_PARTY_DEL_USER) != iLeft || this->m_Party.size() < 2; }, 5000);
+	this->Check("Rời party cũ", bLeft, "party của " + strLeader + " (không còn chơi)");
+	this->m_Party.clear();
 }
 
 void CBot::MakeParty()
@@ -2678,7 +2717,15 @@ bool CBot::VisitEvent()
 		int iHead = (Event.Type == EVENT_DEVIL_SQUARE) ? S2C_DEVILSQUARE_MOVE : (Event.Type == EVENT_BLOOD_CASTLE) ? S2C_BLOODCASTLE_ENTER_RESULT : 0xAF;
 		int iSub = (Event.Type == EVENT_CHAOS_CASTLE) ? 1 : 0;
 
-		if (Event.iNpc != 0 && this->TalkTo(Event.iNpc) == false)
+		bool bTalk = Event.iNpc == 0 || this->TalkTo(Event.iNpc);
+
+		for (int i = 0; i < 12 && bTalk == false; i++)	// Charon says so while the gate is still closed (41:53 ... 3)
+		{
+			this->Wait(5000);
+			bTalk = this->TalkTo(Event.iNpc);
+		}
+
+		if (bTalk == false)
 		{
 			this->Check("Vào " + Event.strName, false, g_World.MonsterName(Event.iNpc) + " không trả lời");
 			return false;
@@ -2689,6 +2736,7 @@ bool CBot::VisitEvent()
 
 		if (Event.Type == EVENT_CHAOS_CASTLE)
 		{
+			this->LeaveOldParty();	// who waits in a party without its leader is refused (EF:09)
 			PMSG_REQ_MOVECHAOSCASTLE Msg{};
 			Msg.iChaosCastleNumber = iRoom + 1;
 			Msg.iItemPos = iTicket;

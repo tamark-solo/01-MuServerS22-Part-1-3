@@ -1078,7 +1078,7 @@ void CBot::OnView(BYTE btHead, BYTE* p, int iSize)
 		if (Object.bPlayer == false)
 		{
 			Object.strName = g_World.MonsterName(Object.iClass);
-			Object.bNpc = Object.bNpc || g_World.IsNpc(Object.iClass);
+			Object.bNpc = Object.bNpc || g_World.IsNpc(Object.iClass) || (Object.iClass >= 605 && Object.iClass <= 607);	// the ore of the mines is dug, not fought
 		}
 
 		if (Object.bNpc)

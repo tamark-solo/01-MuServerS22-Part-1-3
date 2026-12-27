@@ -337,6 +337,13 @@ bool CBot::SplitStack(int iPos, int iCount)
 	this->SendSub(Split, C2S_ITEM_MIX_E8, 0x00);
 	bool bOk = this->WaitFor([&] { return this->m_Bag.size() > iItems && this->m_Bag[iPos].iDurability == iHad - iCount; }, 3000);
 	this->Wait(200);
+
+	if (bOk == false && this->Last(C2S_ITEM_MIX_E8, 0x00).size() > 4 && this->Last(C2S_ITEM_MIX_E8, 0x00)[4] == 3)
+	{
+		this->Log("the bag is full, no split");
+		return false;
+	}
+
 	return this->Check("Tách chồng ngọc", bOk, g_World.ItemName(iType) + ": lấy " + Text(iCount) + " từ chồng " + Text(iHad) + ", còn " + Text(this->m_Bag[iPos].iDurability));
 }
 

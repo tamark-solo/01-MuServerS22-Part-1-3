@@ -180,6 +180,9 @@ namespace
 
 	int Category(const char * s)
 	{
+		// everyday lines with an "error" word: a hit that came too late for a moving monster, a castle that nobody entered
+		if (Has(s, "[SKILL DISTANCE CHECK]")) return CAT_PLAYER;
+		if (Has(s, "Lack of User")) return CAT_EVENT;
 		// by what the line says, not by its colour: the server prints "file is Loaded" in red
 		if (!Has(s, "file is Loaded") && (Has(s, "ERROR") || Has(s, "rror]") || Has(s, "rror ") || Has(s, "rror:") || Has(s, "[MsgBox]") ||
 			Has(s, "annot ") || Has(s, "nvalid") || Has(s, "Fail - ") || Has(s, "ailed to"))) return CAT_ERROR;

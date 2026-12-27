@@ -928,9 +928,9 @@ void CSeasonPassMng::GDReqSave(int aIndex)
 
 	LPOBJ lpObj = &gObj[aIndex];
 
+	// nothing was loaded, so there is nothing to save: a character whose map is on another server leaves this one at once
 	if (lpUser->bLoaded == false)
 	{
-		g_Log.Add("[SeasonPass][%s][%s] Error -> DBInfoLoad flag state is invalid [GDReqSaveUserSeasonPass]", lpObj->AccountID, lpObj->Name);
 		return;
 	}
 

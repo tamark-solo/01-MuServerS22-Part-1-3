@@ -296,6 +296,7 @@ public:
 	void GearUp();
 	bool MoveItem(int iFrom, int iTo);
 	int FindFreePlace(int iType) const;
+	void LeaveOldParty();
 	int ItemScore(int iType, int iLevel) const;
 	int FindTicket(int iType) const;
 	bool LuaOpen(int iWindow);
