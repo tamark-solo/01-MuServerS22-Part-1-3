@@ -65,7 +65,7 @@ Chương trình cho nhiều nhân vật giả vào GameServer đang chạy, dùn
 | 27/12 02:57-03:35 | Như trên, thêm bản sửa cầu Blood Castle | 24 | 3.999 / 16, đều do bot |
 | 27/12 09:14-10:14 | Server thật, exe `59433e29` (đã sửa năm lỗi đầu) | 24, level 1-89 | 10.977 / 7, đều do bot |
 | 27/12 09:53-10:26 | Server riêng, `-lab 1`, 40 bot Game Master level 400 | 40 | xem dưới |
-| 27/12 10:32-11:32 | Server thật, exe `8ffe7066`, đủ việc mới (Goblin, Moss, chợ, boss) | 24, level 1-89 | 7.595 / 125: 79 lần là một nhân vật đứng hình khi chuyển server (lỗi 12, đã sửa), 41 lần túi đầy ở Moss và hộp quà, 5 lần lẻ do bot chết giữa chừng hoặc túi đầy |
+| 27/12 10:32-11:32 | Server thật, exe `8ffe7066`, đủ việc mới (Goblin, Moss, chợ, boss) | 24, level 1-89 | 7.595 / 125: 79 lần là một nhân vật đứng hình khi chuyển server (lỗi 12, đã sửa), 38 lần túi đầy ở Moss và hộp quà, 8 lần lẻ (5 do bot chết giữa chừng nên mất thêm 4 % zen, 1 túi đầy, 1 câu chat không nghe thấy, 1 lần ép `2001` server không trả lời chưa rõ vì sao) |
 | 27/12 10:40-11:15 | Server riêng, exe mới, lịch boss rút ngắn, 207 công thức còn lại | tới 60 | xem dưới |
 
 Trong 298 lần sai của lượt đầu, lỗi thật của server là bốn mục ở [GameServer_EXE: Lỗi do bot chơi thử tìm ra](GameServer_EXE.md#lỗi-do-bot-chơi-thử-tìm-ra-2026-12-27); phần còn lại do bot hiểu sai gói tin và đã sửa trong bot. Lượt đó có 736 lần hồi sinh, 63 lần đăng nhập, 90 lần đổi server và một lần bị đuổi khỏi game (lỗi 3).
