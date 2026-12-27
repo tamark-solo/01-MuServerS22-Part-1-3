@@ -1983,7 +1983,11 @@ void gObjMonsterStateProc(LPOBJ lpObj, int aMsgCode, int aIndex, int aMsgSubCode
 			{
 				LPOBJ lpKiller = lpTarget;
 
-				g_QuestInfo.AddMonsterKillCount(lpObj); // 1404289CC: every monster (the 9.5 port only 409..412)
+				// 1404289CC: every monster (the 9.5 port only 409..412); the areas of the 4th and 5th class count at the kill (gObjLifeCheck)
+				if (IsInstanceSystemServer() == FALSE || (Is4thQuestInstanceMap(lpObj->MapNumber) == false && Is5thQuestInstanceMap(lpObj->MapNumber) == false))
+				{
+					g_QuestInfo.AddMonsterKillCount(lpObj);
+				}
 
 				if (lpKiller->Type == OBJ_USER)
 				{

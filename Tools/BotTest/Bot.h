@@ -261,6 +261,7 @@ public:
 	bool DoQuest(const WORLD_QUEST& Quest, bool bLab);
 	int AskQuest(int iQuest);
 	bool GoToNpc(int iNpc);
+	bool GoNear(int iMap, int x, int y, const std::function<bool()>& Seen);
 	bool EnterQuestArea(const WORLD_QUEST& Quest);
 	bool QuestGate(int iNpc, BYTE btSub, int iMap);
 	bool HuntFor(const std::set<int>& Classes, const std::function<bool()>& Done, int iMsec);

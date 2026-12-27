@@ -181,7 +181,7 @@ public:
 	int NpcTalk(LPOBJ lpNpc, LPOBJ lpObj);
 	int MonsterItemDrop(LPOBJ lpObj);
 	int MonsterItemDropParty(LPOBJ lpObj, LPOBJ lpMonsterObj);
-	int AddMonsterKillCount(LPOBJ lpObj);
+	int AddMonsterKillCount(LPOBJ lpObj, int iKiller = -1);
 	int QuestAccept(LPOBJ lpObj, int QuestIndex);
 	int QuestClear(LPOBJ lpObj, int QuestIndex, bool bKeepMasterData = false);
 	void QuestInfoSave(LPOBJ lpObj);

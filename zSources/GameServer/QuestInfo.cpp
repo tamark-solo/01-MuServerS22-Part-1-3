@@ -897,9 +897,14 @@ BOOL CQuestInfo::MonsterItemDropParty(LPOBJ lpObj, LPOBJ lpTargetObj)
 
 // dump 14062E170: the kill jobs of the top hitter and of the party members on the map within 25; the monsters of the 4th / 5th
 // class quest areas count only on the instance server
-BOOL CQuestInfo::AddMonsterKillCount(LPOBJ lpObj)
+BOOL CQuestInfo::AddMonsterKillCount(LPOBJ lpObj, int iKiller)	// iKiller: when nobody is in the hit list yet
 {
 	int MaxHitUser = gObjMonsterTopHitDamageUser(lpObj);
+
+	if ( MaxHitUser == -1 )
+	{
+		MaxHitUser = iKiller;
+	}
 
 	if ( MaxHitUser == -1 )
 	{

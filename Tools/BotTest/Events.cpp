@@ -352,6 +352,7 @@ void CBot::EventLab()
 	this->ClearBag();
 	this->HoldWeapon(0, strWeapon);
 	this->m_bReady = false;
+	int iMe = this->m_iNumber - g_Config.iFirst + 1;	// place among the bots of this run
 	auto Want = [&](int iEvent) { return g_Config.Skip.empty() || g_Config.Skip.count(iEvent) != 0; };	// -skip file: here the only events to try
 
 	if (g_Config.Skip.count(7) != 0)	// all bots together, only when it is asked for
@@ -397,15 +398,15 @@ void CBot::EventLab()
 		return;
 	}
 
-	if (this->m_iNumber <= 10)
+	if (iMe <= 10)
 	{
-		int iFirst = (this->m_iNumber <= 5) ? 1 : 6;
+		int iFirst = g_Config.iFirst + (iMe <= 5 ? 0 : 5);
 		bool bLeader = this->m_iNumber == iFirst;
 
 		if (Want(1))	// two parties, the platform of Lugard in Loren Market
 		{
 			static const std::set<int> s_Maps = { 65, 66, 67, 68 };
-			this->FormParty(iFirst, 5, MAP_LOREN, iFirst == 1 ? 58 : 64, 238);
+			this->FormParty(iFirst, 5, MAP_LOREN, iFirst == g_Config.iFirst ? 58 : 64, 238);
 			std::vector<BYTE> Ask = { 0xC1, 5, 0xBF, 0x0E, 0 };
 
 			if (this->EnterTogether("Doppelganger", Ask, 0xBF, 0x0E, {}, bLeader, s_Maps, 400000))
@@ -419,7 +420,7 @@ void CBot::EventLab()
 		{
 			static const std::set<int> s_Maps = { 45, 46, 47, 48, 49 };
 			this->m_bReady = false;
-			this->FormParty(iFirst, 5, MAP_LOREN, iFirst == 1 ? 22 : 28, 236);
+			this->FormParty(iFirst, 5, MAP_LOREN, iFirst == g_Config.iFirst ? 22 : 28, 236);
 			std::vector<BYTE> Ask = { 0xC1, 4, 0xBF, 0x70 };
 			std::vector<BYTE> Accept = { 0xC1, 5, 0xBF, 0x71, 0 };
 
@@ -434,7 +435,7 @@ void CBot::EventLab()
 		{
 			static const std::set<int> s_Maps = { 103, 104, 105, 106 };
 			this->m_bReady = false;
-			this->FormParty(iFirst, 5, MAP_LOREN, iFirst == 1 ? 58 : 64, 238);
+			this->FormParty(iFirst, 5, MAP_LOREN, iFirst == g_Config.iFirst ? 58 : 64, 238);
 			int iLevel = this->m_iLevel + this->m_iMasterLevel;
 			std::vector<BYTE> Ask = { 0xC1, 8, C2S_DSN, 0x01, (BYTE)(iLevel <= 400 ? 0 : iLevel <= 500 ? 1 : iLevel <= 650 ? 2 : 3), 0, 0, 0 };
 			std::vector<BYTE> Accept = { 0xC1, 5, C2S_DSN, 0x02, 0 };
@@ -448,7 +449,7 @@ void CBot::EventLab()
 		return;
 	}
 
-	if (this->m_iNumber <= 13 && Want(4))	// alone: Gaion's Order
+	if (iMe <= 13 && Want(4))	// alone: Gaion's Order
 	{
 		static const std::set<int> s_Maps = { 69, 70, 71, 72 };
 		BYTE btEnter[5] = { 0xC1, 5, C2S_IMPERIAL_GUARDIAN, 0x01, 1 };
@@ -471,7 +472,7 @@ void CBot::EventLab()
 			}
 		}
 	}
-	else if (this->m_iNumber >= 14 && this->m_iNumber <= 16 && Want(5))	// alone: Elena's Letter
+	else if (iMe >= 14 && iMe <= 16 && Want(5))	// alone: Elena's Letter
 	{
 		ITEM_WISH Wish;
 		Wish.iType = ITEMGET(14, 430);
@@ -526,7 +527,7 @@ void CBot::EventLab()
 			this->Check("Event Labyrinth: rời", true, "đã ra " + g_World.MapName(this->m_iMap) + " sau " + Text(iZones) + " khu");
 		}
 	}
-	else if (this->m_iNumber >= 17 && this->m_iNumber <= 26 && Want(6))	// Kanturu: Moonstone Pendant, the gate of the Relics
+	else if ((iMe >= 17 || (iMe <= 13 && Want(4) == false)) && Want(6))	// Kanturu: Moonstone Pendant, the gate of the Relics
 	{
 		ITEM_WISH Wish;
 		Wish.iType = ITEMGET(13, 38);

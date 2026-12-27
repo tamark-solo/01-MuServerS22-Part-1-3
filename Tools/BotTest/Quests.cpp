@@ -16,7 +16,8 @@ static std::string Text(int iValue) { return std::to_string(iValue); }
 
 int CBot::Evolution() const	// 1..5
 {
-	return 1 + (this->m_iChangeUp & 1) + (this->m_iChangeUp >> 1 & 1) + (this->m_iChangeUp >> 2 & 1) + (this->m_iChangeUp >> 3 & 1);
+	bool bShort = this->m_iWantedClass == 3 || this->m_iWantedClass == 4 || this->m_iWantedClass == 6 || this->m_iWantedClass == 7;	// no second class: from the first to the third
+	return 1 + (bShort ? this->m_iChangeUp >> 1 & 1 : this->m_iChangeUp & 1) + (this->m_iChangeUp >> 1 & 1) + (this->m_iChangeUp >> 2 & 1) + (this->m_iChangeUp >> 3 & 1);
 }
 
 int CBot::QuestState(int iQuest) const	// 1 accepted, 2 done, else not begun
@@ -89,6 +90,66 @@ const WORLD_QUEST* CBot::NextQuest() const
 	return NULL;
 }
 
+// to a place on a map over the nearest line of the M window; stops on the way as soon as bSeen holds
+bool CBot::GoNear(int iMap, int x, int y, const std::function<bool()>& Seen)
+{
+	const WORLD_WARP* lpWarp = NULL;
+	int iBest = (this->m_iMap == iMap) ? (int)g_World.FindPath(iMap, { this->m_iX, this->m_iY }, { x, y }, 3).size() - 25 : 100000;
+
+	for (const std::vector<WORLD_WARP>* lpList : { &g_World.m_Warps, &g_World.m_FlyWarps })
+	{
+		for (const WORLD_WARP& Warp : *lpList)
+		{
+			if (Warp.iMap != iMap || this->m_iLevel < Warp.iMinLevel || (Warp.iMaxLevel >= 0 && this->m_iLevel > Warp.iMaxLevel) || this->m_iMoney < Warp.iMoney || (lpList == &g_World.m_FlyWarps && this->CanFly() == false))
+			{
+				continue;
+			}
+
+			POINT_XY From;
+			int iSteps = g_World.FindFreePoint(iMap, (Warp.x1 + Warp.x2) / 2, (Warp.y1 + Warp.y2) / 2, 5, From) ? (int)g_World.FindPath(iMap, From, { x, y }, 3).size() : 0;
+
+			if (iSteps > 0 && iSteps < iBest)
+			{
+				iBest = iSteps;
+				lpWarp = &Warp;
+			}
+		}
+	}
+
+	if (lpWarp != NULL && this->WarpTo(iMap, lpWarp->iIndex) == false)
+	{
+		return false;
+	}
+
+	if (this->m_iMap != iMap && this->WarpTo(iMap) == false)
+	{
+		return false;
+	}
+
+	std::vector<BYTE> Path = g_World.FindPath(iMap, { this->m_iX, this->m_iY }, { x, y }, 3);
+	this->Log("goes to (%d,%d) on %s, %d steps", x, y, g_World.MapName(iMap).c_str(), (int)Path.size());
+
+	for (size_t iDone = 0; iDone < Path.size() && this->m_iMap == iMap && this->m_bDead == false && Seen() == false;)
+	{
+		POINT_XY Next = { this->m_iX, this->m_iY };
+
+		for (int i = 0; i < 9 && iDone < Path.size(); i++, iDone++)
+		{
+			Next.x += g_iDirX[Path[iDone]];
+			Next.y += g_iDirY[Path[iDone]];
+		}
+
+		if (this->WalkTo(Next.x, Next.y, 0, 15000) == false)
+		{
+			break;
+		}
+
+		this->StayAlive();
+	}
+
+	return Seen() || this->Distance(x, y) <= 4;
+}
+
 // hunts monsters of these classes until the condition holds
 bool CBot::HuntFor(const std::set<int>& Classes, const std::function<bool()>& Done, int iMsec)
 {
@@ -148,7 +209,7 @@ bool CBot::HuntFor(const std::set<int>& Classes, const std::function<bool()>& Do
 
 			if (lpBest == NULL)	// a map of its own: the monsters are close by
 			{
-				if (this->m_iMap != iMap || this->m_iMap < 200)
+				if (this->m_iMap != iMap || (this->m_iMap < 200 && this->m_iMap != 121))
 				{
 					this->Log("no way to the wanted monsters from %s", g_World.MapName(this->m_iMap).c_str());
 					return false;
@@ -162,7 +223,19 @@ bool CBot::HuntFor(const std::set<int>& Classes, const std::function<bool()>& Do
 			int x = (lpBest->x1 + lpBest->x2) / 2 + RandomInt(-4, 4);
 			int y = (lpBest->y1 + lpBest->y2) / 2 + RandomInt(-4, 4);
 
-			if (this->WarpTo(lpBest->iMap) == false || g_World.FindFreePoint(lpBest->iMap, x, y, 8, Point) == false || this->WalkTo(Point.x, Point.y, 3, 60000) == false)
+			auto Seen = [&] {
+				for (auto& Pair : this->m_View)
+				{
+					if (Pair.second.bPlayer == false && Pair.second.bDead == false && Classes.count(Pair.second.iClass) && this->Distance(Pair.second.x, Pair.second.y) <= 9)
+					{
+						return true;
+					}
+				}
+
+				return false;
+			};
+
+			if (g_World.FindFreePoint(lpBest->iMap, x, y, 8, Point) == false || this->GoNear(lpBest->iMap, Point.x, Point.y, Seen) == false)
 			{
 				this->Wait(500);
 			}
@@ -244,7 +317,9 @@ bool CBot::EnterQuestArea(const WORLD_QUEST& Quest)
 		BYTE btLobby[4] = { 0xC1, 4, C2S_QUEST_ZONE, (BYTE)(b5th ? 0x22 : 0x08) };
 		this->SendRaw(btLobby, 4, false);
 
-		if (this->Check("Nhiệm vụ: vào sảnh", this->WaitFor([&] { return this->m_iMap == MAP_QUEST_LOBBY; }, 20000), Quest.strName + ", bản đồ " + g_World.MapName(this->m_iMap)) == false)
+		bool bLobby = this->WaitFor([&] { return this->m_iMap == MAP_QUEST_LOBBY; }, 20000);
+
+		if (this->Check("Nhiệm vụ: vào sảnh", bLobby, Quest.strName + ", bản đồ " + g_World.MapName(this->m_iMap)) == false)
 		{
 			return false;
 		}
@@ -403,18 +478,17 @@ bool CBot::DoQuest(const WORLD_QUEST& Quest, bool bLab)
 
 	if (Classes.empty() == false)
 	{
-		auto Killed = [&] {	// A4: monster and number for each job
-			std::string strKills;
-			const std::vector<BYTE>& Kills = this->Last(0xA4);
-			bool bAll = Kills.size() >= 8;
+		auto Killed = [&] {	// F6:1C after every kill: number of entries, then 4 bytes each: monster (WORD), kills (BYTE)
+			const std::vector<BYTE>& Kills = this->Last(0xF6, 0x1C);
+			bool bAll = Kills.size() >= 6;
 
 			for (const WORLD_QUEST_JOB& Job : Jobs)
 			{
 				int iCount = 0;
 
-				for (size_t i = 8; i + 8 <= Kills.size(); i += 8)
+				for (size_t i = 6; i + 4 <= Kills.size(); i += 4)
 				{
-					iCount = (*(int*)&Kills[i] == Job.iNeed) ? *(int*)&Kills[i + 4] : iCount;
+					iCount = (*(WORD*)&Kills[i] == Job.iNeed) ? Kills[i + 2] : iCount;
 				}
 
 				bAll = bAll && iCount >= Job.iCount;
@@ -424,11 +498,14 @@ bool CBot::DoQuest(const WORLD_QUEST& Quest, bool bLab)
 		};
 
 		int iKills = this->m_iKills;
-		this->m_Last.erase(0xA4 << 8);
+		this->m_Last.erase(0xF6 << 8 | 0x1C);
+		BYTE btAsk[4] = { 0xC1, 4, C2S_QUEST_EXP, 0x1C };	// what counts already
+		this->SendRaw(btAsk, 4, false);
+		this->Wait(800);
 		bool bAll = this->HuntFor(Classes, Killed, bArea ? 330000 : 600000);
 		std::string strHex;
 
-		for (BYTE bt : this->Last(0xA4))
+		for (BYTE bt : this->Last(0xF6, 0x1C))
 		{
 			char szByte[8];
 			sprintf_s(szByte, "%02X ", bt);
@@ -463,7 +540,7 @@ bool CBot::DoQuest(const WORLD_QUEST& Quest, bool bLab)
 		iWant += (Job.iReward == 200 || Job.iReward == 201 || Job.iRewardSub == 200) ? Job.iRewardCount : 0;
 	}
 
-	bool bOk = iAnswer == 0 && this->QuestState(Quest.iIndex) == 2 && this->Evolution() == iEvolution + (bUp ? 1 : 0);
+	bool bOk = iAnswer == 0 && this->QuestState(Quest.iIndex) == 2 && (bUp ? this->Evolution() > iEvolution : this->Evolution() == iEvolution);
 	this->Check(bUp ? "Nhiệm vụ: lên bậc" : "Nhiệm vụ: trả", bOk, strQuest + ": kết quả " + Text(iAnswer) + ", bậc " + Text(iEvolution) + " -> " + Text(this->Evolution()) + ", điểm " + Text(iPoints) + " -> " + Text(this->m_iPoints) + " (file " +
 		Text(iWant) + "), quà" + this->m_strPrizes);
 

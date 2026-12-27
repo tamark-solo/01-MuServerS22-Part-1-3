@@ -12610,6 +12610,13 @@ void gObjLifeCheck(LPOBJ lpTargetObj, LPOBJ lpObj, INT64 AttackDamage, int Damag
 					g_Labyrinth.MonsterDie(lpTargetObj, lpObj);
 				}
 
+				// the quest kill before MonsterDie: the last kill of a mission takes every monster of the area away (DeleteAllQuestMonsters),
+				// also the one that has just died, so its message 1 with AddMonsterKillCount never came and the quest could not be finished
+				if (Is4thQuestInstanceMap(lpObj->MapNumber) == true || Is5thQuestInstanceMap(lpObj->MapNumber) == true)
+				{
+					g_QuestInfo.AddMonsterKillCount(lpTargetObj, lpCallObj->m_Index);
+				}
+
 				if (Is4thQuestInstanceMap(lpObj->MapNumber) == true)
 				{
 					g_4thClassQuest.MonsterDie(lpCallObj->m_Index, lpTargetObj->Class);
