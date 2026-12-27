@@ -326,7 +326,12 @@ bool CBot::Login()
 		}
 
 		int iWanted = (this->m_iWantedClass == 3 || this->m_iWantedClass == 6) ? 4 : 5;	// no helm for a Magic Gladiator, no gloves for a Rage Fighter
-		this->Check("Quà nhân vật mới", iTickets == iWanted && this->m_Bag.count(8) != 0 && this->m_iMoney >= 300000, std::to_string(iTickets) + " vé Lucky 2, pet " + (this->m_Bag.count(8) ? g_World.ItemName(this->m_Bag[8].iType) : "không có") +
+		static const int s_iWings[16] = { ITEMGET(12, 133), ITEMGET(12, 134), ITEMGET(12, 132), ITEMGET(12, 134), ITEMGET(12, 130), ITEMGET(12, 131), ITEMGET(12, 135), ITEMGET(12, 278),
+			ITEMGET(12, 133), ITEMGET(12, 134), ITEMGET(12, 133), ITEMGET(12, 154), ITEMGET(12, 133), ITEMGET(12, 172), ITEMGET(12, 133), ITEMGET(21, 0) };
+		bool bWings = this->m_Bag.count(7) != 0 && this->m_Bag[7].iType == s_iWings[this->m_iWantedClass];
+		this->Check("Quà nhân vật mới", iTickets == iWanted && bWings && this->m_Bag.count(8) != 0 && this->m_iMoney >= 300000, std::string(bWings ? "" : "SAI CÁNH, ") + "cánh " +
+			(this->m_Bag.count(7) ? g_World.ItemName(this->m_Bag[7].iType) + " +" + std::to_string(this->m_Bag[7].iLevel) : "không có") + ", " +
+			std::to_string(iTickets) + " vé Lucky 2, pet " + (this->m_Bag.count(8) ? g_World.ItemName(this->m_Bag[8].iType) : "không có") +
 			", " + Num(this->m_iMoney) + " zen. Túi:" + strBag);
 	}
 
@@ -708,7 +713,9 @@ void CBot::Hunt(int iMsec)
 		std::string strTarget = lpTarget->strName + " level " + std::to_string(lpTarget->iLevel);
 		bool bMagic = std::find(this->m_Skills.begin(), this->m_Skills.end(), 17) != this->m_Skills.end() && this->m_iMana > 10;
 
-		if (this->WalkTo(lpTarget->x, lpTarget->y, bMagic ? 5 : 2, 8000) == false)
+		bool bSafe = g_World.IsSafe(this->m_iMap, this->m_iX, this->m_iY);	// no attack out of the safe tiles
+
+		if (this->WalkTo(lpTarget->x, lpTarget->y, (bMagic && bSafe == false) ? 5 : 2, 8000) == false || g_World.IsSafe(this->m_iMap, this->m_iX, this->m_iY))
 		{
 			this->m_View.erase(iTarget);
 			continue;

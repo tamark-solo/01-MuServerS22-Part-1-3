@@ -231,9 +231,30 @@ Thay cho phần đồ và sách skill thêm vào Hanzo, Pasi, Gillard, Lala, Rhe
 |---|---|
 | Buff 7 ngày | Seal of Ascension (+50 % exp), Scroll of Quickness, Defense, Health, Mana; Wrath cho class vật lý, Wizardry cho class phép, Magic Gladiator có cả hai |
 | Pet Panda (13,80) | đeo sẵn, 7 ngày, tính từ lúc vào game lần đầu |
+| Cánh cấp 1 theo class (27/12) | đeo sẵn, 7 ngày, +7, Luck, option +12; bảng bên dưới |
 | Vé Lucky 2 (13,140-144) | 5 vé; Magic Gladiator 4 (không có mũ), Rage Fighter 4 (không có găng) |
 | Zen | 300.000, để mua giáp, sách và vũ khí đầu tiên |
 
+- **Cánh (2026-12-27):** cánh cấp 1 thường (KindB 23) đòi level 150 + 4 mỗi cấp cộng, nên quà dùng bản "Small" (KindB 22) của Webzen: level 1 ở mọi cấp cộng, trong `item.bmd` của client cũng vậy.
+
+| Class | Cánh | Sát thương / giảm sát thương ở +7 |
+|---|---|---|
+| Dark Wizard, Rune Wizard, Gun Crusher, Lemuria Mage, Alchemist | Small Wings of Heaven (12,133) | 26 % / 26 % |
+| Dark Knight, Magic Gladiator, Slayer | Small Wings of Satan (12,134) | 26 % / 26 % |
+| Fairy Elf | Small Wings of Elf (12,132) | 26 % / 26 % |
+| Summoner | Small Wing of Curse (12,131) | 26 % / 26 % |
+| Light Wizard | Small White Cloak (12,154) | 26 % / 26 % |
+| Illusion Knight | Small Iron Cloak (12,172) | 26 % / 26 % |
+| Dark Lord | Small Cape of Lord (12,130) | 34 % / 34 % |
+| Rage Fighter | Little Warrior's Cloak (12,135) | 34 % / 34 % |
+| Grow Lancer | Small Cloak of Limit (12,278) | 34 % / 34 % |
+| Crusader | Cloak of Protection (21,0) | 26 % / 26 % |
+
+  - Công thức: `Scripts/Misc/ItemCalc.lua` `Wings_CalcIncAttack`, `Wings_CalcAbsorb` (12 hoặc 20, cộng 2 mỗi cấp).
+  - Crusader không có bản Small trong client. Cloak of Protection thật đòi level 178 ở +7: đeo sẵn thì server vẫn tính sát thương (`gObjWingSprite` không xét level), nhưng tháo ra trước level đó thì không mặc lại được.
+  - Cánh Small không giao dịch, không bày chợ, không ép ngọc, không sửa được. Có hạn nên không hao độ bền (`user.cpp`, `IsPeriodItem`). Nếu bỏ hạn thì cánh sẽ mòn dần mà không sửa được, nên giữ `Duration`.
+  - Thử trên server riêng: 16/16 class nhận đúng cánh, còn nguyên sau khi thoát ra vào lại. 12 phút từ level 1, 16 bot mỗi nhóm: có cánh trung bình level 35, 511 quái; không cánh level 30, 476 quái.
+  - Đổi cấp cộng hoặc số ngày: `Level` và `Duration` (giây) của `Item ID="191"` tới `"200"`.
 - **Dùng vé:** bấm chuột phải trong túi (`70:00`, `CGReqLuckyItemUse`), không cần NPC David (579, không có trên map nào). Cần trống ô 4x4. Đồ ra đúng class, mặc được từ level 150, cấp +7, +8 hoặc +9 (mỗi cấp một phần ba, chủ server chọn; bản gốc +0 đến +15), Luck và option quay ngẫu nhiên theo `Items/Lucky/LuckyItemInfo_Second.xml`. Vé Lucky 1 giữ bảng gốc. Không để dòng `SuccessRate="0"` ở đầu bảng: `GambleGetLevel` so sánh `<=` nên số quay 0 trúng dòng đó.
 - **Không lợi dụng được:** vé không giao dịch, không cất kho, bán NPC được 33 zen; pet có hạn không bán được cho NPC và không bày được ở shop cá nhân.
 - **Vũ khí ở tab class** (Luck, option +16, có skill với vũ khí có skill; mua bằng zen):

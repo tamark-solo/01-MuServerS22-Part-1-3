@@ -110,6 +110,23 @@ bool CWorld::Load(const std::string& strData)
 			}
 		}
 	}
+	if (LoadXml(Doc, strData + "\\Quests\\QuestNPCTeleport.xml"))	// these walk from town to town, their entry of MonsterSpawn.xml is only the start
+	{
+		for (pugi::xpath_node Node : Doc.select_nodes("//NPC[@Type]"))
+		{
+			int iNpc = Node.node().attribute("Type").as_int();
+			this->m_NpcPlaces.erase(std::remove_if(this->m_NpcPlaces.begin(), this->m_NpcPlaces.end(), [&](const WORLD_SPAWN& Place) { return Place.iMonster == iNpc; }), this->m_NpcPlaces.end());
+			this->m_Npcs.insert(iNpc);
+
+			for (pugi::xml_node Position : Node.node().children("Position"))
+			{
+				int x = Position.attribute("X").as_int();
+				int y = Position.attribute("Y").as_int();
+				this->m_NpcPlaces.push_back({ Position.attribute("MapNumber").as_int(), iNpc, x, y, x, y, 1 });
+			}
+		}
+	}
+
 
 	if (LoadXml(Doc, strData + "\\Items\\ItemList.xml") == false)
 	{

@@ -279,11 +279,20 @@ bool CBot::HuntFor(const std::set<int>& Classes, const std::function<bool()>& Do
 
 bool CBot::GoToNpc(int iNpc)
 {
-	for (const WORLD_SPAWN& Place : g_World.m_NpcPlaces)
+	for (const WORLD_SPAWN& Place : g_World.m_NpcPlaces)	// Marlon and Zyro change the town every 15 minutes: look at all of their places
 	{
-		if (Place.iMonster == iNpc && (Place.iMap == this->m_iMap || this->WarpTo(Place.iMap)))
+		if (Place.iMonster != iNpc || (Place.iMap != this->m_iMap && this->WarpTo(Place.iMap) == false))
 		{
-			return this->WalkTo(Place.x1, Place.y1, 3, 120000) && this->WaitFor([&] { return this->FindNpc(iNpc) != NULL; }, 4000);
+			continue;
+		}
+
+		VIEW_OBJECT* lpNpc = this->FindNpc(iNpc);
+		int x = lpNpc ? lpNpc->x : Place.x1;
+		int y = lpNpc ? lpNpc->y : Place.y1;
+
+		if (this->WalkTo(x, y, 3, 120000) && this->WaitFor([&] { return this->FindNpc(iNpc) != NULL; }, 4000))
+		{
+			return true;
 		}
 	}
 
