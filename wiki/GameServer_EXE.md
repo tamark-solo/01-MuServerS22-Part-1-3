@@ -274,7 +274,7 @@ Plugin Lua của IGC, mở bằng Ctrl+S. Người chơi mua hình dạng quái 
 
 ## Lỗi do bot chơi thử tìm ra (2026-12-27)
 
-Tìm bằng [BotTest](BotTest.md): 24 nhân vật giả chơi trên server thật 100 phút, rồi trên server riêng với database sao chép. Lỗi 1, 2, 4 và 5 lặp lại được trên exe cũ và hết trên exe mới, ở server riêng với database sao chép. Lỗi 1 và 3 có sẵn trong server gốc (thứ tự các bước giống dump); các lỗi khác chưa đối chiếu được với dump.
+Tìm bằng [BotTest](BotTest.md): 24 nhân vật giả chơi trên server thật 100 phút, rồi trên server riêng với database sao chép. Lỗi 1, 2, 4, 5, 6 và 7 lặp lại được trên exe cũ và hết trên exe mới, ở server riêng với database sao chép. Lỗi 6 và 7 tìm ra trong lượt ép đồ ngày 27/12; lỗi mất tiền ở chợ cá nhân nằm ở database, xem [DataServer_EXE](DataServer_EXE.md#chợ-cá-nhân-người-bán-mất-đồ-và-tiền-2026-12-27). Lỗi 1 và 3 có sẵn trong server gốc (thứ tự các bước giống dump); các lỗi khác chưa đối chiếu được với dump.
 
 | Lỗi | Nguyên nhân | Đã sửa |
 | :--- | :--- | :--- |
@@ -283,6 +283,9 @@ Tìm bằng [BotTest](BotTest.md): 24 nhân vật giả chơi trên server thậ
 | **3. Chết rồi bị đuổi khỏi game:** "Walk Speed check FAILED", 1 trong 525 lần hồi sinh | `gObjSetState` ghi tọa độ hồi sinh trước, mốc so tốc độ sau vài bước; `gObjSecondProc` ở luồng khác so đúng lúc đó, thấy đi 64 ô trong 3 giây | `gObjWalkSpeedCheck` bỏ qua khi `DieRegen` hoặc `RegenOk` khác 0 |
 | **4. Devil Square, Blood Castle lấy vé mà không vào:** log ghi "Move DevilSquare success", nhân vật vẫn ở chỗ NPC | Từ server thường, `DGAnsEventMapEnter` không xóa `m_IfState` như đường vào trực tiếp. Cửa sổ NPC còn mở thì `gObjMoveGate` từ chối, lúc đó vé đã mất. Client thật tự gửi gói đóng cửa sổ nên thường thoát lỗi, trừ khi gói đó tới sau câu trả lời của server Market | `DGAnsEventMapEnter`: đóng cửa sổ NPC (loại 12) trước khi lấy vé; đang giao dịch hoặc mở shop thì từ chối, giữ vé |
 | **5. Blood Castle không qua được cầu:** giết đủ quái mà không bước tiếp được, không ai phá được cổng | `SendCastleBridgeBlockInfo` gửi vùng lối vào (13,15)-(15,23) thay vì cây cầu (13,70)-(15,75). Server tự mở đúng cầu (`ReleaseCastleBridge`), nhưng client chỉ biết theo gói `46`: trong `main.exe` không có tọa độ cầu, và `11_BloodCastle.att` để cầu là "không có nền" (cờ 8) | Gửi đúng tọa độ cầu |
+
+| **6. MG, DL, RF, GL bị tính thiếu một bậc class:** lên bậc 3 mà không dùng được skill bậc 3, không có Master Level, không nhận được nhiệm vụ bậc 4 (`ClassQuest.xml` đòi bậc 3); lên bậc 5 mà không ép được thẻ Ability | `ChangeUP` là số bit của `DbClass & 0x0F`. Bốn class này không có bậc 2 nên bit đi 0 / 2 / 6 / 14 (kiểm ở `gObjSetCharacter`, dump `14065B0F0`), đếm bit ra 0 / 1 / 2 / 3 thay vì 0 / 2 / 3 / 4 | `GetChangeUpLevel` (`user.h`) lấy bit cao nhất, dùng ở `user.cpp`, `QuestInfo.cpp`, `ClassChangeCmd.cpp`. Cờ class trong CharSet và danh sách tìm nhóm lấy thẳng từng bit của `DbClass`, như danh sách nhân vật đã gửi |
+| **7. Vé event trừ sai zen:** Devil's Invitation và Scroll of Blood trừ 500.000 | Dump dùng 500.000 cho cả ba vé; `mix.bmd` của client `1.21.28.0` ghi 500.000 / 900.000 / 1.000.000 | `TicketChaosMix` trừ đúng số client hiện |
 
 - Lỗi 3 là tranh chấp giữa hai luồng nên không ép lặp lại được; bản sửa dựa trên đọc mã và dòng log `01:21:24` của server Siege.
 - Dòng `ERROR : .\MonsterSetBase.cpp 429` (179 lần một đêm ở server Market) chỉ là quái do event tạo ra không có chỗ trong bảng; không ghi nữa.

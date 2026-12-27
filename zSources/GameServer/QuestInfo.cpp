@@ -26,13 +26,12 @@
 unsigned char QuestBitMask[8];
 CQuestInfo g_QuestInfo;
 
-// the change-up bits of DbClass (0x01 2nd .. 0x08 5th class), ChangeUP counts them
+// the change-up bits of DbClass (0x01 2nd .. 0x08 5th class), ChangeUP is the highest one (GetChangeUpLevel)
 static void QuestSetChangeUp(LPOBJ lpObj, BYTE btBit)
 {
 	lpObj->m_PlayerData->DbClass |= btBit;
 
-	BYTE btBits = lpObj->m_PlayerData->DbClass & 0x0F;
-	lpObj->m_PlayerData->ChangeUP = ((btBits & 0x01) != 0) + ((btBits & 0x02) != 0) + ((btBits & 0x04) != 0) + ((btBits & 0x08) != 0);
+	lpObj->m_PlayerData->ChangeUP = GetChangeUpLevel(lpObj->m_PlayerData->DbClass);
 	gObjMakePreviewCharSet(lpObj->m_Index);
 }
 

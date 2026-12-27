@@ -4344,10 +4344,10 @@ BYTE GetPartyMatchingClass(LPOBJ lpObj)
 {
 	BYTE btClass = (BYTE)lpObj->Class;
 
-	if (lpObj->m_PlayerData->ChangeUP >= 1)	btClass |= 0x10;
-	if (lpObj->m_PlayerData->ChangeUP >= 2)	btClass |= 0x20;
-	if (lpObj->m_PlayerData->ChangeUP >= 3)	btClass |= 0x40;
-	if (lpObj->m_PlayerData->ChangeUP >= 4)	btClass |= 0x80;
+	if ((lpObj->m_PlayerData->DbClass & 0x01) != 0)	btClass |= 0x10;
+	if ((lpObj->m_PlayerData->DbClass & 0x02) != 0)	btClass |= 0x20;
+	if ((lpObj->m_PlayerData->DbClass & 0x04) != 0)	btClass |= 0x40;
+	if ((lpObj->m_PlayerData->DbClass & 0x08) != 0)	btClass |= 0x80;
 
 	return btClass;
 }

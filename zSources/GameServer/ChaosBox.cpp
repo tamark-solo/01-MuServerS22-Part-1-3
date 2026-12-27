@@ -470,12 +470,14 @@ static void TicketChaosMix(CMixSystem * lpMix, LPOBJ lpObj, int iMixCount, int i
 	int iRate = g_EnchantItemMix.GetBloodCastleInvitationRate();	// dump byte_14135E9B0
 	int iMinLevel = s_iBloodCastleTicketMixMinLevel;
 	const char * szEvent = "BloodCastle";
+	int iPrice = 500000;	// mix.bmd of the client 1.21.28.0: 500000 / 900000 / 1000000 zen; the dump takes 500000 for all three
 
 	if (iEvent == TICKET_MIX_DEVIL_SQUARE)
 	{
 		iScrollType = ITEMGET(14,17);
 		iBoneType = ITEMGET(14,18);
 		iResultType = ITEMGET(14,19);
+		iPrice = 900000;
 		iRate = g_EnchantItemMix.GetDevilSquareInvitationRate();	// dump byte_14135E9AF
 
 		if (bMass == false)
@@ -490,6 +492,7 @@ static void TicketChaosMix(CMixSystem * lpMix, LPOBJ lpObj, int iMixCount, int i
 		iScrollType = ITEMGET(13,49);
 		iBoneType = ITEMGET(13,50);
 		iResultType = ITEMGET(13,51);
+		iPrice = 1000000;
 		iRate = g_EnchantItemMix.GetIllusionTempleInvitationRate();	// dump byte_14135E9B1
 		iMinLevel = s_iIllusionTempleTicketMixMinLevel;
 		szEvent = "IllusionTemple";
@@ -599,14 +602,14 @@ static void TicketChaosMix(CMixSystem * lpMix, LPOBJ lpObj, int iMixCount, int i
 
 	lpObj->ChaosSuccessRate = iTalismanCount + iRate;
 
-	int iTaxMoney = 500000 * g_CastleSiegeSync.GetTaxRateChaos(lpObj->m_Index) / 100;
+	int iTaxMoney = iPrice / 100 * g_CastleSiegeSync.GetTaxRateChaos(lpObj->m_Index);
 
 	if (iTaxMoney < 0)
 	{
 		iTaxMoney = 0;
 	}
 
-	int iNeedMoney = 500000 + iTaxMoney;
+	int iNeedMoney = iPrice + iTaxMoney;
 
 	if (iNeedMoney < 0)
 	{

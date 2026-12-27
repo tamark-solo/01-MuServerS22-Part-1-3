@@ -60,6 +60,15 @@ BOOL IsImperialGuardianMap(int iMapNumber);	// ImperialGuardian.cpp, dump 1404DB
 extern int MaxViewportMonster;
 
 inline bool ObjectMaxRange(int Index);
+
+// evolution of a character, 0..4 for the 1st..5th class, from the bits of DbClass (0x01 2nd, 0x02 3rd, 0x04 4th, 0x08 5th class). The
+// Magic Gladiator, the Dark Lord, the Rage Fighter and the Grow Lancer have no 2nd class (0 / 2 / 6 / 14), so the highest bit counts and
+// not the number of bits
+inline int GetChangeUpLevel(BYTE btDbClass)
+{
+	return (btDbClass & 0x08) ? 4 : (btDbClass & 0x04) ? 3 : (btDbClass & 0x02) ? 2 : (btDbClass & 0x01);
+}
+
 bool gObjIsCallMonIndex(int aIndex);	// dump 140430CC0
 
 #define MAX_MONSTER_SEND_MSG	20

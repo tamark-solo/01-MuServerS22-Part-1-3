@@ -2519,7 +2519,7 @@ bool gObjSetCharacter(LPBYTE lpdata, int aIndex)
 	lpObj->m_PlayerData->DbClass = lpMsg->Class;
 	lpObj->Class = lpMsg->Class >> 4;
 	// S22 DbClass: class << 4 | evolution bits (1 = 2nd, 3 = 3rd, 7 = 4th, 15 = 5th); ChangeUP keeps the 9.5 meaning (evolution level 0..4)
-	lpObj->m_PlayerData->ChangeUP = ((lpMsg->Class & 0x01) != 0) + ((lpMsg->Class & 0x02) != 0) + ((lpMsg->Class & 0x04) != 0) + ((lpMsg->Class & 0x08) != 0);
+	lpObj->m_PlayerData->ChangeUP = GetChangeUpLevel(lpMsg->Class);
 
 	szCharName[MAX_ACCOUNT_LEN] = 0;
 	memcpy(szCharName, lpMsg->Name, MAX_ACCOUNT_LEN);
@@ -18026,10 +18026,10 @@ void gObjMakePreviewCharSet(int aIndex)
 
 	WORD wFlags = 0;
 
-	if ( lpObj->m_PlayerData->ChangeUP >= 1 )	wFlags |= CHARSET_FLAG_CHANGEUP1;
-	if ( lpObj->m_PlayerData->ChangeUP >= 2 )	wFlags |= CHARSET_FLAG_CHANGEUP2;
-	if ( lpObj->m_PlayerData->ChangeUP >= 3 )	wFlags |= CHARSET_FLAG_CHANGEUP3;
-	if ( lpObj->m_PlayerData->ChangeUP >= 4 )	wFlags |= CHARSET_FLAG_CHANGEUP4;
+	if ( (lpObj->m_PlayerData->DbClass & 0x01) != 0 )	wFlags |= CHARSET_FLAG_CHANGEUP1;
+	if ( (lpObj->m_PlayerData->DbClass & 0x02) != 0 )	wFlags |= CHARSET_FLAG_CHANGEUP2;
+	if ( (lpObj->m_PlayerData->DbClass & 0x04) != 0 )	wFlags |= CHARSET_FLAG_CHANGEUP3;
+	if ( (lpObj->m_PlayerData->DbClass & 0x08) != 0 )	wFlags |= CHARSET_FLAG_CHANGEUP4;
 
 	if ( lpObj->m_ActionNumber == 0x80 )
 	{
@@ -18476,9 +18476,9 @@ void gObjConvertCharSet(LPOBJ lpObj, const BYTE* lpOldCharSet)
 
 	WORD wFlags = 0;
 
-	if ( lpObj->m_PlayerData->ChangeUP >= 1 )	wFlags |= CHARSET_FLAG_CHANGEUP1;
-	if ( lpObj->m_PlayerData->ChangeUP >= 2 )	wFlags |= CHARSET_FLAG_CHANGEUP2;
-	if ( lpObj->m_PlayerData->ChangeUP >= 3 )	wFlags |= CHARSET_FLAG_CHANGEUP3;
+	if ( (lpObj->m_PlayerData->DbClass & 0x01) != 0 )	wFlags |= CHARSET_FLAG_CHANGEUP1;
+	if ( (lpObj->m_PlayerData->DbClass & 0x02) != 0 )	wFlags |= CHARSET_FLAG_CHANGEUP2;
+	if ( (lpObj->m_PlayerData->DbClass & 0x04) != 0 )	wFlags |= CHARSET_FLAG_CHANGEUP3;
 
 	*(WORD*)&CharSet[CHARSET_FLAGS] = wFlags;
 

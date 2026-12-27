@@ -5500,7 +5500,7 @@ void GameProtocol::GCItemMoveResultSend(int aIndex, BYTE result, WORD pos, LPBYT
 void GameProtocol::CGInventoryItemMove(PMSG_INVENTORYITEMMOVE * lpMsg, int aIndex)
 {
 	BYTE result;
-	BYTE ItemInfo[MAX_ITEM_INFO];
+	BYTE ItemInfo[MAX_ITEM_INFO] = { 0 };
 
 	if (ObjectMaxRange(aIndex) == false)
 	{
