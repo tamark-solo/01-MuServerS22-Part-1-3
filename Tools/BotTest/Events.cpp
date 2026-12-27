@@ -131,6 +131,59 @@ bool CBot::EnterTogether(const std::string& strEvent, std::vector<BYTE> Ask, int
 	return this->Check("Event " + strEvent + ": vào", bIn, (bIn ? "vào " + g_World.MapName(this->m_iMap) : "không vào được, mã cuối " + Text(iCode)) + " sau " + Text((GetTickCount() - dwStart) / 1000) + " giây. " + this->m_strLastNotice);
 }
 
+// one stretch towards the nearest part of the map that the bot has not seen yet; false = everything seen
+bool CBot::Explore(std::set<int>& Seen)
+{
+	for (int i = -1; i <= 1; i++)
+	{
+		for (int j = -1; j <= 1; j++)
+		{
+			Seen.insert(((this->m_iY + i * 8) / 8) * 32 + (this->m_iX + j * 8) / 8);
+		}
+	}
+
+	std::vector<bool> Reached(65536, false);
+	std::vector<POINT_XY> List = { { this->m_iX, this->m_iY } };
+	Reached[this->m_iY * 256 + this->m_iX] = true;
+
+	for (size_t n = 0; n < List.size(); n++)
+	{
+		POINT_XY Now = List[n];
+
+		if (Seen.count((Now.y / 8) * 32 + Now.x / 8) == 0)
+		{
+			std::vector<BYTE> Path = g_World.FindPath(this->m_iMap, { this->m_iX, this->m_iY }, Now, 1);
+			POINT_XY Next = { this->m_iX, this->m_iY };
+
+			for (int i = 0; i < 8 && i < (int)Path.size(); i++)
+			{
+				Next.x += g_iDirX[Path[i]];
+				Next.y += g_iDirY[Path[i]];
+			}
+
+			if (Path.empty() || this->WalkTo(Next.x, Next.y, 0, 5000) == false)
+			{
+				Seen.insert((Now.y / 8) * 32 + Now.x / 8);
+			}
+
+			return true;
+		}
+
+		for (int i = 0; i < 8; i++)
+		{
+			POINT_XY Next = { Now.x + g_iDirX[i], Now.y + g_iDirY[i] };
+
+			if (Next.x > 0 && Next.y > 0 && Next.x < 255 && Next.y < 255 && Reached[Next.y * 256 + Next.x] == false && g_World.IsWalkable(this->m_iMap, Next.x, Next.y))
+			{
+				Reached[Next.y * 256 + Next.x] = true;
+				List.push_back(Next);
+			}
+		}
+	}
+
+	return false;
+}
+
 // Imperial Guardian: everything near, the gates of the fortress too (monsters 524..528), then on to the portal of the next zone. A minute
 // after the last monster the server ends the event.
 void CBot::Fortress(const std::string& strEvent, int iMsec)
@@ -138,6 +191,7 @@ void CBot::Fortress(const std::string& strEvent, int iMsec)
 	DWORD dwStart = GetTickCount();
 	int iMap = this->m_iMap;
 	std::set<int> Gates;	// already behind the bot
+	std::set<int> Seen;	// fields of 8 x 8 tiles
 	std::map<int, DWORD> Ignore;
 
 	while (GetTickCount() - dwStart < (DWORD)iMsec && this->m_iMap == iMap)
@@ -188,9 +242,14 @@ void CBot::Fortress(const std::string& strEvent, int iMsec)
 			lpGate = (lpGate == NULL && Gate.iMap == iMap && Gates.count(Gate.iIndex) == 0) ? &Gate : lpGate;
 		}
 
-		if (lpGate == NULL)
+		if (lpGate == NULL)	// the last zone: look for the monsters that are left
 		{
-			this->Wait(1000);
+			if (this->Explore(Seen) == false)
+			{
+				Seen.clear();
+				this->Wait(1000);
+			}
+
 			continue;
 		}
 
@@ -359,6 +418,12 @@ void CBot::PlayEvent(const std::string& strEvent, const std::set<int>& Maps, boo
 	Event.strName = strEvent;
 	Event.iNpc = Event.iTicket = Event.iOpen = Event.iDuration = 0;
 
+	if (strEvent == "Doppelganger")	// the monsters walk to the magic circle behind the place where the party arrives, the third one ends the event
+	{
+		this->m_iHoldX = this->m_iX;
+		this->m_iHoldY = this->m_iY;
+	}
+
 	while (GetTickCount() - dwStart < (DWORD)iMsec && Maps.count(this->m_iMap))
 	{
 		if (this->m_iMap >= 69 && this->m_iMap <= 72)
@@ -377,6 +442,7 @@ void CBot::PlayEvent(const std::string& strEvent, const std::set<int>& Maps, boo
 
 	bool bOut = Maps.count(this->m_iMap) == 0;
 	std::string strGifts;
+	this->m_iHoldX = 0;
 
 	this->Wait(3000);
 
@@ -561,7 +627,7 @@ void CBot::Arca()
 		return;
 	}
 
-	if (this->EnterTogether("Arca", { 0xC1, 5, C2S_GENS_ARCA, 0x34, 0 }, 0xF8, 0x35, {}, true, s_Maps, 300000))
+	if (this->EnterTogether("Arca", { 0xC1, 5, C2S_GENS_ARCA, 0x34, 0 }, 0xF8, 0x35, { 0xC1, 5, C2S_GENS_ARCA, 0x34, 1 }, true, s_Maps, 600000))
 	{
 		this->PlayEvent("Arca", s_Maps, true, 600000);
 	}

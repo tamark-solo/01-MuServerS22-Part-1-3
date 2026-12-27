@@ -5497,7 +5497,7 @@ BOOL gObjCheckXYMapTile(LPOBJ lpObj, int iDbgName)
 	int y = lpObj->Y;
 	int mapnumber = lpObj->MapNumber;
 
-	if ( mapnumber > MAX_NUMBER_MAP-1 )
+	if ( MAX_MAP_RANGE(mapnumber) == FALSE )	// the instance maps have their own tiles: with those of Lorencia a rush skill threw the player out of the Imperial Fortress
 	{
 		mapnumber = MAP_INDEX_RORENCIA;
 	}

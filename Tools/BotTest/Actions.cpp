@@ -2504,6 +2504,11 @@ void CBot::EventHunt(const WORLD_EVENT& Event, int iMsec)
 				continue;
 			}
 
+			if (this->m_iHoldX > 0 && max(abs(Object.x - this->m_iHoldX), abs(Object.y - this->m_iHoldY)) > 14)
+			{
+				continue;
+			}
+
 			if (lpTarget == NULL || this->Distance(Object.x, Object.y) < this->Distance(lpTarget->x, lpTarget->y))
 			{
 				lpTarget = &Object;
@@ -2514,6 +2519,17 @@ void CBot::EventHunt(const WORLD_EVENT& Event, int iMsec)
 		{
 			POINT_XY Point = { this->m_iX, this->m_iY };
 			bool bPoint = false;
+
+			if (this->m_iHoldX > 0)
+			{
+				if (this->Distance(this->m_iHoldX, this->m_iHoldY) <= 4 || this->WalkTo(this->m_iHoldX, this->m_iHoldY, 3, 9000) == false)
+				{
+					this->Wait(300);
+				}
+
+				this->PickUp();
+				continue;
+			}
 
 			if (Event.Type == EVENT_TEAMS)	// towards the other side
 			{

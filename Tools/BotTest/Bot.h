@@ -274,6 +274,7 @@ public:
 	void Kanturu();
 	void Fortress(const std::string& strEvent, int iMsec);
 	bool Relic(VIEW_OBJECT* lpStone, int iAct);
+	bool Explore(std::set<int>& Seen);
 	void Temple(int iMsec);
 	void Arca();
 	void CastleSiege();
@@ -284,6 +285,8 @@ public:
 
 	bool VisitEvent();
 	void EventHunt(const WORLD_EVENT& Event, int iMsec);
+	int m_iHoldX = 0;	// an event with something to guard: stay near this place
+	int m_iHoldY = 0;
 	void PutOnItems();
 	bool OpenTab(int iNpcClass, int iTab);
 	bool BuyFrom(const WORLD_SHOP& Shop, int iType, int iLevel);
