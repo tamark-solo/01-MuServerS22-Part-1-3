@@ -384,6 +384,16 @@ void CEnchantItemMix::CGReqEnchantItemMixButtonClick(PMSG_REQ_ENCHANT_ITEM_MIX *
 	g_Log.Add("[EnchantItemMix] [%s][%s] Request MixType:[%d] Pos:[%d] Materials:[%d]", lpObj->AccountID, lpObj->Name, lpMsg->iMixID,
 		lpMsg->btMainPos, lpMsg->btItemCount);
 
+	// not in the dump: its mix functions return without an answer for a worn out item (durability 0), the player only sees that
+	// the button does nothing. A pentagram may be at 0
+	if (lpMsg->btMainPos < MAIN_INVENTORY_SIZE && lpObj->pInventory[lpMsg->btMainPos].IsItem() == TRUE &&
+		lpObj->pInventory[lpMsg->btMainPos].m_Durability < 1.0f && g_PentagramSystem.IsPentagramItem(&lpObj->pInventory[lpMsg->btMainPos]) == false)
+	{
+		GSProtocol.GCServerMsgStringSend("This item is worn out, repair it first.", aIndex, 1);
+		this->GCSendResult(aIndex, ENCHANT_MIX_WRONG_ITEMS);
+		return;
+	}
+
 	MASTERY_MIX_DATA * lpMasteryMix = this->GetMasteryMix(lpMsg->iMixID);
 
 	// dump: each mix function bounds the WORD at +13 as its first check (silent return): 2500 the mastery mixes (1404ACE13), 6 the

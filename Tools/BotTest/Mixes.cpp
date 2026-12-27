@@ -123,6 +123,11 @@ static bool Fits(const BAG_ITEM& Item, const WORLD_MIX_MATERIAL& Material)
 
 	const WORLD_ITEM& Info = It->second;
 
+	if (Info.iSlot >= 0 && Info.iSlot <= 7 && Info.iOverlap == 0 && Item.iDurability <= 0)	// worn out: the server takes it for no recipe
+	{
+		return false;
+	}
+
 	if (Material.iTo - Material.iFrom > 100 && (Material.iFlags == MIX_FLAG_NORMAL || Material.iFlags == 0) && Material.iCategory == 0 && Material.iKindA == 0 && IsPlainGear(Item.iType) == false)
 	{
 		return false;
