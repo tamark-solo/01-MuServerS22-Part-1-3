@@ -114,6 +114,8 @@ Mã trong `Events.cpp`, chạy bằng `-lab 1 -step 7` trên server riêng (`-sk
 | 27/12 10:32-11:32 | Server thật, exe `8ffe7066`, đủ việc mới (Goblin, Moss, chợ, boss) | 24, level 1-89 | 7.595 / 125: 79 lần là một nhân vật đứng hình khi chuyển server (lỗi 12, đã sửa), 38 lần túi đầy ở Moss và hộp quà, 8 lần lẻ (5 do bot chết giữa chừng nên mất thêm 4 % zen, 1 túi đầy, 1 câu chat không nghe thấy, 1 lần ép `2001` server không trả lời chưa rõ vì sao) |
 | 27/12 10:40-11:15 | Server riêng, exe mới, lịch boss rút ngắn, 207 công thức còn lại | tới 60 | xem dưới |
 | 27/12 11:53-12:54 | Server thật, exe `b4bdbda4`, tỷ lệ mới (exp x50, exc x10) | 24, level 13-101 | 9.502 / 13: 6 lần ép món đã mòn hết (GameServer_EXE lỗi 13), 4 lần đánh quái đứng sát khu an toàn Crywolf, 1 túi đầy, 1 người nghe đang chết, 1 đứng xa 12 ô. 185 lần chuyển server, không mất nhân vật nào |
+| 27/12 14:22-16:08 | Hai cụm server riêng, exe `gsout12` tới `gsout15`, tới 96 bot Game Master | từng nhóm 3-20 | event, xem dưới; tìm ra lỗi 21-26 của GameServer_EXE |
+| 27/12 15:49-16:10 | Bản sao dữ liệu server thật, exe `dac491fd`, DataServer `5cb97771`, chơi thường | 24, level 14-101 | 5.641 / 1: bot mua sách khi chưa đủ sức mạnh (đã sửa) |
 
 Trong 298 lần sai của lượt đầu, lỗi thật của server là bốn mục ở [GameServer_EXE: Lỗi do bot chơi thử tìm ra](GameServer_EXE.md#lỗi-do-bot-chơi-thử-tìm-ra-2026-12-27); phần còn lại do bot hiểu sai gói tin và đã sửa trong bot. Lượt đó có 736 lần hồi sinh, 63 lần đăng nhập, 90 lần đổi server và một lần bị đuổi khỏi game (lỗi 3).
 
