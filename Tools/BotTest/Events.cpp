@@ -556,12 +556,39 @@ void CBot::Crywolf()
 		Hex(this->Last(0x10, 0x07)));
 }
 
+// Arca Battle and Acheron: one of the three towers has the monsters, the first with something to fight is the place to stay
+void CBot::GoToTower()
+{
+	static const int s_iTower[3][3] = { { 92, 89, 41 }, { 92, 188, 101 }, { 96, 162, 54 } };
+
+	for (const int* lpTower : s_iTower)
+	{
+		if (this->GmMove(lpTower[0], lpTower[1] - 2 + this->m_iNumber % 5, lpTower[2] + 3 + this->m_iNumber % 2) == false)
+		{
+			continue;
+		}
+
+		this->Wait(2500);
+		this->m_iHoldX = lpTower[1];
+		this->m_iHoldY = lpTower[2] + 2;
+
+		for (auto& Pair : this->m_View)
+		{
+			if (Pair.second.bPlayer == false && Pair.second.bNpc == false && Pair.second.bDead == false)
+			{
+				this->Log("tower at (%d,%d) of map %d", lpTower[1], lpTower[2], lpTower[0]);
+				return;
+			}
+		}
+	}
+}
+
 // two guilds of ten (made in the database of the private server): the masters enter their guild, then every member, then the battle
 void CBot::Arca()
 {
 	int iFirst = g_Config.iFirst + (this->m_iNumber - g_Config.iFirst < 10 ? 0 : 10);
 	bool bMaster = this->m_iNumber == iFirst;
-	static const std::set<int> s_Maps = { 92 };
+	static const std::set<int> s_Maps = { 92, 96 };
 
 	for (int i = iFirst; i < iFirst + 10; i++)
 	{
@@ -641,9 +668,7 @@ void CBot::Arca()
 
 	if (this->EnterTogether("Arca", { 0xC1, 5, C2S_GENS_ARCA, 0x34, 0 }, 0xF8, 0x35, { 0xC1, 5, C2S_GENS_ARCA, 0x34, 1 }, true, s_Maps, 600000))
 	{
-		this->GmMove(92, 87 + this->m_iNumber % 5, 45 + this->m_iNumber % 2);	// both guilds to the Fire Tower of Alkmaar, away from the safe place
-		this->m_iHoldX = 89;
-		this->m_iHoldY = 43;
+		this->GoToTower();
 		this->PlayEvent("Arca", s_Maps, true, 600000);
 	}
 }
@@ -923,9 +948,7 @@ void CBot::EventLab()
 
 		if (this->GoToMapPoint(0, 135 + this->m_iNumber % 5, 125, 2) && this->EnterTogether("Acheron", { 0xC1, 4, C2S_GENS_ARCA, 0x4B }, 0xF8, 0x4C, {}, true, s_Maps, 600000))
 		{
-			this->GmMove(92, 87 + this->m_iNumber % 5, 45 + this->m_iNumber % 2);	// the obelisk of Alkmaar
-			this->m_iHoldX = 89;
-			this->m_iHoldY = 43;
+			this->GoToTower();
 			this->PlayEvent("Acheron", s_Maps, false, 420000);
 		}
 
@@ -1067,7 +1090,8 @@ void CBot::EventLab()
 		{
 			BYTE btLeave[4] = { 0xC1, 4, C2S_LABYRINTH, 0x20 };
 			this->SendRaw(btLeave, 4, false);
-			this->Check("Event Labyrinth: rời", this->WaitFor([&] { return this->m_iMap != iMap; }, 10000), "qua " + Text(iZones) + " khu, ra " + g_World.MapName(this->m_iMap));
+			bool bButton = this->WaitFor([&] { return this->m_iMap != iMap; }, 10000);	// only after the main missions, before that by warp
+			this->Check("Event Labyrinth: rời", bButton || this->WarpTo(0), std::string(bButton ? "bằng nút rời, " : "bằng dịch chuyển, ") + "qua " + Text(iZones) + " khu, ra " + g_World.MapName(this->m_iMap));
 		}
 		else if (bIn)
 		{

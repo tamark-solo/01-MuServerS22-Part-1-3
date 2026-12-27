@@ -7719,6 +7719,13 @@ BOOL gObjIsFieldSkillTarget(LPOBJ lpObj)
 
 BOOL gObjAttackQ(LPOBJ lpObj)
 {
+	// the statues of the Illusion Temple are opened, not fought: a hit from a target list (40:01) destroyed the Cursed Statue, counted as a
+	// killed player and left the round without a relic. The field skills leave them out too (gObjIsFieldSkillTarget)
+	if ( lpObj->Class >= 658 && lpObj->Class <= 668 && lpObj->Type != OBJ_USER )
+	{
+		return FALSE;
+	}
+
 	if ( lpObj->Type == OBJ_MONSTER && lpObj->m_btIsTrap == 1 && lpObj->Class >= 851 && lpObj->Class <= 853 )	// magic circles: not in the dump
 	{	// gObjAttackQ 1406690E0; kept as the circles are left out by m_btIsTrap where the dump checks it
 		return FALSE;

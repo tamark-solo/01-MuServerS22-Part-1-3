@@ -275,6 +275,7 @@ public:
 	void Fortress(const std::string& strEvent, int iMsec);
 	bool Relic(VIEW_OBJECT* lpStone, int iAct);
 	bool Explore(std::set<int>& Seen);
+	void GoToTower();
 	void Temple(int iMsec);
 	void Arca();
 	void CastleSiege();
