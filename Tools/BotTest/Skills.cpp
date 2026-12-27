@@ -1145,7 +1145,8 @@ void CBot::LearnSkills()
 		int iType = ITEMGET(Book.iGroup, Book.iIndex);
 
 		if (It == g_World.m_Skills.end() || this->HasSkill(Book.iSkill) || this->m_NoBook.count(Book.iSkill) || It->second.iClass[this->m_iWantedClass] == 0 || It->second.iClass[this->m_iWantedClass] > this->Evolution() ||
-			this->m_iLevel < max(It->second.iReqLevel, g_World.m_Items[iType].iReqLevel) || this->m_iStats[3] < max(It->second.iReqEne, g_World.m_Items[iType].iReqEne) || this->m_iStats[0] < g_World.m_Items[iType].iReqStr || this->m_iStats[1] < g_World.m_Items[iType].iReqDex)
+			this->m_iLevel < max(It->second.iReqLevel, g_World.m_Items[iType].iReqLevel) || this->m_iStats[3] < max(It->second.iReqEne, g_World.m_Items[iType].iReqEne) || this->m_iStats[0] < g_World.m_Items[iType].iReqStr || this->m_iStats[1] < g_World.m_Items[iType].iReqDex ||
+			g_World.m_Items[iType].iReqCmd > 25)	// the bots put no points into command
 		{
 			continue;
 		}

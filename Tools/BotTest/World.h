@@ -78,6 +78,7 @@ struct WORLD_ITEM
 	int iReqStr;
 	int iReqDex;
 	int iReqEne;
+	int iReqCmd;
 	int iReqLevel;
 	bool bClass[16];
 	int iClass[16];				// 0: never, else the evolution it takes

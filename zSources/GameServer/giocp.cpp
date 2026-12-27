@@ -917,7 +917,7 @@ bool CIOCP::DataSend(int aIndex, unsigned char* lpMsg, DWORD dwSize, bool Encryp
 	// not in the dump: an offline character (store / levelling) whose client is gone has nobody to send to. Every packet failed
 	// (WSASend 10038, no crypto session) with a log line and a CloseClient
 	// a player that just left (party lists and delayed messages still name his index) has no socket either
-	if (lpObj->Type == OBJ_USER && lpObj->m_socket == INVALID_SOCKET)
+	if (lpObj->m_socket == INVALID_SOCKET)	// not by Type: gObjDel has already emptied the slot of a player that left
 	{
 		LeaveCriticalSection(&criti);
 		return lpObj->m_bOff;

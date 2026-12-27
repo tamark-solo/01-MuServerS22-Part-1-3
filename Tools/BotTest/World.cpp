@@ -38,7 +38,7 @@ bool CWorld::Load(const std::string& strData)
 		return false;
 	}
 
-	for (pugi::xpath_node Node : Doc.select_nodes("//Map[@Number and @File]"))
+	for (pugi::xpath_node Node : Doc.select_nodes("//Map[@Number and @File and not(@OccupationState)]"))	// not the Crywolf of the Balgass army
 	{
 		std::string strFile = Node.node().attribute("File").as_string();
 		int iMap = Node.node().attribute("Number").as_int();
@@ -131,6 +131,7 @@ bool CWorld::Load(const std::string& strData)
 			Info.iReqStr = Item.attribute("ReqStrength").as_int();
 			Info.iReqDex = Item.attribute("ReqDexterity").as_int();
 			Info.iReqEne = Item.attribute("ReqEnergy").as_int();
+			Info.iReqCmd = Item.attribute("ReqCommand").as_int();
 			Info.iReqLevel = Item.attribute("ReqLevel").as_int();
 			Info.bTwoHand = Item.attribute("TwoHand").as_bool();
 			Info.iCategory = Item.attribute("Type").as_int();
