@@ -22,8 +22,7 @@ void DSExt_PlayTimeEventLoad(int aIndex, SDHP_PLAYTIME_EVENT_INFO * aRecv)
 	SQLRETURN Result;
 
 	if ( Query.ExecQuery("EXEC IGC_PlayTimeEventLoad '%s'", SQL_ESCAPE(aRecv->szName)) == FALSE ||
-		(Result = Query.Fetch()) == SQL_ERROR ||
-		Result == SQL_NO_DATA )
+		(Result = Query.Fetch()) == SQL_ERROR )
 	{
 		Query.Close();
 		return;
@@ -34,9 +33,13 @@ void DSExt_PlayTimeEventLoad(int aIndex, SDHP_PLAYTIME_EVENT_INFO * aRecv)
 
 	pMsg.iUserIndex = aRecv->iUserIndex;
 	memcpy(pMsg.szName, aRecv->szName, MAX_ACCOUNT_LEN + 1);
-	pMsg.btCompleteGrade = Query.GetAsInteger("CompleteGrade");
-	pMsg.btItemRecvGrade = Query.GetAsInteger("ItemRecvGrade");
-	pMsg.iPlayTime = Query.GetAsInteger("PlayTime");
+
+	if ( Result != SQL_NO_DATA )	// no row yet: zeros, the GameServer waits for an answer before it counts and saves
+	{
+		pMsg.btCompleteGrade = Query.GetAsInteger("CompleteGrade");
+		pMsg.btItemRecvGrade = Query.GetAsInteger("ItemRecvGrade");
+		pMsg.iPlayTime = Query.GetAsInteger("PlayTime");
+	}
 
 	Query.Close();
 

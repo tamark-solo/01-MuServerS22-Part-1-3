@@ -2195,7 +2195,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
     UPDATE dbo.MuCastle_DATA SET CASTLE_OCCUPY = @Occupy, OWNER_GUILD = @OwnerGuild WHERE MAP_SVR_GROUP = @MapSvrGroup;
-    SELECT CAST(0 AS INT) AS QueryResult;
+    SELECT CAST(1 AS INT) AS QueryResult;
 END
 GO
 
@@ -2213,7 +2213,7 @@ BEGIN
     SET SIEGE_START_DATE = DATEFROMPARTS(@SYear, @SMonth, @SDay),
         SIEGE_END_DATE   = DATEFROMPARTS(@EYear, @EMonth, @EDay)
     WHERE MAP_SVR_GROUP = @MapSvrGroup;
-    SELECT CAST(0 AS INT) AS QueryResult;
+    SELECT CAST(1 AS INT) AS QueryResult;
 END
 GO
 
@@ -2231,7 +2231,7 @@ BEGIN
     SELECT @Del = ISNULL(REG_MARKS, 0) FROM dbo.MuCastle_REG_SIEGE WHERE MAP_SVR_GROUP = @MapSvrGroup AND REG_SIEGE_GUILD = @GuildName;
     UPDATE dbo.MuCastle_REG_SIEGE SET IS_GIVEUP = @GiveUp WHERE MAP_SVR_GROUP = @MapSvrGroup AND REG_SIEGE_GUILD = @GuildName;
     /* Note exact DataServer column typo: QeuryResult */
-    SELECT @Del AS DEL_MARKS, CAST(0 AS INT) AS QeuryResult;
+    SELECT @Del AS DEL_MARKS, CAST(1 AS INT) AS QeuryResult;
 END
 GO
 
@@ -2247,7 +2247,7 @@ BEGIN
     DECLARE @Del INT = 0;
     SELECT @Del = ISNULL(REG_MARKS, 0) FROM dbo.MuCastle_REG_SIEGE WHERE MAP_SVR_GROUP = @MapSvrGroup AND REG_SIEGE_GUILD = @GuildName;
     UPDATE dbo.MuCastle_REG_SIEGE SET REG_MARKS = 0 WHERE MAP_SVR_GROUP = @MapSvrGroup AND REG_SIEGE_GUILD = @GuildName;
-    SELECT @Del AS DEL_MARKS, CAST(0 AS INT) AS QueryResult;
+    SELECT @Del AS DEL_MARKS, CAST(1 AS INT) AS QueryResult;
 END
 GO
 
@@ -2260,8 +2260,14 @@ CREATE PROCEDURE dbo.WZ_CS_ModifyMoney
 AS
 BEGIN
     SET NOCOUNT ON;
+    -- 0: the castle does not have that much
+    IF EXISTS (SELECT 1 FROM dbo.MuCastle_DATA WHERE MAP_SVR_GROUP = @MapSvrGroup AND MONEY + @MoneyDelta < 0)
+    BEGIN
+        SELECT CAST(MONEY AS BIGINT) AS MONEY, CAST(0 AS INT) AS QueryResult FROM dbo.MuCastle_DATA WHERE MAP_SVR_GROUP = @MapSvrGroup;
+        RETURN;
+    END
     UPDATE dbo.MuCastle_DATA SET MONEY = MONEY + @MoneyDelta WHERE MAP_SVR_GROUP = @MapSvrGroup;
-    SELECT CAST(MONEY AS BIGINT) AS MONEY, CAST(0 AS INT) AS QueryResult FROM dbo.MuCastle_DATA WHERE MAP_SVR_GROUP = @MapSvrGroup;
+    SELECT CAST(MONEY AS BIGINT) AS MONEY, CAST(1 AS INT) AS QueryResult FROM dbo.MuCastle_DATA WHERE MAP_SVR_GROUP = @MapSvrGroup;
 END
 GO
 
@@ -2275,7 +2281,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
     UPDATE dbo.MuCastle_DATA SET SIEGE_ENDED = @Ended WHERE MAP_SVR_GROUP = @MapSvrGroup;
-    SELECT CAST(0 AS INT) AS QueryResult;
+    SELECT CAST(1 AS INT) AS QueryResult;
 END
 GO
 
@@ -2292,7 +2298,7 @@ BEGIN
     IF @TaxKind = 1 UPDATE dbo.MuCastle_DATA SET TAX_RATE_CHAOS = @TaxRate WHERE MAP_SVR_GROUP = @MapSvrGroup;
     ELSE IF @TaxKind = 2 UPDATE dbo.MuCastle_DATA SET TAX_RATE_STORE = @TaxRate WHERE MAP_SVR_GROUP = @MapSvrGroup;
     ELSE IF @TaxKind = 3 UPDATE dbo.MuCastle_DATA SET TAX_HUNT_ZONE = @TaxRate WHERE MAP_SVR_GROUP = @MapSvrGroup;
-    SELECT @TaxKind AS TaxKind, @TaxRate AS TaxRate, CAST(0 AS INT) AS QueryResult;
+    SELECT @TaxKind AS TaxKind, @TaxRate AS TaxRate, CAST(1 AS INT) AS QueryResult;
 END
 GO
 
@@ -2310,7 +2316,7 @@ BEGIN
     ELSE
         INSERT INTO dbo.MuCastle_NPC (MAP_SVR_GROUP, NPC_NUMBER, NPC_INDEX, NPC_DF_LEVEL, NPC_RG_LEVEL, NPC_MAXHP, NPC_HP, NPC_X, NPC_Y, NPC_DIR)
         VALUES (@MapSvrGroup, @NpcNumber, @NpcIndex, @DfLevel, @RgLevel, @MaxHp, @Hp, @X, @Y, @Dir);
-    SELECT CAST(0 AS INT) AS QueryResult;
+    SELECT CAST(1 AS INT) AS QueryResult;
 END
 GO
 
@@ -2323,7 +2329,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
     DELETE FROM dbo.MuCastle_NPC WHERE MAP_SVR_GROUP = @MapSvrGroup AND NPC_NUMBER = @NpcNumber AND NPC_INDEX = @NpcIndex;
-    SELECT CAST(0 AS INT) AS QueryResult;
+    SELECT CAST(1 AS INT) AS QueryResult;
 END
 GO
 
@@ -2336,7 +2342,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
     UPDATE dbo.MuCastle_NPC SET NPC_HP = NPC_MAXHP WHERE MAP_SVR_GROUP = @MapSvrGroup AND NPC_NUMBER = @NpcNumber AND NPC_INDEX = @NpcIndex;
-    SELECT NPC_HP, NPC_MAXHP, CAST(0 AS INT) AS QueryResult FROM dbo.MuCastle_NPC WHERE MAP_SVR_GROUP = @MapSvrGroup AND NPC_NUMBER = @NpcNumber AND NPC_INDEX = @NpcIndex;
+    SELECT NPC_HP, NPC_MAXHP, CAST(1 AS INT) AS QueryResult FROM dbo.MuCastle_NPC WHERE MAP_SVR_GROUP = @MapSvrGroup AND NPC_NUMBER = @NpcNumber AND NPC_INDEX = @NpcIndex;
 END
 GO
 
@@ -2365,7 +2371,7 @@ BEGIN
     IF @UpType = 1 UPDATE dbo.MuCastle_NPC SET NPC_DF_LEVEL = @UpValue WHERE MAP_SVR_GROUP = @MapSvrGroup AND NPC_NUMBER = @NpcNumber AND NPC_INDEX = @NpcIndex;
     ELSE IF @UpType = 2 UPDATE dbo.MuCastle_NPC SET NPC_RG_LEVEL = @UpValue WHERE MAP_SVR_GROUP = @MapSvrGroup AND NPC_NUMBER = @NpcNumber AND NPC_INDEX = @NpcIndex;
     ELSE IF @UpType = 3 UPDATE dbo.MuCastle_NPC SET NPC_MAXHP = @UpValue, NPC_HP = @UpValue WHERE MAP_SVR_GROUP = @MapSvrGroup AND NPC_NUMBER = @NpcNumber AND NPC_INDEX = @NpcIndex;
-    SELECT CAST(0 AS INT) AS QueryResult;
+    SELECT CAST(1 AS INT) AS QueryResult;
 END
 GO
 
@@ -2377,9 +2383,14 @@ CREATE PROCEDURE dbo.WZ_CS_ReqRegAttackGuild
 AS
 BEGIN
     SET NOCOUNT ON;
-    IF NOT EXISTS (SELECT 1 FROM dbo.MuCastle_REG_SIEGE WHERE MAP_SVR_GROUP = @MapSvrGroup AND REG_SIEGE_GUILD = @GuildName)
-        INSERT INTO dbo.MuCastle_REG_SIEGE (MAP_SVR_GROUP, REG_SIEGE_GUILD, REG_MARKS, IS_GIVEUP) VALUES (@MapSvrGroup, @GuildName, 0, 0);
-    SELECT CAST(0 AS INT) AS QueryResult;
+    -- 1 registered, 2 it was already there (the codes of GCAnsRegCastleSiege)
+    IF EXISTS (SELECT 1 FROM dbo.MuCastle_REG_SIEGE WHERE MAP_SVR_GROUP = @MapSvrGroup AND REG_SIEGE_GUILD = @GuildName)
+    BEGIN
+        SELECT CAST(2 AS INT) AS QueryResult;
+        RETURN;
+    END
+    INSERT INTO dbo.MuCastle_REG_SIEGE (MAP_SVR_GROUP, REG_SIEGE_GUILD, REG_MARKS, IS_GIVEUP) VALUES (@MapSvrGroup, @GuildName, 0, 0);
+    SELECT CAST(1 AS INT) AS QueryResult;
 END
 GO
 
@@ -2395,7 +2406,7 @@ BEGIN
         INSERT INTO dbo.MuCastle_REG_SIEGE (MAP_SVR_GROUP, REG_SIEGE_GUILD, REG_MARKS, IS_GIVEUP) VALUES (@MapSvrGroup, @GuildName, 1, 0);
     ELSE
         UPDATE dbo.MuCastle_REG_SIEGE SET REG_MARKS = REG_MARKS + 1 WHERE MAP_SVR_GROUP = @MapSvrGroup AND REG_SIEGE_GUILD = @GuildName;
-    SELECT REG_MARKS, CAST(0 AS INT) AS QueryResult FROM dbo.MuCastle_REG_SIEGE WHERE MAP_SVR_GROUP = @MapSvrGroup AND REG_SIEGE_GUILD = @GuildName;
+    SELECT REG_MARKS, CAST(1 AS INT) AS QueryResult FROM dbo.MuCastle_REG_SIEGE WHERE MAP_SVR_GROUP = @MapSvrGroup AND REG_SIEGE_GUILD = @GuildName;
 END
 GO
 
@@ -2408,7 +2419,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
     UPDATE dbo.MuCastle_DATA SET SIEGE_GUILDLIST_SETTED = 0, SIEGE_ENDED = 0 WHERE MAP_SVR_GROUP = @MapSvrGroup;
-    SELECT CAST(0 AS INT) AS QueryResult;
+    SELECT CAST(1 AS INT) AS QueryResult;
 END
 GO
 
@@ -2421,7 +2432,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
     UPDATE dbo.MuCastle_DATA SET MONEY = 0, TAX_RATE_CHAOS = 0, TAX_RATE_STORE = 0, TAX_HUNT_ZONE = 0 WHERE MAP_SVR_GROUP = @MapSvrGroup;
-    SELECT CAST(0 AS INT) AS QueryResult;
+    SELECT CAST(1 AS INT) AS QueryResult;
 END
 GO
 
@@ -2434,7 +2445,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
     DELETE FROM dbo.MuCastle_REG_SIEGE WHERE MAP_SVR_GROUP = @MapSvrGroup;
-    SELECT CAST(0 AS INT) AS QueryResult;
+    SELECT CAST(1 AS INT) AS QueryResult;
 END
 GO
 
@@ -2447,7 +2458,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
     DELETE FROM dbo.MuCastle_SIEGE_GUILDLIST WHERE MAP_SVR_GROUP = @MapSvrGroup;
-    SELECT CAST(0 AS INT) AS QueryResult;
+    SELECT CAST(1 AS INT) AS QueryResult;
 END
 GO
 

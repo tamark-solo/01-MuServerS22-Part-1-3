@@ -641,6 +641,18 @@ void DSExt_ClassQuestMonsterKillLoad(int aIndex, SDHP_REQ_CLASSQUEST_MONSTERKILL
 	if ( Query.Fetch() == SQL_NO_DATA )
 	{
 		Query.Close();
+
+		// No row yet: an empty counter. Without an answer the GameServer never sets bLoaded, never counts a kill and never saves the
+		// first row, so nobody could finish a quest with monsters (3rd, 4th and 5th class)
+		pMsg.wQuestIndex = (WORD)-1;
+
+		for ( int i = 0; i < sizeof(pMsg.m_Data) / sizeof(pMsg.m_Data[0]); i++ )
+		{
+			pMsg.m_Data[i].wMonsterIndex = (WORD)-1;
+			pMsg.m_Data[i].wKillCount = 0;
+		}
+
+		DataSend(aIndex, (LPBYTE)&pMsg, sizeof(pMsg));
 		return;
 	}
 
