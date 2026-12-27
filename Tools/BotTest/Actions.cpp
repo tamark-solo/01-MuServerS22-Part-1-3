@@ -75,13 +75,13 @@ void CBot::Play()
 
 				if (g_Config.bLab && this->m_iLabStep >= 0)	// one step after the other, also over a lost connection
 				{
-					static void (CBot::*Steps[])() = { &CBot::CraftLab, &CBot::MassMixLab, &CBot::MossLab, &CBot::StoreLab, &CBot::BossLab, &CBot::SkillLab, &CBot::QuestLab, &CBot::EventLab };
+					static void (CBot::*Steps[])() = { &CBot::CraftLab, &CBot::MassMixLab, &CBot::MossLab, &CBot::StoreLab, &CBot::BossLab, &CBot::SkillLab, &CBot::QuestLab, &CBot::EventLab, &CBot::SpotLab };
 
-					while (this->m_iLabStep < 8)
+					while (this->m_iLabStep < 9)
 					{
 						int iStep = this->m_iLabStep++;
 
-						if (g_Config.iLabStep < 0 || g_Config.iLabStep == iStep)
+						if ((g_Config.iLabStep < 0 && iStep < 8) || g_Config.iLabStep == iStep)
 						{
 							(this->*Steps[iStep])();
 						}
@@ -632,7 +632,7 @@ void CBot::Hunt(int iMsec)
 						this->m_iMoney >= Warp.iMoney * 3);
 				}
 
-				int iScore = iMonster * 10 + min(Spawn.iCount, 40) + (bHere ? 60 : 0) + RandomInt(0, 40) - max(abs(Spawn.x1 - this->m_iX), abs(Spawn.y1 - this->m_iY)) / (bHere ? 6 : 1000);
+				int iScore = iMonster * 10 + min(Spawn.iCount, 40) + (Spawn.iGroup != 0 ? 60 : 0) + (bHere ? 60 : 0) + RandomInt(0, 40) - max(abs(Spawn.x1 - this->m_iX), abs(Spawn.y1 - this->m_iY)) / (bHere ? 6 : 1000);
 
 				if (bWarp && iScore > iBest)
 				{

@@ -1054,6 +1054,7 @@ void CBot::OnView(BYTE btHead, BYTE* p, int iSize)
 			Object.iLevel = g_World.m_Monsters.count(Object.iClass) ? g_World.m_Monsters[Object.iClass].iLevel : 0;	// only sent to the mobile client
 			Object.iMaxLife = Big32(&m->MaxLifeHH);
 			Object.iLife = Big32(&m->CurLifeHH);
+			Object.iElement = m->PentagramMainAttribute;
 			iBuffs = m->BuffEffectCount;
 		}
 		else

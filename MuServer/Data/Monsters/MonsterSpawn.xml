@@ -76,6 +76,22 @@
 			<Spawn Index="3" Distance="30" StartX="196" StartY="137" Dir="-1" />
 			<Spawn Index="3" Distance="30" StartX="189" StartY="140" Dir="-1" />
 		</Spot>
+		<Spot Type="1" Description="Farm spots (guide quests)">
+			<!--(0) Bull Fighter [Lv.6]-->
+			<Spawn Index="0" Distance="3" StartX="176" StartY="52" EndX="183" EndY="59" Dir="-1" Count="5" />
+			<!--(1) Hound [Lv.9]-->
+			<Spawn Index="1" Distance="3" StartX="60" StartY="192" EndX="67" EndY="199" Dir="-1" Count="5" />
+			<!--(3) Spider [Lv.2]-->
+			<Spawn Index="3" Distance="3" StartX="190" StartY="123" EndX="197" EndY="130" Dir="-1" Count="5" />
+			<!--(4) Elite Bull Fighter [Lv.12]-->
+			<Spawn Index="4" Distance="3" StartX="31" StartY="95" EndX="38" EndY="102" Dir="-1" Count="5" />
+			<!--(6) Lich [Lv.14]-->
+			<Spawn Index="6" Distance="3" StartX="163" StartY="222" EndX="170" EndY="229" Dir="-1" Count="5" />
+			<!--(7) Giant [Lv.17]-->
+			<Spawn Index="7" Distance="3" StartX="39" StartY="49" EndX="46" EndY="56" Dir="-1" Count="5" />
+			<!--(14) Skeleton [Lv.19]-->
+			<Spawn Index="14" Distance="3" StartX="115" StartY="204" EndX="122" EndY="211" Dir="-1" Count="5" />
+		</Spot>
 	</Map>
 	<Map Number="1" Name="Dungeon">
 		<Spot Type="0" Description="NPC/Traps">
@@ -515,6 +531,30 @@
 			<!--(18) Gorgon [Lv.55]-->
 			<Spawn Index="18" Distance="30" StartX="26" StartY="67" Dir="-1" />
 		</Spot>
+		<Spot Type="1" Description="Farm spots (guide quests)">
+			<!--(5) Hellhound [Lv.38]-->
+			<Spawn Index="5" Distance="3" StartX="172" StartY="116" EndX="179" EndY="123" Dir="-1" Count="5" />
+			<!--(8) Poison Bull Fighter [Lv.46]-->
+			<Spawn Index="8" Distance="3" StartX="114" StartY="28" EndX="121" EndY="35" Dir="-1" Count="5" />
+			<!--(9) Thunder Lich [Lv.44]-->
+			<Spawn Index="9" Distance="3" StartX="232" StartY="12" EndX="239" EndY="19" Dir="-1" Count="5" />
+			<!--(10) Dark Knight [Lv.48]-->
+			<Spawn Index="10" Distance="3" StartX="27" StartY="113" EndX="34" EndY="120" Dir="-1" Count="10" />
+			<!--(11) Ghost [Lv.32]-->
+			<Spawn Index="11" Distance="3" StartX="47" StartY="152" EndX="54" EndY="159" Dir="-1" Count="5" />
+			<!--(12) Larva [Lv.25]-->
+			<Spawn Index="12" Distance="3" StartX="81" StartY="188" EndX="88" EndY="195" Dir="-1" Count="5" />
+			<!--(13) Hell Spider [Lv.40]-->
+			<Spawn Index="13" Distance="3" StartX="113" StartY="72" EndX="120" EndY="79" Dir="-1" Count="5" />
+			<!--(14) Skeleton [Lv.19]-->
+			<Spawn Index="14" Distance="3" StartX="98" StartY="216" EndX="105" EndY="223" Dir="-1" Count="5" />
+			<!--(15) Skeleton Archer [Lv.34]-->
+			<Spawn Index="15" Distance="3" StartX="128" StartY="115" EndX="135" EndY="122" Dir="-1" Count="5" />
+			<!--(16) Chief Skeleton Warrior [Lv.42]-->
+			<Spawn Index="16" Distance="3" StartX="222" StartY="86" EndX="229" EndY="93" Dir="-1" Count="10" />
+			<!--(17) Cyclops [Lv.28]-->
+			<Spawn Index="17" Distance="3" StartX="48" StartY="230" EndX="55" EndY="237" Dir="-1" Count="5" />
+		</Spot>
 	</Map>
 	<Map Number="2" Name="Devias">
 		<Spot Type="0" Description="NPC/Traps">
@@ -645,6 +685,22 @@
 			<Spawn Index="24" Distance="30" StartX="238" StartY="88" Dir="-1" />
 			<Spawn Index="24" Distance="30" StartX="229" StartY="83" Dir="-1" />
 		</Spot>
+		<Spot Type="1" Description="Farm spots (guide quests)">
+			<!--(19) Yeti [Lv.30]-->
+			<Spawn Index="19" Distance="3" StartX="99" StartY="161" EndX="106" EndY="168" Dir="-1" Count="5" />
+			<Spawn Index="19" Distance="3" StartX="111" StartY="68" EndX="118" EndY="75" Dir="-1" Count="5" />
+			<!--(20) Elite Yeti [Lv.36]-->
+			<Spawn Index="20" Distance="3" StartX="50" StartY="61" EndX="57" EndY="68" Dir="-1" Count="5" />
+			<!--(21) Assassin [Lv.26]-->
+			<Spawn Index="21" Distance="3" StartX="119" StartY="24" EndX="126" EndY="31" Dir="-1" Count="5" />
+			<!--(22) Ice Monster [Lv.22]-->
+			<Spawn Index="22" Distance="3" StartX="163" StartY="113" EndX="170" EndY="120" Dir="-1" Count="5" />
+			<!--(23) Hommerd [Lv.24]-->
+			<Spawn Index="23" Distance="3" StartX="44" StartY="206" EndX="51" EndY="213" Dir="-1" Count="5" />
+			<Spawn Index="23" Distance="3" StartX="205" StartY="115" EndX="212" EndY="122" Dir="-1" Count="5" />
+			<!--(24) Worm [Lv.20]-->
+			<Spawn Index="24" Distance="3" StartX="214" StartY="84" EndX="221" EndY="91" Dir="-1" Count="5" />
+		</Spot>
 	</Map>
 	<Map Number="3" Name="Noria">
 		<Spot Type="0" Description="NPC/Traps">
@@ -708,6 +764,22 @@
 			<Spawn Index="33" Distance="30" StartX="106" StartY="3" EndX="247" EndY="40" Dir="-1" Count="20" />
 			<Spawn Index="33" Distance="30" StartX="59" StartY="6" EndX="128" EndY="106" Dir="-1" Count="20" />
 			<Spawn Index="33" Distance="5" StartX="81" StartY="116" EndX="81" EndY="116" Dir="-1" Count="5" />
+		</Spot>
+		<Spot Type="1" Description="Farm spots (guide quests)">
+			<!--(3) Spider [Lv.2]-->
+			<Spawn Index="3" Distance="3" StartX="161" StartY="77" EndX="168" EndY="84" Dir="-1" Count="5" />
+			<!--(27) Chain Scorpion [Lv.5]-->
+			<Spawn Index="27" Distance="3" StartX="133" StartY="76" EndX="140" EndY="83" Dir="-1" Count="5" />
+			<!--(28) Beetle Monster [Lv.10]-->
+			<Spawn Index="28" Distance="3" StartX="99" StartY="80" EndX="106" EndY="87" Dir="-1" Count="5" />
+			<!--(29) Hunter [Lv.13]-->
+			<Spawn Index="29" Distance="3" StartX="103" StartY="34" EndX="110" EndY="41" Dir="-1" Count="5" />
+			<!--(30) Forest Monster [Lv.15]-->
+			<Spawn Index="30" Distance="3" StartX="131" StartY="205" EndX="138" EndY="212" Dir="-1" Count="5" />
+			<!--(31) Agon [Lv.16]-->
+			<Spawn Index="31" Distance="3" StartX="226" StartY="221" EndX="233" EndY="228" Dir="-1" Count="5" />
+			<!--(33) Elite Goblin [Lv.8]-->
+			<Spawn Index="33" Distance="3" StartX="78" StartY="113" EndX="85" EndY="120" Dir="-1" Count="5" />
 		</Spot>
 	</Map>
 	<Map Number="4" Name="Lost Tower">
@@ -1334,6 +1406,22 @@
 			<Spawn Index="41" Distance="30" StartX="122" StartY="167" Dir="-1" />
 			<Spawn Index="41" Distance="30" StartX="101" StartY="168" Dir="-1" />
 		</Spot>
+		<Spot Type="1" Description="Farm spots (guide quests)">
+			<!--(34) Cursed Wizard [Lv.54]-->
+			<Spawn Index="34" Distance="3" StartX="209" StartY="242" EndX="216" EndY="249" Dir="-1" Count="10" />
+			<!--(35) Death Gorgon [Lv.64]-->
+			<Spawn Index="35" Distance="3" StartX="27" StartY="30" EndX="34" EndY="37" Dir="-1" Count="5" />
+			<!--(36) Shadow [Lv.47]-->
+			<Spawn Index="36" Distance="3" StartX="208" StartY="93" EndX="215" EndY="100" Dir="-1" Count="5" />
+			<!--(37) Devil [Lv.60]-->
+			<Spawn Index="37" Distance="3" StartX="104" StartY="103" EndX="111" EndY="110" Dir="-1" Count="10" />
+			<!--(39) Poison Shadow [Lv.50]-->
+			<Spawn Index="39" Distance="3" StartX="198" StartY="32" EndX="205" EndY="39" Dir="-1" Count="5" />
+			<!--(40) Death Knight [Lv.62]-->
+			<Spawn Index="40" Distance="3" StartX="112" StartY="25" EndX="119" EndY="32" Dir="-1" Count="5" />
+			<!--(41) Death Cow [Lv.57]-->
+			<Spawn Index="41" Distance="3" StartX="115" StartY="227" EndX="122" EndY="234" Dir="-1" Count="5" />
+		</Spot>
 	</Map>
 	<Map Number="6" Name="Arena">
 		<Spot Type="0" Description="NPC/Traps">
@@ -1699,6 +1787,20 @@
 			<Spawn Index="52" Distance="30" StartX="85" StartY="185" Dir="-1" />
 			<Spawn Index="52" Distance="30" StartX="87" StartY="175" Dir="-1" />
 		</Spot>
+		<Spot Type="1" Description="Farm spots (guide quests)">
+			<!--(45) Bahamut [Lv.43]-->
+			<Spawn Index="45" Distance="3" StartX="20" StartY="41" EndX="27" EndY="48" Dir="-1" Count="5" />
+			<!--(46) Vepar [Lv.45]-->
+			<Spawn Index="46" Distance="3" StartX="30" StartY="67" EndX="37" EndY="74" Dir="-1" Count="5" />
+			<!--(47) Valkyrie [Lv.46]-->
+			<Spawn Index="47" Distance="3" StartX="29" StartY="109" EndX="36" EndY="116" Dir="-1" Count="5" />
+			<!--(48) Lizard King [Lv.70]-->
+			<Spawn Index="48" Distance="3" StartX="159" StartY="151" EndX="166" EndY="158" Dir="-1" Count="5" />
+			<!--(51) Great Bahamut [Lv.66]-->
+			<Spawn Index="51" Distance="3" StartX="233" StartY="32" EndX="240" EndY="39" Dir="-1" Count="5" />
+			<!--(52) Silver Valkyrie [Lv.68]-->
+			<Spawn Index="52" Distance="3" StartX="75" StartY="142" EndX="82" EndY="149" Dir="-1" Count="5" />
+		</Spot>
 	</Map>
 	<Map Number="8" Name="Tarkan">
 		<Spot Type="1" Description="Multi-Spawn">
@@ -1990,6 +2092,18 @@
 			<Spawn Index="63" Distance="30" StartX="112" StartY="227" Dir="-1" />
 			<Spawn Index="63" Distance="30" StartX="142" StartY="202" Dir="-1" />
 		</Spot>
+		<Spot Type="1" Description="Farm spots (guide quests)">
+			<!--(57) Iron Wheel [Lv.80]-->
+			<Spawn Index="57" Distance="3" StartX="57" StartY="80" EndX="64" EndY="87" Dir="-1" Count="5" />
+			<!--(58) Tantalus [Lv.83]-->
+			<Spawn Index="58" Distance="3" StartX="25" StartY="111" EndX="32" EndY="118" Dir="-1" Count="5" />
+			<!--(60) Bloody Wolf [Lv.76]-->
+			<Spawn Index="60" Distance="3" StartX="130" StartY="90" EndX="137" EndY="97" Dir="-1" Count="5" />
+			<!--(61) Beam Knight [Lv.84]-->
+			<Spawn Index="61" Distance="3" StartX="90" StartY="185" EndX="97" EndY="192" Dir="-1" Count="5" />
+			<!--(62) Mutant [Lv.72]-->
+			<Spawn Index="62" Distance="3" StartX="176" StartY="108" EndX="183" EndY="115" Dir="-1" Count="5" />
+		</Spot>
 	</Map>
 	<Map Number="10" Name="Icarus">
 		<Spot Type="2" Description="Single Point Monsters">
@@ -2082,6 +2196,18 @@
 			<!--(77) Phoenix of Darkness [Lv.108]-->
 			<Spawn Index="77" Distance="30" StartX="34" StartY="238" Dir="1" />
 			<Spawn Index="77" Distance="30" StartX="53" StartY="161" Dir="1" />
+		</Spot>
+		<Spot Type="1" Description="Farm spots (map)">
+			<!--(69) Alquamos [Lv.75]-->
+			<Spawn Index="69" Distance="3" StartX="18" StartY="33" EndX="25" EndY="40" Dir="-1" Count="8" />
+			<!--(70) Queen Rainier [Lv.82]-->
+			<Spawn Index="70" Distance="3" StartX="66" StartY="74" EndX="73" EndY="81" Dir="-1" Count="8" />
+			<!--(71) Mega Crust [Lv.78]-->
+			<Spawn Index="71" Distance="3" StartX="71" StartY="35" EndX="78" EndY="42" Dir="-1" Count="8" />
+			<!--(72) Phantom Knight [Lv.96]-->
+			<Spawn Index="72" Distance="3" StartX="30" StartY="116" EndX="37" EndY="123" Dir="-1" Count="8" />
+			<!--(73) Drakan [Lv.86]-->
+			<Spawn Index="73" Distance="3" StartX="23" StartY="71" EndX="30" EndY="78" Dir="-1" Count="8" />
 		</Spot>
 	</Map>
 	<Map Number="24" Name="Kalima 1">
@@ -3050,6 +3176,16 @@
 			<Spawn Index="552" Distance="30" StartX="46" StartY="54" Dir="-1" />
 			<Spawn Index="552" Distance="30" StartX="31" StartY="53" Dir="-1" />
 		</Spot>
+		<Spot Type="1" Description="Farm spots (guide quests)">
+			<!--(305) Blue Golem [Lv.84]-->
+			<Spawn Index="305" Distance="3" StartX="227" StartY="141" EndX="234" EndY="148" Dir="-1" Count="5" />
+			<!--(306) Death Rider [Lv.78]-->
+			<Spawn Index="306" Distance="3" StartX="209" StartY="57" EndX="216" EndY="64" Dir="-1" Count="5" />
+			<!--(307) Forest Orc [Lv.74]-->
+			<Spawn Index="307" Distance="3" StartX="162" StartY="13" EndX="169" EndY="20" Dir="-1" Count="5" />
+			<!--(308) Death Tree [Lv.72]-->
+			<Spawn Index="308" Distance="3" StartX="137" StartY="18" EndX="144" EndY="25" Dir="-1" Count="5" />
+		</Spot>
 	</Map>
 	<Map Number="34" Name="Crywolf">
 		<Spot Type="0" Description="NPC/Traps">
@@ -3261,6 +3397,18 @@
 			<Spawn Index="317" Distance="30" StartX="233" StartY="169" Dir="-1" />
 			<Spawn Index="317" Distance="30" StartX="115" StartY="221" Dir="-1" />
 			<Spawn Index="317" Distance="30" StartX="103" StartY="206" Dir="-1" />
+		</Spot>
+		<Spot Type="1" Description="Farm spots (map)">
+			<!--(310) Hammer Scout [Lv.97]-->
+			<Spawn Index="310" Distance="3" StartX="203" StartY="42" EndX="210" EndY="49" Dir="-1" Count="8" />
+			<!--(311) Lance Scout [Lv.97]-->
+			<Spawn Index="311" Distance="3" StartX="19" StartY="97" EndX="26" EndY="104" Dir="-1" Count="8" />
+			<!--(312) Bow Scout [Lv.97]-->
+			<Spawn Index="312" Distance="3" StartX="53" StartY="112" EndX="60" EndY="119" Dir="-1" Count="8" />
+			<!--(313) Werewolf [Lv.118]-->
+			<Spawn Index="313" Distance="3" StartX="201" StartY="127" EndX="208" EndY="134" Dir="-1" Count="8" />
+			<!--(314) Scout (Hero) [Lv.123]-->
+			<Spawn Index="314" Distance="3" StartX="233" StartY="153" EndX="240" EndY="160" Dir="-1" Count="8" />
 		</Spot>
 	</Map>
 	<Map Number="36" Name="Kalima 7">
@@ -3593,6 +3741,24 @@
 			<Spawn Index="556" Distance="30" StartX="151" StartY="87" Dir="-1" />
 			<Spawn Index="556" Distance="30" StartX="115" StartY="98" Dir="-1" />
 		</Spot>
+		<Spot Type="1" Description="Farm spots (guide quests)">
+			<!--(350) Berserker [Lv.100]-->
+			<Spawn Index="350" Distance="3" StartX="162" StartY="33" EndX="169" EndY="40" Dir="-1" Count="5" />
+			<!--(351) Splinter Wolf [Lv.80]-->
+			<Spawn Index="351" Distance="3" StartX="48" StartY="228" EndX="55" EndY="235" Dir="-1" Count="5" />
+			<!--(352) Iron Rider [Lv.82]-->
+			<Spawn Index="352" Distance="3" StartX="194" StartY="191" EndX="201" EndY="198" Dir="-1" Count="5" />
+			<!--(353) Satyros [Lv.85]-->
+			<Spawn Index="353" Distance="3" StartX="227" StartY="82" EndX="234" EndY="89" Dir="-1" Count="5" />
+			<!--(354) Blade Hunter [Lv.88]-->
+			<Spawn Index="354" Distance="3" StartX="203" StartY="35" EndX="210" EndY="42" Dir="-1" Count="5" />
+			<!--(355) Kentauros [Lv.93]-->
+			<Spawn Index="355" Distance="3" StartX="112" StartY="56" EndX="119" EndY="63" Dir="-1" Count="5" />
+			<!--(356) Gigantis [Lv.98]-->
+			<Spawn Index="356" Distance="3" StartX="82" StartY="21" EndX="89" EndY="28" Dir="-1" Count="5" />
+			<!--(357) Genocider [Lv.105]-->
+			<Spawn Index="357" Distance="3" StartX="57" StartY="42" EndX="64" EndY="49" Dir="-1" Count="5" />
+		</Spot>
 	</Map>
 	<Map Number="38" Name="Kanturu Ruins">
 		<Spot Type="0" Description="NPC/Traps">
@@ -3703,6 +3869,16 @@
 			<Spawn Index="360" Distance="30" StartX="177" StartY="150" Dir="-1" />
 			<Spawn Index="360" Distance="30" StartX="152" StartY="110" Dir="-1" />
 			<Spawn Index="360" Distance="30" StartX="164" StartY="112" Dir="-1" />
+		</Spot>
+		<Spot Type="1" Description="Farm spots (map)">
+			<!--(358) Persona [Lv.118]-->
+			<Spawn Index="358" Distance="3" StartX="103" StartY="151" EndX="110" EndY="158" Dir="-1" Count="8" />
+			<Spawn Index="358" Distance="3" StartX="125" StartY="66" EndX="132" EndY="73" Dir="-1" Count="8" />
+			<!--(359) Twin Tale [Lv.117]-->
+			<Spawn Index="359" Distance="3" StartX="107" StartY="76" EndX="114" EndY="83" Dir="-1" Count="5" />
+			<Spawn Index="359" Distance="3" StartX="194" StartY="133" EndX="201" EndY="140" Dir="-1" Count="8" />
+			<!--(360) Dreadfear [Lv.119]-->
+			<Spawn Index="360" Distance="3" StartX="150" StartY="135" EndX="157" EndY="142" Dir="-1" Count="5" />
 		</Spot>
 	</Map>
 	<Map Number="39" Name="Kanturu Refinery Tower">
@@ -4017,6 +4193,22 @@
 			<Spawn Index="425" Distance="30" StartX="218" StartY="38" Dir="-1" />
 			<Spawn Index="425" Distance="30" StartX="207" StartY="38" Dir="-1" />
 		</Spot>
+		<Spot Type="1" Description="Farm spots (guide quests)">
+			<!--(3) Spider [Lv.2]-->
+			<Spawn Index="3" Distance="3" StartX="115" StartY="219" EndX="122" EndY="226" Dir="-1" Count="10" />
+			<!--(418) Strange Rabbit [Lv.4]-->
+			<Spawn Index="418" Distance="3" StartX="123" StartY="189" EndX="130" EndY="196" Dir="-1" Count="5" />
+			<!--(419) Hideous Rabbit [Lv.19]-->
+			<Spawn Index="419" Distance="3" StartX="139" StartY="141" EndX="146" EndY="148" Dir="-1" Count="5" />
+			<!--(420) Werewolf [Lv.24]-->
+			<Spawn Index="420" Distance="3" StartX="75" StartY="55" EndX="82" EndY="62" Dir="-1" Count="5" />
+			<!--(421) Polluted Butterfly [Lv.13]-->
+			<Spawn Index="421" Distance="3" StartX="129" StartY="209" EndX="136" EndY="216" Dir="-1" Count="5" />
+			<!--(423) Totem Golem [Lv.36]-->
+			<Spawn Index="423" Distance="3" StartX="189" StartY="146" EndX="196" EndY="153" Dir="-1" Count="8" />
+			<!--(425) Captain Grizzly [Lv.48]-->
+			<Spawn Index="425" Distance="3" StartX="212" StartY="40" EndX="219" EndY="47" Dir="-1" Count="5" />
+		</Spot>
 	</Map>
 	<Map Number="56" Name="Swamp Of Calmness">
 		<Spot Type="2" Description="Single Point Monsters">
@@ -4315,6 +4507,20 @@
 			<Spawn Index="559" Distance="30" StartX="112" StartY="213" Dir="-1" />
 			<Spawn Index="559" Distance="30" StartX="107" StartY="213" Dir="-1" />
 		</Spot>
+		<Spot Type="1" Description="Farm spots (map)">
+			<!--(441) Sapi-Unus [Lv.95]-->
+			<Spawn Index="441" Distance="3" StartX="200" StartY="195" EndX="207" EndY="202" Dir="-1" Count="7" />
+			<!--(442) Sapi-Duo [Lv.96]-->
+			<Spawn Index="442" Distance="3" StartX="228" StartY="194" EndX="235" EndY="201" Dir="-1" Count="6" />
+			<!--(443) Sapi-Tres [Lv.102]-->
+			<Spawn Index="443" Distance="3" StartX="37" StartY="46" EndX="44" EndY="53" Dir="-1" Count="7" />
+			<!--(444) Shadow Pawn [Lv.98]-->
+			<Spawn Index="444" Distance="3" StartX="221" StartY="11" EndX="228" EndY="18" Dir="-1" Count="7" />
+			<!--(447) Thunder Napin [Lv.97]-->
+			<Spawn Index="447" Distance="3" StartX="233" StartY="235" EndX="240" EndY="242" Dir="-1" Count="7" />
+			<!--(449) Blaze Napin [Lv.107]-->
+			<Spawn Index="449" Distance="3" StartX="17" StartY="204" EndX="24" EndY="211" Dir="-1" Count="6" />
+		</Spot>
 	</Map>
 	<Map Number="57" Name="Raklion">
 		<Spot Type="1" Description="Multi-Spawn">
@@ -4508,6 +4714,18 @@
 			<Spawn Index="565" Distance="30" StartX="139" StartY="47" Dir="-1" />
 			<Spawn Index="565" Distance="30" StartX="105" StartY="25" Dir="-1" />
 			<Spawn Index="565" Distance="30" StartX="92" StartY="34" Dir="-1" />
+		</Spot>
+		<Spot Type="1" Description="Farm spots (guide quests)">
+			<!--(454) Ice Walker [Lv.102]-->
+			<Spawn Index="454" Distance="3" StartX="179" StartY="201" EndX="186" EndY="208" Dir="-1" Count="7" />
+			<!--(456) Ice Giant [Lv.122]-->
+			<Spawn Index="456" Distance="3" StartX="119" StartY="178" EndX="126" EndY="185" Dir="-1" Count="5" />
+			<!--(458) Iron Knight [Lv.142]-->
+			<Spawn Index="458" Distance="3" StartX="188" StartY="134" EndX="195" EndY="141" Dir="-1" Count="7" />
+			<!--(564) Dark Coolutin [Lv.145]-->
+			<Spawn Index="564" Distance="3" StartX="80" StartY="113" EndX="87" EndY="120" Dir="-1" Count="8" />
+			<!--(565) Dark Iron Knight [Lv.148]-->
+			<Spawn Index="565" Distance="3" StartX="36" StartY="84" EndX="43" EndY="91" Dir="-1" Count="5" />
 		</Spot>
 	</Map>
 	<Map Number="62" Name="Santa Village">
@@ -4798,6 +5016,20 @@
 			<Spawn Index="490" Distance="30" StartX="215" StartY="61" Dir="-1" />
 			<Spawn Index="490" Distance="30" StartX="164" StartY="78" Dir="-1" />
 		</Spot>
+		<Spot Type="1" Description="Farm spots (map)">
+			<!--(480) Zombie Fighter [Lv.90]-->
+			<Spawn Index="480" Distance="3" StartX="97" StartY="27" EndX="104" EndY="34" Dir="-1" Count="8" />
+			<!--(482) Resurrected Gladiator [Lv.93]-->
+			<Spawn Index="482" Distance="3" StartX="45" StartY="16" EndX="52" EndY="23" Dir="-1" Count="8" />
+			<!--(484) Ash Slaughterer [Lv.100]-->
+			<Spawn Index="484" Distance="3" StartX="34" StartY="201" EndX="41" EndY="208" Dir="-1" Count="8" />
+			<!--(486) Bloody Assassin [Lv.107]-->
+			<Spawn Index="486" Distance="3" StartX="171" StartY="225" EndX="178" EndY="232" Dir="-1" Count="8" />
+			<!--(487) Cruel Blood Assassin [Lv.109]-->
+			<Spawn Index="487" Distance="3" StartX="195" StartY="126" EndX="202" EndY="133" Dir="-1" Count="8" />
+			<!--(489) Burning Lava Giant [Lv.111]-->
+			<Spawn Index="489" Distance="3" StartX="230" StartY="58" EndX="237" EndY="65" Dir="-1" Count="8" />
+		</Spot>
 	</Map>
 	<Map Number="79" Name="Loren Market">
 		<Spot Type="0" Description="NPC/Traps">
@@ -5019,6 +5251,18 @@
 			<Spawn Index="574" Distance="30" StartX="41" StartY="96" Dir="-1" />
 			<Spawn Index="574" Distance="30" StartX="32" StartY="133" Dir="-1" />
 		</Spot>
+		<Spot Type="1" Description="Farm spots (guide quests)">
+			<!--(569) Venomous Chain Scorpion [Lv.99]-->
+			<Spawn Index="569" Distance="3" StartX="140" StartY="71" EndX="147" EndY="78" Dir="-1" Count="5" />
+			<!--(570) Bone Scorpion [Lv.103]-->
+			<Spawn Index="570" Distance="3" StartX="180" StartY="105" EndX="187" EndY="112" Dir="-1" Count="5" />
+			<!--(571) Orcus [Lv.105]-->
+			<Spawn Index="571" Distance="3" StartX="188" StartY="152" EndX="195" EndY="159" Dir="-1" Count="5" />
+			<!--(573) Crypta [Lv.111]-->
+			<Spawn Index="573" Distance="3" StartX="32" StartY="129" EndX="39" EndY="136" Dir="-1" Count="5" />
+			<!--(574) Crypos [Lv.114]-->
+			<Spawn Index="574" Distance="3" StartX="67" StartY="171" EndX="74" EndY="178" Dir="-1" Count="5" />
+		</Spot>
 	</Map>
 	<Map Number="81" Name="Karutan 2">
 		<Spot Type="1" Description="Multi-Spawn">
@@ -5169,6 +5413,16 @@
 			<Spawn Index="576" Distance="30" StartX="84" StartY="100" Dir="-1" />
 			<Spawn Index="576" Distance="30" StartX="150" StartY="84" Dir="-1" />
 			<Spawn Index="576" Distance="30" StartX="181" StartY="57" Dir="-1" />
+		</Spot>
+		<Spot Type="1" Description="Farm spots (map)">
+			<!--(571) Orcus [Lv.105]-->
+			<Spawn Index="571" Distance="3" StartX="50" StartY="162" EndX="57" EndY="169" Dir="-1" Count="8" />
+			<Spawn Index="571" Distance="3" StartX="128" StartY="143" EndX="135" EndY="150" Dir="-1" Count="8" />
+			<!--(572) Gollock [Lv.108]-->
+			<Spawn Index="572" Distance="3" StartX="63" StartY="139" EndX="70" EndY="146" Dir="-1" Count="8" />
+			<!--(575) Condra [Lv.117]-->
+			<Spawn Index="575" Distance="3" StartX="71" StartY="102" EndX="78" EndY="109" Dir="-1" Count="8" />
+			<Spawn Index="575" Distance="3" StartX="161" StartY="27" EndX="168" EndY="34" Dir="-1" Count="5" />
 		</Spot>
 	</Map>
 	<Map Number="91" Name="Acheron">
@@ -5430,6 +5684,24 @@
 			<!--(596) Hellraiser [Lv.113]-->
 			<Spawn Index="596" Distance="30" StartX="93" StartY="7" EndX="246" EndY="188" Dir="-1" Count="1" Element="5" />
 		</Spot>
+		<Spot Type="3" Description="Farm spots (map)">
+			<!--(586) Devil Fairy [Lv.88]-->
+			<Spawn Index="586" Distance="3" StartX="33" StartY="56" EndX="40" EndY="63" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="586" Distance="3" StartX="61" StartY="101" EndX="68" EndY="108" Dir="-1" Count="8" Element="3" />
+			<!--(587) Elemental Beast [Lv.91]-->
+			<Spawn Index="587" Distance="3" StartX="170" StartY="36" EndX="177" EndY="43" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="587" Distance="3" StartX="229" StartY="17" EndX="236" EndY="24" Dir="-1" Count="8" Element="4" />
+			<!--(588) Elemental Knight [Lv.93]-->
+			<Spawn Index="588" Distance="3" StartX="13" StartY="19" EndX="20" EndY="26" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="588" Distance="3" StartX="43" StartY="19" EndX="50" EndY="26" Dir="-1" Count="8" Element="4" />
+			<!--(589) Ubaid Devilfairy [Lv.99]-->
+			<Spawn Index="589" Distance="3" StartX="153" StartY="183" EndX="160" EndY="190" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="589" Distance="3" StartX="201" StartY="57" EndX="208" EndY="64" Dir="-1" Count="8" Element="5" />
+			<!--(590) Ubaid Elemental Beast [Lv.101]-->
+			<Spawn Index="590" Distance="3" StartX="166" StartY="102" EndX="173" EndY="109" Dir="-1" Count="8" Element="1" />
+			<!--(591) Ubaid Elemental Knight [Lv.103]-->
+			<Spawn Index="591" Distance="3" StartX="237" StartY="42" EndX="244" EndY="49" Dir="-1" Count="8" Element="3" />
+		</Spot>
 	</Map>
 	<Map Number="95" Name="Debenter">
 		<Spot Type="1" Description="Multi-Spawn">
@@ -5609,6 +5881,21 @@
 			<Spawn Index="614" Distance="30" StartX="51" StartY="2" EndX="249" EndY="117" Dir="-1" Count="1" Element="3" />
 			<!--(615) Muff [Lv.119]-->
 			<Spawn Index="615" Distance="30" StartX="42" StartY="5" EndX="239" EndY="115" Dir="-1" Count="1" Element="5" />
+		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(608) Debenter Devil Fairy [Lv.105]-->
+			<Spawn Index="608" Distance="3" StartX="57" StartY="9" EndX="64" EndY="16" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="608" Distance="3" StartX="81" StartY="58" EndX="88" EndY="65" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="608" Distance="3" StartX="115" StartY="7" EndX="122" EndY="14" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="608" Distance="3" StartX="187" StartY="95" EndX="194" EndY="102" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="608" Distance="3" StartX="201" StartY="11" EndX="208" EndY="18" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="608" Distance="3" StartX="221" StartY="12" EndX="228" EndY="19" Dir="-1" Count="8" Element="4" />
+			<!--(609) Debenter Elemental Beast [Lv.107]-->
+			<Spawn Index="609" Distance="3" StartX="24" StartY="22" EndX="31" EndY="29" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="609" Distance="3" StartX="30" StartY="57" EndX="37" EndY="64" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="609" Distance="3" StartX="236" StartY="80" EndX="243" EndY="87" Dir="-1" Count="8" Element="2" />
+			<!--(610) Debenter Elemental Knight [Lv.109]-->
+			<Spawn Index="610" Distance="3" StartX="239" StartY="36" EndX="246" EndY="43" Dir="-1" Count="8" Element="3" />
 		</Spot>
 	</Map>
 	<Map Number="100" Name="Urk Montain 1">
@@ -5847,6 +6134,20 @@
 			<Spawn Index="689" Distance="0" StartX="147" StartY="99" EndX="148" EndY="100" Dir="-1" Count="1" Element="0" />
 			<Spawn Index="689" Distance="0" StartX="134" StartY="90" EndX="135" EndY="91" Dir="-1" Count="1" Element="0" />
 		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(670) Uruk Devil Fairy [Lv.115]-->
+			<Spawn Index="670" Distance="3" StartX="73" StartY="128" EndX="80" EndY="135" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="670" Distance="3" StartX="82" StartY="91" EndX="89" EndY="98" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="670" Distance="3" StartX="93" StartY="67" EndX="100" EndY="74" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="670" Distance="3" StartX="104" StartY="196" EndX="111" EndY="203" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="670" Distance="3" StartX="161" StartY="79" EndX="168" EndY="86" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="670" Distance="3" StartX="177" StartY="189" EndX="184" EndY="196" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="670" Distance="3" StartX="199" StartY="130" EndX="206" EndY="137" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="670" Distance="3" StartX="204" StartY="111" EndX="211" EndY="118" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="670" Distance="3" StartX="210" StartY="214" EndX="217" EndY="221" Dir="-1" Count="8" Element="3" />
+			<!--(672) Uruk Elemental Knight [Lv.119]-->
+			<Spawn Index="672" Distance="3" StartX="162" StartY="52" EndX="169" EndY="59" Dir="-1" Count="8" Element="4" />
+		</Spot>
 	</Map>
 	<Map Number="110" Name="Nars">
 		<Spot Type="3" Description="Elemental Monster Spawn">
@@ -6063,6 +6364,21 @@
 			<Spawn Index="715" Distance="30" StartX="14" StartY="88" EndX="16" EndY="90" Dir="-1" Count="1" Element="5" />
 			<!--(716) Core Magriffy [Lv.190]-->
 			<Spawn Index="716" Distance="30" StartX="146" StartY="139" EndX="147" EndY="142" Dir="-1" Count="1" Element="0" />
+		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(713) Nars Devil Fairy [Lv.116]-->
+			<Spawn Index="713" Distance="3" StartX="76" StartY="227" EndX="83" EndY="234" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="713" Distance="3" StartX="214" StartY="103" EndX="221" EndY="110" Dir="-1" Count="8" Element="4" />
+			<!--(714) Nars Elemental Beast [Lv.118]-->
+			<Spawn Index="714" Distance="3" StartX="116" StartY="83" EndX="123" EndY="90" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="714" Distance="3" StartX="117" StartY="231" EndX="124" EndY="238" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="714" Distance="3" StartX="224" StartY="29" EndX="231" EndY="36" Dir="-1" Count="8" Element="4" />
+			<!--(715) Nars Elemental Knight [Lv.120]-->
+			<Spawn Index="715" Distance="3" StartX="14" StartY="130" EndX="21" EndY="137" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="715" Distance="3" StartX="84" StartY="31" EndX="91" EndY="38" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="715" Distance="3" StartX="91" StartY="8" EndX="98" EndY="15" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="715" Distance="3" StartX="126" StartY="194" EndX="133" EndY="201" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="715" Distance="3" StartX="127" StartY="58" EndX="134" EndY="65" Dir="-1" Count="8" Element="5" />
 		</Spot>
 	</Map>
 	<Map Number="112" Name="Ferea">
@@ -6433,6 +6749,21 @@
 			<Spawn Index="738" Distance="15" StartX="130" StartY="114" EndX="131" EndY="115" Dir="-1" Count="1" Element="3" />
 			<Spawn Index="738" Distance="15" StartX="137" StartY="84" EndX="138" EndY="85" Dir="-1" Count="1" Element="3" />
 		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(730) Ferea Knight [Lv.121]-->
+			<Spawn Index="730" Distance="3" StartX="28" StartY="178" EndX="35" EndY="185" Dir="-1" Count="8" Element="2" />
+			<!--(732) Ferea Fighter [Lv.123]-->
+			<Spawn Index="732" Distance="3" StartX="12" StartY="234" EndX="19" EndY="241" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="732" Distance="3" StartX="21" StartY="53" EndX="28" EndY="60" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="732" Distance="3" StartX="116" StartY="16" EndX="123" EndY="23" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="732" Distance="3" StartX="138" StartY="139" EndX="145" EndY="146" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="732" Distance="3" StartX="139" StartY="16" EndX="146" EndY="23" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="732" Distance="3" StartX="182" StartY="70" EndX="189" EndY="77" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="732" Distance="3" StartX="210" StartY="57" EndX="217" EndY="64" Dir="-1" Count="8" Element="3" />
+			<!--(737) Ferea Archer [Lv.125]-->
+			<Spawn Index="737" Distance="3" StartX="168" StartY="190" EndX="175" EndY="197" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="737" Distance="3" StartX="181" StartY="213" EndX="188" EndY="220" Dir="-1" Count="8" Element="1" />
+		</Spot>
 	</Map>
 	<Map Number="113" Name="Nixie Lake">
 		<Spot Type="0" Description="NPC/Traps">
@@ -6733,6 +7064,19 @@
 			<Spawn Index="745" Distance="15" StartX="139" StartY="225" EndX="140" EndY="226" Dir="-1" Count="1" Element="3" />
 			<Spawn Index="745" Distance="15" StartX="146" StartY="231" EndX="147" EndY="232" Dir="-1" Count="1" Element="3" />
 		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(745) Bass [Lv.194]-->
+			<Spawn Index="745" Distance="3" StartX="15" StartY="19" EndX="22" EndY="26" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="745" Distance="3" StartX="53" StartY="13" EndX="60" EndY="20" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="745" Distance="3" StartX="75" StartY="233" EndX="82" EndY="240" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="745" Distance="3" StartX="133" StartY="153" EndX="140" EndY="160" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="745" Distance="3" StartX="141" StartY="11" EndX="148" EndY="18" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="745" Distance="3" StartX="178" StartY="213" EndX="185" EndY="220" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="745" Distance="3" StartX="194" StartY="17" EndX="201" EndY="24" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="745" Distance="3" StartX="197" StartY="96" EndX="204" EndY="103" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="745" Distance="3" StartX="227" StartY="11" EndX="234" EndY="18" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="745" Distance="3" StartX="229" StartY="127" EndX="236" EndY="134" Dir="-1" Count="8" Element="4" />
+		</Spot>
 	</Map>
 	<Map Number="114" Name="Labyrinth Entrance">
 		<Spot Type="0" Description="NPC/Traps">
@@ -6939,6 +7283,21 @@
 			<Spawn Index="771" Distance="12" StartX="36" StartY="212" EndX="48" EndY="216" Dir="-1" Count="3" Element="2" />
 			<Spawn Index="771" Distance="8" StartX="233" StartY="209" EndX="247" EndY="217" Dir="6" Count="3" Element="4" />
 		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(767) Deep Dungeon Skeleton Warrior [Lv.170]-->
+			<Spawn Index="767" Distance="3" StartX="17" StartY="228" EndX="24" EndY="235" Dir="-1" Count="7" Element="2" />
+			<Spawn Index="767" Distance="3" StartX="45" StartY="182" EndX="52" EndY="189" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="767" Distance="3" StartX="211" StartY="211" EndX="218" EndY="218" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="767" Distance="3" StartX="237" StartY="222" EndX="244" EndY="229" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="767" Distance="3" StartX="238" StartY="162" EndX="245" EndY="169" Dir="-1" Count="8" Element="5" />
+			<!--(770) Deep Dungeon Larva [Lv.170]-->
+			<Spawn Index="770" Distance="3" StartX="6" StartY="170" EndX="13" EndY="177" Dir="-1" Count="7" Element="1" />
+			<!--(771) Deep Dungeon Cyclops [Lv.170]-->
+			<Spawn Index="771" Distance="3" StartX="78" StartY="212" EndX="85" EndY="219" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="771" Distance="3" StartX="95" StartY="239" EndX="102" EndY="246" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="771" Distance="3" StartX="161" StartY="237" EndX="168" EndY="244" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="771" Distance="3" StartX="236" StartY="176" EndX="243" EndY="183" Dir="-1" Count="8" Element="5" />
+		</Spot>
 	</Map>
 	<Map Number="117" Name="DeepDungeon 2">
 		<Spot Type="4" Description="Single Point Elemental Monsters">
@@ -7113,6 +7472,20 @@
 			<Spawn Index="771" Distance="6" StartX="113" StartY="68" EndX="121" EndY="75" Dir="-1" Count="2" Element="2" />
 			<Spawn Index="771" Distance="6" StartX="215" StartY="114" EndX="227" EndY="125" Dir="-1" Count="4" Element="5" />
 			<Spawn Index="771" Distance="6" StartX="13" StartY="79" EndX="26" EndY="91" Dir="-1" Count="4" Element="1" />
+		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(768) Deep Dungeon Chief Skeleton Archer [Lv.230]-->
+			<Spawn Index="768" Distance="3" StartX="70" StartY="24" EndX="77" EndY="31" Dir="-1" Count="7" Element="2" />
+			<Spawn Index="768" Distance="3" StartX="140" StartY="52" EndX="147" EndY="59" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="768" Distance="3" StartX="164" StartY="21" EndX="171" EndY="28" Dir="-1" Count="7" Element="4" />
+			<Spawn Index="768" Distance="3" StartX="199" StartY="48" EndX="206" EndY="55" Dir="-1" Count="7" Element="4" />
+			<!--(771) Deep Dungeon Cyclops [Lv.170]-->
+			<Spawn Index="771" Distance="3" StartX="10" StartY="102" EndX="17" EndY="109" Dir="-1" Count="7" Element="1" />
+			<Spawn Index="771" Distance="3" StartX="50" StartY="123" EndX="57" EndY="130" Dir="-1" Count="7" Element="1" />
+			<Spawn Index="771" Distance="3" StartX="52" StartY="7" EndX="59" EndY="14" Dir="-1" Count="7" Element="2" />
+			<Spawn Index="771" Distance="3" StartX="133" StartY="14" EndX="140" EndY="21" Dir="-1" Count="7" Element="3" />
+			<Spawn Index="771" Distance="3" StartX="215" StartY="89" EndX="222" EndY="96" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="771" Distance="3" StartX="220" StartY="116" EndX="227" EndY="123" Dir="-1" Count="7" Element="5" />
 		</Spot>
 	</Map>
 	<Map Number="118" Name="DeepDungeon 3">
@@ -7314,6 +7687,20 @@
 			<Spawn Index="773" Distance="8" StartX="159" StartY="153" EndX="168" EndY="165" Dir="-1" Count="3" Element="4" />
 			<Spawn Index="773" Distance="8" StartX="181" StartY="166" EndX="192" EndY="174" Dir="-1" Count="3" Element="4" />
 		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(768) Deep Dungeon Chief Skeleton Archer [Lv.230]-->
+			<Spawn Index="768" Distance="3" StartX="28" StartY="225" EndX="35" EndY="232" Dir="-1" Count="7" Element="3" />
+			<Spawn Index="768" Distance="3" StartX="62" StartY="51" EndX="69" EndY="58" Dir="-1" Count="7" Element="1" />
+			<Spawn Index="768" Distance="3" StartX="165" StartY="238" EndX="172" EndY="245" Dir="-1" Count="7" Element="4" />
+			<Spawn Index="768" Distance="3" StartX="174" StartY="199" EndX="181" EndY="206" Dir="-1" Count="8" Element="5" />
+			<!--(773) Deep Dungeon Hellhound [Lv.200]-->
+			<Spawn Index="773" Distance="3" StartX="6" StartY="138" EndX="13" EndY="145" Dir="-1" Count="7" Element="2" />
+			<Spawn Index="773" Distance="3" StartX="15" StartY="171" EndX="22" EndY="178" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="773" Distance="3" StartX="37" StartY="86" EndX="44" EndY="93" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="773" Distance="3" StartX="40" StartY="48" EndX="47" EndY="55" Dir="-1" Count="7" Element="1" />
+			<Spawn Index="773" Distance="3" StartX="66" StartY="242" EndX="73" EndY="249" Dir="-1" Count="7" Element="4" />
+			<Spawn Index="773" Distance="3" StartX="161" StartY="155" EndX="168" EndY="162" Dir="-1" Count="8" Element="5" />
+		</Spot>
 	</Map>
 	<Map Number="119" Name="DeepDungeon 4">
 		<Spot Type="4" Description="Single Point Elemental Monsters">
@@ -7470,6 +7857,20 @@
 			<Spawn Index="775" Distance="8" StartX="93" StartY="61" EndX="103" EndY="72" Dir="-1" Count="2" Element="1" />
 			<Spawn Index="775" Distance="4" StartX="206" StartY="79" EndX="217" EndY="90" Dir="-1" Count="3" Element="4" />
 			<Spawn Index="775" Distance="8" StartX="227" StartY="202" EndX="241" EndY="223" Dir="-1" Count="4" Element="5" />
+		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(769) Deep Dungeon Chief Skeleton [Lv.250]-->
+			<Spawn Index="769" Distance="3" StartX="1" StartY="14" EndX="8" EndY="21" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="769" Distance="3" StartX="99" StartY="22" EndX="106" EndY="29" Dir="-1" Count="7" Element="1" />
+			<Spawn Index="769" Distance="3" StartX="180" StartY="150" EndX="187" EndY="157" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="769" Distance="3" StartX="198" StartY="119" EndX="205" EndY="126" Dir="-1" Count="7" Element="4" />
+			<Spawn Index="769" Distance="3" StartX="229" StartY="15" EndX="236" EndY="22" Dir="-1" Count="7" Element="3" />
+			<!--(775) Deep Dungeon Thunder Lich [Lv.275]-->
+			<Spawn Index="775" Distance="3" StartX="148" StartY="24" EndX="155" EndY="31" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="775" Distance="3" StartX="180" StartY="12" EndX="187" EndY="19" Dir="-1" Count="7" Element="2" />
+			<Spawn Index="775" Distance="3" StartX="180" StartY="94" EndX="187" EndY="101" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="775" Distance="3" StartX="235" StartY="92" EndX="242" EndY="99" Dir="-1" Count="7" Element="4" />
+			<Spawn Index="775" Distance="3" StartX="239" StartY="181" EndX="246" EndY="188" Dir="-1" Count="8" Element="5" />
 		</Spot>
 	</Map>
 	<Map Number="120" Name="DeepDungeon 5">
@@ -7810,6 +8211,20 @@
 			<Spawn Index="777" Distance="8" StartX="231" StartY="110" EndX="238" EndY="118" Dir="-1" Count="3" Element="5" />
 			<Spawn Index="777" Distance="8" StartX="230" StartY="139" EndX="246" EndY="145" Dir="-1" Count="3" Element="5" />
 		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(775) Deep Dungeon Thunder Lich [Lv.275]-->
+			<Spawn Index="775" Distance="3" StartX="108" StartY="64" EndX="115" EndY="71" Dir="-1" Count="7" Element="1" />
+			<Spawn Index="775" Distance="3" StartX="240" StartY="101" EndX="247" EndY="108" Dir="-1" Count="7" Element="5" />
+			<!--(777) Deep Dungeon Dark Knight [Lv.275]-->
+			<Spawn Index="777" Distance="3" StartX="18" StartY="217" EndX="25" EndY="224" Dir="-1" Count="7" Element="2" />
+			<Spawn Index="777" Distance="3" StartX="34" StartY="8" EndX="41" EndY="15" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="777" Distance="3" StartX="65" StartY="196" EndX="72" EndY="203" Dir="-1" Count="7" Element="2" />
+			<Spawn Index="777" Distance="3" StartX="117" StartY="14" EndX="124" EndY="21" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="777" Distance="3" StartX="147" StartY="73" EndX="154" EndY="80" Dir="-1" Count="7" Element="3" />
+			<Spawn Index="777" Distance="3" StartX="172" StartY="205" EndX="179" EndY="212" Dir="-1" Count="7" Element="4" />
+			<Spawn Index="777" Distance="3" StartX="176" StartY="98" EndX="183" EndY="105" Dir="-1" Count="7" Element="5" />
+			<Spawn Index="777" Distance="3" StartX="191" StartY="207" EndX="198" EndY="214" Dir="-1" Count="7" Element="4" />
+		</Spot>
 	</Map>
 	<Map Number="122" Name="Swamp Of Darkness">
 		<Spot Type="4" Description="Single Point Elemental Monsters">
@@ -8039,6 +8454,21 @@
 			<Spawn Index="789" Distance="8" StartX="122" StartY="14" EndX="125" EndY="17" Dir="-1" Count="3" Element="5" />
 			<Spawn Index="789" Distance="8" StartX="92" StartY="60" EndX="95" EndY="65" Dir="-1" Count="3" Element="3" />
 		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(786) Swamp Ent [Lv.275]-->
+			<Spawn Index="786" Distance="3" StartX="72" StartY="219" EndX="79" EndY="226" Dir="-1" Count="8" Element="1" />
+			<!--(788) Swamp Wizard [Lv.275]-->
+			<Spawn Index="788" Distance="3" StartX="21" StartY="135" EndX="28" EndY="142" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="788" Distance="3" StartX="88" StartY="54" EndX="95" EndY="61" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="788" Distance="3" StartX="214" StartY="220" EndX="221" EndY="227" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="788" Distance="3" StartX="237" StartY="112" EndX="244" EndY="119" Dir="-1" Count="8" Element="2" />
+			<!--(789) Mutantile [Lv.275]-->
+			<Spawn Index="789" Distance="3" StartX="15" StartY="42" EndX="22" EndY="49" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="789" Distance="3" StartX="20" StartY="91" EndX="27" EndY="98" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="789" Distance="3" StartX="123" StartY="12" EndX="130" EndY="19" Dir="-1" Count="6" Element="5" />
+			<Spawn Index="789" Distance="3" StartX="123" StartY="161" EndX="130" EndY="168" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="789" Distance="3" StartX="217" StartY="19" EndX="224" EndY="26" Dir="-1" Count="8" Element="2" />
+		</Spot>
 	</Map>
 	<Map Number="123" Name="Kubera Mine Area 1">
 		<Spot Type="4" Description="Single Point Elemental Monsters">
@@ -8107,6 +8537,15 @@
 			<Spawn Index="815" Distance="4" StartX="121" StartY="90" EndX="132" EndY="98" Dir="-1" Count="3" Element="1" />
 			<!--(816) Dead Porter [Lv.400]-->
 			<Spawn Index="816" Distance="4" StartX="121" StartY="90" EndX="132" EndY="98" Dir="-1" Count="3" Element="1" />
+		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(811) Mine Carrier [Lv.380]-->
+			<Spawn Index="811" Distance="3" StartX="235" StartY="11" EndX="242" EndY="18" Dir="-1" Count="8" Element="1" />
+			<!--(812) Mine Porter [Lv.380]-->
+			<Spawn Index="812" Distance="3" StartX="139" StartY="34" EndX="146" EndY="41" Dir="-1" Count="7" Element="1" />
+			<!--(816) Dead Porter [Lv.400]-->
+			<Spawn Index="816" Distance="3" StartX="85" StartY="50" EndX="92" EndY="57" Dir="-1" Count="5" Element="1" />
+			<Spawn Index="816" Distance="3" StartX="122" StartY="90" EndX="129" EndY="97" Dir="-1" Count="7" Element="1" />
 		</Spot>
 	</Map>
 	<Map Number="124" Name="Kubera Mine Area 2">
@@ -8177,6 +8616,15 @@
 			<!--(816) Dead Porter [Lv.400]-->
 			<Spawn Index="816" Distance="4" StartX="121" StartY="90" EndX="132" EndY="98" Dir="-1" Count="3" Element="2" />
 		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(811) Mine Carrier [Lv.380]-->
+			<Spawn Index="811" Distance="3" StartX="235" StartY="11" EndX="242" EndY="18" Dir="-1" Count="8" Element="2" />
+			<!--(812) Mine Porter [Lv.380]-->
+			<Spawn Index="812" Distance="3" StartX="139" StartY="34" EndX="146" EndY="41" Dir="-1" Count="7" Element="2" />
+			<!--(816) Dead Porter [Lv.400]-->
+			<Spawn Index="816" Distance="3" StartX="85" StartY="50" EndX="92" EndY="57" Dir="-1" Count="5" Element="2" />
+			<Spawn Index="816" Distance="3" StartX="122" StartY="90" EndX="129" EndY="97" Dir="-1" Count="7" Element="2" />
+		</Spot>
 	</Map>
 	<Map Number="125" Name="Kubera Mine Area 3">
 		<Spot Type="4" Description="Single Point Elemental Monsters">
@@ -8245,6 +8693,15 @@
 			<Spawn Index="815" Distance="4" StartX="121" StartY="90" EndX="132" EndY="98" Dir="-1" Count="3" Element="3" />
 			<!--(816) Dead Porter [Lv.400]-->
 			<Spawn Index="816" Distance="4" StartX="121" StartY="90" EndX="132" EndY="98" Dir="-1" Count="3" Element="3" />
+		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(811) Mine Carrier [Lv.380]-->
+			<Spawn Index="811" Distance="3" StartX="235" StartY="11" EndX="242" EndY="18" Dir="-1" Count="8" Element="3" />
+			<!--(812) Mine Porter [Lv.380]-->
+			<Spawn Index="812" Distance="3" StartX="139" StartY="34" EndX="146" EndY="41" Dir="-1" Count="7" Element="3" />
+			<!--(816) Dead Porter [Lv.400]-->
+			<Spawn Index="816" Distance="3" StartX="85" StartY="50" EndX="92" EndY="57" Dir="-1" Count="5" Element="3" />
+			<Spawn Index="816" Distance="3" StartX="122" StartY="90" EndX="129" EndY="97" Dir="-1" Count="7" Element="3" />
 		</Spot>
 	</Map>
 	<Map Number="126" Name="Kubera Mine Area 4">
@@ -8315,6 +8772,15 @@
 			<!--(816) Dead Porter [Lv.400]-->
 			<Spawn Index="816" Distance="4" StartX="121" StartY="90" EndX="132" EndY="98" Dir="-1" Count="3" Element="4" />
 		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(811) Mine Carrier [Lv.380]-->
+			<Spawn Index="811" Distance="3" StartX="235" StartY="11" EndX="242" EndY="18" Dir="-1" Count="8" Element="4" />
+			<!--(812) Mine Porter [Lv.380]-->
+			<Spawn Index="812" Distance="3" StartX="139" StartY="34" EndX="146" EndY="41" Dir="-1" Count="7" Element="4" />
+			<!--(816) Dead Porter [Lv.400]-->
+			<Spawn Index="816" Distance="3" StartX="85" StartY="50" EndX="92" EndY="57" Dir="-1" Count="5" Element="4" />
+			<Spawn Index="816" Distance="3" StartX="122" StartY="90" EndX="129" EndY="97" Dir="-1" Count="7" Element="4" />
+		</Spot>
 	</Map>
 	<Map Number="127" Name="Kubera Mine Area 5">
 		<Spot Type="4" Description="Single Point Elemental Monsters">
@@ -8383,6 +8849,15 @@
 			<Spawn Index="815" Distance="4" StartX="121" StartY="90" EndX="132" EndY="98" Dir="-1" Count="3" Element="5" />
 			<!--(816) Dead Porter [Lv.400]-->
 			<Spawn Index="816" Distance="4" StartX="121" StartY="90" EndX="132" EndY="98" Dir="-1" Count="3" Element="5" />
+		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(811) Mine Carrier [Lv.380]-->
+			<Spawn Index="811" Distance="3" StartX="235" StartY="11" EndX="242" EndY="18" Dir="-1" Count="8" Element="5" />
+			<!--(812) Mine Porter [Lv.380]-->
+			<Spawn Index="812" Distance="3" StartX="139" StartY="34" EndX="146" EndY="41" Dir="-1" Count="7" Element="5" />
+			<!--(816) Dead Porter [Lv.400]-->
+			<Spawn Index="816" Distance="3" StartX="85" StartY="50" EndX="92" EndY="57" Dir="-1" Count="5" Element="5" />
+			<Spawn Index="816" Distance="3" StartX="122" StartY="90" EndX="129" EndY="97" Dir="-1" Count="7" Element="5" />
 		</Spot>
 	</Map>
 	<Map Number="128" Name="Abyss Of Atlas 1">
@@ -8731,6 +9206,19 @@
 			<Spawn Index="833" Distance="4" StartX="202" StartY="40" Dir="-1" Element="2" />
 			<Spawn Index="833" Distance="4" StartX="198" StartY="28" Dir="-1" Element="2" />
 		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(833) Vepar of Abyss [Lv.410]-->
+			<Spawn Index="833" Distance="3" StartX="22" StartY="193" EndX="29" EndY="200" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="833" Distance="3" StartX="26" StartY="53" EndX="33" EndY="60" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="833" Distance="3" StartX="51" StartY="18" EndX="58" EndY="25" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="833" Distance="3" StartX="67" StartY="234" EndX="74" EndY="241" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="833" Distance="3" StartX="117" StartY="234" EndX="124" EndY="241" Dir="-1" Count="5" Element="3" />
+			<Spawn Index="833" Distance="3" StartX="128" StartY="182" EndX="135" EndY="189" Dir="-1" Count="6" Element="3" />
+			<Spawn Index="833" Distance="3" StartX="222" StartY="16" EndX="229" EndY="23" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="833" Distance="3" StartX="230" StartY="49" EndX="237" EndY="56" Dir="-1" Count="6" Element="4" />
+			<Spawn Index="833" Distance="3" StartX="235" StartY="151" EndX="242" EndY="158" Dir="-1" Count="6" Element="1" />
+			<Spawn Index="833" Distance="3" StartX="237" StartY="119" EndX="244" EndY="126" Dir="-1" Count="6" Element="1" />
+		</Spot>
 	</Map>
 	<Map Number="129" Name="Abyss Of Atlas 2">
 		<Spot Type="4" Description="Single Point Elemental Monsters">
@@ -9030,6 +9518,19 @@
 			<Spawn Index="835" Distance="4" StartX="137" StartY="100" Dir="-1" Element="4" />
 			<Spawn Index="835" Distance="4" StartX="131" StartY="80" Dir="-1" Element="4" />
 			<Spawn Index="835" Distance="4" StartX="158" StartY="82" Dir="-1" Element="4" />
+		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(835) Silver Valkyrie of Abyss [Lv.430]-->
+			<Spawn Index="835" Distance="3" StartX="25" StartY="89" EndX="32" EndY="96" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="835" Distance="3" StartX="33" StartY="187" EndX="40" EndY="194" Dir="-1" Count="7" Element="5" />
+			<Spawn Index="835" Distance="3" StartX="36" StartY="67" EndX="43" EndY="74" Dir="-1" Count="7" Element="2" />
+			<Spawn Index="835" Distance="3" StartX="47" StartY="205" EndX="54" EndY="212" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="835" Distance="3" StartX="133" StartY="22" EndX="140" EndY="29" Dir="-1" Count="7" Element="4" />
+			<Spawn Index="835" Distance="3" StartX="141" StartY="227" EndX="148" EndY="234" Dir="-1" Count="7" Element="3" />
+			<Spawn Index="835" Distance="3" StartX="161" StartY="224" EndX="168" EndY="231" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="835" Distance="3" StartX="164" StartY="24" EndX="171" EndY="31" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="835" Distance="3" StartX="225" StartY="128" EndX="232" EndY="135" Dir="-1" Count="6" Element="1" />
+			<Spawn Index="835" Distance="3" StartX="228" StartY="101" EndX="235" EndY="108" Dir="-1" Count="8" Element="1" />
 		</Spot>
 	</Map>
 	<Map Number="130" Name="Abyss Of Atlas 3">
@@ -9492,6 +9993,19 @@
 			<Spawn Index="840" Distance="3" StartX="39" StartY="93" Dir="2" Element="5" />
 			<Spawn Index="840" Distance="3" StartX="80" StartY="218" Dir="2" Element="3" />
 		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(837) Lizard King of Abyss [Lv.460]-->
+			<Spawn Index="837" Distance="3" StartX="34" StartY="134" EndX="41" EndY="141" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="837" Distance="3" StartX="67" StartY="120" EndX="74" EndY="127" Dir="-1" Count="5" Element="5" />
+			<Spawn Index="837" Distance="3" StartX="100" StartY="30" EndX="107" EndY="37" Dir="-1" Count="7" Element="2" />
+			<Spawn Index="837" Distance="3" StartX="110" StartY="214" EndX="117" EndY="221" Dir="-1" Count="5" Element="3" />
+			<Spawn Index="837" Distance="3" StartX="118" StartY="170" EndX="125" EndY="177" Dir="-1" Count="5" Element="3" />
+			<Spawn Index="837" Distance="3" StartX="119" StartY="66" EndX="126" EndY="73" Dir="-1" Count="5" Element="2" />
+			<Spawn Index="837" Distance="3" StartX="170" StartY="99" EndX="177" EndY="106" Dir="-1" Count="5" Element="4" />
+			<Spawn Index="837" Distance="3" StartX="173" StartY="154" EndX="180" EndY="161" Dir="-1" Count="5" Element="1" />
+			<Spawn Index="837" Distance="3" StartX="211" StartY="70" EndX="218" EndY="77" Dir="-1" Count="4" Element="4" />
+			<Spawn Index="837" Distance="3" StartX="229" StartY="199" EndX="236" EndY="206" Dir="-1" Count="5" Element="1" />
+		</Spot>
 	</Map>
 	<Map Number="131" Name="Scorched Canyon">
 		<Spot Type="0" Description="NPC/Traps">
@@ -9921,6 +10435,52 @@
 			<Spawn Index="850" Distance="4" StartX="26" StartY="178" Dir="5" Element="5" />
 			<Spawn Index="850" Distance="4" StartX="20" StartY="96" Dir="3" Element="4" />
 			<Spawn Index="850" Distance="4" StartX="52" StartY="47" Dir="1" Element="2" />
+		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(845) Scorched Warrior [Lv.470]-->
+			<Spawn Index="845" Distance="3" StartX="34" StartY="215" EndX="41" EndY="222" Dir="-1" Count="7" Element="5" />
+			<Spawn Index="845" Distance="3" StartX="35" StartY="16" EndX="42" EndY="23" Dir="-1" Count="6" Element="2" />
+			<Spawn Index="845" Distance="3" StartX="45" StartY="74" EndX="52" EndY="81" Dir="-1" Count="6" Element="4" />
+			<Spawn Index="845" Distance="3" StartX="47" StartY="179" EndX="54" EndY="186" Dir="-1" Count="6" Element="5" />
+			<Spawn Index="845" Distance="3" StartX="59" StartY="234" EndX="66" EndY="241" Dir="-1" Count="6" Element="5" />
+			<Spawn Index="845" Distance="3" StartX="64" StartY="11" EndX="71" EndY="18" Dir="-1" Count="6" Element="2" />
+			<Spawn Index="845" Distance="3" StartX="70" StartY="43" EndX="77" EndY="50" Dir="-1" Count="7" Element="2" />
+			<Spawn Index="845" Distance="3" StartX="74" StartY="214" EndX="81" EndY="221" Dir="-1" Count="7" Element="5" />
+			<Spawn Index="845" Distance="3" StartX="75" StartY="121" EndX="82" EndY="128" Dir="-1" Count="6" Element="4" />
+			<Spawn Index="845" Distance="3" StartX="80" StartY="10" EndX="87" EndY="17" Dir="-1" Count="6" Element="2" />
+			<Spawn Index="845" Distance="3" StartX="90" StartY="157" EndX="97" EndY="164" Dir="-1" Count="6" Element="4" />
+			<Spawn Index="845" Distance="3" StartX="98" StartY="229" EndX="105" EndY="236" Dir="-1" Count="7" Element="5" />
+			<Spawn Index="845" Distance="3" StartX="101" StartY="97" EndX="108" EndY="104" Dir="-1" Count="7" Element="4" />
+			<Spawn Index="845" Distance="3" StartX="103" StartY="8" EndX="110" EndY="15" Dir="-1" Count="6" Element="2" />
+			<Spawn Index="845" Distance="3" StartX="108" StartY="53" EndX="115" EndY="60" Dir="-1" Count="7" Element="2" />
+			<Spawn Index="845" Distance="3" StartX="122" StartY="230" EndX="129" EndY="237" Dir="-1" Count="6" Element="5" />
+			<Spawn Index="845" Distance="3" StartX="126" StartY="129" EndX="133" EndY="136" Dir="-1" Count="7" Element="4" />
+			<Spawn Index="845" Distance="3" StartX="131" StartY="49" EndX="138" EndY="56" Dir="-1" Count="7" Element="2" />
+			<Spawn Index="845" Distance="3" StartX="137" StartY="168" EndX="144" EndY="175" Dir="-1" Count="6" Element="1" />
+			<Spawn Index="845" Distance="3" StartX="154" StartY="31" EndX="161" EndY="38" Dir="-1" Count="6" Element="2" />
+			<Spawn Index="845" Distance="3" StartX="178" StartY="79" EndX="185" EndY="86" Dir="-1" Count="7" Element="3" />
+			<Spawn Index="845" Distance="3" StartX="185" StartY="188" EndX="192" EndY="195" Dir="-1" Count="7" Element="1" />
+			<Spawn Index="845" Distance="3" StartX="192" StartY="70" EndX="199" EndY="77" Dir="-1" Count="6" Element="3" />
+			<Spawn Index="845" Distance="3" StartX="192" StartY="222" EndX="199" EndY="229" Dir="-1" Count="6" Element="1" />
+			<Spawn Index="845" Distance="3" StartX="199" StartY="111" EndX="206" EndY="118" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="845" Distance="3" StartX="209" StartY="91" EndX="216" EndY="98" Dir="-1" Count="5" Element="3" />
+			<Spawn Index="845" Distance="3" StartX="212" StartY="202" EndX="219" EndY="209" Dir="-1" Count="7" Element="1" />
+			<Spawn Index="845" Distance="3" StartX="227" StartY="178" EndX="234" EndY="185" Dir="-1" Count="6" Element="1" />
+			<Spawn Index="845" Distance="3" StartX="234" StartY="107" EndX="241" EndY="114" Dir="-1" Count="7" Element="3" />
+			<!--(846) Scorched Assassin [Lv.470]-->
+			<Spawn Index="846" Distance="3" StartX="67" StartY="59" EndX="74" EndY="66" Dir="-1" Count="6" Element="4" />
+			<!--(847) Scorched Wizard [Lv.480]-->
+			<Spawn Index="847" Distance="3" StartX="18" StartY="92" EndX="25" EndY="99" Dir="-1" Count="7" Element="4" />
+			<Spawn Index="847" Distance="3" StartX="26" StartY="176" EndX="33" EndY="183" Dir="-1" Count="7" Element="5" />
+			<Spawn Index="847" Distance="3" StartX="79" StartY="72" EndX="86" EndY="79" Dir="-1" Count="7" Element="4" />
+			<Spawn Index="847" Distance="3" StartX="122" StartY="192" EndX="129" EndY="199" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="847" Distance="3" StartX="145" StartY="223" EndX="152" EndY="230" Dir="-1" Count="6" Element="1" />
+			<Spawn Index="847" Distance="3" StartX="168" StartY="129" EndX="175" EndY="136" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="847" Distance="3" StartX="169" StartY="230" EndX="176" EndY="237" Dir="-1" Count="6" Element="1" />
+			<Spawn Index="847" Distance="3" StartX="199" StartY="143" EndX="206" EndY="150" Dir="-1" Count="7" Element="3" />
+			<!--(850) (Elite) Scorched Wizard [Lv.550]-->
+			<Spawn Index="850" Distance="3" StartX="214" StartY="227" EndX="221" EndY="234" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="850" Distance="3" StartX="224" StartY="131" EndX="231" EndY="138" Dir="-1" Count="7" Element="3" />
 		</Spot>
 	</Map>
 	<Map Number="132" Name="Red Smoke Icarus">
@@ -10371,6 +10931,21 @@
 			<Spawn Index="866" Distance="0" StartX="179" StartY="49" Dir="4" Element="3" />
 			<Spawn Index="866" Distance="0" StartX="55" StartY="66" Dir="2" Element="1" />
 		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(861) Red Queen Rainier [Lv.490]-->
+			<Spawn Index="861" Distance="3" StartX="122" StartY="187" EndX="129" EndY="194" Dir="-1" Count="5" Element="4" />
+			<Spawn Index="861" Distance="3" StartX="151" StartY="162" EndX="158" EndY="169" Dir="-1" Count="5" Element="4" />
+			<!--(862) Red Alpha Crust [Lv.495]-->
+			<Spawn Index="862" Distance="3" StartX="167" StartY="146" EndX="174" EndY="153" Dir="-1" Count="7" Element="5" />
+			<Spawn Index="862" Distance="3" StartX="195" StartY="119" EndX="202" EndY="126" Dir="-1" Count="7" Element="5" />
+			<!--(863) Red Phantom Knight [Lv.500]-->
+			<Spawn Index="863" Distance="3" StartX="46" StartY="84" EndX="53" EndY="91" Dir="-1" Count="7" Element="1" />
+			<Spawn Index="863" Distance="3" StartX="51" StartY="149" EndX="58" EndY="156" Dir="-1" Count="6" Element="2" />
+			<Spawn Index="863" Distance="3" StartX="91" StartY="72" EndX="98" EndY="79" Dir="-1" Count="6" Element="1" />
+			<Spawn Index="863" Distance="3" StartX="100" StartY="149" EndX="107" EndY="156" Dir="-1" Count="7" Element="2" />
+			<Spawn Index="863" Distance="3" StartX="151" StartY="96" EndX="158" EndY="103" Dir="-1" Count="6" Element="3" />
+			<Spawn Index="863" Distance="3" StartX="191" StartY="75" EndX="198" EndY="82" Dir="-1" Count="5" Element="3" />
+		</Spot>
 	</Map>
 	<Map Number="133" Name="Arenil Temple">
 		<Spot Type="0" Description="NPC/Traps">
@@ -10477,6 +11052,12 @@
 			<Spawn Index="869" Distance="4" StartX="56" StartY="77" EndX="56" EndY="77" Dir="3" Count="8" Element="5" />
 			<Spawn Index="869" Distance="4" StartX="58" StartY="56" EndX="58" EndY="56" Dir="4" Count="6" Element="5" />
 			<Spawn Index="869" Distance="4" StartX="115" StartY="83" EndX="115" EndY="83" Dir="4" Count="8" Element="5" />
+		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(867) Temple Ogre [Lv.520]-->
+			<Spawn Index="867" Distance="3" StartX="191" StartY="150" EndX="198" EndY="157" Dir="-1" Count="8" Element="4" />
+			<!--(870) (Elite) Temple Ogre [Lv.530]-->
+			<Spawn Index="870" Distance="3" StartX="227" StartY="14" EndX="234" EndY="21" Dir="-1" Count="8" Element="3" />
 		</Spot>
 	</Map>
 	<Map Number="134" Name="Ashy Aida">
@@ -10719,6 +11300,22 @@
 			<Spawn Index="878" Distance="4" StartX="95" StartY="160" EndX="95" EndY="160" Dir="2" Count="1" Element="4" />
 			<Spawn Index="878" Distance="4" StartX="44" StartY="108" EndX="44" EndY="108" Dir="2" Count="2" Element="2" />
 		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(877) Ashy Deathrider [Lv.555]-->
+			<Spawn Index="877" Distance="3" StartX="46" StartY="67" EndX="53" EndY="74" Dir="-1" Count="6" Element="1" />
+			<Spawn Index="877" Distance="3" StartX="115" StartY="111" EndX="122" EndY="118" Dir="-1" Count="6" Element="4" />
+			<Spawn Index="877" Distance="3" StartX="167" StartY="145" EndX="174" EndY="152" Dir="-1" Count="6" Element="3" />
+			<Spawn Index="877" Distance="3" StartX="239" StartY="49" EndX="246" EndY="56" Dir="-1" Count="6" Element="5" />
+			<!--(878) Ashy Witch Queen [Lv.560]-->
+			<Spawn Index="878" Distance="3" StartX="27" StartY="80" EndX="34" EndY="87" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="878" Distance="3" StartX="86" StartY="115" EndX="93" EndY="122" Dir="-1" Count="7" Element="2" />
+			<Spawn Index="878" Distance="3" StartX="201" StartY="154" EndX="208" EndY="161" Dir="-1" Count="6" Element="3" />
+			<!--(879) (Elite) Ashy Golem [Lv.560]-->
+			<Spawn Index="879" Distance="3" StartX="128" StartY="164" EndX="135" EndY="171" Dir="-1" Count="5" Element="4" />
+			<!--(880) (Elite) Ashy Bloody Witch Queen [Lv.560]-->
+			<Spawn Index="880" Distance="3" StartX="65" StartY="136" EndX="72" EndY="143" Dir="-1" Count="6" Element="2" />
+			<Spawn Index="880" Distance="3" StartX="239" StartY="102" EndX="246" EndY="109" Dir="-1" Count="5" Element="5" />
+		</Spot>
 	</Map>
 	<Map Number="135" Name="Old Kethotum">
 		<Spot Type="4" Description="Single Point Elemental Monsters">
@@ -10915,6 +11512,21 @@
 			<Spawn Index="894" Distance="3" StartX="70" StartY="224" Dir="-1" Element="5" />
 			<Spawn Index="894" Distance="3" StartX="84" StartY="226" Dir="-1" Element="5" />
 			<Spawn Index="894" Distance="3" StartX="125" StartY="57" Dir="-1" Element="5" />
+		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(892) Old Crimson Lycan [Lv.195]-->
+			<Spawn Index="892" Distance="3" StartX="9" StartY="64" EndX="16" EndY="71" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="892" Distance="3" StartX="10" StartY="99" EndX="17" EndY="106" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="892" Distance="3" StartX="216" StartY="186" EndX="223" EndY="193" Dir="-1" Count="5" Element="1" />
+			<Spawn Index="892" Distance="3" StartX="228" StartY="60" EndX="235" EndY="67" Dir="-1" Count="6" Element="3" />
+			<Spawn Index="892" Distance="3" StartX="234" StartY="13" EndX="241" EndY="20" Dir="-1" Count="5" Element="3" />
+			<!--(893) Old Crimson Minos [Lv.195]-->
+			<Spawn Index="893" Distance="3" StartX="13" StartY="130" EndX="20" EndY="137" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="893" Distance="3" StartX="15" StartY="207" EndX="22" EndY="214" Dir="-1" Count="6" Element="5" />
+			<Spawn Index="893" Distance="3" StartX="34" StartY="8" EndX="41" EndY="15" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="893" Distance="3" StartX="229" StartY="141" EndX="236" EndY="148" Dir="-1" Count="8" Element="1" />
+			<!--(894) Old Crimson Harpy [Lv.195]-->
+			<Spawn Index="894" Distance="3" StartX="56" StartY="203" EndX="63" EndY="210" Dir="-1" Count="5" Element="5" />
 		</Spot>
 	</Map>
 	<Map Number="136" Name="Blaze Kethotum">
@@ -11179,6 +11791,21 @@
 			<Spawn Index="900" Distance="30" StartX="17" StartY="132" Dir="-1" Element="2" />
 			<Spawn Index="900" Distance="30" StartX="11" StartY="98" Dir="-1" Element="2" />
 			<Spawn Index="900" Distance="30" StartX="45" StartY="109" Dir="-1" Element="2" />
+		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(897) Crimson Harpy [Lv.650]-->
+			<Spawn Index="897" Distance="3" StartX="13" StartY="130" EndX="20" EndY="137" Dir="-1" Count="8" Element="4" />
+			<!--(899) (Elite) Crimson Minos [Lv.660]-->
+			<Spawn Index="899" Distance="3" StartX="9" StartY="64" EndX="16" EndY="71" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="899" Distance="3" StartX="228" StartY="141" EndX="235" EndY="148" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="899" Distance="3" StartX="229" StartY="59" EndX="236" EndY="66" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="899" Distance="3" StartX="233" StartY="13" EndX="240" EndY="20" Dir="-1" Count="8" Element="3" />
+			<!--(900) (Elite) Crimson Harpy [Lv.660]-->
+			<Spawn Index="900" Distance="3" StartX="10" StartY="99" EndX="17" EndY="106" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="900" Distance="3" StartX="15" StartY="207" EndX="22" EndY="214" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="900" Distance="3" StartX="34" StartY="8" EndX="41" EndY="15" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="900" Distance="3" StartX="56" StartY="203" EndX="63" EndY="210" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="900" Distance="3" StartX="216" StartY="187" EndX="223" EndY="194" Dir="-1" Count="8" Element="1" />
 		</Spot>
 	</Map>
 	<Map Number="137" Name="Kanturu Undergrounds">
@@ -11608,6 +12235,21 @@
 			<Spawn Index="910" Distance="10" StartX="210" StartY="8" Dir="-1" Element="5" />
 			<Spawn Index="910" Distance="10" StartX="210" StartY="11" Dir="-1" Element="5" />
 		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(905) Underground Persona [Lv.615]-->
+			<Spawn Index="905" Distance="3" StartX="15" StartY="185" EndX="22" EndY="192" Dir="-1" Count="5" Element="2" />
+			<!--(906) Underground Twin Tale [Lv.620]-->
+			<Spawn Index="906" Distance="3" StartX="176" StartY="3" EndX="183" EndY="10" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="906" Distance="3" StartX="178" StartY="229" EndX="185" EndY="236" Dir="-1" Count="7" Element="4" />
+			<Spawn Index="906" Distance="3" StartX="242" StartY="78" EndX="249" EndY="85" Dir="-1" Count="5" Element="5" />
+			<!--(907) Underground Dreadfear [Lv.620]-->
+			<Spawn Index="907" Distance="3" StartX="20" StartY="88" EndX="27" EndY="95" Dir="-1" Count="7" Element="1" />
+			<Spawn Index="907" Distance="3" StartX="51" StartY="7" EndX="58" EndY="14" Dir="-1" Count="6" Element="1" />
+			<Spawn Index="907" Distance="3" StartX="62" StartY="236" EndX="69" EndY="243" Dir="-1" Count="7" Element="2" />
+			<Spawn Index="907" Distance="3" StartX="147" StartY="229" EndX="154" EndY="236" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="907" Distance="3" StartX="151" StartY="50" EndX="158" EndY="57" Dir="-1" Count="5" Element="3" />
+			<Spawn Index="907" Distance="3" StartX="235" StartY="168" EndX="242" EndY="175" Dir="-1" Count="8" Element="5" />
+		</Spot>
 	</Map>
 	<Map Number="138" Name="Volcano Ignis">
 		<Spot Type="4" Description="Single Point Elemental Monsters">
@@ -11848,6 +12490,21 @@
 			<Spawn Index="913" Distance="30" StartX="120" StartY="65" Dir="-1" Element="6" />
 			<Spawn Index="913" Distance="30" StartX="122" StartY="72" Dir="-1" Element="6" />
 			<Spawn Index="913" Distance="30" StartX="124" StartY="62" Dir="-1" Element="6" />
+		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(911) Magma Gladiator [Lv.750]-->
+			<Spawn Index="911" Distance="3" StartX="18" StartY="97" EndX="25" EndY="104" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="911" Distance="3" StartX="224" StartY="167" EndX="231" EndY="174" Dir="-1" Count="8" Element="5" />
+			<!--(912) Magma Hook [Lv.750]-->
+			<Spawn Index="912" Distance="3" StartX="40" StartY="198" EndX="47" EndY="205" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="912" Distance="3" StartX="47" StartY="156" EndX="54" EndY="163" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="912" Distance="3" StartX="48" StartY="27" EndX="55" EndY="34" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="912" Distance="3" StartX="116" StartY="218" EndX="123" EndY="225" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="912" Distance="3" StartX="179" StartY="223" EndX="186" EndY="230" Dir="-1" Count="8" Element="5" />
+			<!--(913) Magma Shaman [Lv.750]-->
+			<Spawn Index="913" Distance="3" StartX="128" StartY="31" EndX="135" EndY="38" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="913" Distance="3" StartX="206" StartY="98" EndX="213" EndY="105" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="913" Distance="3" StartX="228" StartY="63" EndX="235" EndY="70" Dir="-1" Count="8" Element="1" />
 		</Spot>
 	</Map>
 	<Map Number="139" Name="Boss Battle">
@@ -12248,6 +12905,20 @@
 			<Spawn Index="932" Distance="2" StartX="16" StartY="223" Dir="-1" Element="4" />
 			<Spawn Index="932" Distance="2" StartX="241" StartY="211" Dir="-1" Element="2" />
 			<Spawn Index="932" Distance="2" StartX="241" StartY="216" Dir="-1" Element="2" />
+		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(929) Bloody Tantalus [Lv.800]-->
+			<Spawn Index="929" Distance="3" StartX="23" StartY="184" EndX="30" EndY="191" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="929" Distance="3" StartX="25" StartY="23" EndX="32" EndY="30" Dir="-1" Count="7" Element="1" />
+			<Spawn Index="929" Distance="3" StartX="205" StartY="107" EndX="212" EndY="114" Dir="-1" Count="7" Element="3" />
+			<Spawn Index="929" Distance="3" StartX="230" StartY="52" EndX="237" EndY="59" Dir="-1" Count="7" Element="5" />
+			<Spawn Index="929" Distance="3" StartX="237" StartY="179" EndX="244" EndY="186" Dir="-1" Count="7" Element="2" />
+			<!--(932) (Elite) Bloody Tantalus [Lv.810]-->
+			<Spawn Index="932" Distance="3" StartX="17" StartY="51" EndX="24" EndY="58" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="932" Distance="3" StartX="18" StartY="218" EndX="25" EndY="225" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="932" Distance="3" StartX="74" StartY="106" EndX="81" EndY="113" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="932" Distance="3" StartX="236" StartY="24" EndX="243" EndY="31" Dir="-1" Count="7" Element="5" />
+			<Spawn Index="932" Distance="3" StartX="237" StartY="211" EndX="244" EndY="218" Dir="-1" Count="6" Element="2" />
 		</Spot>
 	</Map>
 	<Map Number="141" Name="Tormenta Island">
@@ -12662,6 +13333,21 @@
 			<Spawn Index="947" Distance="2" StartX="86" StartY="245" Dir="-1" Element="2" />
 			<Spawn Index="947" Distance="2" StartX="220" StartY="221" Dir="-1" Element="1" />
 		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(942) Storm Guard [Lv.850]-->
+			<Spawn Index="942" Distance="3" StartX="41" StartY="220" EndX="48" EndY="227" Dir="-1" Count="7" Element="2" />
+			<Spawn Index="942" Distance="3" StartX="81" StartY="239" EndX="88" EndY="246" Dir="-1" Count="7" Element="2" />
+			<!--(943) Storm Reaper [Lv.850]-->
+			<Spawn Index="943" Distance="3" StartX="6" StartY="77" EndX="13" EndY="84" Dir="-1" Count="7" Element="5" />
+			<Spawn Index="943" Distance="3" StartX="133" StartY="8" EndX="140" EndY="15" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="943" Distance="3" StartX="202" StartY="178" EndX="209" EndY="185" Dir="-1" Count="7" Element="1" />
+			<!--(944) Storm Fiend [Lv.850]-->
+			<Spawn Index="944" Distance="3" StartX="24" StartY="40" EndX="31" EndY="47" Dir="-1" Count="6" Element="5" />
+			<Spawn Index="944" Distance="3" StartX="159" StartY="39" EndX="166" EndY="46" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="944" Distance="3" StartX="184" StartY="224" EndX="191" EndY="231" Dir="-1" Count="6" Element="1" />
+			<Spawn Index="944" Distance="3" StartX="213" StartY="108" EndX="220" EndY="115" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="944" Distance="3" StartX="239" StartY="83" EndX="246" EndY="90" Dir="-1" Count="7" Element="4" />
+		</Spot>
 	</Map>
 	<Map Number="142" Name="Twisted Karutan">
 		<Spot Type="4" Description="Single Point Elemental Monsters">
@@ -13052,6 +13738,286 @@
 			<Spawn Index="960" Distance="3" StartX="82" StartY="234" Dir="8" Element="5" />
 			<Spawn Index="960" Distance="3" StartX="86" StartY="236" Dir="8" Element="5" />
 		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(955) Twisted Crypta [Lv.900]-->
+			<Spawn Index="955" Distance="3" StartX="232" StartY="155" EndX="239" EndY="162" Dir="-1" Count="8" Element="2" />
+			<!--(956) Twisted Gollock [Lv.900]-->
+			<Spawn Index="956" Distance="3" StartX="43" StartY="212" EndX="50" EndY="219" Dir="-1" Count="7" Element="5" />
+			<!--(957) Twisted Condra [Lv.900]-->
+			<Spawn Index="957" Distance="3" StartX="27" StartY="144" EndX="34" EndY="151" Dir="-1" Count="8" Element="4" />
+			<Spawn Index="957" Distance="3" StartX="31" StartY="54" EndX="38" EndY="61" Dir="-1" Count="6" Element="4" />
+			<Spawn Index="957" Distance="3" StartX="68" StartY="26" EndX="75" EndY="33" Dir="-1" Count="6" Element="3" />
+			<Spawn Index="957" Distance="3" StartX="125" StartY="224" EndX="132" EndY="231" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="957" Distance="3" StartX="160" StartY="18" EndX="167" EndY="25" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="957" Distance="3" StartX="201" StartY="26" EndX="208" EndY="33" Dir="-1" Count="7" Element="1" />
+			<Spawn Index="957" Distance="3" StartX="233" StartY="227" EndX="240" EndY="234" Dir="-1" Count="6" Element="2" />
+			<Spawn Index="957" Distance="3" StartX="238" StartY="88" EndX="245" EndY="95" Dir="-1" Count="6" Element="1" />
+		</Spot>
+	</Map>
+	<Map Number="143" Name="Kardamahal Underground Temple">
+		<Spot Type="4" Description="Single Point Elemental Monsters">
+			<!--(963) Devil Sword [Lv.950]-->
+			<Spawn Index="963" Distance="5" StartX="15" StartY="22" Dir="-1" Element="1" />
+			<Spawn Index="963" Distance="5" StartX="21" StartY="41" Dir="-1" Element="1" />
+			<Spawn Index="963" Distance="5" StartX="26" StartY="140" Dir="-1" Element="3" />
+			<Spawn Index="963" Distance="5" StartX="29" StartY="42" Dir="-1" Element="1" />
+			<Spawn Index="963" Distance="5" StartX="30" StartY="49" Dir="-1" Element="1" />
+			<Spawn Index="963" Distance="5" StartX="35" StartY="89" Dir="-1" Element="3" />
+			<Spawn Index="963" Distance="5" StartX="35" StartY="114" Dir="-1" Element="3" />
+			<Spawn Index="963" Distance="5" StartX="43" StartY="10" Dir="-1" Element="1" />
+			<Spawn Index="963" Distance="5" StartX="44" StartY="192" Dir="-1" Element="3" />
+			<Spawn Index="963" Distance="5" StartX="46" StartY="46" Dir="-1" Element="1" />
+			<Spawn Index="963" Distance="5" StartX="49" StartY="146" Dir="-1" Element="3" />
+			<Spawn Index="963" Distance="5" StartX="50" StartY="17" Dir="-1" Element="1" />
+			<Spawn Index="963" Distance="5" StartX="50" StartY="54" Dir="-1" Element="1" />
+			<Spawn Index="963" Distance="5" StartX="50" StartY="83" Dir="-1" Element="3" />
+			<Spawn Index="963" Distance="5" StartX="53" StartY="41" Dir="-1" Element="1" />
+			<Spawn Index="963" Distance="5" StartX="58" StartY="53" Dir="-1" Element="1" />
+			<Spawn Index="963" Distance="5" StartX="59" StartY="111" Dir="-1" Element="3" />
+			<Spawn Index="963" Distance="5" StartX="64" StartY="25" Dir="-1" Element="1" />
+			<Spawn Index="963" Distance="5" StartX="67" StartY="214" Dir="-1" Element="3" />
+			<Spawn Index="963" Distance="5" StartX="68" StartY="118" Dir="-1" Element="3" />
+			<Spawn Index="963" Distance="5" StartX="71" StartY="31" Dir="-1" Element="1" />
+			<Spawn Index="963" Distance="5" StartX="72" StartY="202" Dir="-1" Element="3" />
+			<Spawn Index="963" Distance="5" StartX="73" StartY="14" Dir="-1" Element="1" />
+			<Spawn Index="963" Distance="5" StartX="82" StartY="175" Dir="-1" Element="3" />
+			<Spawn Index="963" Distance="5" StartX="99" StartY="35" Dir="-1" Element="1" />
+			<Spawn Index="963" Distance="5" StartX="102" StartY="98" Dir="-1" Element="3" />
+			<Spawn Index="963" Distance="5" StartX="111" StartY="86" Dir="-1" Element="3" />
+			<Spawn Index="963" Distance="5" StartX="119" StartY="113" Dir="-1" Element="3" />
+			<Spawn Index="963" Distance="5" StartX="138" StartY="13" Dir="-1" Element="2" />
+			<Spawn Index="963" Distance="5" StartX="140" StartY="181" Dir="-1" Element="5" />
+			<Spawn Index="963" Distance="5" StartX="148" StartY="142" Dir="-1" Element="5" />
+			<Spawn Index="963" Distance="5" StartX="153" StartY="37" Dir="-1" Element="2" />
+			<Spawn Index="963" Distance="5" StartX="155" StartY="186" Dir="-1" Element="5" />
+			<Spawn Index="963" Distance="5" StartX="158" StartY="12" Dir="-1" Element="2" />
+			<Spawn Index="963" Distance="5" StartX="161" StartY="92" Dir="-1" Element="4" />
+			<Spawn Index="963" Distance="5" StartX="161" StartY="125" Dir="-1" Element="4" />
+			<Spawn Index="963" Distance="5" StartX="161" StartY="159" Dir="-1" Element="5" />
+			<Spawn Index="963" Distance="5" StartX="164" StartY="37" Dir="-1" Element="2" />
+			<Spawn Index="963" Distance="5" StartX="166" StartY="22" Dir="-1" Element="2" />
+			<Spawn Index="963" Distance="5" StartX="170" StartY="161" Dir="-1" Element="5" />
+			<Spawn Index="963" Distance="5" StartX="170" StartY="226" Dir="-1" Element="5" />
+			<Spawn Index="963" Distance="5" StartX="173" StartY="41" Dir="-1" Element="2" />
+			<Spawn Index="963" Distance="5" StartX="180" StartY="195" Dir="-1" Element="5" />
+			<Spawn Index="963" Distance="5" StartX="181" StartY="13" Dir="-1" Element="2" />
+			<Spawn Index="963" Distance="5" StartX="181" StartY="165" Dir="-1" Element="5" />
+			<Spawn Index="963" Distance="5" StartX="184" StartY="77" Dir="-1" Element="2" />
+			<Spawn Index="963" Distance="5" StartX="187" StartY="13" Dir="-1" Element="2" />
+			<Spawn Index="963" Distance="5" StartX="188" StartY="125" Dir="-1" Element="4" />
+			<Spawn Index="963" Distance="5" StartX="192" StartY="101" Dir="-1" Element="4" />
+			<Spawn Index="963" Distance="5" StartX="193" StartY="166" Dir="-1" Element="5" />
+			<Spawn Index="963" Distance="5" StartX="194" StartY="108" Dir="-1" Element="4" />
+			<Spawn Index="963" Distance="5" StartX="195" StartY="157" Dir="-1" Element="5" />
+			<Spawn Index="963" Distance="5" StartX="197" StartY="182" Dir="-1" Element="5" />
+			<Spawn Index="963" Distance="5" StartX="202" StartY="47" Dir="-1" Element="2" />
+			<Spawn Index="963" Distance="5" StartX="206" StartY="197" Dir="-1" Element="5" />
+			<Spawn Index="963" Distance="5" StartX="210" StartY="70" Dir="-1" Element="2" />
+			<Spawn Index="963" Distance="5" StartX="212" StartY="41" Dir="-1" Element="2" />
+			<Spawn Index="963" Distance="5" StartX="213" StartY="140" Dir="-1" Element="4" />
+			<Spawn Index="963" Distance="5" StartX="214" StartY="114" Dir="-1" Element="4" />
+			<Spawn Index="963" Distance="5" StartX="219" StartY="137" Dir="-1" Element="4" />
+			<Spawn Index="963" Distance="5" StartX="222" StartY="19" Dir="-1" Element="2" />
+			<Spawn Index="963" Distance="5" StartX="222" StartY="96" Dir="-1" Element="4" />
+			<Spawn Index="963" Distance="5" StartX="225" StartY="211" Dir="-1" Element="5" />
+			<Spawn Index="963" Distance="5" StartX="232" StartY="93" Dir="-1" Element="4" />
+			<Spawn Index="963" Distance="5" StartX="232" StartY="126" Dir="-1" Element="4" />
+			<Spawn Index="963" Distance="5" StartX="232" StartY="211" Dir="-1" Element="5" />
+			<Spawn Index="963" Distance="5" StartX="233" StartY="110" Dir="-1" Element="4" />
+			<Spawn Index="963" Distance="5" StartX="237" StartY="139" Dir="-1" Element="4" />
+			<Spawn Index="963" Distance="5" StartX="239" StartY="129" Dir="-1" Element="4" />
+			<Spawn Index="963" Distance="5" StartX="242" StartY="49" Dir="-1" Element="2" />
+			<!--(964) Devil Scythe [Lv.950]-->
+			<Spawn Index="964" Distance="5" StartX="16" StartY="70" Dir="-1" Element="1" />
+			<Spawn Index="964" Distance="5" StartX="21" StartY="32" Dir="-1" Element="1" />
+			<Spawn Index="964" Distance="5" StartX="21" StartY="63" Dir="-1" Element="1" />
+			<Spawn Index="964" Distance="5" StartX="22" StartY="24" Dir="-1" Element="1" />
+			<Spawn Index="964" Distance="5" StartX="23" StartY="55" Dir="-1" Element="1" />
+			<Spawn Index="964" Distance="5" StartX="33" StartY="165" Dir="-1" Element="3" />
+			<Spawn Index="964" Distance="5" StartX="35" StartY="77" Dir="-1" Element="1" />
+			<Spawn Index="964" Distance="5" StartX="45" StartY="123" Dir="-1" Element="3" />
+			<Spawn Index="964" Distance="5" StartX="49" StartY="61" Dir="-1" Element="1" />
+			<Spawn Index="964" Distance="5" StartX="49" StartY="134" Dir="-1" Element="3" />
+			<Spawn Index="964" Distance="5" StartX="52" StartY="178" Dir="-1" Element="3" />
+			<Spawn Index="964" Distance="5" StartX="58" StartY="187" Dir="-1" Element="3" />
+			<Spawn Index="964" Distance="5" StartX="61" StartY="15" Dir="-1" Element="1" />
+			<Spawn Index="964" Distance="5" StartX="61" StartY="46" Dir="-1" Element="1" />
+			<Spawn Index="964" Distance="5" StartX="65" StartY="8" Dir="-1" Element="1" />
+			<Spawn Index="964" Distance="5" StartX="66" StartY="125" Dir="-1" Element="3" />
+			<Spawn Index="964" Distance="5" StartX="68" StartY="46" Dir="-1" Element="1" />
+			<Spawn Index="964" Distance="5" StartX="73" StartY="8" Dir="-1" Element="1" />
+			<Spawn Index="964" Distance="5" StartX="77" StartY="44" Dir="-1" Element="1" />
+			<Spawn Index="964" Distance="5" StartX="87" StartY="118" Dir="-1" Element="3" />
+			<Spawn Index="964" Distance="5" StartX="91" StartY="47" Dir="-1" Element="1" />
+			<Spawn Index="964" Distance="5" StartX="93" StartY="174" Dir="-1" Element="3" />
+			<Spawn Index="964" Distance="5" StartX="107" StartY="121" Dir="-1" Element="3" />
+			<Spawn Index="964" Distance="5" StartX="108" StartY="133" Dir="-1" Element="3" />
+			<Spawn Index="964" Distance="5" StartX="108" StartY="168" Dir="-1" Element="3" />
+			<Spawn Index="964" Distance="5" StartX="111" StartY="100" Dir="-1" Element="3" />
+			<Spawn Index="964" Distance="5" StartX="129" StartY="204" Dir="-1" Element="5" />
+			<Spawn Index="964" Distance="5" StartX="135" StartY="106" Dir="-1" Element="3" />
+			<Spawn Index="964" Distance="5" StartX="140" StartY="24" Dir="-1" Element="2" />
+			<Spawn Index="964" Distance="5" StartX="143" StartY="204" Dir="-1" Element="5" />
+			<Spawn Index="964" Distance="5" StartX="145" StartY="106" Dir="-1" Element="3" />
+			<Spawn Index="964" Distance="5" StartX="146" StartY="123" Dir="-1" Element="4" />
+			<Spawn Index="964" Distance="5" StartX="147" StartY="38" Dir="-1" Element="2" />
+			<Spawn Index="964" Distance="5" StartX="148" StartY="193" Dir="-1" Element="5" />
+			<Spawn Index="964" Distance="5" StartX="150" StartY="152" Dir="-1" Element="5" />
+			<Spawn Index="964" Distance="5" StartX="150" StartY="211" Dir="-1" Element="5" />
+			<Spawn Index="964" Distance="5" StartX="153" StartY="89" Dir="-1" Element="4" />
+			<Spawn Index="964" Distance="5" StartX="154" StartY="109" Dir="-1" Element="4" />
+			<Spawn Index="964" Distance="5" StartX="154" StartY="160" Dir="-1" Element="5" />
+			<Spawn Index="964" Distance="5" StartX="156" StartY="19" Dir="-1" Element="2" />
+			<Spawn Index="964" Distance="5" StartX="161" StartY="84" Dir="-1" Element="4" />
+			<Spawn Index="964" Distance="5" StartX="163" StartY="132" Dir="-1" Element="4" />
+			<Spawn Index="964" Distance="5" StartX="165" StartY="12" Dir="-1" Element="2" />
+			<Spawn Index="964" Distance="5" StartX="169" StartY="125" Dir="-1" Element="4" />
+			<Spawn Index="964" Distance="5" StartX="170" StartY="134" Dir="-1" Element="4" />
+			<Spawn Index="964" Distance="5" StartX="171" StartY="56" Dir="-1" Element="2" />
+			<Spawn Index="964" Distance="5" StartX="172" StartY="191" Dir="-1" Element="5" />
+			<Spawn Index="964" Distance="5" StartX="172" StartY="233" Dir="-1" Element="5" />
+			<Spawn Index="964" Distance="5" StartX="175" StartY="49" Dir="-1" Element="2" />
+			<Spawn Index="964" Distance="5" StartX="180" StartY="70" Dir="-1" Element="2" />
+			<Spawn Index="964" Distance="5" StartX="187" StartY="110" Dir="-1" Element="4" />
+			<Spawn Index="964" Distance="5" StartX="189" StartY="84" Dir="-1" Element="4" />
+			<Spawn Index="964" Distance="5" StartX="198" StartY="10" Dir="-1" Element="2" />
+			<Spawn Index="964" Distance="5" StartX="198" StartY="66" Dir="-1" Element="2" />
+			<Spawn Index="964" Distance="5" StartX="199" StartY="118" Dir="-1" Element="4" />
+			<Spawn Index="964" Distance="5" StartX="199" StartY="139" Dir="-1" Element="4" />
+			<Spawn Index="964" Distance="5" StartX="204" StartY="180" Dir="-1" Element="5" />
+			<Spawn Index="964" Distance="5" StartX="217" StartY="70" Dir="-1" Element="2" />
+			<Spawn Index="964" Distance="5" StartX="217" StartY="130" Dir="-1" Element="4" />
+			<Spawn Index="964" Distance="5" StartX="219" StartY="41" Dir="-1" Element="2" />
+			<Spawn Index="964" Distance="5" StartX="219" StartY="60" Dir="-1" Element="2" />
+			<Spawn Index="964" Distance="5" StartX="220" StartY="53" Dir="-1" Element="2" />
+			<Spawn Index="964" Distance="5" StartX="220" StartY="187" Dir="-1" Element="5" />
+			<Spawn Index="964" Distance="5" StartX="222" StartY="175" Dir="-1" Element="5" />
+			<Spawn Index="964" Distance="5" StartX="227" StartY="54" Dir="-1" Element="2" />
+			<Spawn Index="964" Distance="5" StartX="229" StartY="148" Dir="-1" Element="4" />
+			<Spawn Index="964" Distance="5" StartX="230" StartY="192" Dir="-1" Element="5" />
+			<Spawn Index="964" Distance="5" StartX="237" StartY="147" Dir="-1" Element="4" />
+			<Spawn Index="964" Distance="5" StartX="238" StartY="196" Dir="-1" Element="5" />
+			<Spawn Index="964" Distance="5" StartX="238" StartY="203" Dir="-1" Element="5" />
+			<!--(965) Devil Sorcerer [Lv.950]-->
+			<Spawn Index="965" Distance="5" StartX="8" StartY="19" Dir="-1" Element="1" />
+			<Spawn Index="965" Distance="5" StartX="14" StartY="46" Dir="-1" Element="1" />
+			<Spawn Index="965" Distance="5" StartX="14" StartY="63" Dir="-1" Element="1" />
+			<Spawn Index="965" Distance="5" StartX="22" StartY="15" Dir="-1" Element="1" />
+			<Spawn Index="965" Distance="5" StartX="23" StartY="49" Dir="-1" Element="1" />
+			<Spawn Index="965" Distance="5" StartX="23" StartY="70" Dir="-1" Element="1" />
+			<Spawn Index="965" Distance="5" StartX="28" StartY="127" Dir="-1" Element="3" />
+			<Spawn Index="965" Distance="5" StartX="32" StartY="196" Dir="-1" Element="3" />
+			<Spawn Index="965" Distance="5" StartX="36" StartY="97" Dir="-1" Element="3" />
+			<Spawn Index="965" Distance="5" StartX="37" StartY="48" Dir="-1" Element="1" />
+			<Spawn Index="965" Distance="5" StartX="41" StartY="176" Dir="-1" Element="3" />
+			<Spawn Index="965" Distance="5" StartX="43" StartY="104" Dir="-1" Element="3" />
+			<Spawn Index="965" Distance="5" StartX="50" StartY="31" Dir="-1" Element="1" />
+			<Spawn Index="965" Distance="5" StartX="51" StartY="189" Dir="-1" Element="3" />
+			<Spawn Index="965" Distance="5" StartX="53" StartY="24" Dir="-1" Element="1" />
+			<Spawn Index="965" Distance="5" StartX="57" StartY="119" Dir="-1" Element="3" />
+			<Spawn Index="965" Distance="5" StartX="59" StartY="178" Dir="-1" Element="3" />
+			<Spawn Index="965" Distance="5" StartX="65" StartY="53" Dir="-1" Element="1" />
+			<Spawn Index="965" Distance="5" StartX="65" StartY="193" Dir="-1" Element="3" />
+			<Spawn Index="965" Distance="5" StartX="80" StartY="119" Dir="-1" Element="3" />
+			<Spawn Index="965" Distance="5" StartX="83" StartY="62" Dir="-1" Element="1" />
+			<Spawn Index="965" Distance="5" StartX="85" StartY="26" Dir="-1" Element="1" />
+			<Spawn Index="965" Distance="5" StartX="89" StartY="33" Dir="-1" Element="1" />
+			<Spawn Index="965" Distance="5" StartX="100" StartY="175" Dir="-1" Element="3" />
+			<Spawn Index="965" Distance="5" StartX="104" StartY="81" Dir="-1" Element="3" />
+			<Spawn Index="965" Distance="5" StartX="108" StartY="30" Dir="-1" Element="1" />
+			<Spawn Index="965" Distance="5" StartX="120" StartY="173" Dir="-1" Element="3" />
+			<Spawn Index="965" Distance="5" StartX="121" StartY="102" Dir="-1" Element="3" />
+			<Spawn Index="965" Distance="5" StartX="121" StartY="183" Dir="-1" Element="5" />
+			<Spawn Index="965" Distance="5" StartX="122" StartY="202" Dir="-1" Element="5" />
+			<Spawn Index="965" Distance="5" StartX="130" StartY="181" Dir="-1" Element="5" />
+			<Spawn Index="965" Distance="5" StartX="139" StartY="38" Dir="-1" Element="2" />
+			<Spawn Index="965" Distance="5" StartX="141" StartY="32" Dir="-1" Element="2" />
+			<Spawn Index="965" Distance="5" StartX="148" StartY="56" Dir="-1" Element="2" />
+			<Spawn Index="965" Distance="5" StartX="148" StartY="62" Dir="-1" Element="2" />
+			<Spawn Index="965" Distance="5" StartX="148" StartY="185" Dir="-1" Element="5" />
+			<Spawn Index="965" Distance="5" StartX="149" StartY="115" Dir="-1" Element="4" />
+			<Spawn Index="965" Distance="5" StartX="150" StartY="204" Dir="-1" Element="5" />
+			<Spawn Index="965" Distance="5" StartX="156" StartY="48" Dir="-1" Element="2" />
+			<Spawn Index="965" Distance="5" StartX="163" StartY="102" Dir="-1" Element="4" />
+			<Spawn Index="965" Distance="5" StartX="163" StartY="109" Dir="-1" Element="4" />
+			<Spawn Index="965" Distance="5" StartX="164" StartY="188" Dir="-1" Element="5" />
+			<Spawn Index="965" Distance="5" StartX="169" StartY="211" Dir="-1" Element="5" />
+			<Spawn Index="965" Distance="5" StartX="170" StartY="113" Dir="-1" Element="4" />
+			<Spawn Index="965" Distance="5" StartX="171" StartY="204" Dir="-1" Element="5" />
+			<Spawn Index="965" Distance="5" StartX="173" StartY="63" Dir="-1" Element="2" />
+			<Spawn Index="965" Distance="5" StartX="178" StartY="158" Dir="-1" Element="5" />
+			<Spawn Index="965" Distance="5" StartX="179" StartY="177" Dir="-1" Element="5" />
+			<Spawn Index="965" Distance="5" StartX="179" StartY="228" Dir="-1" Element="5" />
+			<Spawn Index="965" Distance="5" StartX="180" StartY="106" Dir="-1" Element="4" />
+			<Spawn Index="965" Distance="5" StartX="183" StartY="48" Dir="-1" Element="2" />
+			<Spawn Index="965" Distance="5" StartX="183" StartY="99" Dir="-1" Element="4" />
+			<Spawn Index="965" Distance="5" StartX="190" StartY="48" Dir="-1" Element="2" />
+			<Spawn Index="965" Distance="5" StartX="190" StartY="94" Dir="-1" Element="4" />
+			<Spawn Index="965" Distance="5" StartX="192" StartY="199" Dir="-1" Element="5" />
+			<Spawn Index="965" Distance="5" StartX="193" StartY="139" Dir="-1" Element="4" />
+			<Spawn Index="965" Distance="5" StartX="195" StartY="174" Dir="-1" Element="5" />
+			<Spawn Index="965" Distance="5" StartX="197" StartY="18" Dir="-1" Element="2" />
+			<Spawn Index="965" Distance="5" StartX="200" StartY="107" Dir="-1" Element="4" />
+			<Spawn Index="965" Distance="5" StartX="200" StartY="132" Dir="-1" Element="4" />
+			<Spawn Index="965" Distance="5" StartX="200" StartY="190" Dir="-1" Element="5" />
+			<Spawn Index="965" Distance="5" StartX="208" StartY="100" Dir="-1" Element="4" />
+			<Spawn Index="965" Distance="5" StartX="215" StartY="31" Dir="-1" Element="2" />
+			<Spawn Index="965" Distance="5" StartX="217" StartY="122" Dir="-1" Element="4" />
+			<Spawn Index="965" Distance="5" StartX="223" StartY="115" Dir="-1" Element="4" />
+			<Spawn Index="965" Distance="5" StartX="226" StartY="36" Dir="-1" Element="2" />
+			<Spawn Index="965" Distance="5" StartX="230" StartY="155" Dir="-1" Element="4" />
+			<Spawn Index="965" Distance="5" StartX="233" StartY="36" Dir="-1" Element="2" />
+			<Spawn Index="965" Distance="5" StartX="235" StartY="54" Dir="-1" Element="2" />
+			<Spawn Index="965" Distance="5" StartX="243" StartY="56" Dir="-1" Element="2" />
+			<!--(966) (Elite) Devil Sword [Lv.960]-->
+			<Spawn Index="966" Distance="5" StartX="35" StartY="123" Dir="-1" Element="3" />
+			<Spawn Index="966" Distance="5" StartX="69" StartY="38" Dir="-1" Element="1" />
+			<Spawn Index="966" Distance="5" StartX="89" StartY="40" Dir="-1" Element="1" />
+			<Spawn Index="966" Distance="5" StartX="89" StartY="125" Dir="-1" Element="3" />
+			<Spawn Index="966" Distance="5" StartX="149" StartY="133" Dir="-1" Element="4" />
+			<Spawn Index="966" Distance="5" StartX="159" StartY="27" Dir="-1" Element="2" />
+			<Spawn Index="966" Distance="5" StartX="183" StartY="92" Dir="-1" Element="4" />
+			<Spawn Index="966" Distance="5" StartX="208" StartY="158" Dir="-1" Element="5" />
+			<Spawn Index="966" Distance="5" StartX="213" StartY="189" Dir="-1" Element="5" />
+			<Spawn Index="966" Distance="5" StartX="215" StartY="21" Dir="-1" Element="2" />
+			<!--(967) (Elite) Devil Scythe [Lv.960]-->
+			<Spawn Index="967" Distance="5" StartX="50" StartY="10" Dir="-1" Element="1" />
+			<Spawn Index="967" Distance="5" StartX="67" StartY="144" Dir="-1" Element="3" />
+			<Spawn Index="967" Distance="5" StartX="87" StartY="201" Dir="-1" Element="3" />
+			<Spawn Index="967" Distance="5" StartX="89" StartY="19" Dir="-1" Element="1" />
+			<Spawn Index="967" Distance="5" StartX="154" StartY="63" Dir="-1" Element="2" />
+			<Spawn Index="967" Distance="5" StartX="158" StartY="221" Dir="-1" Element="5" />
+			<Spawn Index="967" Distance="5" StartX="171" StartY="32" Dir="-1" Element="2" />
+			<Spawn Index="967" Distance="5" StartX="188" StartY="192" Dir="-1" Element="5" />
+			<Spawn Index="967" Distance="5" StartX="189" StartY="133" Dir="-1" Element="4" />
+			<Spawn Index="967" Distance="5" StartX="207" StartY="109" Dir="-1" Element="4" />
+			<!--(968) (Elite) Devil Sorcerer [Lv.960]-->
+			<Spawn Index="968" Distance="5" StartX="33" StartY="157" Dir="-1" Element="3" />
+			<Spawn Index="968" Distance="5" StartX="36" StartY="61" Dir="-1" Element="1" />
+			<Spawn Index="968" Distance="5" StartX="36" StartY="70" Dir="-1" Element="1" />
+			<Spawn Index="968" Distance="5" StartX="53" StartY="221" Dir="-1" Element="3" />
+			<Spawn Index="968" Distance="5" StartX="156" StartY="103" Dir="-1" Element="4" />
+			<Spawn Index="968" Distance="5" StartX="171" StartY="106" Dir="-1" Element="4" />
+			<Spawn Index="968" Distance="5" StartX="174" StartY="13" Dir="-1" Element="2" />
+			<Spawn Index="968" Distance="5" StartX="179" StartY="186" Dir="-1" Element="5" />
+			<Spawn Index="968" Distance="5" StartX="186" StartY="175" Dir="-1" Element="5" />
+			<Spawn Index="968" Distance="5" StartX="212" StartY="49" Dir="-1" Element="2" />
+		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(963) Devil Sword [Lv.950]-->
+			<Spawn Index="963" Distance="3" StartX="61" StartY="85" EndX="68" EndY="92" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="963" Distance="3" StartX="207" StartY="205" EndX="214" EndY="212" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="963" Distance="3" StartX="239" StartY="28" EndX="246" EndY="35" Dir="-1" Count="8" Element="2" />
+			<!--(964) Devil Scythe [Lv.950]-->
+			<Spawn Index="964" Distance="3" StartX="8" StartY="8" EndX="15" EndY="15" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="964" Distance="3" StartX="80" StartY="94" EndX="87" EndY="101" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="964" Distance="3" StartX="238" StartY="85" EndX="245" EndY="92" Dir="-1" Count="8" Element="4" />
+			<!--(965) Devil Sorcerer [Lv.950]-->
+			<Spawn Index="965" Distance="3" StartX="8" StartY="34" EndX="15" EndY="41" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="965" Distance="3" StartX="227" StartY="10" EndX="234" EndY="17" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="965" Distance="3" StartX="228" StartY="176" EndX="235" EndY="183" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="965" Distance="3" StartX="238" StartY="106" EndX="245" EndY="113" Dir="-1" Count="8" Element="4" />
+		</Spot>
 	</Map>
 		<Map Number="144" Name="Swamp of Destruction">
 		<Spot Type="4" Description="Single Point Elemental Monsters">
@@ -13358,6 +14324,20 @@
 			<Spawn Index="971" Distance="3" StartX="114" StartY="38" Dir="-1" Element="1" />
 			<Spawn Index="971" Distance="3" StartX="109" StartY="40" Dir="-1" Element="1" />
 		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(969) Shadow Master of Destruction [Lv.1000]-->
+			<Spawn Index="969" Distance="3" StartX="22" StartY="77" EndX="29" EndY="84" Dir="-1" Count="6" Element="1" />
+			<Spawn Index="969" Distance="3" StartX="46" StartY="111" EndX="53" EndY="118" Dir="-1" Count="6" Element="1" />
+			<Spawn Index="969" Distance="3" StartX="58" StartY="161" EndX="65" EndY="168" Dir="-1" Count="7" Element="3" />
+			<Spawn Index="969" Distance="3" StartX="86" StartY="204" EndX="93" EndY="211" Dir="-1" Count="7" Element="3" />
+			<Spawn Index="969" Distance="3" StartX="103" StartY="69" EndX="110" EndY="76" Dir="-1" Count="7" Element="4" />
+			<Spawn Index="969" Distance="3" StartX="142" StartY="88" EndX="149" EndY="95" Dir="-1" Count="7" Element="2" />
+			<Spawn Index="969" Distance="3" StartX="157" StartY="71" EndX="164" EndY="78" Dir="-1" Count="7" Element="4" />
+			<Spawn Index="969" Distance="3" StartX="163" StartY="192" EndX="170" EndY="199" Dir="-1" Count="8" Element="5" />
+			<Spawn Index="969" Distance="3" StartX="175" StartY="121" EndX="182" EndY="128" Dir="-1" Count="7" Element="2" />
+			<!--(971) Sapi Queen of Destruction [Lv.1000]-->
+			<Spawn Index="971" Distance="3" StartX="133" StartY="174" EndX="140" EndY="181" Dir="-1" Count="8" Element="5" />
+		</Spot>
 	</Map>
 	<Map Number="145" Name="Aquilas Temple">
 		<Spot Type="4" Description="Single Point Elemental Monsters">
@@ -13539,6 +14519,21 @@
 			<Spawn Index="977" Distance="2" StartX="231" StartY="159" Dir="6" Element="4" />
 			<Spawn Index="977" Distance="2" StartX="217" StartY="164" Dir="6" Element="4" />
 			<Spawn Index="977" Distance="2" StartX="161" StartY="141" Dir="6" Element="4" />
+		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(975) Aquila Warrior [Lv.1150]-->
+			<Spawn Index="975" Distance="3" StartX="10" StartY="170" EndX="17" EndY="177" Dir="-1" Count="8" Element="2" />
+			<Spawn Index="975" Distance="3" StartX="82" StartY="214" EndX="89" EndY="221" Dir="-1" Count="7" Element="3" />
+			<!--(976) Aquila Gunner [Lv.1150]-->
+			<Spawn Index="976" Distance="3" StartX="106" StartY="233" EndX="113" EndY="240" Dir="-1" Count="6" Element="3" />
+			<Spawn Index="976" Distance="3" StartX="179" StartY="10" EndX="186" EndY="17" Dir="-1" Count="7" Element="5" />
+			<!--(977) Aquila Magician [Lv.1150]-->
+			<Spawn Index="977" Distance="3" StartX="12" StartY="142" EndX="19" EndY="149" Dir="-1" Count="6" Element="2" />
+			<Spawn Index="977" Distance="3" StartX="59" StartY="11" EndX="66" EndY="18" Dir="-1" Count="6" Element="1" />
+			<Spawn Index="977" Distance="3" StartX="85" StartY="12" EndX="92" EndY="19" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="977" Distance="3" StartX="146" StartY="13" EndX="153" EndY="20" Dir="-1" Count="6" Element="5" />
+			<Spawn Index="977" Distance="3" StartX="228" StartY="126" EndX="235" EndY="133" Dir="-1" Count="6" Element="4" />
+			<Spawn Index="977" Distance="3" StartX="231" StartY="155" EndX="238" EndY="162" Dir="-1" Count="6" Element="4" />
 		</Spot>
 	</Map>
 	<Map Number="146" Name="Raklion of Oblivion">
@@ -13792,6 +14787,20 @@
 			<Spawn Index="988" Distance="2" StartX="241" StartY="43" Dir="6" Element="2" />
 			<Spawn Index="988" Distance="2" StartX="221" StartY="214" Dir="6" Element="1" />
 			<Spawn Index="988" Distance="2" StartX="220" StartY="219" Dir="6" Element="1" />
+		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(983) Giant Mammoth of Oblivion [Lv.1100]-->
+			<Spawn Index="983" Distance="3" StartX="28" StartY="97" EndX="35" EndY="104" Dir="-1" Count="7" Element="4" />
+			<!--(984) Giant of Oblivion [Lv.1100]-->
+			<Spawn Index="984" Distance="3" StartX="20" StartY="177" EndX="27" EndY="184" Dir="-1" Count="6" Element="4" />
+			<Spawn Index="984" Distance="3" StartX="34" StartY="11" EndX="41" EndY="18" Dir="-1" Count="7" Element="5" />
+			<Spawn Index="984" Distance="3" StartX="57" StartY="64" EndX="64" EndY="71" Dir="-1" Count="6" Element="5" />
+			<Spawn Index="984" Distance="3" StartX="173" StartY="228" EndX="180" EndY="235" Dir="-1" Count="6" Element="1" />
+			<Spawn Index="984" Distance="3" StartX="179" StartY="193" EndX="186" EndY="200" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="984" Distance="3" StartX="219" StartY="115" EndX="226" EndY="122" Dir="-1" Count="8" Element="3" />
+			<Spawn Index="984" Distance="3" StartX="224" StartY="82" EndX="231" EndY="89" Dir="-1" Count="6" Element="2" />
+			<Spawn Index="984" Distance="3" StartX="229" StartY="181" EndX="236" EndY="188" Dir="-1" Count="7" Element="3" />
+			<Spawn Index="984" Distance="3" StartX="231" StartY="15" EndX="238" EndY="22" Dir="-1" Count="7" Element="2" />
 		</Spot>
 	</Map>
 	<Map Number="147" Name="Arcana Archive">
@@ -14054,6 +15063,21 @@
 			<Spawn Index="994" Distance="2" StartX="176" StartY="160" Dir="-1" Element="4" />
 			<Spawn Index="994" Distance="2" StartX="218" StartY="142" Dir="-1" Element="5" />
 			<Spawn Index="994" Distance="2" StartX="217" StartY="145" Dir="-1" Element="5" />
+		</Spot>
+		<Spot Type="3" Description="Farm spots (hunting grounds)">
+			<!--(990) Specter Scythe [Lv.1150]-->
+			<Spawn Index="990" Distance="3" StartX="23" StartY="162" EndX="30" EndY="169" Dir="-1" Count="7" Element="3" />
+			<Spawn Index="990" Distance="3" StartX="121" StartY="27" EndX="128" EndY="34" Dir="-1" Count="7" Element="1" />
+			<Spawn Index="990" Distance="3" StartX="231" StartY="218" EndX="238" EndY="225" Dir="-1" Count="7" Element="5" />
+			<!--(991) Specter Sorcerer [Lv.1150]-->
+			<Spawn Index="991" Distance="3" StartX="13" StartY="56" EndX="20" EndY="63" Dir="-1" Count="7" Element="2" />
+			<Spawn Index="991" Distance="3" StartX="181" StartY="216" EndX="188" EndY="223" Dir="-1" Count="7" Element="4" />
+			<!--(994) (Elite) Specter Sorcerer [Lv.1265]-->
+			<Spawn Index="994" Distance="3" StartX="91" StartY="83" EndX="98" EndY="90" Dir="-1" Count="7" Element="2" />
+			<Spawn Index="994" Distance="3" StartX="93" StartY="153" EndX="100" EndY="160" Dir="-1" Count="7" Element="3" />
+			<Spawn Index="994" Distance="3" StartX="165" StartY="71" EndX="172" EndY="78" Dir="-1" Count="8" Element="1" />
+			<Spawn Index="994" Distance="3" StartX="172" StartY="154" EndX="179" EndY="161" Dir="-1" Count="7" Element="4" />
+			<Spawn Index="994" Distance="3" StartX="216" StartY="141" EndX="223" EndY="148" Dir="-1" Count="6" Element="5" />
 		</Spot>
 	</Map>
 	<Map Number="199" Name="Lost Land of Tarkan">

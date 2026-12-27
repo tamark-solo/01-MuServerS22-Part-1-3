@@ -45,7 +45,7 @@ Base de conhecimento persistente com endereços, RVAs, structs, offsets, hooks, 
 - [`XShop_Item_Audit_1.21.28.0.md`](XShop_Item_Audit_1.21.28.0.md): icon X-Shop, định dạng `item.bmd`/`itemtooltip*.bmd`, gói mua `D2:03`
 - [`Feature_Coverage_1.21.28.0.md`](Feature_Coverage_1.21.28.0.md): danh sách tính năng client 1.21.28.0 mà server có đủ, đang tắt, còn thiếu hoặc lệch
 - [`Rates_Audit_1.21.28.0.md`](Rates_Audit_1.21.28.0.md): đối chiếu exp, đồ rơi, event với hướng dẫn của Webzen, chỗ đã sửa và chưa sửa
-- [`De_Xuat_Spot_Quai_2026-12-27.md`](De_Xuat_Spot_Quai_2026-12-27.md): bãi săn quái ghi trong client Webzen, quái server đang đặt ở đó, và đề xuất spot farm từng bản đồ (chờ duyệt)
+- [`Spot_Farm.md`](Spot_Farm.md): bãi săn quái ghi trong client Webzen, spot farm đã đặt trên từng bản đồ (toạ độ, số con), cách đổi mật độ bằng `Tools/build_farm_spots.py`
 - [`Bao_Cao_Trien_Khai_2026-12-25.md`](Bao_Cao_Trien_Khai_2026-12-25.md): báo cáo việc đã làm, danh sách test và việc còn lại
 - [`Bao_Cao_Trien_Khai_2026-12-26.md`](Bao_Cao_Trien_Khai_2026-12-26.md): báo cáo phiên 2026-12-26, việc cần thử, lịch event chờ duyệt và việc trước khi mở server
 - [`BotTest.md`](BotTest.md): bot chơi thử nhiều nhân vật trên server đang chạy, giao thức đã xác nhận và kết quả

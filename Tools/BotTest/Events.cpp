@@ -700,6 +700,68 @@ bool CBot::GmMove(int iMap, int x, int y)
 	return false;
 }
 
+// the farm spots of MonsterSpawn.xml: each bot takes a share, moves there and counts what the client would see
+void CBot::SpotLab()
+{
+	std::vector<WORLD_SPAWN> Spots = g_World.m_FarmSpots;
+	std::stable_sort(Spots.begin(), Spots.end(), [](const WORLD_SPAWN& a, const WORLD_SPAWN& b) { return a.iMap < b.iMap; });
+	int iBots = (int)g_Bots.size();
+	int iMe = this->m_iNumber - g_Config.iFirst;
+	bool bHere = this->m_iMap == 147;	// "/move" refuses this map: the test puts the characters on its spots, each counts where it stands
+
+	for (int i = (int)Spots.size() * iMe / iBots; i < (int)Spots.size() * (iMe + 1) / iBots || bHere; i++)
+	{
+		if (bHere)
+		{
+			i = 0;
+
+			for (int n = 1; n < (int)Spots.size(); n++)
+			{
+				auto Way = [&](const WORLD_SPAWN& Place) { return Place.iMap == 147 ? this->Distance(Place.x1 + 3, Place.y1 + 3) : 1000; };
+				i = (Way(Spots[n]) < Way(Spots[i])) ? n : i;
+			}
+		}
+
+		const WORLD_SPAWN& Spot = Spots[i];
+		int x = (Spot.iGroup == 1) ? Spot.x1 : Spot.x1 + 3;
+		int y = (Spot.iGroup == 1) ? Spot.y1 : Spot.y1 + 3;
+		int iSame = 0, iAll = 0;
+		bool bThere = false;
+
+		for (int n = 0; n < 4 && iSame < Spot.iGroup; n++)	// some may be dead or on their way, and the bot dies on the high maps
+		{
+			this->StayAlive();
+			bThere = (bHere ? this->m_iMap == 147 && this->Distance(x, y) <= 4 : this->GmMove(Spot.iMap, x, y)) || bThere;
+			this->WaitFor([&] { return this->m_bDead; }, 1500);
+			int iNow = 0, iNear = 0;
+
+			for (auto& Pair : this->m_View)
+			{
+				VIEW_OBJECT& Object = Pair.second;
+
+				if (Object.bPlayer || Object.bNpc || Object.bDead || max(abs(Object.x - x), abs(Object.y - y)) > 9)
+				{
+					continue;
+				}
+
+				iNear++;
+				iNow += (Object.iClass == Spot.iMonster && (Spot.iElement == 0 || Object.iElement == Spot.iElement)) ? 1 : 0;
+			}
+
+			iSame = max(iSame, iNow);
+			iAll = max(iAll, iNear);
+		}
+
+		this->Check(Spot.iGroup == 1 ? "Spot: quái lẻ Kardamahal" : "Spot: đủ quái", bThere && iSame >= Spot.iGroup, g_World.MapName(Spot.iMap) + " (" + Text(Spot.iMap) + "): " + g_World.MonsterName(Spot.iMonster) +
+			" (" + Text(x) + "," + Text(y) + ") nguyên tố " + Text(Spot.iElement) + ": thấy " + Text(iSame) + "/" + Text(Spot.iGroup) + ", mọi loại " + Text(iAll) + (bThere ? "" : ", không tới được"));
+
+		if (bHere)
+		{
+			break;
+		}
+	}
+}
+
 // the siege of a castle without a lord: registration, marks, the four Guardian Statues, both switches, the crown, then the work of the lord.
 // The cycle of the private server runs in minutes; the masters are the first bot of each ten.
 void CBot::CastleSiege()

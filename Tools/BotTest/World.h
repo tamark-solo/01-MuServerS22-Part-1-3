@@ -58,6 +58,8 @@ struct WORLD_SPAWN
 	int iMonster;
 	int x1, y1, x2, y2;
 	int iCount;
+	int iElement = 0;
+	int iGroup = 0;		// farm spot of Tools/build_farm_spots.py: monsters it should have, 1 for a single of the temple
 };
 
 struct WORLD_MONSTER
@@ -233,6 +235,7 @@ public:
 	std::vector<WORLD_MASTER> m_Masters;
 	std::vector<WORLD_TREE4> m_Tree4;
 	std::vector<WORLD_SPAWN> m_Spawns;		// monsters to hunt
+	std::vector<WORLD_SPAWN> m_FarmSpots;	// step 8 counts them
 	std::vector<WORLD_SPAWN> m_NpcPlaces;	// Spot Type 0
 	std::vector<WORLD_WARP> m_Warps;
 	std::vector<WORLD_WARP> m_FlyWarps;		// Icarus: wings, Dinorant or Fenrir

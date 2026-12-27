@@ -97,6 +97,14 @@ bool CWorld::Load(const std::string& strData)
 				Info.x2 = Spawn.attribute("EndX").as_int(Info.x1);
 				Info.y2 = Spawn.attribute("EndY").as_int(Info.y1);
 				Info.iCount = Spawn.attribute("Count").as_int(1);
+				Info.iElement = Spawn.attribute("Element").as_int();
+				std::string strSpot = Spot.attribute("Description").as_string();
+				Info.iGroup = (strSpot.find("Farm spots") == 0) ? (strSpot.find("guide quests") != std::string::npos ? 10 : 8) : (Info.iMap == 143 ? 1 : 0);
+
+				if (Info.iGroup != 0)
+				{
+					this->m_FarmSpots.push_back(Info);
+				}
 
 				if (Spot.attribute("Type").as_int() == 0)
 				{

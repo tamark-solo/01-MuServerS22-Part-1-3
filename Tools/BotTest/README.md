@@ -39,7 +39,7 @@ Bot chưa làm: guild, Castle Siege, X-Shop, nhiệm vụ, pentagram, socket, Pe
 
 `-lab 1` chỉ dành cho **server riêng** với database sao chép (không chạy ở cổng 56900): bot là Game Master, tự tạo nguyên liệu bằng `/item` rồi thử hết 3.330 công thức của client, ghép nhiều lần một lượt, mọi rương Moss, chợ cá nhân và gọi từng boss ra để hạ. `-step 0..4` chọn một phần. Kết quả từng công thức nằm trong `ep-do.csv` của thư mục báo cáo.
 
-Chạy riêng một phần với `-step`: 0 Goblin, 1 ép nhiều lần, 2 Moss, 3 chợ, 4 boss, 5 skill (bot 1-16 skill thường, 17-32 cây Master và cây bậc 4; kết quả `skill.csv`), 6 nhiệm vụ lên bậc và cây Master, 7 event. Với `-step`, chương trình tự thoát khi mọi bot xong. `-skip <file>` (mỗi dòng một số) ở bước 5 là danh sách skill muốn thử, ở bước 7 là event muốn thử: 1 Doppelganger, 2 Illusion Temple, 3 Tormented Square Battle, 4 Imperial Guardian, 5 Labyrinth, 6 Kanturu, 7 Crywolf, 8 Raklion, 9 Acheron, 10 Arca Battle, 11 Công Thành.
+Chạy riêng một phần với `-step`: 0 Goblin, 1 ép nhiều lần, 2 Moss, 3 chợ, 4 boss, 5 skill (bot 1-16 skill thường, 17-32 cây Master và cây bậc 4; kết quả `skill.csv`), 6 nhiệm vụ lên bậc và cây Master, 7 event, 8 đếm quái ở từng spot farm. Với `-step`, chương trình tự thoát khi mọi bot xong. `-skip <file>` (mỗi dòng một số) ở bước 5 là danh sách skill muốn thử, ở bước 7 là event muốn thử: 1 Doppelganger, 2 Illusion Temple, 3 Tormented Square Battle, 4 Imperial Guardian, 5 Labyrinth, 6 Kanturu, 7 Crywolf, 8 Raklion, 9 Acheron, 10 Arca Battle, 11 Công Thành.
 
 ## Đọc báo cáo
 

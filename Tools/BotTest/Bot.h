@@ -33,6 +33,7 @@ struct VIEW_OBJECT
 	int iMaxLife;
 	bool bDead;
 	DWORD dwHit;	// tick of the last damage this bot saw on it
+	int iElement = 0;
 };
 
 struct HIT { int iTarget; int iDamage; int iType; DWORD dwTick; };
@@ -270,6 +271,7 @@ public:
 
 	// --- events for parties (Events.cpp)
 	void EventLab();
+	void SpotLab();
 	void Crywolf();
 	void Kanturu();
 	void Fortress(const std::string& strEvent, int iMsec);
