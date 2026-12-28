@@ -130,7 +130,7 @@ void CBot::Play()
 						this->SpendMaster(20);
 					}
 
-					if (RandomInt(0, 2) == 0 && this->ClassQuest())
+					if (this->HelpRaid() || (RandomInt(0, 2) == 0 && this->ClassQuest()))
 					{
 						continue;
 					}
@@ -568,6 +568,12 @@ bool CBot::NeedsAmmo() const
 	std::map<int, BAG_ITEM>::const_iterator Weapon = this->m_Bag.find(0);
 	std::map<int, BAG_ITEM>::const_iterator Ammo = this->m_Bag.find(1);
 	int iAmmo = (Weapon != this->m_Bag.end()) ? AmmoOf(Weapon->second.iType) : 0;
+
+	if (Ammo != this->m_Bag.end() && g_World.m_Items[Ammo->second.iType].iKindB == 75)	// a quiver shoots without arrows (ObjBaseAttack.cpp)
+	{
+		return false;
+	}
+
 	return iAmmo != 0 && (Ammo == this->m_Bag.end() || Ammo->second.iType != iAmmo || Ammo->second.iDurability <= 0);
 }
 
@@ -619,7 +625,7 @@ void CBot::Hunt(int iMsec)
 		{
 			VIEW_OBJECT& Object = Pair.second;
 
-			if (Object.bPlayer || Object.bNpc || Object.bDead || Object.iLevel > this->MaxMonster() + 6 || (Object.iLevel * 2 < this->MaxMonster() && this->m_iLevel < 120) || g_World.IsSafe(this->m_iMap, this->m_iX, this->m_iY) ||
+			if (Object.bPlayer || Object.bNpc || Object.bDead || Object.iLevel > this->MaxMonster() + 6 || Object.iLevel < this->MinMonster() || (Object.iLevel * 2 < this->MaxMonster() && this->m_iLevel < 120) || g_World.IsSafe(this->m_iMap, this->m_iX, this->m_iY) ||
 				this->Distance(Object.x, Object.y) > 9)
 			{
 				continue;
@@ -642,7 +648,7 @@ void CBot::Hunt(int iMsec)
 				int iMonster = g_World.m_Monsters[Spawn.iMonster].iLevel;
 				bool bHere = Spawn.iMap == this->m_iMap;
 
-				if (iMonster <= 0 || iMonster > this->MaxMonster() || (bHere == false && RandomInt(0, 9) != 0))
+				if (iMonster <= 0 || iMonster > this->MaxMonster() || iMonster < this->MinMonster() || (bHere == false && RandomInt(0, 9) != 0))
 				{
 					continue;
 				}
@@ -718,7 +724,7 @@ void CBot::Hunt(int iMsec)
 				for (auto& Pair : this->m_View)
 				{
 					VIEW_OBJECT& Object = Pair.second;
-					bSeen = bSeen || (Object.bPlayer == false && Object.bNpc == false && Object.bDead == false && Object.iLevel <= this->MaxMonster() + 6 && Object.iLevel * 2 >= this->MaxMonster() &&
+					bSeen = bSeen || (Object.bPlayer == false && Object.bNpc == false && Object.bDead == false && Object.iLevel <= this->MaxMonster() + 6 && Object.iLevel >= this->MinMonster() && Object.iLevel * 2 >= this->MaxMonster() &&
 						this->Distance(Object.x, Object.y) < 8);
 				}
 
@@ -814,6 +820,10 @@ void CBot::Hunt(int iMsec)
 			if (bExp == false && (iHits < 4 || this->m_iDeaths != iFightDeaths || strTarget.find("Evomon") == 0))	// the level 1 monster gives nothing
 			{
 				this->Log("no experience: only the last hit was mine, dead in between or a level 1 monster");
+			}
+			else if (bExp == false && this->m_iLevel >= 400)	// the last level before the third class, or a master with a weak monster
+			{
+				this->Log("no experience at level 400, class step %d", this->Evolution());
 			}
 			else if (bExp || this->m_iMasterLevel == 0) this->Check("Giết quái nhận EXP", bExp, strTarget + " chết sau " + std::to_string(iHits) + " đòn" + (bExp ? "" : " nhưng không có EXP"));
 			this->Wait(RandomInt(300, 900));
@@ -948,7 +958,7 @@ bool CBot::RepairGear()
 // an outlaw loses worn gear with every death (PlayerKillSystem.xml), cannot enter events and pays more for warps
 void CBot::ClearPk()
 {
-	if (this->m_iPkLevel <= 3 || this->m_iMoney < 5000000)
+	if (this->m_iPkLevel <= 3 || this->m_iMoney < 5000000 || (this->m_dwPkTry != 0 && (int)(GetTickCount() - this->m_dwPkTry) < 0))
 	{
 		return;
 	}
@@ -956,7 +966,16 @@ void CBot::ClearPk()
 	int iMoney = this->m_iMoney;
 	int iPk = this->m_iPkLevel;
 	this->Chat("/pkclear");
-	bool bOk = this->WaitFor([&] { return this->m_iPkLevel <= 3; }, 5000);
+	this->m_strLastNotice.clear();
+	bool bOk = this->WaitFor([&] { return this->m_iPkLevel <= 3 || this->m_strLastNotice == "Defense setting"; }, 5000) && this->m_iPkLevel <= 3;
+
+	if (bOk == false && this->m_strLastNotice == "Defense setting")	// GMMng.cpp case 392: 60 seconds after the last blow
+	{
+		this->m_dwPkTry = GetTickCount() + 62000;
+		this->Log("/pkclear: still in combat, again in a minute");
+		return;
+	}
+
 	this->Check("Lệnh /pkclear", bOk, "bậc PK " + std::to_string(iPk) + " -> " + std::to_string(this->m_iPkLevel) + ", zen " + Num(iMoney) + " -> " + Num(this->m_iMoney) + (bOk ? "" : ". " + this->m_strLastNotice));
 }
 
@@ -2614,6 +2633,13 @@ void CBot::EventHunt(const WORLD_EVENT& Event, int iMsec)
 		}
 
 		this->StayAlive();
+
+		if (Event.Type == EVENT_CHAOS_CASTLE && (int)(GetTickCount() - this->m_dwFightOpen) < 0)	// still the waiting room
+		{
+			this->Wait(500);
+			continue;
+		}
+
 		VIEW_OBJECT* lpTarget = NULL;
 
 		// Blood Castle after the last monster (C1 9B: no number to kill any more): door, statue, weapon, Archangel
@@ -2812,7 +2838,9 @@ bool CBot::VisitEvent()
 			iRoom = (iTotal >= Event.Levels[i].first && iTotal <= Event.Levels[i].second) ? i : iRoom;
 		}
 
-		if (iStart < 0 || iRoom < 0 || this->m_iPkLevel > 3 || this->m_iMoney < 300000 || this->m_iPort != g_Config.iPort)
+		std::map<int, int>::const_iterator Full = this->m_FullDay.find(Event.Type);
+
+		if ((Full != this->m_FullDay.end() && Full->second == t.wDay) || iStart < 0 || iRoom < 0 || this->m_iPkLevel > 3 || this->m_iMoney < 300000 || this->m_iPort != g_Config.iPort)
 		{
 			continue;
 		}
@@ -2885,6 +2913,17 @@ bool CBot::VisitEvent()
 		int iHead = (Event.Type == EVENT_DEVIL_SQUARE) ? S2C_DEVILSQUARE_MOVE : (Event.Type == EVENT_BLOOD_CASTLE) ? S2C_BLOODCASTLE_ENTER_RESULT : 0xAF;
 		int iSub = (Event.Type == EVENT_CHAOS_CASTLE) ? 1 : 0;
 
+		if (Event.iNpc == 0 && g_World.IsSafe(this->m_iMap, this->m_iX, this->m_iY) == false)	// the ticket works in a safe zone only, the server does not answer elsewhere
+		{
+			if (this->GoToMapPoint(0, 135, 126, 4) == false || g_World.IsSafe(this->m_iMap, this->m_iX, this->m_iY) == false)
+			{
+				this->Log("no way to a safe zone for the ticket of %s", Event.strName.c_str());
+				return false;
+			}
+
+			iTicket = this->FindTicket(Event.iTicket);
+		}
+
 		bool bTalk = Event.iNpc == 0 || this->TalkTo(Event.iNpc);
 
 		for (int i = 0; i < 12 && bTalk == false; i++)	// Charon says so while the gate is still closed (41:53 ... 3)
@@ -2901,6 +2940,7 @@ bool CBot::VisitEvent()
 
 		this->Wait(1500);
 		int iAnswers = this->Count(iHead, iSub);
+		int iWaiting = this->Count(0xEF, 0x09);
 
 		if (Event.Type == EVENT_CHAOS_CASTLE)
 		{
@@ -2929,6 +2969,21 @@ bool CBot::VisitEvent()
 			return false;
 		}
 
+		if (bThere == false && iCode == (Event.Type == EVENT_DEVIL_SQUARE ? 8 : 11))	// CEventMapPoint::CheckEnterLimit
+		{
+			this->m_FullDay[Event.Type] = t.wDay;
+			this->Say("hết lượt " + Event.strName + " trong ngày");
+			this->CloseWindow();
+			return false;
+		}
+
+		if (bThere == false && this->Count(0xEF, 0x09) != iWaiting)
+		{
+			this->Say("chưa vào được " + Event.strName + ": còn trong party cũ, các thành viên không có mặt");
+			this->CloseWindow();
+			return false;
+		}
+
 		if (this->Check("Vào " + Event.strName, bThere, strText + (bThere ? "" : ", không vào được. " + this->m_strLastNotice)) == false)
 		{
 			this->CloseWindow();
@@ -2950,6 +3005,10 @@ bool CBot::VisitEvent()
 		{
 			this->m_iHoldX = 33;
 			this->m_iHoldY = 91;
+			SYSTEMTIME n;
+			GetLocalTime(&n);
+			int iLeft = (iNow + iStart - (n.wHour * 60 + n.wMinute) + 1440) % 1440;
+			this->m_dwFightOpen = GetTickCount() + (iLeft > 20 ? 0 : max(0, iLeft * 60 - n.wSecond)) * 1000;
 		}
 
 		this->EventHunt(Event, (Event.iOpen + Event.iDuration + 4) * 60000);

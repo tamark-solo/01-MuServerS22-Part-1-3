@@ -1113,11 +1113,14 @@ int CBot::ChooseSkill()
 			i64Sum += Hit.iDamage;
 		}
 
-		if (iHits > 0 || this->m_iWantedClass != 2 || this->CountItem(ITEMGET(4, 15)) > 0)	// a bow without arrows says nothing about the skill
+		// nobody in reach of a blow in the waiting room of Chaos Castle
+		bool bMeasured = iHits > 0 || (g_World.MapName(this->m_iMap).find("Chaos") == std::string::npos && (this->m_iWantedClass != 2 || this->NeedsAmmo() == false));
+
+		if (bMeasured)	// a bow without arrows says nothing about the skill
 		this->Check("Skill: đánh thật", iHits > 0, std::string(s_szClass[this->m_iWantedClass]) + " level " + Text(this->m_iLevel) + ", " + Skill.strName + " (" + Text(this->m_iFightSkill) + "): " + Text(this->m_iFightCasts) + " lần, " + Text(iHits) +
 			" hit, trung bình " + Num(iHits ? i64Sum / iHits : 0));
 
-		if (iHits == 0 && (this->m_iWantedClass != 2 || this->CountItem(ITEMGET(4, 15)) > 0))
+		if (iHits == 0 && bMeasured)
 		{
 			this->m_BadSkills.insert(this->m_iFightSkill);
 		}
@@ -1179,7 +1182,7 @@ void CBot::LearnSkills(bool bOnlyBag)
 			continue;
 		}
 
-		if (It == g_World.m_Skills.end() || bStronger || this->m_NoBook.count(Book.iSkill) || It->second.iClass[this->m_iWantedClass] == 0 || It->second.iClass[this->m_iWantedClass] > this->Evolution() ||
+		if (It == g_World.m_Skills.end() || bStronger || this->m_NoBook.count(Book.iSkill) || It->second.iClass[this->m_iWantedClass] == 0 || It->second.iClass[this->m_iWantedClass] > this->Evolution() || g_World.m_Items[iType].iClass[this->m_iWantedClass] > this->Evolution() ||
 			this->m_iLevel < max(It->second.iReqLevel, g_World.m_Items[iType].iReqLevel) || this->m_iStats[3] < max(It->second.iReqEne, g_World.m_Items[iType].iReqEne) || this->m_iStats[0] < g_World.m_Items[iType].iReqStr || this->m_iStats[1] < g_World.m_Items[iType].iReqDex ||
 			this->m_iStats[4] < g_World.m_Items[iType].iReqCmd)
 		{

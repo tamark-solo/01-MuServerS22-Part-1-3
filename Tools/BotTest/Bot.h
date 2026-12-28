@@ -285,7 +285,17 @@ public:
 	bool GoNear(int iMap, int x, int y, const std::function<bool()>& Seen);
 	bool EnterQuestArea(const WORLD_QUEST& Quest);
 	bool QuestGate(int iNpc, BYTE btSub, int iMap);
-	bool HuntFor(const std::set<int>& Classes, const std::function<bool()>& Done, int iMsec);
+	bool HuntFor(const std::set<int>& Classes, const std::function<bool()>& Done, int iMsec, const std::set<int>& Also = {});
+	bool IntoBarracks(int iMap);
+	bool CrywolfTown();
+	bool ToWerwolf();
+	bool FightNear(int iDistance);
+	bool MarchTo(int x, int y, int iMsec);
+	bool QuestRaid(int iQuest, const std::function<std::set<int>()>& Left);
+	bool FollowRaid(CBot* lpLeader, const std::function<bool()>& Done);
+	CBot* RaidToJoin(int iQuest = 0);
+	int RaidSize() const;
+	bool HelpRaid();
 	int SpendMaster(int iLimit, int iEach = 10);
 
 	// --- events for parties (Events.cpp)
@@ -395,9 +405,18 @@ public:
 	int m_iGearLevel;		// level of the last visit to the smiths
 	int m_iLabStep;
 	int m_iKills;
+	int m_iRaid = 0;		// leads a party into the Barracks of Balgass: 1 gathers it, 2 fights
+	int m_iRaidQuest = 0;
+	std::string m_strRaid;	// name of the leader this bot helps
+	DWORD m_dwRaid = 0;		// the last help, not one after the other
+	DWORD m_dwPkTry = 0;	// /pkclear is refused for 60 seconds after a fight between players
+	DWORD m_dwFightOpen = 0;	// Chaos Castle: nobody can be hit before the start
+	std::map<int, int> m_FullDay;	// event type -> day on which all entries are used
 	int m_iFear = 0;	// levels a bot looks lower after deaths, one less with every kill
 	int HuntLevel() const { return max(1, this->m_iLevel - this->m_iFear); }
-	int MaxMonster() const { int h = this->HuntLevel(); return h < 40 ? 4 + h * 3 / 5 : 28 + (h - 40) * 24 / 100; }	// what shop gear can stand: level 100 against 42, 200 against 66, 300 against 90
+	bool IsMaster() const { return this->m_iLevel >= 400 && this->Evolution() >= 3; }
+	int MinMonster() const { return this->IsMaster() ? 95 : 0; }	// Common.ini MonsterMinLevelFor3rdClassMLExp
+	int MaxMonster() const { int h = this->IsMaster() ? max(340, this->HuntLevel()) : this->HuntLevel(); return h < 40 ? 4 + h * 3 / 5 : 28 + (h - 40) * 24 / 100; }	// what shop gear can stand: level 100 against 42, 200 against 66, 300 against 90
 	DWORD m_dwDeath = 0;
 	DWORD m_dwRepair = 0;
 	DWORD m_dwGear = 0;
