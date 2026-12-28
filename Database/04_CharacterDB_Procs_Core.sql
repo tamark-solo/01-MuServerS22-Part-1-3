@@ -1832,7 +1832,7 @@ BEGIN
     SET NOCOUNT ON;
     IF NOT EXISTS (SELECT 1 FROM dbo.IGC_PersonalStore_Info WHERE name = @Name)
         INSERT INTO dbo.IGC_PersonalStore_Info (account, name, store_title) VALUES (@AccountID, @Name, '');
-    SELECT id FROM dbo.IGC_PersonalStore_Info WHERE name = @Name;
+    SELECT id, account, name, store_title FROM dbo.IGC_PersonalStore_Info WHERE name = @Name;
 END
 GO
 

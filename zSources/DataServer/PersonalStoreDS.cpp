@@ -820,6 +820,11 @@ PSTORE_INFO * CPersonalStoreDS::AddStore(char * szAccountID, char * szName)
 	qStore.GetAsString("store_title", Store.szTitle, sizeof(Store.szTitle));
 	qStore.Close();
 
+	// not in the dump: IGC_PersonalStore_AddStore of older databases returns the id alone. Without its name a first store stood
+	// nameless in the list and nobody could buy there until the DataServer read all stores again
+	strncpy_s(Store.szAccountID, szAccountID, _TRUNCATE);
+	strncpy_s(Store.szName, szName, _TRUNCATE);
+
 	Store.iOpen = 0;
 	Store.iOpenParam4C = 0;
 	Store.iCoinType = -1;
