@@ -33,7 +33,7 @@
 		<Map Number="3" File="03_Noria.att" />
 		<Map Number="4" File="04_Losttower.att" />
 		<Map Number="5" File="Null.att" />
-		<Map Number="6" File="06_Arena.att" /> <!-- 06_Arena_Org.att -->
+		<Map Number="6" File="06_Arena_Org.att" /> <!-- 06_Arena_Org.att = client; Last Man Standing needs 06_Arena.att -->
 		<Map Number="7" File="07_Atlans.att" />
 		<Map Number="8" File="08_Tarkan.att" />
 		<Map Number="9" File="09_DevilSquare.att" />

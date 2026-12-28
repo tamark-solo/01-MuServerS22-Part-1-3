@@ -43,7 +43,7 @@
 // STRICTLY NO COMMENTS INSIDE TAGS
 -->
 
-<CustomRanks Enabled="1" VipConditonMandatory="1" MeetAllConditions="0" DBRankPriority="0" Password="WErt$4t3">
+<CustomRanks Enabled="0" VipConditonMandatory="1" MeetAllConditions="0" DBRankPriority="0" Password="WErt$4t3">
 	<Rank MinLevel="0" MaxLevel="0" MinReset="0" MaxReset="0" VipType="1"  IWCLord="0" ImageName="Rank1.tga" />
 	<Rank MinLevel="0" MaxLevel="0" MinReset="0" MaxReset="0" VipType="2"  IWCLord="0" ImageName="Rank2.tga" />
 	<Rank MinLevel="0" MaxLevel="0" MinReset="0" MaxReset="0" VipType="3"  IWCLord="0" ImageName="Rank3.tga" />

@@ -1,6 +1,6 @@
 # Client Webzen 1.21.28.0 và server: còn khác nhau gì (2026-12-28)
 
-So tĩnh giữa `MuClient/Data` (`Lang.mpr`, `Data/Local/*.bmd`, `World*/*.att`), `unpacked_main.exe` và `MuServer/Data`, `zSources/GameServer`. Chưa sửa mục nào trong bảng dưới. Các lần so trước: [Feature_Coverage](Feature_Coverage_1.21.28.0.md), [Opcode_Audit](Opcode_Audit_1.21.28.0.md), [Client_ID_Audit](Client_ID_Audit_1.21.28.0.md).
+So tĩnh giữa `MuClient/Data` (`Lang.mpr`, `Data/Local/*.bmd`, `World*/*.att`), `unpacked_main.exe` và `MuServer/Data`, `zSources/GameServer`. Bảng dưới là các chỗ chưa sửa. Các lần so trước: [Feature_Coverage](Feature_Coverage_1.21.28.0.md), [Opcode_Audit](Opcode_Audit_1.21.28.0.md), [Client_ID_Audit](Client_ID_Audit_1.21.28.0.md).
 
 ## Còn khác
 
@@ -9,10 +9,7 @@ So tĩnh giữa `MuClient/Data` (`Lang.mpr`, `Data/Local/*.bmd`, `World*/*.att`)
 | Cao | Lệnh của chủ guild trên bản đồ Castle Siege | Gửi `DF:09` (`0x00CC1729`, 4 byte dữ liệu) | Dịch thành `43:02`, không có `case`, nên bỏ qua | `protocol.cpp`, `case C2S_CASTLESIEGE` |
 | Cao | Kho X-Shop, xác nhận trên món (`D2:0A`) | Có nút | Không có xử lý | mục C của [Feature_Coverage](Feature_Coverage_1.21.28.0.md) |
 | Vừa, cần chủ server chọn | Swell Life (48, 356, 360, 363) | `Duration` 3.600.000 (1 giờ) | `Energy / 10 + 60` giây | `Scripts/Skills/DarkKnight.lua`, `Slayer.lua`. Bộ dữ liệu server cũ (`35fa90b00`) cũng ghi 3.600.000, bản Part 1-3 đổi về 0; code server không đọc cột này. Không tìm thấy thông báo của Webzen về thời gian này |
-| Vừa | Địa hình Arena (map 6) | Sân thi đấu có lối ra phía bắc (62-65, 130) | `06_Arena.att` là bản IGC sửa: chặn 266 ô mà client cho đi, thêm khu cho Last Man Standing (đang tắt) | `Map/MapList.xml`; `06_Arena_Org.att` có sẵn và khớp client 100 % |
 | Vừa | Speed Server Plus: nhận thưởng (`10:02`) | Có cửa sổ | Có `SpeedServerPlus.xml` (tắt), không có code đọc | mục C của Feature_Coverage |
-| Nhẹ | Helper Plus, 10 bãi của Tormenta Island (141) | Khung bãi trong `MapSearchInfo.txt` | Khung lệch 1-4 ô, điểm vào lệch tới 9 ô; điểm bắt đầu săn giống nhau | `MuHelper.xml` `HuntAreaInfo` |
-| Nhẹ | Custom Rank | `CustomRank.bmd` `Enabled="0"` | `Enabled="1"` | `Plugins/CustomRank.xml` |
 | Nhẹ | Boss God of Darkness (794, 924), Swamp Monster (790), Pet of Swamp (791, 792), Water Monster (793), Evomon (681, 690), Cent (763) | `monsterskill.bmd`: 3-8 chiêu | 1-6 chiêu | `Monsters/Skills/Monster_Skill.xml`; dump server cũng vậy với 791, 792 |
 | Nhẹ | Devias: 74 ô | Tường | Đi được, vùng an toàn | `02_Devias.att` |
 | Nhẹ | Nixies Lake: 18 ô quanh (20-23, 231-236) | Đi được | Tường | `113_NixieLake.att` |
@@ -20,20 +17,25 @@ So tĩnh giữa `MuClient/Data` (`Lang.mpr`, `Data/Local/*.bmd`, `World*/*.att`)
 | Nhẹ | Pharaoh (2499), map 199 | Không có tên | Có quái | map riêng của IGC |
 | Cố ý | Số bình máu mỗi ô | 3 | 50 | xem Feature_Coverage mục D |
 
-**Chữ tiếng Anh lệch bản gốc Webzen** (`Text(kor).txt`, so ký hiệu `%d`/`%s` của 6.511 câu, 13 câu khác):
+## Đã sửa (28/12, chiều)
 
-- 2036 (nhắc nghỉ chơi): `main.exe` không truyền số (`0x00FD0ECC`), câu tiếng Anh có `%d` nên hiện số rác.
-- 2384 (Illusion Temple): bản gốc không có số, câu tiếng Anh có `%d`.
-- 4341 (Conflict Area): `main.exe` truyền số exp thêm (`0x009B9662`), câu tiếng Anh mất `%d`.
-- 2921 (người tặng quà): bản gốc `%s`, tiếng Anh `%d`, nên hiện số thay cho tên.
-- 2331, 1783: thiếu số so với bản gốc. 2584, 2867, 3319, 3320, 3759, 3760: không thấy chỗ dùng.
-- Câu 1 có `%s` thừa so với bản Hàn nhưng `0x00FCF40A` có truyền tên tài khoản: đúng.
+Đã thử trên server riêng, chưa cài lên `C:\MuServer`, chưa phát hành client.
 
-**Lỗi gõ chỉ có ở server:** `LabyrinthOfDimension.xml`, tầng 21 và 31: hệ số `HP` và `Level` là 2.0 và 3.0, các tầng quanh đó là 2.9 / 3.1 và 3.9 / 4.1.
+| Chỗ | Trước | Nay | Đã thử |
+| :--- | :--- | :--- | :--- |
+| Địa hình Arena (map 6), `Map/MapList.xml` | `06_Arena.att` (bản IGC sửa cho Last Man Standing): từ chỗ dịch chuyển tới chỉ đi được 375 ô | `06_Arena_Org.att`, trùng client: 8.895 ô. Sân bóng 588 ô, NPC và khu an toàn không đổi | 4 bot: bản cũ bị kéo lại ở (64, 133), log `Can not Move Position Attr[8]`; bản mới đi qua lối bắc tới (48, 57) và quay về, 0 lần bị kéo |
+| Helper Plus, 10 bãi Tormenta Island, `MuHelper.xml` | Khung lệch 1-4 ô, điểm vào lệch tới 9 ô | Theo `MapSearchInfo.txt` | 350/350 bãi trùng client; mọi điểm của map 141 đi tới được từ cổng; server nạp đủ 350 bãi. Chưa chạy Helper Plus thật |
+| Mê cung tầng 21, 31, `LabyrinthOfDimension.xml` (chỉ có ở server) | `HP` và `Level` 2.0 và 3.0 | 3.0 và 4.0, giữa 2.9 / 3.1 và 3.9 / 4.1 | 2 bot vào mê cung và sang khu khác bình thường; chưa lên tới tầng 21. `ReBalanceMonster` nhân `HP` vào máu quái, `Level` không có code đọc |
+| Custom Rank, `Plugins/CustomRank.xml` | Server bật, client tắt | Tắt cả hai. Đây là tính năng của IGC (biểu tượng theo cấp VIP), không phải của Webzen | Bot vào game bình thường |
+| 12 câu trong `Text(kor).txt` của `Lang.mpr` | `%d`/`%s` khác bản gốc Webzen | Cùng ký hiệu với bản gốc | Client mở tới màn hình chọn server; 144 file còn lại trong gói không đổi |
+
+- Muốn bật Last Man Standing thì phải đổi lại `06_Arena.att`: 10 phòng của event chỉ có trên bản đó, còn trong client chỗ ấy là tường.
+- 6 câu có dùng trong `main.exe`: 1783, 2036, 2331, 2384, 2921, 4341. 6 câu không thấy chỗ dùng: 2584, 2867, 3319, 3320, 3759, 3760.
+- Câu 1 có `%s` thừa so với bản Hàn nhưng `0x00FCF40A` có truyền tên tài khoản: đúng, giữ nguyên.
 
 ## Khớp
 
-- **Địa hình:** 83 file `.att` của server đang dùng so từng ô với client (tường, vùng an toàn): chỉ Arena, Devias, Nixies Lake lệch ở chỗ đi tới được; Red Smoke Icarus lệch 551 ô ở rìa bản đồ.
+- **Địa hình:** 83 file `.att` của server đang dùng so từng ô với client (tường, vùng an toàn): chỉ Arena (đã sửa), Devias, Nixies Lake lệch ở chỗ đi tới được; Red Smoke Icarus lệch 551 ô ở rìa bản đồ.
 - **Cổng:** 630 cổng, chỉ 8 cổng ghi đảo StartY/EndY, cùng một vùng. **Dịch chuyển:** 76 điểm, cùng level, giá, cổng. `MoveLevel.xml` chỉ dùng cho kỹ năng gọi đồng đội của Dark Lord và dịch chuyển vợ chồng, không chặn dịch chuyển thường.
 - **Quái và NPC:** mọi quái được đặt đều có tên ở client, trừ Pharaoh. 348/350 bãi Helper Plus có quái đúng nguyên tố của client; hai bãi còn lại client ghi toạ độ rỗng.
 - **Vật phẩm:** 4.974 món khớp mọi cột chỉ số, yêu cầu, class và kích thước của đồ đeo được; chỉ khác vài cờ của đồ không đeo (Jewel of Chaos, Seal, hộp). **Kỹ năng:** 970 kỹ năng, 47 cột khớp, trừ `Duration` của Swell Life.

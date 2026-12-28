@@ -163,7 +163,7 @@
 		<Event Floor="18" HP="2.7" DamageMin="4.9" DamageMax="4.9" Defense="6.1" Level="2.7" ExpLevel="0.0" />
 		<Event Floor="19" HP="2.8" DamageMin="5.1" DamageMax="5.1" Defense="6.4" Level="2.8" ExpLevel="0.0" />
 		<Event Floor="20" HP="2.9" DamageMin="5.3" DamageMax="5.3" Defense="6.7" Level="2.9" ExpLevel="0.0" />
-		<Event Floor="21" HP="2.0" DamageMin="5.5" DamageMax="5.5" Defense="7.0" Level="2.0" ExpLevel="0.0" />
+		<Event Floor="21" HP="3.0" DamageMin="5.5" DamageMax="5.5" Defense="7.0" Level="3.0" ExpLevel="0.0" />
 		<Event Floor="22" HP="3.1" DamageMin="5.7" DamageMax="5.7" Defense="7.2" Level="3.1" ExpLevel="0.0" />
 		<Event Floor="23" HP="3.2" DamageMin="5.9" DamageMax="5.9" Defense="7.4" Level="3.2" ExpLevel="0.0" />
 		<Event Floor="24" HP="3.3" DamageMin="6.1" DamageMax="6.1" Defense="7.6" Level="3.3" ExpLevel="0.0" />
@@ -173,7 +173,7 @@
 		<Event Floor="28" HP="3.7" DamageMin="6.9" DamageMax="6.9" Defense="8.4" Level="3.7" ExpLevel="0.0" />
 		<Event Floor="29" HP="3.8" DamageMin="7.1" DamageMax="7.1" Defense="8.6" Level="3.8" ExpLevel="0.0" />
 		<Event Floor="30" HP="3.9" DamageMin="7.3" DamageMax="7.3" Defense="8.8" Level="3.9" ExpLevel="0.0" />
-		<Event Floor="31" HP="3.0" DamageMin="7.5" DamageMax="7.5" Defense="9.0" Level="3.0" ExpLevel="0.0" />
+		<Event Floor="31" HP="4.0" DamageMin="7.5" DamageMax="7.5" Defense="9.0" Level="4.0" ExpLevel="0.0" />
 		<Event Floor="32" HP="4.1" DamageMin="7.7" DamageMax="7.7" Defense="9.1" Level="4.1" ExpLevel="0.0" />
 		<Event Floor="33" HP="4.2" DamageMin="7.9" DamageMax="7.9" Defense="9.2" Level="4.2" ExpLevel="0.0" />
 		<Event Floor="34" HP="4.3" DamageMin="8.1" DamageMax="8.1" Defense="9.3" Level="4.3" ExpLevel="0.0" />
