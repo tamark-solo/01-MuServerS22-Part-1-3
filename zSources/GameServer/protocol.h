@@ -4659,7 +4659,7 @@ public:
 	void CGReqDoUsePopupType(int aIndex);
 	void GCSendEventBanner(int aIndex, int iBannerType);
 
-	void GCSendRareItemPriceInfo(int aIndex);
+	void GCSendRareItemPriceInfo(int aIndex, int iFixedPrice = 0);	// iFixedPrice: price of the jewels in a shop with a fixed price (Shop.cpp)
 	void GCSendDisableReconnect(int aIndex);
 	bool PacketCheckTime(int aIndex);
 	void GCSendDisableReconnectSystem(int aIndex);

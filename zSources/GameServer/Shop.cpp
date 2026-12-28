@@ -40,6 +40,7 @@ void CShop::Init()
 	memset(this->ItemCount, 0, sizeof(this->ItemCount));
 	memset(this->TabName, 0, sizeof(this->TabName));
 	this->TabCount = 0;
+	this->FixedPrice = 0;
 	memset(this->ShopInventoryMap, 0, sizeof(this->ShopInventoryMap));
 
 	for (int i = 0; i < MAX_SHOP_TAB; i++)
@@ -272,6 +273,8 @@ BOOL CShop::LoadShopItem(char* filename)
 		g_Log.MsgBox("Failed to load %s file! (%s", filename, res.description());
 		return FALSE;
 	}
+
+	this->FixedPrice = max(0, file.child("Shop").attribute("Price").as_int(0));
 
 	int tab = 0;
 
@@ -693,7 +696,24 @@ void CShopMng::GCShopOpenSend(LPOBJ lpObj, SHOP_DATA * lpShopData)
 	memcpy(SendByte, &pMsg, sizeof(pMsg));
 	memcpy(&SendByte[sizeof(pMsg)], lpShop->SendItemData[0], lpShop->SendItemDataLen[0]);
 
+	this->SendShopPrices(lpObj, lpShopData);
 	IOCP.DataSend(aIndex, SendByte, iSize);
+}
+
+// The client computes the prices it shows and refuses a purchase over the carried zen, but the prices of the jewels come from FA:A4: a
+// shop with a fixed price sends them with that price, the first shop without one or the end of the shop window (lpShopData NULL, see
+// CGCloseWindow and gObjSecondProc) puts the normal prices back
+void CShopMng::SendShopPrices(LPOBJ lpObj, SHOP_DATA * lpShopData)
+{
+	int iPrice = (lpShopData != NULL) ? lpShopData->m_ShopData.FixedPrice : 0;
+
+	if (iPrice == 0 && lpObj->m_PlayerData->m_bFixedShopPrice == false)
+	{
+		return;
+	}
+
+	lpObj->m_PlayerData->m_bFixedShopPrice = (iPrice > 0);
+	GSProtocol.GCSendRareItemPriceInfo(lpObj->m_Index, iPrice);
 }
 
 // S22 IGC.GameServer_R_dump.exe sub_140620C40: the item list of a tab of the shop the player talks to (C1:A0 from the client main

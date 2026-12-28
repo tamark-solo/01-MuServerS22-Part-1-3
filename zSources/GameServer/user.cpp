@@ -247,6 +247,7 @@ void USER_DATA::Init(bool VipReset)
 	this->m_iGrandResets = 0;
 	memset(this->m_iGrandResetReward, 0, sizeof(this->m_iGrandResetReward));
 	this->m_bShopCommand = false;
+	this->m_bFixedShopPrice = false;
 	this->m_iMonStat = 0;
 	this->m_iPCR = 0;
 	this->m_iLVLB = 0;
@@ -21010,6 +21011,11 @@ void gObjSecondProc()
 				gObjExclusiveEquipBuffProc(lpObj);	 // dump 1406A3980 (LW / LM buffs 376 / 384)
 				gObjUseSkill.LugardBuffCheck(lpObj); // dump 1406A8210
 				g_IceWindValley.UserSecondProc(lpObj);
+
+				if (lpObj->m_PlayerData->m_bFixedShopPrice == true && (lpObj->m_IfState.use == 0 || lpObj->m_IfState.type != 3))	// the shop was closed without CGCloseWindow
+				{
+					g_ShopMng.SendShopPrices(lpObj, NULL);
+				}
 
 				// dump 1406876E4: an open personal store (or off-trade store) out of the zones it is allowed in is closed, text 804
 				if (lpObj->m_PlayerData->m_bPStoreOpen == true && g_PersonalStore.CheckOffTradeZone(lpObj->m_Index, (lpObj->m_bOff == true) ? 1 : 0) == false)

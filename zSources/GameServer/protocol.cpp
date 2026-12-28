@@ -6755,8 +6755,9 @@ void GameProtocol::CGBuyRequestRecv(PMSG_BUYREQUEST * lpMsg, int aIndex)
 
 	// dump 1405DD0EF..1405DD25A: 64-bit price with the store tax on top, x3 on the Arca Battle server
 	int iTaxRate = g_CastleSiegeSync.GetTaxRateStore(lpObj->m_Index);
-	INT64 i64TaxMoney = (INT64)(lpShopItem->m_BuyMoney * (UINT64)iTaxRate / 100);
-	INT64 i64StoreTaxMoney = (INT64)lpShopItem->m_BuyMoney + i64TaxMoney;
+	UINT64 i64Price = (lpShopData->m_ShopData.FixedPrice > 0) ? (UINT64)lpShopData->m_ShopData.FixedPrice : lpShopItem->m_BuyMoney;	// <Shop Price>, not in the dump
+	INT64 i64TaxMoney = (INT64)(i64Price * (UINT64)iTaxRate / 100);
+	INT64 i64StoreTaxMoney = (INT64)i64Price + i64TaxMoney;
 
 	if ( g_ArcaBattle.IsArcaBattleServer() == 1 && i64StoreTaxMoney > 0 )
 	{
@@ -6841,7 +6842,7 @@ void GameProtocol::CGBuyRequestRecv(PMSG_BUYREQUEST * lpMsg, int aIndex)
 				return;
 			}
 
-			INT64 i64BuyMoney = (INT64)lpShopItem->m_BuyMoney;
+			INT64 i64BuyMoney = (INT64)i64Price;
 
 			lpObj->m_PlayerData->Money = (int)(lpObj->m_PlayerData->Money - i64StoreTaxMoney);
 			g_CastleSiegeSync.AddTributeMoney((int)i64TaxMoney);
@@ -6901,7 +6902,7 @@ void GameProtocol::CGBuyRequestRecv(PMSG_BUYREQUEST * lpMsg, int aIndex)
 
 		if ( pResult.Count > 0 )
 		{
-			INT64 i64BuyMoney = (INT64)lpShopItem->m_BuyMoney * pResult.Count;
+			INT64 i64BuyMoney = (INT64)i64Price * pResult.Count;
 
 			pResult.Result = 0;
 			lpObj->m_PlayerData->Money = (int)(lpObj->m_PlayerData->Money - pResult.Count * i64StoreTaxMoney);
@@ -6941,7 +6942,7 @@ void GameProtocol::CGBuyRequestRecv(PMSG_BUYREQUEST * lpMsg, int aIndex)
 		return;
 	}
 
-	INT64 i64BuyMoney = (INT64)lpShopItem->m_BuyMoney;
+	INT64 i64BuyMoney = (INT64)i64Price;
 
 	lpObj->m_PlayerData->Money = (int)(lpObj->m_PlayerData->Money - i64StoreTaxMoney);
 	g_CastleSiegeSync.AddTributeMoney((int)i64TaxMoney);
@@ -17112,6 +17113,7 @@ void GameProtocol::CGCloseWindow(int aIndex)
 		{
 			gObj[aIndex].TargetNpcNumber = -1;
 			gObj[aIndex].m_PlayerData->m_bShopCommand = false;	// dump CGCloseWindow: the HuntShopCMD shop
+			g_ShopMng.SendShopPrices(&gObj[aIndex], NULL);
 		}
 
 		if ( gObj[aIndex].m_IfState.type == 1 )
@@ -26207,7 +26209,7 @@ BYTE GameProtocol::EnterITRCheckUser(int iIndex, int& TroubleUserIndex)
 	return 0;
 }
 
-void GameProtocol::GCSendRareItemPriceInfo(int aIndex)
+void GameProtocol::GCSendRareItemPriceInfo(int aIndex, int iFixedPrice)
 {
 	PMSG_RAREITEMPIRCESEND pMsg;
 	memset(&pMsg, 0, sizeof(pMsg));
@@ -26226,6 +26228,20 @@ void GameProtocol::GCSendRareItemPriceInfo(int aIndex)
 	pMsg.iElementalRuneBuyPrice = g_ConfigRead.itemPrices.iElementalRuneBuyPrice;
 	pMsg.iElementalRuneSellPrice = g_ConfigRead.itemPrices.iElementalRuneSellPrice;
 	memcpy(pMsg.fValueMultiplier, g_ConfigRead.itemPrices.fValueMultiplier, sizeof(pMsg.fValueMultiplier));
+
+	if (iFixedPrice > 0)
+	{
+		pMsg.iJewelOfBlessPrice = iFixedPrice;
+		pMsg.iJewelOfSoulPrice = iFixedPrice;
+		pMsg.iJewelOfChaosPrice = iFixedPrice;
+		pMsg.iCrestOfMonarchPrice = iFixedPrice;
+		pMsg.iJewelOfCreationPrice = iFixedPrice;
+		pMsg.iLochFeatherPrice = iFixedPrice;
+		pMsg.iWereRabbitEggPrice = iFixedPrice;
+		pMsg.iJewelOfGuardianPrice = iFixedPrice;
+		pMsg.iJewelOfLifePrice = iFixedPrice;
+		pMsg.iElementalRuneBuyPrice = iFixedPrice;
+	}
 
 	IOCP.DataSend(aIndex, (LPBYTE)&pMsg, sizeof(pMsg));
 }

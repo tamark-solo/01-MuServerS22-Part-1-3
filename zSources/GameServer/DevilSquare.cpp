@@ -1096,7 +1096,7 @@ UINT64 CDevilSquare::gObjMonsterExpSingle(LPOBJ lpObj, LPOBJ lpTargetObj, int dm
 
 			// the experience is added by gObjLevelUp / MasterLevelUp (dump 14066884B / 140527C9D)
 
-			lpObj->m_nEventExp += exp;
+			lpObj->m_nEventExp = (int)min((INT64)lpObj->m_nEventExp + exp, (INT64)INT_MAX);	// not in the dump: raised rates
 
 			if (gObjLevelUp(lpObj, exp, lpTargetObj->Class, "Devil Square Monster (Single)") == false)
 			{
@@ -1368,7 +1368,7 @@ void CDevilSquare::gObjExpParty(LPOBJ lpObj, LPOBJ lpTargetObj, int AttackDamage
 
 							// the experience is added by gObjLevelUp / MasterLevelUp (dump 14066884B / 140527C9D)
 
-							lpPartyObj->m_nEventExp += exp;
+							lpPartyObj->m_nEventExp = (int)min((INT64)lpPartyObj->m_nEventExp + exp, (INT64)INT_MAX);
 
 							if ( gObjLevelUp(lpPartyObj, exp, lpTargetObj->Class, "Devil Square Monster (Party)") == false )
 							{

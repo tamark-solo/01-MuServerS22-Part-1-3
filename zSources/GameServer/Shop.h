@@ -37,6 +37,7 @@ public:
 	int SendItemDataLen[MAX_SHOP_TAB];
 	int TabCount;	// dump CShop +48 (vector of the tab names): the tabs with items
 	char TabName[MAX_SHOP_TAB][MAX_SHOP_TAB_NAME];	// <Tab Name>
+	int FixedPrice;	// <Shop Price>: zen for each item of the shop, 0 = the price of the item (not in the dump, for the test shop)
 };
 
 #pragma pack (1)
@@ -121,6 +122,7 @@ public:
 	void GCShopOpenSend(OBJECTSTRUCT * lpObj, SHOP_DATA * lpShopData);	// talk answer with the tabs + item list of tab 1 (dump 1405DAE50 / ManagementProc 458)
 	void CGReqShopItemList(PMSG_REQ_SHOP_ITEM_LIST * lpMsg, int aIndex);
 	void SetShopNpcs();
+	void SendShopPrices(OBJECTSTRUCT * lpObj, SHOP_DATA * lpShopData);	// jewel prices the client shows in a shop with a fixed price
 	void NpcSpeakProc(OBJECTSTRUCT * lpNpc);
 
 private:

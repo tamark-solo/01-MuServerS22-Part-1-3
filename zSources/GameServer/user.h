@@ -1523,6 +1523,7 @@ public:
 	WORD  m_wAddLeadership;
 	int   m_iGrandResets;
 	int   m_iGrandResetReward[MAX_GRANDRESET_REWARD];	// dump PlayerData +73320..+73340: GrandResetCMD Nexus rewards (ResetCommand.h), DataServer C3:12
+	bool  m_bFixedShopPrice;	// the client has the prices of a shop with a fixed price (CShopMng::SendShopPrices)
 	bool  m_bShopCommand;	// dump PlayerData +72384: shop opened by HuntShopCMD, the shop requests take the shop without NPC
 	int   m_iMonStat;
 	int   m_iPCR;

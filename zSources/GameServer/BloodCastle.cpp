@@ -2103,7 +2103,8 @@ bool CBloodCastle::AddExperience(int iIndex, int iEXP)
 	if ( iEXP > 0 )
 	{
 		this->m_BridgeData[gObj[iIndex].m_cBloodCastleIndex].m_UserData[gObj[iIndex].m_cBloodCastleSubIndex].m_iEXP += iEXP;
-		gObj[iIndex].m_iBloodCastleEXP += iEXP;
+		// not in the dump: with raised rates the sum goes over 2^31 and a negative one counts as "did not play" for the reward
+		gObj[iIndex].m_iBloodCastleEXP = (int)min((INT64)gObj[iIndex].m_iBloodCastleEXP + iEXP, (INT64)INT_MAX);
 	}
 
 	return true;

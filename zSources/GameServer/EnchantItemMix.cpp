@@ -385,8 +385,9 @@ void CEnchantItemMix::CGReqEnchantItemMixButtonClick(PMSG_REQ_ENCHANT_ITEM_MIX *
 		lpMsg->btMainPos, lpMsg->btItemCount);
 
 	// not in the dump: its mix functions return without an answer for a worn out item (durability 0), the player only sees that
-	// the button does nothing. A pentagram may be at 0
+	// the button does nothing. A pentagram may be at 0, and feathers, wing cores and their patterns have no durability at all (ItemList 0)
 	if (lpMsg->btMainPos < MAIN_INVENTORY_SIZE && lpObj->pInventory[lpMsg->btMainPos].IsItem() == TRUE &&
+		(ItemAttribute[lpObj->pInventory[lpMsg->btMainPos].m_Type].Durability > 0 || ItemAttribute[lpObj->pInventory[lpMsg->btMainPos].m_Type].MagicDurability > 0) &&
 		lpObj->pInventory[lpMsg->btMainPos].m_Durability < 1.0f && g_PentagramSystem.IsPentagramItem(&lpObj->pInventory[lpMsg->btMainPos]) == false)
 	{
 		GSProtocol.GCServerMsgStringSend("This item is worn out, repair it first.", aIndex, 1);
