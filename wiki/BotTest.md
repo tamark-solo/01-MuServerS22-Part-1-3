@@ -159,7 +159,7 @@ Mã trong `Events.cpp`, chạy bằng `-lab 1 -step 7` trên server riêng (`-sk
 | 27/12 18:11-18:18 | Bản sao dữ liệu server thật, exe `gsout17` (GameServer_EXE lỗi 27) | 24, level 14-190 | 1.710 lần kiểm; 87 lượt thoát, 0 dòng `WSASend` / `Packet encrypt failed` / `DBInfoLoad flag`, SQL 0 lỗi. Sai do bot: Charon chưa mở cổng vì server riêng khởi động đúng 5 phút trước giờ; đánh quái từ khu an toàn Crywolf vì bot đọc bản đồ `34_Crywolf_Occupied.att` (đã sửa, nay đọc `34_Crywolf.att`) |
 
 | 28/12 07:58-08:55 | Ba cụm server riêng, exe `gsout18` tới `gsout20`, database sao chép | tới 68 cùng lúc | Event, tỷ lệ ép, shop test, điểm theo class: xem hai mục dưới |
-| 28/12 11:38-14:02 | Server thật, exe `547b0ddb` (người quản trị chạy) | 24, level 109-338 tới 164-382 | 83.901 / 13. Một lỗi server: bông tai mất sau khi vào lại ([GameServer_EXE](GameServer_EXE.md) lỗi 33). 12 lần còn lại không phải lỗi server: cung thủ hết tên giữa bài thử kỹ năng (6), Gun Crusher đánh trượt hoặc quái bị người khác hạ (3), bày bán Dinorant đang cưỡi, đeo sách cùng gậy hai tay, ép +14 món Imperial thuộc set cổ. DataServer 0 lỗi SQL, không server nào văng |
+| 28/12 11:38-14:02 | Server thật, exe `547b0ddb` (người quản trị chạy) | 24, level 109-338 lên 295-382 | 83.901 / 13. Một lỗi server: bông tai mất sau khi vào lại ([GameServer_EXE](GameServer_EXE.md) lỗi 33). 12 lần còn lại không phải lỗi server: cung thủ hết tên giữa bài thử kỹ năng (6), Gun Crusher đánh trượt hoặc quái bị người khác hạ (3), bày bán Dinorant đang cưỡi, đeo sách cùng gậy hai tay, ép +14 món Imperial thuộc set cổ. DataServer 0 lỗi SQL, không server nào văng |
 
 **28/12, tỷ lệ ép đo bằng bot (9.655 lần ép các công thức dưới 100 %):** mọi mức đều khớp tỷ lệ đặt trong server, lệch lớn nhất theo nhóm 1,4 độ lệch chuẩn. Lệnh đo: `-lab 1 -step 0 -tries 200`.
 
@@ -213,7 +213,7 @@ Mã trong `Events.cpp`, chạy bằng `-lab 1 -step 7` trên server riêng (`-sk
 - Marlon đứng ở Atlans 1 thì nhân vật trên level 220 không dịch chuyển thẳng tới được (cổng Atlans 1 giới hạn level 50-220).
 - **Đã sửa bot (28/12):** tự sửa đồ (`37 FF 01`, trả lời `4B` mang số zen còn lại, từ level 50), mua lại đồ khi thiếu, mua ở cả Elbeland (vũ khí của Summoner, Alchemist, Gun Crusher), cộng điểm theo class, `/pkclear`, không đánh từ khu an toàn, bỏ bẫy và Vulcanus, chọn quái theo `MaxMonster()` (level 100 đánh quái tới 42, 200 tới 66, 300 tới 90) và lùi xa hơn sau mỗi lần chết.
 - **Đã sửa bot (28/12, sau 10:00):** không nhắm vào chính mình trong Chaos Castle (ai cũng mặc đồ giống nhau), đứng ở (33,91) giữa hai hố của sàn (`g_btCastleCenterHollowZoneMapXY`) và chỉ đi ra khi quanh mình đã trống, sửa đồ trước khi vào event, cung thủ không đeo khiên vào chỗ của tên.
-- **Bot còn làm chưa đúng (28/12):** bài thử kỹ năng không kiểm còn tên hay không; nhân vật level 230-240 (LM, DW, LW) vẫn sang Crywolf đánh Scout level 97, nên chiếm khoảng 100 trong 204 lần chết; ở Devil Square 1 cả 20 lượt vào đều chết trước khi hết giờ.
+- **Bot còn làm chưa đúng (28/12):** bài thử kỹ năng không kiểm còn tên hay không; nhân vật level 230-240 (LM, DW, LW) vẫn sang Crywolf đánh Scout level 97, nên chiếm khoảng 100 trong 204 lần chết; ở Devil Square 1 cả 20 lượt vào đều chết trước khi hết giờ, ở Blood Castle 1 là 18 trong 20.
 - **Đo trên bản sao dữ liệu sáng 28/12, 24 bot, khoảng 5 phút đầu:** bot cũ hạ 1 quái, chết 54 lần; bot mới cùng `Chia-Lai-Diem-Bot.sql` hạ 151 quái, chết 7 lần, 2.055 lần kiểm đều đúng.
 - Ngọc Bless, Soul không dùng cho nhẫn và dây chuyền (`IsNotApplyJewelToItems`), Goblin trả mã 1.
 
