@@ -102,6 +102,27 @@ Boss đứng sẵn ở map và hồi sinh theo giờ tính từ lúc bị hạ; 
 - Túi quà của Devil Square và Blood Castle do `Tools/build_event_rewards.py` ghi ra. Đổi tỷ lệ trong script rồi chạy lại, không sửa tay file túi.
 - **Thử trên server riêng:** 16 class x 7 khu, 1.600 trận mỗi khu, khoảng 60.800 lần quay: tỷ lệ từng loại lệch dưới 1,3 điểm %, không có món sai class, socket hay sai số lượng. Lịch đúng ở cả 1.440 phút trong ngày; 24 phép thử đếm trận và điểm đều đúng; mỗi loại hộp mở 2.000 lần, lần nào cũng đủ Ruud. Chưa thử: vào khu bằng client thật, lấy đồ ra khỏi Gremory Case qua DataServer.
 
+## Quái Devil Square theo mốc level (2026-12-28)
+
+**Nguồn:**
+
+- Client `1.21.28.0`, `Lang.mpr`: `EventMapLevel.txt` và `Text(kor).txt` 2446-2463 cho Blood Castle, Devil Square, Chaos Castle, Doppelganger cùng một bảng level: 50-399, 400-799, 800-1099, 1100-1299, 1300-1499, 1500-1699, từ 1700. Illusion Temple (6482-6486): 180-399, 400-799, 800-1499, 1500-1699, từ 1700. File của server khớp cả năm event.
+- Webzen, trang 425 (Season 21-1, "Entry Level, Balance Changes"): khi đổi bảng level này thì quái của event được cân lại theo mốc level. Trang không ghi tên quái, và client cũng không có danh sách quái của từng khu.
+- `MonsterList.xml` cho thấy thang đã cân: quái Blood Castle và Chaos Castle mốc 1 level 80-98, mốc 2 level 102-152, mốc 3 level 410-461, mốc 4 level 470-535, mốc 5 level 750-829, mốc 6 level 950-1000, mốc 7 level 1150-1210. File Devil Square của bộ gốc vẫn trỏ tới số quái cũ, nên khu 1 nhận quái Blood Castle 4, 5, 7 đã tăng sức và khu 2 nhận quái Crywolf đã tăng sức.
+
+| Khu | Trước | Nay | Lý do |
+|---|---|---|---|
+| 1, phút 5-14 | Magic Skeleton `118` (level 530), Red Skeleton Knight `123` (790) | `89` (98), `88` (93) | cùng tên trong client, bản của mốc 50-399 |
+| 1, phút 12-20 | Dark Skull Soldier `121` (770) | `86` (85) | như trên |
+| 1, trùm phút 15, 5 con | Giant Ogre `141` (level 1186, đánh 40.000) | `87` (88, đánh 408-443) | như trên |
+| 2, phút 5-14 | Soram `341` (470, quái Crywolf) | Soram `317` (134) | cùng tên trong client |
+| 2, phút 0-7 | Ballista `348` (470, máy bắn đá Crywolf) | Berserker Warrior `437` (123) | suy luận: cùng họ với Sapi Queen `439` đang ở khu này |
+| 2, đứng sẵn | Death spirit `345` (480, quái Crywolf) | Dreadfear `436` (119) | suy luận: như trên |
+| 3, đứng sẵn | Cavalry Captain `517`, Knight Commander `514` (level 1, HP 650, quái Imperial Guardian) | Blood Soldier `779` (117), Necron `780` (125) | suy luận: hai con này đã có trong đợt quái theo phút của chính khu 3, và không mạnh hơn quái đứng sẵn của khu 4 |
+
+- **Khu 3 khó hơn trước:** 70 con đứng sẵn từng là quái level 1, nay level 117-125. Kết quả thử: [BotTest](BotTest.md), mục "Devil Square sau khi đổi quái".
+- **Giữ nguyên khu 4-7** và phần còn lại của khu 2-3: không có nguồn nào ghi quái của các khu này. Chúng yếu hơn Blood Castle cùng mốc (khu 5: level 170-380 so với 750-800), nên dễ hơn chứ không chặn người chơi.
+
 ## Blood Castle làm lại (2026-12-26)
 
 - **Lịch:** 24 trận mỗi ngày, bắt đầu phút 10 mỗi giờ, mở cửa phút 5, đánh 15 phút. Không trùng Devil Square (cửa mở phút 35). Giới hạn vào cửa 24, VIP cũng 24.

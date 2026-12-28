@@ -2427,6 +2427,11 @@ void CBot::GearUp()
 					continue;
 				}
 
+				if (Item.iType / 512 == 6 && this->m_Bag.count(0) && AmmoOf(this->m_Bag[0].iType) != 0)	// the other hand of a bow is for its arrows
+				{
+					continue;
+				}
+
 				int iOld = this->m_Bag.count(iSlot) ? this->GearScore(this->m_Bag[iSlot]) : 0;
 				int iSame = List.count(iSlot) ? this->ItemScore(List[iSlot].iType, List[iSlot].iLevel, List[iSlot].iOption) : 0;
 
@@ -2593,6 +2598,7 @@ void CBot::GearUp()
 // fights whatever comes, and goes forward when nothing is near
 void CBot::EventHunt(const WORLD_EVENT& Event, int iMsec)
 {
+	DWORD dwNear = GetTickCount();	// Chaos Castle: the last time somebody stood in the middle
 	DWORD dwStart = GetTickCount();
 	int iMap = this->m_iMap;
 	std::map<int, DWORD> Ignore;
@@ -2684,12 +2690,12 @@ void CBot::EventHunt(const WORLD_EVENT& Event, int iMsec)
 			VIEW_OBJECT& Object = Pair.second;
 			bool bEnemy = Event.Type == EVENT_CHAOS_CASTLE || Object.bPlayer == false || (Event.Type == EVENT_TEAMS && this->m_Friends.count(Object.strName) == 0 && std::find(this->m_Party.begin(), this->m_Party.end(), Object.strName) == this->m_Party.end());
 
-			if (bEnemy == false || Object.bNpc || Object.bDead || Object.iClass == 232 || (Object.iClass >= 658 && Object.iClass <= 668) || (Ignore.count(Object.iIndex) && GetTickCount() - Ignore[Object.iIndex] < 20000) || this->Distance(Object.x, Object.y) > 12)
+			if (bEnemy == false || Object.strName == this->m_strName || Object.bNpc || Object.bDead || Object.iClass == 232 || (Object.iClass >= 658 && Object.iClass <= 668) || (Ignore.count(Object.iIndex) && GetTickCount() - Ignore[Object.iIndex] < 20000) || this->Distance(Object.x, Object.y) > 12)
 			{
 				continue;
 			}
 
-			if (this->m_iHoldX > 0 && max(abs(Object.x - this->m_iHoldX), abs(Object.y - this->m_iHoldY)) > 14)
+			if (this->m_iHoldX > 0 && max(abs(Object.x - this->m_iHoldX), abs(Object.y - this->m_iHoldY)) > ((Event.Type == EVENT_CHAOS_CASTLE && GetTickCount() - dwNear < 6000) ? 4 : 14))
 			{
 				continue;
 			}
@@ -2707,7 +2713,7 @@ void CBot::EventHunt(const WORLD_EVENT& Event, int iMsec)
 
 			if (this->m_iHoldX > 0)
 			{
-				if (this->Distance(this->m_iHoldX, this->m_iHoldY) <= 4 || this->WalkTo(this->m_iHoldX, this->m_iHoldY, 3, 9000) == false)
+				if (this->Distance(this->m_iHoldX, this->m_iHoldY) <= (Event.Type == EVENT_CHAOS_CASTLE ? 1 : 4) || this->WalkTo(this->m_iHoldX, this->m_iHoldY, 3, 9000) == false)
 				{
 					this->Wait(300);
 				}
@@ -2750,6 +2756,7 @@ void CBot::EventHunt(const WORLD_EVENT& Event, int iMsec)
 			continue;
 		}
 
+		dwNear = (max(abs(lpTarget->x - this->m_iHoldX), abs(lpTarget->y - this->m_iHoldY)) <= 4) ? GetTickCount() : dwNear;
 		this->Log("event target %s (%d,%d) from (%d,%d) life %d", lpTarget->strName.c_str(), lpTarget->x, lpTarget->y, this->m_iX, this->m_iY, this->m_iLife);
 		int iTarget = lpTarget->iIndex;
 		bool bMagic = std::find(this->m_Skills.begin(), this->m_Skills.end(), 17) != this->m_Skills.end() && this->m_iMana > 10;
@@ -2868,6 +2875,9 @@ bool CBot::VisitEvent()
 			}
 		}
 
+		this->m_dwRepair = 0;
+		this->RepairGear();	// broken armour gives no defence
+
 		// the gate opens some minutes before the start
 		this->WaitFor([&] { SYSTEMTIME n; GetLocalTime(&n); return (iNow + iStart - (n.wHour * 60 + n.wMinute) + 1440) % 1440 < Event.iOpen; }, 240000);
 		this->Wait(RandomInt(2000, 9000));
@@ -2935,7 +2945,15 @@ bool CBot::VisitEvent()
 		int iResults = this->Count(0x93);
 		int iDeaths = this->m_iDeaths;
 		this->m_Gifts.clear();
+
+		if (Event.Type == EVENT_CHAOS_CASTLE)	// the floor breaks away from the edges, and holes open at (32..35,84..87) and (32..35,96..99)
+		{
+			this->m_iHoldX = 33;
+			this->m_iHoldY = 91;
+		}
+
 		this->EventHunt(Event, (Event.iOpen + Event.iDuration + 4) * 60000);
+		this->m_iHoldX = this->m_iHoldY = 0;
 		this->Wait(3000);
 		std::string strBag;
 

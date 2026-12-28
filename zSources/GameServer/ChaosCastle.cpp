@@ -2068,6 +2068,8 @@ int CChaosCastle::CalcSendRewardEXP(int iUserIndex, INT64 iEXP, int iKILLCOUNT_U
 
 
 
+// main 1.21.28.0: the castle goes by the total level alone (Text(kor) 2448..2454 "7    1700 ~", 6474 "You will be automatically entered at a
+// level appropriate for your level", EventMapLevel.txt). The 9.5 rule that sent every 3rd class to castle 7 left the castles 2..6 empty
 int  CChaosCastle::GetUserLevelToEnter(int iUserIndex)
 {
 	if (!gObjIsConnected(iUserIndex))
@@ -2077,11 +2079,6 @@ int  CChaosCastle::GetUserLevelToEnter(int iUserIndex)
 
 	for (int i = 0; i < MAX_CHAOSCASTLE_LEVEL; i++)
 	{
-		if (gObj[iUserIndex].m_PlayerData->ChangeUP >= 2)
-		{
-			return 6;
-		}
-
 		if (gObj[iUserIndex].Class == CLASS_DARKLORD ||
 			gObj[iUserIndex].Class == CLASS_MAGUMSA ||
 			gObj[iUserIndex].Class == CLASS_RAGEFIGHTER)

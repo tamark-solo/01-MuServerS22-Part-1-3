@@ -75,7 +75,7 @@ static struct _CHAOSCASTLE_LEVEL
 
 static int g_iChaosCastle_BlowOutDistance[4][2]={3,4,3,4,2,3,0,1};
 static int g_iChaosCastle_BlowOutDamage[4]={15, 15, 10, 5};
-static int g_iChaosCastle_EnterCost[MAX_CHAOSCASTLE_LEVEL]={25000, 80000, 150000, 250000, 400000, 650000, 850000};
+static int g_iChaosCastle_EnterCost[MAX_CHAOSCASTLE_LEVEL]={25000, 80000, 150000, 250000, 400000, 650000, 1000000};	// main 1.21.28.0 Text(kor) 2448..2454: castle 7 costs 1,000,000 (9.5: 850,000)
 static int g_iChaosCastle_GuardSetValue[MAX_CHAOSCASTLE_LEVEL]={ 2500, 2500, 2500, 2500, 2500, 2500, 2500};
 static int g_iChaosCastle_MonsterItems[MAX_CHAOSCASTLE_LEVEL][MAX_CC_MONSTER_DROP_ITEM][2] =
 {

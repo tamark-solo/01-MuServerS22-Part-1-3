@@ -35,13 +35,13 @@
 	</Monster>
 	
 	<Monster EventLevel="1" MapNumber="9"> <!-- Level 2 -->
-		<Spawn Index="345" Distance="30" StartX="121" StartY="152" EndX="151" EndY="184" Dir="-1" Count="35" /> <!-- Death Spirit -->
+		<Spawn Index="436" Distance="30" StartX="121" StartY="152" EndX="151" EndY="184" Dir="-1" Count="35" /> <!-- Dreadfear -->
 		<Spawn Index="337" Distance="30" StartX="121" StartY="152" EndX="151" EndY="184" Dir="-1" Count="35" /> <!-- Schriker7 -->
 	</Monster>
 	
 	<Monster EventLevel="2" MapNumber="9"> <!-- Level 3 -->
-		<Spawn Index="517" Distance="30" StartX="49" StartY="138" EndX="79" EndY="173" Dir="-1" Count="35" /> <!-- Cavalry Captain -->
-		<Spawn Index="514" Distance="30" StartX="49" StartY="138" EndX="79" EndY="173" Dir="-1" Count="35" /> <!-- Knight Commander -->
+		<Spawn Index="779" Distance="30" StartX="49" StartY="138" EndX="79" EndY="173" Dir="-1" Count="35" /> <!-- Blood Soldier -->
+		<Spawn Index="780" Distance="30" StartX="49" StartY="138" EndX="79" EndY="173" Dir="-1" Count="35" /> <!-- Necron -->
 	</Monster>
 	
 	<Monster EventLevel="3" MapNumber="9"> <!-- Level 4 -->

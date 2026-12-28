@@ -639,59 +639,71 @@ int CSetItemOption::GenRandomItemNum(int aIndex, bool bMasteryInclude)
 		return 0;
 	}
 
-	DWORD dwRandDropRate = GetLargeRand() % this->m_SetItemDropInfo.TotalDropRate;
-
-	int iLeft = this->m_SetItemDropInfo.TotalDropRate;
-	int iRight = this->m_SetItemDropInfo.TotalDropRate;
-	int iSectionIdx = -1;
-
-	for (int i = 0; i < MAX_TYPE_ITEMS; i++)
-	{
-		iLeft -= this->m_SetItemDropInfo.dwSectionDropRate[i];
-
-		if (iLeft <= dwRandDropRate && dwRandDropRate < iRight)
-		{
-			iSectionIdx = i;
-			break;
-		}
-	}
-
-	if (iSectionIdx == -1 || this->m_SetItemDropInfo.IsItemFound[iSectionIdx] == FALSE)
-	{
-		return 0;
-	}
-
 	bool bMasteryAllowed = bMasteryInclude == true && g_ItemDropControl.IsMasteryEquipmentDrop(gObj[aIndex].MapNumber) == true;
 
-	std::vector<int> vtItems;
-	int maxindex = (g_MaxItemIndexOfEachItemType[iSectionIdx] <= 0) ? MAX_SUBTYPE_ITEMS : g_MaxItemIndexOfEachItemType[iSectionIdx];
+	// not in the dump: it draws the section first and gives item 0 (a plain Kris) when nothing of the section is allowed. The spears hold only
+	// the Temple Guard Lance, a mastery item, so every 12th ancient reward was a Kris. Only the sections that have an item left are drawn
+	std::vector<int> vtItems[MAX_TYPE_ITEMS];
+	DWORD dwTotalDropRate = 0;
 
-	for (int index = 0; index < maxindex; index++)
+	for (int iSection = 0; iSection < MAX_TYPE_ITEMS; iSection++)
 	{
-		int iItemIndex = ITEMGET(iSectionIdx, index);
-
-		if (g_LuckyItemManager.IsLuckyItemEquipment(iItemIndex) == true)
+		if (this->m_SetItemDropInfo.dwSectionDropRate[iSection] == 0 || this->m_SetItemDropInfo.IsItemFound[iSection] == FALSE)
 		{
 			continue;
 		}
 
-		if (IsSetDropMasteryKind(iItemIndex) == true && bMasteryAllowed == false)
+		int maxindex = (g_MaxItemIndexOfEachItemType[iSection] <= 0) ? MAX_SUBTYPE_ITEMS : g_MaxItemIndexOfEachItemType[iSection];
+
+		for (int index = 0; index < maxindex; index++)
 		{
-			continue;
+			int iItemIndex = ITEMGET(iSection, index);
+
+			if (g_LuckyItemManager.IsLuckyItemEquipment(iItemIndex) == true)
+			{
+				continue;
+			}
+
+			if (IsSetDropMasteryKind(iItemIndex) == true && bMasteryAllowed == false)
+			{
+				continue;
+			}
+
+			if (IsSetDropExcluded(iItemIndex) == false && this->IsSetItem(iItemIndex) != FALSE)
+			{
+				vtItems[iSection].push_back(iItemIndex);
+			}
 		}
 
-		if (IsSetDropExcluded(iItemIndex) == false && this->IsSetItem(iItemIndex) != FALSE)
+		if (vtItems[iSection].empty() == false)
 		{
-			vtItems.push_back(iItemIndex);
+			dwTotalDropRate += this->m_SetItemDropInfo.dwSectionDropRate[iSection];
 		}
 	}
 
-	if (vtItems.empty() == true)
+	if (dwTotalDropRate == 0)
 	{
 		return 0;
 	}
 
-	return vtItems[rand() % vtItems.size()];
+	DWORD dwRandDropRate = GetLargeRand() % dwTotalDropRate;
+
+	for (int iSection = 0; iSection < MAX_TYPE_ITEMS; iSection++)
+	{
+		if (vtItems[iSection].empty() == true)
+		{
+			continue;
+		}
+
+		if (dwRandDropRate < this->m_SetItemDropInfo.dwSectionDropRate[iSection])
+		{
+			return vtItems[iSection][rand() % vtItems[iSection].size()];
+		}
+
+		dwRandDropRate -= this->m_SetItemDropInfo.dwSectionDropRate[iSection];
+	}
+
+	return 0;
 }
 
 int CSetItemOption::GenSetOption(int itemnum)

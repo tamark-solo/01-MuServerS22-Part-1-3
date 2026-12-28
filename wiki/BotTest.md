@@ -185,13 +185,19 @@ Mã trong `Events.cpp`, chạy bằng `-lab 1 -step 7` trên server riêng (`-sk
 
 - **Devil Square, 72 lượt vào:** 36 phần quà ở cả 7 khu, đối chiếu tự động với thiết kế ([Rates_Audit](Rates_Audit_1.21.28.0.md)): 0 sai lệch về class của giáp, số viên ngọc theo khu, số lượt quay theo hạng, Condor Magical Drops, số lượng và loại Mastery Box theo điểm. 13 lượt không có quà vì máy đã đủ số trận trong ngày, 3 lượt vì không đánh trúng quái.
 - **Blood Castle, 3 vòng:** các thành 1, 3, 4, 7 thắng; người nộp vũ khí nhận Jewel of Chaos, phần quà đúng số viên theo thành và Mastery Box (thành 4 một hộp, thành 7 hai hộp), người sống sót nhận 1 Jewel of Chaos. Người nộp vũ khí có dưới 100 điểm thì không có quà, như luật `MinPoint`.
-- **Chaos Castle, 20 lượt vào:** vào, mở đầu, kết thúc đúng giờ, exp trả theo số quái và người hạ được; không ai thắng (rơi khỏi sàn hoặc chết, còn 15 và 21 quái), nên quà của người thắng vẫn chưa thử.
+- **Chaos Castle:** 23 người vào đúng lâu đài theo tổng level (1 tới 7) và trả đúng phí 25.000 tới 1.000.000 zen của client. Vòng chỉ để 2 lính gác mỗi lâu đài: lâu đài 1, 2, 3, 4, 5, 7 có người thắng, quà rơi đúng túi `Event_ChaosCastle(n)_Reward`: Jewel of Bless hoặc Soul ở lâu đài 1, món set cổ ở 2, 3, 5, 7. Lâu đài 4 ra Kris +0, thành lỗi 32 của [GameServer_EXE](GameServer_EXE.md). Lâu đài 6 còn 1 lính gác nên không có người thắng. Với đủ lính gác thì chưa bot nào thắng.
 - **Đồ quyết định sống chết:** chỉ số 30.000 nhưng mặc đồ shop thường thì vòng 1 chết 10/24; mặc hộp `[TEST]` đúng bậc level thì vòng 3 chết 2/24.
 
-**28/12, hai điểm của event cần người quản trị quyết định (chưa sửa):**
+**28/12, hai điểm của event lệch với client, đã sửa:** quái Devil Square khu 1-3 ([Rates_Audit](Rates_Audit_1.21.28.0.md), mục "Quái Devil Square theo mốc level") và cách chọn lâu đài của Chaos Castle ([GameServer_EXE](GameServer_EXE.md), lỗi 31).
 
-- **Devil Square 1 và 2 có quái không hợp level** (`DevilSquare_Classic.xml`, có sẵn trong bộ dữ liệu gốc). Khu 1 cho level 50-399, nhưng từ phút 5 ra Magic Skeleton 4 (`118`, level 530, đánh 10.500-13.800) và Red Skeleton Knight 5 (`123`, level 790, 28.600-31.120), từ phút 12 ra Dark Skull Soldier 5 (`121`, level 770, 26.800-28.360): đó là quái của Blood Castle 4 và 5. Khu 2 có Ballista (`348`) và Soram (`341`) level 470, đánh hơn 10.000, trong khi khu 3-6 chỉ 800-7.000. Đêm 27/12: 79 lượt vào, 79 lần chết. 28/12: 10 nhân vật level 157-340 mặc hộp `[TEST] Gear Lv 1` vào khu 1, cả 10 chết trong 3 phút đầu với quái đợt một (level 96-100, đánh 340-610).
-- **Chaos Castle:** `CChaosCastle::GetUserLevelToEnter` đưa mọi nhân vật từ class bậc 3 vào lâu đài 7 (`ChangeUP >= 2`, luật của Season 9), nên bảng `EntryLevel` của `ChaosCastle.xml` (400-799 vào lâu đài 2, ...) không có tác dụng và lâu đài 2-6 luôn thiếu người. Devil Square và Blood Castle không có luật này. Chưa đối chiếu được với dump (`1403676D0`).
+**28/12, Devil Square sau khi đổi quái, nhân vật bot thường (điểm cộng đúng level, đồ hộp `[TEST]`, chưa có master skill):**
+
+| Khu | Nhân vật | Kết quả |
+|---|---|---|
+| 1 | level 185-340, 800-2.000 máu | phần lớn chết trong 1-2 phút, hạ 0-9 quái: quái đứng sẵn level 97-98, đánh 530-581, 70 con |
+| 2 | tổng level 600, 1.600-3.000 máu | vòng 1: 4 trong 7 người trụ 11-12 phút, hạ 227, 97, 87, 13 quái; vòng 2 dừng sớm |
+| 3 | tổng level 900, 2.300-3.700 máu | 6 trong 7 người chết trong 30 giây, quái đánh 805-996 |
+
 
 **28/12, 24 nhân vật bot đang có trên server thật (bản sao, đã trả điểm):** 23.277 điểm cộng không lỗi. Trong khoảng 7 phút: 242 trận thắng, chết 1 lần (đêm 27/12: 6.202 lần trong 8 giờ); BotGC07 từ level 135 lên 184, BotGC23 từ 109 lên 157. Mười nhân vật này vào Blood Castle 1 lúc 08:59: sau 4 phút còn 8 người sống (dừng thử lúc đó, chưa hết trận).
 
@@ -205,6 +211,7 @@ Mã trong `Events.cpp`, chạy bằng `-lab 1 -step 7` trên server riêng (`-sk
 - Vulcanus (63) là vùng của Gens (`GensSystem.xml`, `BattleZoneSettings`): người không có Gens bị từ chối "You cannot warp to Battle Zone". Sáu spot farm ở đó chỉ thành viên Gens dùng được.
 - Marlon đứng ở Atlans 1 thì nhân vật trên level 220 không dịch chuyển thẳng tới được (cổng Atlans 1 giới hạn level 50-220).
 - **Đã sửa bot (28/12):** tự sửa đồ (`37 FF 01`, trả lời `4B` mang số zen còn lại, từ level 50), mua lại đồ khi thiếu, mua ở cả Elbeland (vũ khí của Summoner, Alchemist, Gun Crusher), cộng điểm theo class, `/pkclear`, không đánh từ khu an toàn, bỏ bẫy và Vulcanus, chọn quái theo `MaxMonster()` (level 100 đánh quái tới 42, 200 tới 66, 300 tới 90) và lùi xa hơn sau mỗi lần chết.
+- **Đã sửa bot (28/12, sau 10:00):** không nhắm vào chính mình trong Chaos Castle (ai cũng mặc đồ giống nhau), đứng ở (33,91) giữa hai hố của sàn (`g_btCastleCenterHollowZoneMapXY`) và chỉ đi ra khi quanh mình đã trống, sửa đồ trước khi vào event, cung thủ không đeo khiên vào chỗ của tên.
 - **Đo trên bản sao dữ liệu sáng 28/12, 24 bot, khoảng 5 phút đầu:** bot cũ hạ 1 quái, chết 54 lần; bot mới cùng `Chia-Lai-Diem-Bot.sql` hạ 151 quái, chết 7 lần, 2.055 lần kiểm đều đúng.
 - Ngọc Bless, Soul không dùng cho nhẫn và dây chuyền (`IsNotApplyJewelToItems`), Goblin trả mã 1.
 

@@ -120,13 +120,13 @@
 	<!-- Devil Square 1 -->
 		<Square Level="0" MonsterIndex="286" SpawnStartTime="0" SpawnEndTime="7" Name="Archer" />
 		<Square Level="0" MonsterIndex="72" SpawnStartTime="0" SpawnEndTime="7" Name="Phantom Knight" />
-		<Square Level="0" MonsterIndex="118" SpawnStartTime="5" SpawnEndTime="14" Name="Magic Skeleton 4" />
-		<Square Level="0" MonsterIndex="123" SpawnStartTime="5" SpawnEndTime="14" Name="Red Skeleton Knight 5" />
-		<Square Level="0" MonsterIndex="121" SpawnStartTime="12" SpawnEndTime="20" Name="Dark Skull Soldier 5" />
+		<Square Level="0" MonsterIndex="89" SpawnStartTime="5" SpawnEndTime="14" Name="Magic Skeleton 1" />
+		<Square Level="0" MonsterIndex="88" SpawnStartTime="5" SpawnEndTime="14" Name="Red Skeleton Knight 1" />
+		<Square Level="0" MonsterIndex="86" SpawnStartTime="12" SpawnEndTime="20" Name="Dark Skull Soldier 1" />
 	<!-- Devil Square 2 -->
 		<Square Level="1" MonsterIndex="463" SpawnStartTime="0" SpawnEndTime="7" Name="Fire Flame Ghost" />
-		<Square Level="1" MonsterIndex="348" SpawnStartTime="0" SpawnEndTime="7" Name="Tanker" />
-		<Square Level="1" MonsterIndex="341" SpawnStartTime="5" SpawnEndTime="14" Name="Soram" />
+		<Square Level="1" MonsterIndex="437" SpawnStartTime="0" SpawnEndTime="7" Name="Berserker Warrior" />
+		<Square Level="1" MonsterIndex="317" SpawnStartTime="5" SpawnEndTime="14" Name="Soram" />
 		<Square Level="1" MonsterIndex="439" SpawnStartTime="5" SpawnEndTime="14" Name="Dreadfear" />
 		<Square Level="1" MonsterIndex="439" SpawnStartTime="12" SpawnEndTime="20" Name="Dreadfear" />
 	<!-- Devil Square 3 -->
@@ -168,11 +168,11 @@
 
 	<BossAppearanceSettings>
 	<!-- Devil Square 1 -->
-		<Square Level="0" MonsterIndex="141" SpawnTime="15" StartX="119" StartY="80" EndX="150" EndY="115" Name="Giant Ogre 7" />
-		<Square Level="0" MonsterIndex="141" SpawnTime="15" StartX="119" StartY="80" EndX="150" EndY="115" Name="Giant Ogre 7" />
-		<Square Level="0" MonsterIndex="141" SpawnTime="15" StartX="119" StartY="80" EndX="150" EndY="115" Name="Giant Ogre 7" />
-		<Square Level="0" MonsterIndex="141" SpawnTime="15" StartX="119" StartY="80" EndX="150" EndY="115" Name="Giant Ogre 7" />
-		<Square Level="0" MonsterIndex="141" SpawnTime="15" StartX="119" StartY="80" EndX="150" EndY="115" Name="Giant Ogre 7" />
+		<Square Level="0" MonsterIndex="87" SpawnTime="15" StartX="119" StartY="80" EndX="150" EndY="115" Name="Giant Ogre 1" />
+		<Square Level="0" MonsterIndex="87" SpawnTime="15" StartX="119" StartY="80" EndX="150" EndY="115" Name="Giant Ogre 1" />
+		<Square Level="0" MonsterIndex="87" SpawnTime="15" StartX="119" StartY="80" EndX="150" EndY="115" Name="Giant Ogre 1" />
+		<Square Level="0" MonsterIndex="87" SpawnTime="15" StartX="119" StartY="80" EndX="150" EndY="115" Name="Giant Ogre 1" />
+		<Square Level="0" MonsterIndex="87" SpawnTime="15" StartX="119" StartY="80" EndX="150" EndY="115" Name="Giant Ogre 1" />
 	<!-- Devil Square 2 -->
 		<Square Level="1" MonsterIndex="267" SpawnTime="15" StartX="121" StartY="152" EndX="151" EndY="184" Name="Illusion of Kundun 5" />
 		<Square Level="1" MonsterIndex="267" SpawnTime="15" StartX="121" StartY="152" EndX="151" EndY="184" Name="Illusion of Kundun 5" />
