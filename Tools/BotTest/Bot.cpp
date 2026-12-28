@@ -599,7 +599,8 @@ void CBot::OnPacket(BYTE* p, int iSize)
 				this->m_bDead = true;
 				this->m_iLife = 0;
 				this->m_iDeaths++;
-				this->m_iFear = min(this->m_iFear + 6, this->m_iLevel * 2 / 3);
+				this->m_iFear = min(this->m_iFear + 25, max(0, this->m_iLevel - 10));
+				this->m_dwDeath = GetTickCount();
 				this->m_iLastAttacker = iKiller;
 				this->Log("killed by %s", this->m_View.count(iKiller) ? this->m_View[iKiller].strName.c_str() : std::to_string(iKiller).c_str());
 			}
@@ -803,6 +804,13 @@ void CBot::OnPacket(BYTE* p, int iSize)
 
 		case 0x28:
 			this->m_Bag.erase(p[3]);
+			break;
+
+		case 0x4B:	// one packet per repaired piece: the zen that is left, 0 when nothing was done
+			if (iSize >= 8 && *(int*)(p + 4) > 0)
+			{
+				this->m_iMoney = *(int*)(p + 4);
+			}
 			break;
 
 		case 0x2A:
@@ -1079,7 +1087,7 @@ void CBot::OnView(BYTE btHead, BYTE* p, int iSize)
 		if (Object.bPlayer == false)
 		{
 			Object.strName = g_World.MonsterName(Object.iClass);
-			Object.bNpc = Object.bNpc || g_World.IsNpc(Object.iClass) || (Object.iClass >= 605 && Object.iClass <= 607);	// the ore of the mines is dug, not fought
+			Object.bNpc = Object.bNpc || Object.strName.find("Trap") != std::string::npos || g_World.IsNpc(Object.iClass) || (Object.iClass >= 605 && Object.iClass <= 607);	// the ore of the mines is dug, not fought
 		}
 
 		if (Object.bNpc)
@@ -1315,6 +1323,12 @@ bool CBot::AttackNow(int iTarget)
 	VIEW_OBJECT* lpTarget = this->Find(iTarget);
 
 	if (lpTarget == NULL || this->m_bDead)
+	{
+		return false;
+	}
+
+	// the server drops every attack from or into the safe tiles (gObjCheckAttackArea 5 and 6)
+	if (g_Config.bLab == false && (g_World.IsSafe(this->m_iMap, this->m_iX, this->m_iY) || g_World.IsSafe(this->m_iMap, lpTarget->x, lpTarget->y)))
 	{
 		return false;
 	}

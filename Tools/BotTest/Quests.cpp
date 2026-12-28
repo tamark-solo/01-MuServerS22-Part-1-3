@@ -355,6 +355,12 @@ bool CBot::DoQuest(const WORLD_QUEST& Quest, bool bLab)
 	auto ToNpc = [&] {
 		bool bThere = bArea ? this->EnterQuestArea(Quest) : this->GoToNpc(Quest.iNpc);
 
+		if (bThere == false && Quest.iNpc == 229)	// Marlon is in Atlans now, too far away for the higher levels: later
+		{
+			this->Log("Marlon is in none of the towns in reach");
+			return false;
+		}
+
 		if (bThere == false)
 		{
 			return this->Check("Nhiệm vụ: tới NPC", false, strQuest + ": không tới được " + g_World.MonsterName(Quest.iNpc) + ", đang ở " + g_World.MapName(this->m_iMap));

@@ -100,7 +100,10 @@ void CBot::Play()
 						continue;
 					}
 
-					if (this->m_iLevel >= this->m_iGearLevel + 15 && this->m_iMoney > 1000000)
+					this->ClearPk();
+					this->RepairGear();
+
+					if (this->m_iMoney > 1000000 && (this->m_iLevel >= this->m_iGearLevel + 15 || (this->NeedsGear() && GetTickCount() - this->m_dwGear > 600000)))
 					{
 						this->GearUp();
 						this->LearnSkills();
@@ -575,6 +578,8 @@ void CBot::Hunt(int iMsec)
 		}
 	}
 
+	this->RepairGear();
+
 	struct HUNTING { CBot* p; HUNTING(CBot* q) : p(q) { p->m_bHunting = true; } ~HUNTING() { p->m_bHunting = false; } } Hunting(this);
 
 	while (GetTickCount() - dwStart < (DWORD)iMsec || this->m_bHold)
@@ -596,7 +601,7 @@ void CBot::Hunt(int iMsec)
 		{
 			VIEW_OBJECT& Object = Pair.second;
 
-			if (Object.bPlayer || Object.bNpc || Object.bDead || Object.iLevel > this->HuntLevel() + 8 + this->HuntLevel() / 8 || (Object.iLevel * 5 < this->HuntLevel() * 2 && this->m_iLevel < 120) || g_World.IsSafe(this->m_iMap, this->m_iX, this->m_iY) ||
+			if (Object.bPlayer || Object.bNpc || Object.bDead || Object.iLevel > this->MaxMonster() + 6 || (Object.iLevel * 2 < this->MaxMonster() && this->m_iLevel < 120) || g_World.IsSafe(this->m_iMap, this->m_iX, this->m_iY) ||
 				this->Distance(Object.x, Object.y) > 9)
 			{
 				continue;
@@ -619,7 +624,7 @@ void CBot::Hunt(int iMsec)
 				int iMonster = g_World.m_Monsters[Spawn.iMonster].iLevel;
 				bool bHere = Spawn.iMap == this->m_iMap;
 
-				if (iMonster <= 0 || iMonster > this->HuntLevel() + 3 + this->HuntLevel() / 10 || (bHere == false && RandomInt(0, 9) != 0))
+				if (iMonster <= 0 || iMonster > this->MaxMonster() || (bHere == false && RandomInt(0, 9) != 0))
 				{
 					continue;
 				}
@@ -695,7 +700,7 @@ void CBot::Hunt(int iMsec)
 				for (auto& Pair : this->m_View)
 				{
 					VIEW_OBJECT& Object = Pair.second;
-					bSeen = bSeen || (Object.bPlayer == false && Object.bNpc == false && Object.bDead == false && Object.iLevel <= this->HuntLevel() + 5 && Object.iLevel * 2 >= this->HuntLevel() &&
+					bSeen = bSeen || (Object.bPlayer == false && Object.bNpc == false && Object.bDead == false && Object.iLevel <= this->MaxMonster() + 6 && Object.iLevel * 2 >= this->MaxMonster() &&
 						this->Distance(Object.x, Object.y) < 8);
 				}
 
@@ -746,6 +751,11 @@ void CBot::Hunt(int iMsec)
 
 			if (this->Attack(iTarget) == false)
 			{
+				if (g_World.IsSafe(this->m_iMap, lpNow->x, lpNow->y))
+				{
+					this->m_View.erase(iTarget);
+				}
+
 				break;
 			}
 
@@ -788,6 +798,7 @@ void CBot::Hunt(int iMsec)
 		else if (iHits >= 45)
 		{
 			this->Log("gives up on %s", strTarget.c_str());
+			this->m_iFear = min(this->m_iFear + 25, max(0, this->m_iLevel - 10));	// too much life for this weapon
 			this->m_View.erase(iTarget);
 		}
 	}
@@ -857,14 +868,91 @@ void CBot::PickUp()
 	}
 }
 
+// the classes whose damage comes from energy
+bool CBot::IsCaster() const
+{
+	static const std::set<int> s_Classes = { 0, 5, 8, 10, 11, 12, 14 };
+	return s_Classes.count(this->m_iWantedClass) != 0;
+}
+
+// no weapon, or most of the armour is gone (a death can take a piece)
+bool CBot::NeedsGear() const
+{
+	int iMissing = this->m_Bag.count(0) ? 0 : 2;
+
+	for (int i = 2; i <= 6; i++)
+	{
+		iMissing += (this->m_Bag.count(i) || (i == 2 && this->m_iWantedClass == 3) || (i == 5 && this->m_iWantedClass == 6)) ? 0 : 1;
+	}
+
+	return iMissing >= 2;
+}
+
+// "repair all" of the inventory window, from level 50 on (Common.ini SelfItemRepairMinLevel)
+bool CBot::RepairGear()
+{
+	auto Worst = [&] {
+		int iWorst = 255;
+
+		for (int i = 0; i <= 6; i++)
+		{
+			std::map<int, BAG_ITEM>::const_iterator It = this->m_Bag.find(i);
+			iWorst = (It != this->m_Bag.end() && It->second.iType != ITEMGET(4, 7) && It->second.iType != ITEMGET(4, 15)) ? min(iWorst, It->second.iDurability) : iWorst;
+		}
+
+		return iWorst;
+	};
+
+	int iWorst = Worst();
+
+	if (this->m_iLevel < 50 || this->m_bDead || iWorst >= 20 || this->m_iMoney < 100000 || (this->m_dwRepair != 0 && GetTickCount() - this->m_dwRepair < 180000))
+	{
+		return false;
+	}
+
+	this->m_dwRepair = GetTickCount();
+	int iMoney = this->m_iMoney;
+	PMSG_ITEMDURREPAIR Msg{};
+	Msg.Position = 0xFF;
+	Msg.Requestpos = 1;
+	this->Pace();
+	this->Send(Msg, C2S_ITEM_REPAIR);
+	bool bOk = this->WaitFor([&] { return Worst() > iWorst; }, 4000);
+	this->Wait(500);
+	return this->Check("Sửa đồ", bOk, "độ bền thấp nhất " + std::to_string(iWorst) + " -> " + std::to_string(Worst()) + ", zen " + Num(iMoney) + " -> " + Num(this->m_iMoney) + (bOk ? "" : ". " + this->m_strLastNotice));
+}
+
+// an outlaw loses worn gear with every death (PlayerKillSystem.xml), cannot enter events and pays more for warps
+void CBot::ClearPk()
+{
+	if (this->m_iPkLevel <= 3 || this->m_iMoney < 5000000)
+	{
+		return;
+	}
+
+	int iMoney = this->m_iMoney;
+	int iPk = this->m_iPkLevel;
+	this->Chat("/pkclear");
+	bool bOk = this->WaitFor([&] { return this->m_iPkLevel <= 3; }, 5000);
+	this->Check("Lệnh /pkclear", bOk, "bậc PK " + std::to_string(iPk) + " -> " + std::to_string(this->m_iPkLevel) + ", zen " + Num(iMoney) + " -> " + Num(this->m_iMoney) + (bOk ? "" : ". " + this->m_strLastNotice));
+}
+
 void CBot::SpendPoints()
 {
 	for (int i = 0; i < 90 && this->m_iPoints > 0; i++)
 	{
-		bool bCaster = std::find(this->m_Skills.begin(), this->m_Skills.end(), 17) != this->m_Skills.end();
 		PMSG_LVPOINTADD Add{};
-		int iRoll = RandomInt(0, 9);
-		Add.Type = bCaster ? (iRoll < 7 ? 3 : (iRoll < 9 ? 1 : 2)) : (iRoll < 5 ? 0 : (iRoll < 8 ? 1 : 2));
+		int iRoll = RandomInt(0, 99);
+
+		if (this->IsCaster())	// some strength for robe and staff, the rest is energy and life
+		{
+			Add.Type = (this->m_iStats[0] < 60 + this->m_iLevel / 3 && iRoll < 20) ? 0 : (iRoll < 65 ? 3 : (iRoll < 77 ? 1 : 2));
+		}
+		else
+		{
+			Add.Type = iRoll < 45 ? 0 : (iRoll < 70 ? 1 : 2);
+		}
+
 		int iBefore = this->Count(S2C_CHARACTER, S2C_CHARACTER_LEVELUP_POINT);
 		this->SendSub(Add, C2S_CHARACTER, C2S_CHARACTER_LEVELUP_POINT);
 		bool bAnswer = this->Answer(iBefore, S2C_CHARACTER, 2500, S2C_CHARACTER_LEVELUP_POINT);
@@ -1154,10 +1242,21 @@ void CBot::Travel()
 
 	this->m_strDoing = "dạo bản đồ";
 	std::vector<int> Maps;
+	std::map<int, int> Weakest;	// no walk where even the weakest monster is too strong
+
+	for (const WORLD_SPAWN& Spawn : g_World.m_Spawns)
+	{
+		int iMonster = g_World.m_Monsters[Spawn.iMonster].iLevel;
+
+		if (iMonster > 1 && (Weakest.count(Spawn.iMap) == 0 || iMonster < Weakest[Spawn.iMap]))
+		{
+			Weakest[Spawn.iMap] = iMonster;
+		}
+	}
 
 	for (const WORLD_WARP& Warp : g_World.m_Warps)
 	{
-		if (this->m_iLevel >= Warp.iMinLevel && (Warp.iMaxLevel < 0 || this->m_iLevel <= Warp.iMaxLevel) && this->m_iMoney >= Warp.iMoney * 2 && Warp.iMap != this->m_iMap)
+		if (this->m_iLevel >= Warp.iMinLevel && (Warp.iMaxLevel < 0 || this->m_iLevel <= Warp.iMaxLevel) && this->m_iMoney >= Warp.iMoney * 2 && Warp.iMap != this->m_iMap && (Weakest.count(Warp.iMap) == 0 || Weakest[Warp.iMap] <= this->MaxMonster() + 6))
 		{
 			Maps.push_back(Warp.iMap);
 		}
@@ -1493,7 +1592,7 @@ void CBot::Trade()
 	this->Wait(1500);
 	int iCode = bResult ? this->Last(S2C_TRADE_RESULT)[3] : -1;
 	bool bMoved = this->m_iMoney == iMine - iZen && lpOther->m_iMoney == iTheirs + iZen;
-	bool bDied = this->m_iDeaths + lpOther->m_iDeaths != iDied;	// a death takes some zen
+	bool bDied = this->m_iDeaths + lpOther->m_iDeaths != iDied || this->DiedLately() || lpOther->DiedLately();	// a death takes some zen
 	this->Check("Giao dịch", iCode == 1 && (bMoved || bDied), Num(iZen) + " zen, kết quả " + std::to_string(iCode) + ": " + this->m_strName + " " + Num(iMine) + " -> " + Num(this->m_iMoney) + ", " + lpOther->m_strName + " " +
 		Num(iTheirs) + " -> " + Num(lpOther->m_iMoney));
 
@@ -1522,6 +1621,7 @@ void CBot::TalkAround()
 	int iBefore = lpOther->Count(0x02);
 	this->Whisper(lpOther->m_strName, strText);
 	bool bWhisper = this->WaitFor([&] { return lpOther->Count(0x02) != iBefore; }, 4000);
+	if (bWhisper || lpOther->IsPlaying())
 	this->Check("Chat riêng", bWhisper, "Gửi cho " + lpOther->m_strName + (bWhisper ? "" : " nhưng không tới. " + this->m_strLastNotice));
 	this->Wait(1500);
 
@@ -1530,6 +1630,7 @@ void CBot::TalkAround()
 		iBefore = lpOther->Count(0x00);
 		this->Chat(strText);
 		bool bChat = this->WaitFor([&] { return lpOther->Count(0x00) != iBefore; }, 4000);
+		if (bChat || (this->DiedLately() == false && lpOther->DiedLately() == false && lpOther->m_iMap == this->m_iMap && lpOther->Distance(this->m_iX, this->m_iY) < 12))
 		this->Check("Chat quanh mình", bChat, lpOther->m_strName + (bChat ? " nghe thấy" : " đứng cạnh nhưng không nghe thấy"));
 	}
 
@@ -1935,7 +2036,7 @@ void CBot::SkinShop()
 	memcpy(&Buy[3], &Offers[iOffer].iPrice, 4);
 	iResult = this->LuaUse(20, 2, Buy);
 	__int64 i64Paid = i64Coin - this->m_i64Coin[Offers[iOffer].iCoin];
-	bool bOk = this->Check("SkinShop: mua", iResult == 0 && (i64Paid == Offers[iOffer].iPrice || this->m_iDeaths != iDeaths) && this->m_Skins.count(Offers[iOffer].iSkin), std::string(Offers[iOffer].lpszText) + ", kết quả " + std::to_string(iResult) + ", đã trừ " + Num(i64Paid));
+	bool bOk = this->Check("SkinShop: mua", iResult == 0 && (i64Paid == Offers[iOffer].iPrice || this->m_iDeaths != iDeaths || this->DiedLately()) && this->m_Skins.count(Offers[iOffer].iSkin), std::string(Offers[iOffer].lpszText) + ", kết quả " + std::to_string(iResult) + ", đã trừ " + Num(i64Paid));
 
 	if (Offers[iOffer].iCoin == 0 && iResult == 0)
 	{
@@ -2267,6 +2368,7 @@ void CBot::GearUp()
 	std::string strBefore = this->m_strDoing;
 	this->m_strDoing = "sắm đồ";
 	this->m_iGearLevel = this->m_iLevel;
+	this->m_dwGear = GetTickCount();
 	int iBought = 0;
 
 	for (int i = 0; i < 6 && this->m_iPoints > 0; i++)
@@ -2288,7 +2390,7 @@ void CBot::GearUp()
 
 		for (const WORLD_SHOP& Shop : g_World.m_Shops)
 		{
-			if ((Shop.iMap != 0 && Shop.iMap != 3 && Shop.iMap != 2) || Shop.strFile.find("Tester") != std::string::npos)
+			if ((Shop.iMap != 0 && Shop.iMap != 3 && Shop.iMap != 2 && Shop.iMap != 51) || Shop.strFile.find("Tester") != std::string::npos)
 			{
 				continue;
 			}
@@ -2339,6 +2441,23 @@ void CBot::GearUp()
 			for (auto& Item : this->m_Bag)
 			{
 				Before.insert(Item.first);
+			}
+
+			// room for the new piece and then for the old one, else it is bought again and again and never worn
+			int iPlace = this->FindFreePlace(Pair.second.iType);
+			bool bRoom = iPlace >= 0;
+
+			if (bRoom && this->m_Bag.count(Pair.first))
+			{
+				this->m_Bag[iPlace].iType = Pair.second.iType;
+				bRoom = this->FindFreePlace(this->m_Bag[Pair.first].iType) >= 0;
+				this->m_Bag.erase(iPlace);
+			}
+
+			if (bRoom == false)
+			{
+				this->Log("no room in the bag to change %s", g_World.ItemName(Pair.second.iType).c_str());
+				continue;
 			}
 
 			if (this->BuyItem(*lpBest, Pair.second.iType, Pair.second.iLevel, Pair.second.iTab) == false)

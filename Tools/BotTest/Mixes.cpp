@@ -1493,6 +1493,12 @@ bool CBot::TryLiveMix(int iMix)
 
 	bool bMain = Mix.bInventory || StackSize(Mix.Materials[0].iFrom) == 0;
 	int iMain = bMain ? this->FindMaterial(Mix.Materials[0], None) : -1;
+
+	if (iMain >= 0 && Mix.iCode >= 2001 && Mix.iCode <= 2003 && this->m_Bag[iMain].iType / 512 == 13)	// jewelry takes no Bless and no Soul (IsNotApplyJewelToItems)
+	{
+		return false;
+	}
+
 	return (bMain == false || iMain >= 0) && RunMix(this, iMix, iMain) != 2;
 }
 

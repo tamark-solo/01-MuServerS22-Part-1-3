@@ -536,7 +536,7 @@ void CBot::PersonalStore()
 			bool bAnswer = this->WaitFor([&] { return lpOther->Count(S2C_PERSONAL_STORE, 0x05) != iBefore; }, 6000);
 			int iResult = bAnswer ? lpOther->Last(S2C_PERSONAL_STORE, 0x05)[9] : -1;
 			this->Wait(500);
-			lpOther->Check("Chợ cá nhân: chặn giá sai", iResult != 1 && lpOther->m_iMoney == iTheirs && lpOther->m_Case.size() == iCase, "Trả 1 zen cho món " + Num(iPrice) + ": kết quả " + Text(iResult));
+			lpOther->Check("Chợ cá nhân: chặn giá sai", iResult != 1 && (lpOther->m_iMoney == iTheirs || lpOther->DiedLately()) && lpOther->m_Case.size() == iCase, "Trả 1 zen cho món " + Num(iPrice) + ": kết quả " + Text(iResult));
 
 			Buy.iPriceZen = Offer.iPriceZen;
 			iBefore = lpOther->Count(S2C_PERSONAL_STORE, 0x05);
@@ -547,7 +547,7 @@ void CBot::PersonalStore()
 			bAnswer = this->WaitFor([&] { return lpOther->Count(S2C_PERSONAL_STORE, 0x05) != iBefore; }, 8000);
 			iResult = bAnswer ? lpOther->Last(S2C_PERSONAL_STORE, 0x05)[9] : -1;
 			bool bCase = this->WaitFor([&] { return lpOther->m_Case.size() > iCase; }, 5000);
-			lpOther->Check("Chợ cá nhân: mua", iResult == 1 && bCase && iTheirs - lpOther->m_iMoney == iPrice, g_World.ItemName(iType) + ", kết quả " + Text(iResult) + ", zen " + Num(iTheirs) + " -> " + Num(lpOther->m_iMoney) +
+			lpOther->Check("Chợ cá nhân: mua", iResult == 1 && bCase && (iTheirs - lpOther->m_iMoney == iPrice || lpOther->DiedLately()), g_World.ItemName(iType) + ", kết quả " + Text(iResult) + ", zen " + Num(iTheirs) + " -> " + Num(lpOther->m_iMoney) +
 				(bCase ? ", đồ vào Gremory Case" : ", Gremory Case không có đồ mới"));
 
 			if (iResult == 1)
@@ -707,6 +707,11 @@ bool CBot::FightBoss(int iIndex, int iMsec)
 
 		if (this->Attack(iIndex) == false)
 		{
+			if (g_World.IsSafe(iMap, this->m_iX, this->m_iY) || g_World.IsSafe(iMap, iBossX, iBossY))
+			{
+				break;
+			}
+
 			this->Wait(300);
 			continue;
 		}
@@ -767,6 +772,11 @@ bool CBot::FightBoss(int iIndex, int iMsec)
 // a boss this character can stand against: with a party if somebody is free
 void CBot::BossHunt()
 {
+	if (g_Config.iFocus != 4 && (this->NeedsGear() || this->m_iFear > 45))	// first gear and some easy kills
+	{
+		return;
+	}
+
 	bool bInvasion = this->InvasionTime();
 	static std::map<int, DWORD> Seen;	// place of a boss: not again for half an hour (-focus 4: 3 minutes, to see it come back on a private server with short times)
 	std::vector<const WORLD_BOSS*> Bosses;
@@ -782,7 +792,7 @@ void CBot::BossHunt()
 			bWarp = bWarp || (Warp.iMap == Boss.iMap && this->m_iLevel >= Warp.iMinLevel && (Warp.iMaxLevel < 0 || this->m_iLevel <= Warp.iMaxLevel) && this->m_iMoney >= Warp.iMoney * 3);
 		}
 
-		if (Boss.iMap >= 0 && bWarp && Boss.bInvasion == bInvasion && iLevel <= this->m_iLevel + 10 && g_World.m_Monsters[Boss.iMonster].iLife < 200000 && (Seen.count(iKey) == 0 || GetTickCount() - Seen[iKey] > (DWORD)(g_Config.iFocus == 4 ? 180000 : 1800000)))
+		if (Boss.iMap >= 0 && bWarp && Boss.bInvasion == bInvasion && iLevel <= (g_Config.iFocus == 4 ? this->m_iLevel : this->MaxMonster()) + 10 && g_World.m_Monsters[Boss.iMonster].iLife < 200000 && (Seen.count(iKey) == 0 || GetTickCount() - Seen[iKey] > (DWORD)(g_Config.iFocus == 4 ? 180000 : 1800000)))
 		{
 			Bosses.push_back(&Boss);
 		}

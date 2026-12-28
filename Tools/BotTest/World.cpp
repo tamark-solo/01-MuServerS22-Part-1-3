@@ -111,7 +111,7 @@ bool CWorld::Load(const std::string& strData)
 					this->m_NpcPlaces.push_back(Info);
 					this->m_Npcs.insert(Info.iMonster);
 				}
-				else if (Spot.attribute("Type").as_int() <= 2)
+				else if (Spot.attribute("Type").as_int() <= 2 && this->MonsterName(Info.iMonster).find("Trap") == std::string::npos)
 				{
 					this->m_Spawns.push_back(Info);
 				}
@@ -241,6 +241,17 @@ bool CWorld::Load(const std::string& strData)
 		this->m_Gates.push_back({ Gate.attribute("Index").as_int(), Gate.attribute("MapNumber").as_int(), Gate.attribute("StartX").as_int(), Gate.attribute("StartY").as_int(), Gate.attribute("EndX").as_int(), Gate.attribute("EndY").as_int() });
 	}
 
+	std::set<int> Gens;
+	pugi::xml_document Family;
+
+	if (LoadXml(Family, strData + "\\GensSystem.xml"))
+	{
+		for (pugi::xpath_node Node : Family.select_nodes("//BattleZoneSettings/MapList/Map[@Enable='1']"))
+		{
+			Gens.insert(Node.node().attribute("Number").as_int());
+		}
+	}
+
 	for (pugi::xpath_node Node : Doc.select_nodes("//Warp"))
 	{
 		pugi::xml_node Warp = Node.node();
@@ -258,6 +269,12 @@ bool CWorld::Load(const std::string& strData)
 		Info.iMaxLevel = Warp.attribute("MaxLevel").as_int();
 		Info.iMoney = Warp.attribute("ReqMoney").as_int();
 		Info.iMap = Gate.attribute("MapNumber").as_int();
+
+		if (Gens.count(Info.iMap))	// only for the members of a Gens family
+		{
+			continue;
+		}
+
 		Info.x1 = Gate.attribute("StartX").as_int();
 		Info.y1 = Gate.attribute("StartY").as_int();
 		Info.x2 = Gate.attribute("EndX").as_int();

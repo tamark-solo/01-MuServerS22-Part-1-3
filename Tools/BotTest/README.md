@@ -16,7 +16,7 @@ Số bot và thời gian khác: `.\Chay-Bot.ps1 -Bots 24 -Minutes 0` (0 là ch�
 | :--- | :--- |
 | Đăng nhập, tạo nhân vật (đủ 16 class từ 16 bot trở lên), thoát ra vào lại | Vào được bản đồ; quà nhân vật mới đủ; level, zen, đồ còn nguyên sau khi vào lại |
 | Cày level | Đánh có sát thương, quái chết có EXP, nhặt được zen và đồ, cộng điểm, uống máu, hồi sinh |
-| Đồ | Mặc đồ nhặt được khi đủ class và chỉ số |
+| Đồ | Mặc đồ nhặt được khi đủ class và chỉ số; sửa đồ khi độ bền dưới 20; mua lại khi mất vũ khí hoặc giáp; xoá tội PK bằng `/pkclear` |
 | Thành phố | Mở shop, mua, bán, gửi và rút zen ở kho; zen trừ và cộng đúng |
 | Đi lại | Dịch chuyển (M), rơi đúng chỗ, chuyển sang GameServer khác khi bản đồ ở server khác |
 | Người chơi khác | Nhìn thấy nhau, chat, chat riêng, party 2 đến 5 người, chat party, rời party, giao dịch zen |
@@ -62,6 +62,8 @@ Vài dòng dễ hiểu nhầm: chết thì mất khoảng 4 % zen và có thể 
 ```
 
 `Them-Canh-Bot.sql` đeo cánh cấp 1 (bản Small +7, không hạn) cho nhân vật bot tạo trước khi quà nhân vật mới có cánh. Tắt bot trước; script chỉ ghi vào ô cánh đang trống của tài khoản không online.
+
+`Chia-Lai-Diem-Bot.sql` chia lại điểm cho nhân vật bot thuộc class phép đã lỡ cộng vào Sức mạnh; tổng điểm giữ nguyên.
 
 ## Mã nguồn
 

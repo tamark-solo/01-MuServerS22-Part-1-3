@@ -373,6 +373,15 @@ public:
 	int m_iKills;
 	int m_iFear = 0;	// levels a bot looks lower after deaths, one less with every kill
 	int HuntLevel() const { return max(1, this->m_iLevel - this->m_iFear); }
+	int MaxMonster() const { int h = this->HuntLevel(); return h < 40 ? 4 + h * 3 / 5 : 28 + (h - 40) * 24 / 100; }	// what shop gear can stand: level 100 against 42, 200 against 66, 300 against 90
+	DWORD m_dwDeath = 0;
+	DWORD m_dwRepair = 0;
+	DWORD m_dwGear = 0;
+	bool DiedLately() const { return this->m_dwDeath != 0 && GetTickCount() - this->m_dwDeath < 20000; }	// a death takes 4 % of the zen
+	bool IsCaster() const;
+	bool NeedsGear() const;
+	bool RepairGear();
+	void ClearPk();
 	int m_iDeaths;
 	int m_iDisconnects;
 	std::string m_strDoing;

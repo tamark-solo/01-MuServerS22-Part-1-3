@@ -117,9 +117,23 @@ Mã trong `Events.cpp`, chạy bằng `-lab 1 -step 7` trên server riêng (`-sk
 | 27/12 14:22-16:08 | Hai cụm server riêng, exe `gsout12` tới `gsout15`, tới 96 bot Game Master | từng nhóm 3-20 | event, xem dưới; tìm ra lỗi 21-26 của GameServer_EXE |
 | 27/12 15:49-16:10 | Bản sao dữ liệu server thật, exe `dac491fd`, DataServer `5cb97771`, chơi thường | 24, level 14-101 | 5.641 / 1: bot mua sách khi chưa đủ sức mạnh (đã sửa) |
 | 27/12 16:31-17:48 | Server thật, exe `dac491fd`, DataServer `5cb97771` (người quản trị tự dừng bot) | 24, level 14-190 | 24.161 / 45, không lần nào là lỗi server: bot tới Charon trước khi cổng mở, party cũ còn trưởng nhóm không chơi nữa nên Chaos Castle từ chối (`EF 09`), zen gần 2 tỷ nên không bán được đồ, túi đầy khi tách chồng, bắn cung khi hết tên, đánh quặng ở mỏ. Bot đã được sửa các chỗ này |
+| 27/12 23:28 - 28/12 07:12 | Server thật, exe `10030863`, spot farm mới, bot đeo cánh (người quản trị chạy) | 24, level 21-338 | 53.848 / 267, không lần nào là lỗi server; SQL 0 lỗi, không có `WSASend 10038`. Bot chết 6.202 lần, hạ 3.099 quái: xem "Đêm 27/12" bên dưới |
 | 27/12 23:23 | Bản sao dữ liệu thật, bot đã đeo cánh Small +7 (`Tools/BotTest/Them-Canh-Bot.sql`, đã chạy trên server thật cho 36 nhân vật bot) | 24 | 742 / 0 |
 | 27/12 20:42-21:49 | Server thật, exe `10030863` (người quản trị chạy) | 24, level 14-290 | 14.032 / 21: 10 lần không tới được Marlon (bot đi tới chỗ đứng cũ, không theo `QuestNPCTeleport.xml`), còn lại là đánh từ khu an toàn, trả giá đúng lúc bị quái giết, người bán nhận một lúc 5 khoản cũ. Bot đã sửa hai chỗ đầu. SQL 0 lỗi, `WSASend 10038` 1 dòng trong 67 phút |
 | 27/12 18:11-18:18 | Bản sao dữ liệu server thật, exe `gsout17` (GameServer_EXE lỗi 27) | 24, level 14-190 | 1.710 lần kiểm; 87 lượt thoát, 0 dòng `WSASend` / `Packet encrypt failed` / `DBInfoLoad flag`, SQL 0 lỗi. Sai do bot: Charon chưa mở cổng vì server riêng khởi động đúng 5 phút trước giờ; đánh quái từ khu an toàn Crywolf vì bot đọc bản đồ `34_Crywolf_Occupied.att` (đã sửa, nay đọc `34_Crywolf.att`) |
+
+**Đêm 27/12, vì sao bot chết 6.202 lần:**
+
+- Bot không sửa đồ. Sau khoảng 3 giờ giáp còn độ bền 0; số quái hạ mỗi giờ giảm từ 732 (01 giờ) xuống 147 (06 giờ).
+- Bảy class phép (Dark Wizard, Summoner, Rune Wizard, Gun Crusher, Light Wizard, Lemuria Mage, Alchemist) phải cộng Năng lượng; bot cũ chỉ cộng cho nhân vật có Energy Ball, sáu class kia dồn vào Sức mạnh nên không cầm được gậy phép.
+- Chọn quái quá sức (gần bằng level nhân vật) và chỉ hạ mức xuống tới 1/3 level sau khi chết.
+- Bậc PK 4 trở lên thì mỗi lần chết có 25 % rơi một món **đang mặc**; người thường (bậc 3) có 6 % rơi một món **trong túi** dưới +9 và mất 4 % zen (`PlayerKillSystem.xml`, `gObjPlayerKiller` trong `user.cpp`). Cả đêm: 152 lần rơi đồ trong túi.
+- Đánh từ khu an toàn hoặc vào quái đứng trong đó: server bỏ đòn (`gObjCheckAttackArea` trả 5 hoặc 6). Đây là lý do của phần lớn "Skill: 0 hit".
+- Vulcanus (63) là vùng của Gens (`GensSystem.xml`, `BattleZoneSettings`): người không có Gens bị từ chối "You cannot warp to Battle Zone". Sáu spot farm ở đó chỉ thành viên Gens dùng được.
+- Marlon đứng ở Atlans 1 thì nhân vật trên level 220 không dịch chuyển thẳng tới được (cổng Atlans 1 giới hạn level 50-220).
+- **Đã sửa bot (28/12):** tự sửa đồ (`37 FF 01`, trả lời `4B` mang số zen còn lại, từ level 50), mua lại đồ khi thiếu, mua ở cả Elbeland (vũ khí của Summoner, Alchemist, Gun Crusher), cộng điểm theo class, `/pkclear`, không đánh từ khu an toàn, bỏ bẫy và Vulcanus, chọn quái theo `MaxMonster()` (level 100 đánh quái tới 42, 200 tới 66, 300 tới 90) và lùi xa hơn sau mỗi lần chết.
+- **Đo trên bản sao dữ liệu sáng 28/12, 24 bot, khoảng 5 phút đầu:** bot cũ hạ 1 quái, chết 54 lần; bot mới cùng `Chia-Lai-Diem-Bot.sql` hạ 151 quái, chết 7 lần, 2.055 lần kiểm đều đúng.
+- Ngọc Bless, Soul không dùng cho nhẫn và dây chuyền (`IsNotApplyJewelToItems`), Goblin trả mã 1.
 
 Trong 298 lần sai của lượt đầu, lỗi thật của server là bốn mục ở [GameServer_EXE: Lỗi do bot chơi thử tìm ra](GameServer_EXE.md#lỗi-do-bot-chơi-thử-tìm-ra-2026-12-27); phần còn lại do bot hiểu sai gói tin và đã sửa trong bot. Lượt đó có 736 lần hồi sinh, 63 lần đăng nhập, 90 lần đổi server và một lần bị đuổi khỏi game (lỗi 3).
 
