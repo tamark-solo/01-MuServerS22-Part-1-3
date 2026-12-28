@@ -13134,11 +13134,20 @@ int gObjInventoryRollback(int aIndex)
 
 
 
+// S22 body slots of gObjInventoryMoveItem (dump 1406789E0 tests pos <= 11 || (BYTE)(pos + 20) <= 2): the 12 wear slots, the
+// pentagram 236 and the earrings 237 / 238
+// the load (gObjInventoryInsertItemPos), gObjInventoryItemSet and gObjInventoryDeleteItem knew only 236: a worn earring was taken for an
+// item of the bags, found no room there and was lost with the next save, at every login and change of the GameServer
+static bool IsMoveItemBodySlot(int iPos)
+{
+	return iPos < INVETORY_WEAR_SIZE || (iPos >= INVENTORY_PENTAGRAM && iPos < INVENTORY_SIZE);
+}
+
 void gObjInventoryItemSet(int aIndex, int itempos, BYTE set_byte)
 {
 	int width;
 	int height;
-	if(itempos < INVETORY_WEAR_SIZE || itempos == 236)
+	if(IsMoveItemBodySlot(itempos) == true)
 	{
 		return;
 	}
@@ -13233,7 +13242,7 @@ bool gObjFixInventoryPointer(int aIndex)
 
 BYTE gObjInventoryDeleteItem(int aIndex ,int itempos)
 {
-	if(itempos < INVETORY_WEAR_SIZE || itempos == 236)
+	if(IsMoveItemBodySlot(itempos) == true)
 	{
 		int MagicDel = gObjMagicDel(&gObj[aIndex],gObj[aIndex].pInventory[itempos].m_Special[0],gObj[aIndex].pInventory[itempos].m_Level);
 
@@ -14693,7 +14702,7 @@ BYTE gObjInventoryInsertItemPos(int aIndex, CItem item, int pos, BOOL RequestChe
 		return -1;
 	}
 
-	if (pos < 12 || pos == 236)
+	if (IsMoveItemBodySlot(pos) == true)
 	{
 		useClass = item.IsClass(lpObj->Class, lpObj->m_PlayerData->DbClass);
 
@@ -14759,7 +14768,7 @@ BYTE gObjInventoryInsertItemPos(int aIndex, CItem item, int pos, BOOL RequestChe
 		gObjInventoryItemSet(aIndex, pos, 1);
 	}
 
-	if (pos < 12 || pos == 236)
+	if (IsMoveItemBodySlot(pos) == true)
 	{
 		CItem * lpItem = &lpObj->pInventory[pos];
 
@@ -14878,12 +14887,6 @@ BOOL gObjWarehouseSearchSerialNumber(LPOBJ lpObj, UINT64 sirial)
 
 
 
-// S22 body slots of gObjInventoryMoveItem (dump 1406789E0 tests pos <= 11 || (BYTE)(pos + 20) <= 2): the 12 wear slots, the
-// pentagram 236 and the earrings 237 / 238
-static bool IsMoveItemBodySlot(int iPos)
-{
-	return iPos < INVETORY_WEAR_SIZE || (iPos >= INVENTORY_PENTAGRAM && iPos < INVENTORY_SIZE);
-}
 
 BYTE gObjInventoryMoveItem(int aIndex, unsigned char source, unsigned char target, int& durSsend, int& durTsend, unsigned char sFlag, unsigned char tFlag, unsigned char* siteminfo)
 {
