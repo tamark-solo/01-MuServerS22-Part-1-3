@@ -187,6 +187,16 @@ bool CWorld::Load(const std::string& strData)
 		}
 	}
 
+	if (LoadXml(Doc, strData + "\\Skills\\SkillRequire.xml") == false)
+	{
+		return false;
+	}
+
+	for (pugi::xpath_node Node : Doc.select_nodes("//Skill"))
+	{
+		this->m_SkillNeeds[Node.node().attribute("Index").as_int()] = std::make_pair(Node.node().attribute("ReqMasterSkillIndex").as_int(), Node.node().attribute("ReqMasterPoint").as_int());
+	}
+
 	if (LoadXml(Doc, strData + "\\Skills\\SkillList.xml") == false)
 	{
 		return false;
@@ -322,7 +332,7 @@ bool CWorld::Load(const std::string& strData)
 			{
 				for (pugi::xml_node Item : Tab.node().children("Item"))
 				{
-					Info.Items.push_back({ Tab.node().attribute("Id").as_int(), Item.attribute("Cat").as_int() * 512 + Item.attribute("Index").as_int(), Item.attribute("Level").as_int() });
+					Info.Items.push_back({ Tab.node().attribute("Id").as_int(), Item.attribute("Cat").as_int() * 512 + Item.attribute("Index").as_int(), Item.attribute("Level").as_int(), Item.attribute("Option").as_int() });
 				}
 			}
 

@@ -179,6 +179,7 @@ struct WORLD_SHOP_ITEM
 	int iTab;
 	int iType;
 	int iLevel;
+	int iOption;
 };
 
 struct WORLD_SHOP
@@ -231,6 +232,7 @@ public:
 	std::map<int, WORLD_MONSTER> m_Monsters;
 	std::map<int, WORLD_ITEM> m_Items;
 	std::map<int, WORLD_SKILL> m_Skills;
+	std::map<int, std::pair<int, int>> m_SkillNeeds;	// SkillRequire.xml: a skill of the master tree and its points
 	std::vector<WORLD_QUEST> m_Quests;
 	std::vector<WORLD_MASTER> m_Masters;
 	std::vector<WORLD_TREE4> m_Tree4;

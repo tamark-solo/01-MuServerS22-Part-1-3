@@ -442,6 +442,25 @@ bool CBot::HoldPet(int iSkill)
 }
 
 // Season 22: the animal stays in the bag and is switched on there (GameProtocol::CGInventoryEquipment)
+// every horn of the bag: which one is switched on is not known after a login
+void CBot::Dismount()
+{
+	std::vector<int> Horns;
+
+	for (auto& Pair : this->m_Bag)
+	{
+		if (Pair.first >= 12 && (Pair.second.iType == ITEMGET(13, 3) || Pair.second.iType == ITEMGET(13, 37)))
+		{
+			Horns.push_back(Pair.first);
+		}
+	}
+
+	for (int iPos : Horns)
+	{
+		this->Ride(iPos, false);
+	}
+}
+
 bool CBot::Ride(int iPos, bool bOn)
 {
 	BYTE btRide[6] = { 0xC1, 6, 0xBF, 0x20, (BYTE)iPos, (BYTE)(bOn ? 0xFE : 0xFF) };
@@ -1115,6 +1134,7 @@ int CBot::ChooseSkill()
 		std::map<int, WORLD_SKILL>::const_iterator It = g_World.m_Skills.find(iSkill);
 
 		if (It == g_World.m_Skills.end() || iSkill == 17 || iSkill == 40 || this->m_BadSkills.count(iSkill) || (It->second.iUseType != 0 && It->second.iUseType != 4) || (It->second.iDamageType != 1 && It->second.iDamageType != 2) ||
+			(this->m_iWantedClass == 3 && It->second.iDamageType != 1 && RandomInt(0, 3) != 0) ||	// his points are in strength: mostly sword skills
 			It->second.bSiege || It->second.strHandlers == "None" || It->second.strHandlers.empty() || It->second.iDistance < (bCaster ? 5 : 2) || It->second.iDelay > 1500 || It->second.iMana * 4 > this->m_iMana || It->second.iAG * 2 > this->m_iAG)
 		{
 			continue;
@@ -1137,21 +1157,41 @@ int CBot::ChooseSkill()
 }
 
 // the scrolls and orbs on sale that this character can read now
-void CBot::LearnSkills()
+void CBot::LearnSkills(bool bOnlyBag)
 {
 	for (const auto& Book : s_Books)
 	{
 		std::map<int, WORLD_SKILL>::const_iterator It = g_World.m_Skills.find(Book.iSkill);
 		int iType = ITEMGET(Book.iGroup, Book.iIndex);
 
-		if (It == g_World.m_Skills.end() || this->HasSkill(Book.iSkill) || this->m_NoBook.count(Book.iSkill) || It->second.iClass[this->m_iWantedClass] == 0 || It->second.iClass[this->m_iWantedClass] > this->Evolution() ||
+		bool bStronger = false;	// a skill of the master tree has taken the place of this one
+
+		for (int iSkill : this->m_Skills)
+		{
+			bStronger = bStronger || BaseSkill(iSkill) == Book.iSkill;
+		}
+
+		std::map<int, std::pair<int, int>>::const_iterator Need = g_World.m_SkillNeeds.find(Book.iSkill);
+		std::map<int, int>::const_iterator Points = (Need != g_World.m_SkillNeeds.end()) ? this->m_Master.find(Need->second.first) : this->m_Master.end();
+
+		if (Need != g_World.m_SkillNeeds.end() && (Points == this->m_Master.end() || Points->second < Need->second.second))	// CMagicDamage::IsRequireSkill
+		{
+			continue;
+		}
+
+		if (It == g_World.m_Skills.end() || bStronger || this->m_NoBook.count(Book.iSkill) || It->second.iClass[this->m_iWantedClass] == 0 || It->second.iClass[this->m_iWantedClass] > this->Evolution() ||
 			this->m_iLevel < max(It->second.iReqLevel, g_World.m_Items[iType].iReqLevel) || this->m_iStats[3] < max(It->second.iReqEne, g_World.m_Items[iType].iReqEne) || this->m_iStats[0] < g_World.m_Items[iType].iReqStr || this->m_iStats[1] < g_World.m_Items[iType].iReqDex ||
-			g_World.m_Items[iType].iReqCmd > 25)	// the bots put no points into command
+			this->m_iStats[4] < g_World.m_Items[iType].iReqCmd)
 		{
 			continue;
 		}
 
 		int iPos = this->FindBagItem(iType);	// found on the way
+
+		if (iPos < 12 && bOnlyBag)
+		{
+			continue;
+		}
 
 		for (size_t i = 0; i < g_World.m_Shops.size() && iPos < 0 && this->m_iMoney > 300000; i++)
 		{
@@ -1175,6 +1215,6 @@ void CBot::LearnSkills()
 		this->Send(Use, C2S_USE_ITEM);
 		bool bLearned = this->WaitFor([&] { return this->HasSkill(Book.iSkill); }, 3000);
 		this->m_NoBook.insert(Book.iSkill);
-		this->Check("Skill: học từ sách", bLearned, std::string(s_szClass[this->m_iWantedClass]) + " level " + Text(this->m_iLevel) + ", năng lượng " + Text(this->m_iStats[3]) + ": " + g_World.ItemName(iType) + " -> " + It->second.strName);
+		this->Check("Skill: học từ sách", bLearned, std::string(s_szClass[this->m_iWantedClass]) + " level " + Text(this->m_iLevel) + ", năng lượng " + Text(this->m_iStats[3]) + ": " + g_World.ItemName(iType) + " -> " + It->second.strName + (bLearned ? "" : ". Đang có " + Text((int)this->m_Skills.size()) + " skill. " + this->m_strLastNotice));
 	}
 }

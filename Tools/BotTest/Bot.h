@@ -95,7 +95,8 @@ struct BOT_CONFIG
 	bool bLab = false;			// -lab 1: private server only, the bots are Game Masters and test everything with items they make
 	int iLabStep = -1;			// -step n: only this one
 	std::set<int> Skip;			// -skip file: numbers of the recipes that need no test any more
-	int iFocus = 0;				// -focus 1 Goblin, 2 Moss, 3 store, 4 bosses: every time this one, 5 only monsters, 6 only from one GameServer to another
+	int iFocus = 0;				// -focus 1 Goblin, 2 Moss, 3 store, 4 bosses: every time this one, 5 only monsters, 6 only from one GameServer to another, 7 Kalima
+	int iTries = 0;				// -tries n: step 0 measures the rates, every recipe below 100 % n times
 	int iBots = 0;
 	int iFirst = 1;
 };
@@ -179,10 +180,24 @@ public:
 	// --- things to do (Actions.cpp)
 	bool Login();
 	void Hunt(int iMsec);
-	void PickUp();
+	void PickUp(int iOnly = -1);	// one kind of item: also into a nearly full bag
 	void SpendPoints();
+
+	// --- stat points, gear, the test shop (Builds.cpp)
+	void GearGoal(int* Goal) const;
+	int WeaponFit(int iType) const;
+	int GearScore(const BAG_ITEM& Item) const;
+	bool KeepForLater(int iPos) const;
+	int WearBetter();
+	const WORLD_SHOP* TestShop() const;
+	bool UseItem(int iType);
+	void SortGear(const WORLD_SHOP& Shop, const std::string& strWhat);
+	void VisitTestShop();
+	bool Kalima();
 	void VisitShop();
+	std::vector<int> Junk() const;
 	int SellJunk();
+	void DropJunk();
 	void VisitWarehouse();
 	void Travel();
 	void MakeParty();
@@ -230,7 +245,10 @@ public:
 	void BossLab();
 	bool InvasionTime() const;
 	bool FightBoss(int iIndex, int iMsec);
+	bool OpenBox(const WORLD_SHOP& Shop, int iBox);
 	void OpenTestBoxes();
+	void UpgradeGear();
+	void RateLab();
 
 	// --- skills (Skills.cpp)
 	void SkillLab();
@@ -242,13 +260,14 @@ public:
 	bool HoldShield();
 	bool HoldPet(int iSkill);
 	bool Ride(int iPos, bool bOn);
+	void Dismount();
 	bool CanFly() const { return this->m_bRiding || this->m_Bag.count(7) != 0; }
 	void MeasurePlain(const std::string& strWeapon, std::vector<int>& Dummies);
 	void MasterLab(std::vector<int>& Dummies, const std::string& strWeapon);
 	void ComboLab(std::vector<int>& Dummies);
 	int SpendTree4();
 	int ChooseSkill();
-	void LearnSkills();
+	void LearnSkills(bool bOnlyBag = false);
 	bool CallDummies(std::vector<int>& Dummies);
 	void TrySkill(int iSkill, const std::string& strWeapon, std::vector<int>& Dummies);
 
@@ -299,12 +318,12 @@ public:
 	bool MoveItem(int iFrom, int iTo);
 	int FindFreePlace(int iType) const;
 	void LeaveOldParty();
-	int ItemScore(int iType, int iLevel) const;
+	int ItemScore(int iType, int iLevel, int iOption = 7) const;
 	int FindTicket(int iType) const;
 	bool LuaOpen(int iWindow);
 	int LuaUse(int iWindow, int iAction, const std::vector<BYTE>& Data);	// result byte of the answer, -1 none
 	bool NeedsAmmo() const;
-	bool FreeSpace() const { return this->m_Bag.size() < 40; }
+	bool FreeSpace() const { return this->m_Bag.size() < 40 + (size_t)this->m_iBagPages * 20; }
 	CBot* Partner(bool bSameMap, int iMaxLevelGap = 1000);	// another bot in the game
 	bool Meet(CBot* lpOther);
 
@@ -349,7 +368,12 @@ public:
 	UINT64 m_i64Exp;
 	int m_iMoney;
 	int m_iPkLevel;
-	int m_iStats[4];		// strength, agility, vitality, energy
+	int m_iStats[5];		// strength, agility, vitality, energy, command
+	int m_iBagPages = 0;	// Magic Backpacks used so far
+	int m_iBoxStep = -1;	// gear box of the test shop this character has opened
+	int m_iBookLevel = 0;
+	DWORD m_dwTestShop = 0;
+	std::set<int> m_NoWear;	// the server or the place refused it
 	std::map<int, std::vector<BYTE>> m_ShopTabs;
 	std::map<int, std::vector<BYTE>> m_LuaUse;	// last answer of a Lua window by action
 	std::map<int, int> m_LuaCount;
@@ -378,7 +402,6 @@ public:
 	DWORD m_dwRepair = 0;
 	DWORD m_dwGear = 0;
 	bool DiedLately() const { return this->m_dwDeath != 0 && GetTickCount() - this->m_dwDeath < 20000; }	// a death takes 4 % of the zen
-	bool IsCaster() const;
 	bool NeedsGear() const;
 	bool RepairGear();
 	void ClearPk();

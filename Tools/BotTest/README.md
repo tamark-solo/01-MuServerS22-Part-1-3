@@ -15,7 +15,11 @@ Số bot và thời gian khác: `.\Chay-Bot.ps1 -Bots 24 -Minutes 0` (0 là ch�
 | Việc | Điều được kiểm |
 | :--- | :--- |
 | Đăng nhập, tạo nhân vật (đủ 16 class từ 16 bot trở lên), thoát ra vào lại | Vào được bản đồ; quà nhân vật mới đủ; level, zen, đồ còn nguyên sau khi vào lại |
-| Cày level | Đánh có sát thương, quái chết có EXP, nhặt được zen và đồ, cộng điểm, uống máu, hồi sinh |
+| Cày level | Đánh có sát thương, quái chết có EXP, nhặt được zen và đồ, uống máu, hồi sinh |
+| Cộng điểm | Mỗi class một bảng điểm (`Builds.cpp`, lý do ở `wiki/BotTest.md`): đủ chỉ số cho món tốt nhất vừa sức trước, phần còn lại chia theo tỷ lệ của class |
+| Shop test ở Noria | Mỗi món trừ đúng 1 zen; mở hộp đồ đúng bậc level (1 / 400 / 800 / 1200 / 1600), hộp trang sức, hộp sách skill; lấy đồ từ Gremory Case; mặc món tốt hơn (vũ khí, giáp, cánh, nhẫn, dây chuyền, bông tai, Pentagram); gọi thú cưỡi; mở rộng túi; mua tên cho Fairy Elf |
+| Nâng cấp đồ đang mặc | Lấy món yếu nhất ra, ép +1 tới +9 bằng ngọc rồi +10 trở lên ở Goblin, mặc lại; ép hỏng thì mua hộp mới |
+| Kalima | Mua Lost Map đúng tầng, thả xuống đất, vào cổng, đánh quái, đi ra |
 | Đồ | Mặc đồ nhặt được khi đủ class và chỉ số; sửa đồ khi độ bền dưới 20; mua lại khi mất vũ khí hoặc giáp; xoá tội PK bằng `/pkclear` |
 | Thành phố | Mở shop, mua, bán, gửi và rút zen ở kho; zen trừ và cộng đúng |
 | Đi lại | Dịch chuyển (M), rơi đúng chỗ, chuyển sang GameServer khác khi bản đồ ở server khác |
@@ -31,15 +35,15 @@ Số bot và thời gian khác: `.\Chay-Bot.ps1 -Bots 24 -Minutes 0` (0 là ch�
 | Chợ cá nhân | Một bot bày hàng, bot khác tìm và mua: chặn giá sai, đồ và tiền vào Gremory Case, thuế 1 %, đóng cửa hàng, rút hàng |
 | Boss | Lập nhóm đi tìm boss vừa sức; giờ Golden Invasion thì đi săn quái vàng. Kiểm: hạ được, đồ rơi |
 
-Bot chưa làm: guild, Castle Siege, X-Shop, nhiệm vụ, pentagram, socket, Pet Trainer và các event khác.
+Bot chưa làm: guild, Castle Siege, X-Shop, lắp errtel vào Pentagram, socket, Pet Trainer. Nhiệm vụ lên bậc và cây Master bot tự làm khi đủ level; các event khác chỉ chạy ở `-lab 1 -step 7`.
 
 ## Thử riêng từng việc
 
-`bin\BotTest.exe -focus N` cho bot làm mãi một việc: 1 ép đồ, 2 quay Moss, 3 chợ cá nhân, 4 săn boss, 5 chỉ săn quái (đo tỷ lệ rơi đồ), 6 chỉ chuyển qua lại giữa các GameServer.
+`bin\BotTest.exe -focus N` cho bot làm mãi một việc: 1 ép đồ, 2 quay Moss, 3 chợ cá nhân, 4 săn boss, 5 chỉ săn quái và đi event, 6 chỉ chuyển qua lại giữa các GameServer, 7 Kalima.
 
 `-lab 1` chỉ dành cho **server riêng** với database sao chép (không chạy ở cổng 56900): bot là Game Master, tự tạo nguyên liệu bằng `/item` rồi thử hết 3.330 công thức của client, ghép nhiều lần một lượt, mọi rương Moss, chợ cá nhân và gọi từng boss ra để hạ. `-step 0..4` chọn một phần. Kết quả từng công thức nằm trong `ep-do.csv` của thư mục báo cáo.
 
-Chạy riêng một phần với `-step`: 0 Goblin, 1 ép nhiều lần, 2 Moss, 3 chợ, 4 boss, 5 skill (bot 1-16 skill thường, 17-32 cây Master và cây bậc 4; kết quả `skill.csv`), 6 nhiệm vụ lên bậc và cây Master, 7 event, 8 đếm quái ở từng spot farm. Với `-step`, chương trình tự thoát khi mọi bot xong. `-skip <file>` (mỗi dòng một số) ở bước 5 là danh sách skill muốn thử, ở bước 7 là event muốn thử: 1 Doppelganger, 2 Illusion Temple, 3 Tormented Square Battle, 4 Imperial Guardian, 5 Labyrinth, 6 Kanturu, 7 Crywolf, 8 Raklion, 9 Acheron, 10 Arca Battle, 11 Công Thành.
+Chạy riêng một phần với `-step`: 0 Goblin, 1 ép nhiều lần, 2 Moss, 3 chợ, 4 boss, 5 skill (bot 1-16 skill thường, 17-32 cây Master và cây bậc 4; kết quả `skill.csv`), 6 nhiệm vụ lên bậc và cây Master, 7 event, 8 đếm quái ở từng spot farm. Với `-step`, chương trình tự thoát khi mọi bot xong. `-lab 1 -step 0 -tries 200` đo tỷ lệ ép: mọi mã công thức dưới 100 % được ép đủ 200 lần (cộng của tất cả bot), kết quả ở `ep-do.csv`; thêm `-skip <file>` để chỉ đo những mã ghi trong file. `-skip <file>` (mỗi dòng một số) ở bước 5 là danh sách skill muốn thử, ở bước 7 là event muốn thử: 1 Doppelganger, 2 Illusion Temple, 3 Tormented Square Battle, 4 Imperial Guardian, 5 Labyrinth, 6 Kanturu, 7 Crywolf, 8 Raklion, 9 Acheron, 10 Arca Battle, 11 Công Thành.
 
 ## Đọc báo cáo
 
@@ -63,7 +67,7 @@ Vài dòng dễ hiểu nhầm: chết thì mất khoảng 4 % zen và có thể 
 
 `Them-Canh-Bot.sql` đeo cánh cấp 1 (bản Small +7, không hạn) cho nhân vật bot tạo trước khi quà nhân vật mới có cánh. Tắt bot trước; script chỉ ghi vào ô cánh đang trống của tài khoản không online.
 
-`Chia-Lai-Diem-Bot.sql` chia lại điểm cho nhân vật bot thuộc class phép đã lỡ cộng vào Sức mạnh; tổng điểm giữ nguyên.
+`Chia-Lai-Diem-Bot.sql` trả lại toàn bộ điểm của nhân vật bot (chỉ số về như lúc mới tạo); vào game, bot tự cộng lại theo bảng của class trong vài phút đầu. Tắt bot trước khi chạy.
 
 ## Mã nguồn
 
@@ -72,7 +76,8 @@ Vài dòng dễ hiểu nhầm: chết thì mất khoảng 4 % zen và có thể 
 | `Connection.*` | Socket, bộ lọc XOR, mã hóa phiên, bảng opcode của `ProtocolTranslate.cpp` theo chiều ngược |
 | `Bot.*` | Đọc gói tin, bước đi, đánh, dịch chuyển; mỗi bot là một fiber |
 | `Actions.cpp` | Các việc của bot và lời kiểm (`Check`) |
-| `Mixes.cpp` | Chaos Goblin |
+| `Builds.cpp` | Điểm của 16 class, chọn đồ, shop test, Kalima |
+| `Mixes.cpp` | Chaos Goblin, nâng cấp đồ, đo tỷ lệ ép |
 | `Market.cpp` | Moss, Gremory Case, chợ cá nhân, boss |
 | `World.*` | Bản đồ, quái, NPC, đồ, lịch event đọc từ `C:\MuServer\Data`; công thức ép đọc từ `MuClient\Data\Local\mix.bmd` |
 | `Report.*` | Báo cáo |

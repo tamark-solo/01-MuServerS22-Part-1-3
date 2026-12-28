@@ -1271,6 +1271,75 @@ bool CBot::TestMix(int iMix, int iTries)
 	return false;
 }
 
+// every kind of recipe that can fail, iTries times over all bots together: ep-do.csv then holds the measured rates
+void CBot::RateLab()
+{
+	static std::vector<int> s_List;
+	static std::map<int, int> s_Running;
+	static std::map<int, int> s_NoStart;
+
+	if (s_List.empty())
+	{
+		std::set<std::pair<int, int>> Seen;
+
+		for (size_t i = 0; i < g_World.m_Mixes.size(); i++)
+		{
+			const WORLD_MIX& Mix = g_World.m_Mixes[i];
+
+			if (Mix.iMaxRate < 100 && Mix.Materials.empty() == false && Mix.Materials[0].iCountMin <= 1000 && MixFeature(Mix) != "Ép ở NPC khác" && (g_Config.Skip.empty() || g_Config.Skip.count(Mix.iCode)) &&
+				Seen.insert(std::make_pair(Mix.iGroup, Mix.iCode)).second)
+			{
+				s_List.push_back((int)i);
+			}
+		}
+
+		printf("rates: %d recipes, %d tries each\n", (int)s_List.size(), g_Config.iTries);
+	}
+
+	this->m_strDoing = "đo tỷ lệ ép";
+	const GOBLIN_PLACE& Place = Goblin(*this);
+	this->GoToMapPoint(Place.iMap, Place.x + this->m_iNumber % 5 - 2, Place.y + this->m_iNumber / 5 % 3 - 1, 1);
+
+	for (int iDone = 1;; iDone++)
+	{
+		int iBest = -1;
+		int iLeast = g_Config.iTries;
+
+		for (int i : s_List)
+		{
+			int iTries = s_State[i].iSuccess + s_State[i].iFail + s_Running[i];
+
+			if (iTries < iLeast && s_State[i].iRefused < 6)
+			{
+				iLeast = iTries;
+				iBest = i;
+			}
+		}
+
+		if (iBest < 0)
+		{
+			break;
+		}
+
+		int iTries = s_State[iBest].iTries;
+		s_Running[iBest]++;
+		this->TestMix(iBest, 1);
+		s_Running[iBest]--;
+
+		if (s_State[iBest].iTries == iTries)	// it could not even begin: mostly a full bag
+		{
+			s_State[iBest].iRefused += (++s_NoStart[iBest] > 12) ? 1 : 0;
+			this->ClearBag();
+		}
+		else if (iDone % 25 == 0)
+		{
+			this->ClearBag();
+		}
+	}
+
+	this->ClearBag();
+}
+
 // several at once: the client asks for the space first, then sends the count
 void CBot::MassMixLab()
 {
@@ -1380,6 +1449,12 @@ void CBot::CraftLab()
 {
 	if (g_World.m_Mixes.empty())
 	{
+		return;
+	}
+
+	if (g_Config.iTries > 0)
+	{
+		this->RateLab();
 		return;
 	}
 
@@ -1494,7 +1569,7 @@ bool CBot::TryLiveMix(int iMix)
 	bool bMain = Mix.bInventory || StackSize(Mix.Materials[0].iFrom) == 0;
 	int iMain = bMain ? this->FindMaterial(Mix.Materials[0], None) : -1;
 
-	if (iMain >= 0 && Mix.iCode >= 2001 && Mix.iCode <= 2003 && this->m_Bag[iMain].iType / 512 == 13)	// jewelry takes no Bless and no Soul (IsNotApplyJewelToItems)
+	if (iMain >= 0 && Mix.iGroup == 12 && ((Mix.iCode >= 2001 && Mix.iCode <= 2024) || Mix.iCode <= 50) && this->m_Bag[iMain].iType / 512 == 13)	// jewelry takes no Bless and no Soul (IsNotApplyJewelToItems)
 	{
 		return false;
 	}
@@ -1502,77 +1577,164 @@ bool CBot::TryLiveMix(int iMix)
 	return (bMain == false || iMain >= 0) && RunMix(this, iMix, iMain) != 2;
 }
 
+// buys a box of the test shop and opens it: the gear comes into the Gremory Case
+bool CBot::OpenBox(const WORLD_SHOP& Shop, int iBox)
+{
+	if (this->m_iMoney >= 1900000000)	// the server opens no box over this sum, code FD
+	{
+		this->Log("too much zen for a box: %d", this->m_iMoney);
+		return false;
+	}
+
+	if (this->FindBagItem(iBox) < 0 && this->BuyFrom(Shop, iBox, 0) == false)
+	{
+		return false;
+	}
+
+	int iPos = this->FindBagItem(iBox);
+
+	if (iPos < 0)
+	{
+		return false;
+	}
+
+	std::set<int> Before;
+
+	for (auto& Pair : this->m_Ground)
+	{
+		Before.insert(Pair.first);
+	}
+
+	size_t iBag = this->m_Bag.size();
+	size_t iCase = this->m_Case.size();
+	PMSG_REQ_USE_ITEMBAG Use{};
+	Use.wPos = iPos;
+	this->Pace();
+	this->SendSub(Use, C2S_NPC_CHECK, 0xF2);
+	int iNew = -1;
+	this->WaitFor([&] {
+		for (auto& Pair : this->m_Ground)
+		{
+			iNew = (Before.count(Pair.first) == 0 && this->Distance(Pair.second.x, Pair.second.y) <= 3) ? Pair.first : iNew;
+		}
+
+		return iNew >= 0 || this->m_Case.size() > iCase;
+	}, 4000);
+	this->Wait(500);
+
+	if (this->Count(0xD0, 0xF2) && this->Last(0xD0, 0xF2)[4] == 0xFE)	// no free 4 x 4 cells: the rule of the server
+	{
+		return false;
+	}
+
+	bool bGone = this->m_Bag.count(iPos) == 0 || this->m_Bag[iPos].iType != iBox;
+	bool bInside = this->m_Bag.size() > iBag || this->m_Case.size() > iCase || (bGone && this->m_Bag.size() == iBag);
+	this->Check("Mở hộp đồ thử", bGone && (iNew >= 0 || bInside), g_World.ItemName(iBox) + (this->Count(0xD0, 0xF2) ? " (mã " + Text(this->Last(0xD0, 0xF2)[4]) + ")" : "") + (bGone ? "" : ": hộp vẫn còn trong túi") + (bInside ? ": đồ vào thẳng túi" : iNew >= 0 ? " ra " + g_World.ItemName(this->m_Ground[iNew].iType) + " +" + Text(this->m_Ground[iNew].iLevel) : ", không có gì rơi ra. " + this->m_strLastNotice));
+	this->Wait(500);
+	this->PickUp();
+	return bGone;
+}
+
 // boxes of the test shop: gear of every stage
 void CBot::OpenTestBoxes()
 {
-	const WORLD_SHOP* lpShop = NULL;
+	const WORLD_SHOP* lpShop = this->TestShop();
+	int iBox = ITEMGET(20, 72) + RandomInt(1, 4);
 
-	for (const WORLD_SHOP& Shop : g_World.m_Shops)
+	for (int i = 0; i < 3 && lpShop != NULL && this->FreeSpace(); i++)
 	{
-		lpShop = (Shop.strFile.find("Tester") != std::string::npos) ? &Shop : lpShop;
+		if (this->OpenBox(*lpShop, iBox) == false)
+		{
+			return;
+		}
+	}
+}
+
+// the recipe that brings a piece one level up, the surest one first; -1: there is none for it
+static int LevelStep(const BAG_ITEM& Item, int iMoney)
+{
+	int iMix = -1;
+
+	for (size_t i = 0; i < g_World.m_Mixes.size(); i++)
+	{
+		const WORLD_MIX& Mix = g_World.m_Mixes[i];
+		bool bStep = Mix.iGroup == 12 && ((Mix.iCode >= 2001 && Mix.iCode <= 2024) || Mix.iCode <= 50) && Mix.Materials.size() > 1 && iMoney > Mix.iMoney * 2LL;
+
+		if (bStep && Fits(Item, Mix.Materials[0]) && (iMix < 0 || Mix.iMaxRate > g_World.m_Mixes[iMix].iMaxRate))
+		{
+			iMix = (int)i;
+		}
 	}
 
-	if (lpShop == NULL)
+	return iMix;
+}
+
+// takes the weakest piece the bot wears to the Goblin: jewels to +9, the chaos mix from +10 on, and puts it on again
+void CBot::UpgradeGear()
+{
+	int iSlot = -1;
+
+	for (int i : { 0, 2, 3, 4, 5, 6 })
+	{
+		if (this->m_Bag.count(i) && this->m_Bag[i].iLevel < 13 && this->m_Bag[i].iDurability > 0 && StackSize(this->m_Bag[i].iType) == 0 && g_World.m_Items[this->m_Bag[i].iType].iDropLevel >= 12 && LevelStep(this->m_Bag[i], this->m_iMoney) >= 0 && (iSlot < 0 || this->m_Bag[i].iLevel < this->m_Bag[iSlot].iLevel))
+		{
+			iSlot = i;
+		}
+	}
+
+	int iFree = (iSlot >= 0) ? this->FindFreePlace(this->m_Bag[iSlot].iType) : -1;
+
+	if (iFree < 0 || this->m_iLevel < 10 || this->m_iMoney < 5000000 || g_World.m_Mixes.empty() || this->GoToMapPoint(s_Goblins[0].iMap, s_Goblins[0].x, s_Goblins[0].y, 4) == false || this->MoveItem(iSlot, iFree) == false)
 	{
 		return;
 	}
 
-	int iBox = ITEMGET(20, 72) + RandomInt(1, 4);
+	this->m_strDoing = "nâng cấp đồ đang mặc";
+	int iType = this->m_Bag[iFree].iType;
+	int iFrom = this->m_Bag[iFree].iLevel;
+	int iGoal = (iFrom < 9) ? 9 : iFrom + 1;
+	int iTop = iFrom;
 
-	for (int i = 0; i < 3 && this->m_Bag.size() < 40; i++)
+	for (int i = 0; i < 16 && this->m_bDead == false && this->m_Bag.count(iFree) && this->m_Bag[iFree].iType == iType && this->m_Bag[iFree].iLevel < iGoal; i++)
 	{
-		if (this->BuyFrom(*lpShop, iBox, 0) == false)
+		int iMix = LevelStep(this->m_Bag[iFree], this->m_iMoney);
+		bool bReady = iMix >= 0;
+
+		for (size_t n = 1; bReady && n < g_World.m_Mixes[iMix].Materials.size(); n++)
 		{
-			return;
+			bReady = this->Ensure(g_World.m_Mixes[iMix].Materials[n].iFrom, 0, max(1, WantedCount(g_World.m_Mixes[iMix], n)), false);
 		}
 
-		int iPos = this->FindBagItem(iBox);
-
-		if (iPos < 0)
+		if (bReady == false || RunMix(this, iMix, iFree) == 2)
 		{
-			return;
+			break;
 		}
 
-		std::set<int> Before;
+		iTop = this->m_Bag.count(iFree) ? max(iTop, this->m_Bag[iFree].iLevel) : iTop;
+		this->Wait(RandomInt(400, 1000));
+	}
 
-		for (auto& Pair : this->m_Ground)
-		{
-			Before.insert(Pair.first);
-		}
+	this->CloseWindow();
+	bool bThere = this->m_Bag.count(iFree) && this->m_Bag[iFree].iType == iType;
+	int iLevel = bThere ? this->m_Bag[iFree].iLevel : 0;
+	this->Say("nâng " + g_World.ItemName(iType) + " từ +" + Text(iFrom) + (bThere ? " thành +" + Text(iLevel) : " tới +" + Text(iTop) + " thì ép hỏng, mất món đó"));
 
-		size_t iBag = this->m_Bag.size();
-		size_t iCase = this->m_Case.size();
-		PMSG_REQ_USE_ITEMBAG Use{};
-		Use.wPos = iPos;
-		this->Pace();
-		this->SendSub(Use, C2S_NPC_CHECK, 0xF2);
-		int iNew = -1;
-		this->WaitFor([&] {
-			for (auto& Pair : this->m_Ground)
-			{
-				iNew = (Before.count(Pair.first) == 0 && this->Distance(Pair.second.x, Pair.second.y) <= 3) ? Pair.first : iNew;
-			}
-
-			return iNew >= 0 || this->m_Case.size() > iCase;
-		}, 4000);
-		this->Wait(500);
-
-		if (this->Count(0xD0, 0xF2) && this->Last(0xD0, 0xF2)[4] == 0xFE)	// no free 4 x 4 cells: the rule of the server
-		{
-			return;
-		}
-
-		bool bGone = this->m_Bag.count(iPos) == 0 || this->m_Bag[iPos].iType != iBox;
-		bool bInside = this->m_Bag.size() > iBag || this->m_Case.size() > iCase || (bGone && this->m_Bag.size() == iBag);
-		this->Check("Mở hộp đồ thử", bGone && (iNew >= 0 || bInside), g_World.ItemName(iBox) + (this->Count(0xD0, 0xF2) ? " (mã " + Text(this->Last(0xD0, 0xF2)[4]) + ")" : "") + (bGone ? "" : ": hộp vẫn còn trong túi") + (bInside ? ": đồ vào thẳng túi" : iNew >= 0 ? " ra " + g_World.ItemName(this->m_Ground[iNew].iType) + " +" + Text(this->m_Ground[iNew].iLevel) : ", không có gì rơi ra. " + this->m_strLastNotice));
-		this->Wait(500);
-		this->PickUp();
+	if (bThere)
+	{
+		this->Check("Mặc đồ", this->MoveItem(iFree, iSlot), g_World.ItemName(iType) + " +" + Text(iLevel) + " trở lại ô " + Text(iSlot) + " sau khi ép");
+	}
+	else
+	{
+		this->m_iBoxStep = -1;	// a new gear box and the smiths, at once: nobody fights without a weapon
+		this->m_iGearLevel = 0;
+		this->m_dwTestShop = 0;
+		this->WearBetter();
 	}
 }
 
 void CBot::Craft()
 {
-	if (g_World.m_Mixes.empty() || this->m_iLevel < 10 || this->m_iMoney < 20000000 || this->m_Bag.size() > 45)
+	if (g_World.m_Mixes.empty() || this->m_iLevel < 10 || this->m_iMoney < 5000000 || this->FreeSpace() == false)
 	{
 		return;
 	}
@@ -1585,7 +1747,7 @@ void CBot::Craft()
 		return;
 	}
 
-	if (iPlan == 0 && this->m_iMoney > 50000000)
+	if (iPlan == 0)
 	{
 		this->OpenTestBoxes();
 	}
@@ -1607,7 +1769,7 @@ void CBot::Craft()
 
 	int iMade = 0;
 
-	for (int iRound = 0; iRound < 14 && this->m_iMoney > 10000000; iRound++)
+	for (int iRound = 0; iRound < 14 && this->m_iMoney > 2000000; iRound++)
 	{
 		this->StayAlive();
 		// a recipe whose main item lies in the bag, the least tried one first; the level steps lead a wing to the next recipe
@@ -1625,7 +1787,7 @@ void CBot::Craft()
 			{
 				const WORLD_MIX_MATERIAL& Material = Mix.Materials[n];
 				int iCount = WantedCount(Mix, n);
-				bOk = iCount <= 0 || this->CountType(Material.iFrom) >= iCount || (Material.iFrom == Material.iTo && OnSale(Material.iFrom, max(0, Material.iLevelMin)) && (iCount <= 30 || this->m_iMoney > 300000000));
+				bOk = iCount <= 0 || this->CountType(Material.iFrom) >= iCount || (Material.iFrom == Material.iTo && OnSale(Material.iFrom, max(0, Material.iLevelMin)) && (iCount <= 30 || this->m_iMoney > 100000000));
 			}
 
 			if (bOk == false || (bMain && this->FindMaterial(Mix.Materials[0], None) < 0))

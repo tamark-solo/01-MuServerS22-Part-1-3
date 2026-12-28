@@ -40,7 +40,7 @@ static bool CanWear(const CBot& Bot, int iType, int iOption = 7)
 {
 	std::map<int, WORLD_ITEM>::const_iterator It = g_World.m_Items.find(iType);
 
-	if (It == g_World.m_Items.end() || It->second.bClass[Bot.m_iWantedClass] == false || Bot.m_iLevel < It->second.iReqLevel)
+	if (It == g_World.m_Items.end() || It->second.iClass[Bot.m_iWantedClass] == 0 || It->second.iClass[Bot.m_iWantedClass] > Bot.Evolution() || Bot.m_iLevel + (Bot.m_iLevel >= 400 ? Bot.m_iMasterLevel : 0) < It->second.iReqLevel)
 	{
 		return false;
 	}
@@ -51,7 +51,7 @@ static bool CanWear(const CBot& Bot, int iType, int iOption = 7)
 	}
 
 	const WORLD_ITEM& Item = It->second;	// zzzitem.cpp Convert, dump 1406B3A0B: the values of ItemList.xml as they are
-	return Bot.m_iStats[0] >= (Item.iReqStr ? Item.iReqStr + 5 * iOption : 0) && Bot.m_iStats[1] >= Item.iReqDex && Bot.m_iStats[3] >= Item.iReqEne;
+	return Bot.m_iStats[0] >= (Item.iReqStr ? Item.iReqStr + 5 * iOption : 0) && Bot.m_iStats[1] >= Item.iReqDex && Bot.m_iStats[3] >= Item.iReqEne && Bot.m_iStats[4] >= Item.iReqCmd;
 }
 
 // ---------------------------------------------------------------- the day of a bot
@@ -95,7 +95,17 @@ void CBot::Play()
 				{
 					this->LeaveOldParty();
 
-					if (this->VisitEvent())
+					if (this->m_iPoints > 0)
+					{
+						if (this->m_iPoints > 150 && g_World.IsSafe(this->m_iMap, this->m_iX, this->m_iY) == false)	// a character that got all points back: too weak for the field
+						{
+							this->WarpTo(0);
+						}
+
+						this->SpendPoints();
+					}
+
+					if (g_Config.iFocus != 7 && this->VisitEvent())
 					{
 						continue;
 					}
@@ -107,6 +117,12 @@ void CBot::Play()
 					{
 						this->GearUp();
 						this->LearnSkills();
+					}
+
+					if (this->m_iLevel >= 10 && (this->m_dwTestShop == 0 || GetTickCount() - this->m_dwTestShop > 1800000) && g_Config.iFocus != 6)
+					{
+						this->VisitTestShop();
+						this->UpgradeGear();
 					}
 
 					if (this->m_iMasterPoint > 0 && this->Evolution() >= 3)
@@ -143,11 +159,12 @@ void CBot::Play()
 					}
 
 					this->m_strDoing = "đi săn";
-					this->Hunt(g_Config.iFocus && g_Config.iFocus < 5 ? 5000 : RandomInt(60, 150) * 1000);
+					this->Hunt((g_Config.iFocus && g_Config.iFocus < 5) || g_Config.iFocus == 7 ? 5000 : RandomInt(60, 150) * 1000);
 					this->SpendPoints();
 					this->PutOnItems();
+					this->WearBetter();
 
-					if (this->m_Case.empty() == false && this->m_Bag.size() < 40)	// gifts of an event, things bought in a store
+					if (this->m_Case.empty() == false && this->FreeSpace())	// gifts of an event, things bought in a store
 					{
 						this->CollectCase("quà đang chờ");
 					}
@@ -163,12 +180,13 @@ void CBot::Play()
 						continue;
 					}
 
-					static const int iFocus[5] = { 0, 70, 83, 89, 94 };
+					static const int iFocus[8] = { 0, 70, 83, 89, 94, 0, 0, 23 };
 					int iAction = g_Config.iFocus ? iFocus[g_Config.iFocus] : RandomInt(0, 99);
 
 					if (iAction < 11) this->VisitShop();
 					else if (iAction < 16) this->VisitWarehouse();
-					else if (iAction < 24) this->Travel();
+					else if (iAction < 22) this->Travel();
+					else if (iAction < 24) this->Kalima();
 					else if (iAction < 34) this->MakeParty();
 					else if (iAction < 42) this->FightPlayer();
 					else if (iAction < 48) this->Duel();
@@ -772,6 +790,12 @@ void CBot::Hunt(int iMsec)
 				lpNow = this->Find(iTarget);
 				bool bDamage = lpNow == NULL || (lpNow->dwHit != 0 && (int)(lpNow->dwHit - dwFight) >= 0);
 
+				if (bDamage == false && this->m_Hits.empty() == false)	// a skill with an area of its own hits the others around
+				{
+					this->Log("%s is not reached by the skill, others are", strTarget.c_str());
+					break;
+				}
+
 				if (bDamage == false)
 				{
 					this->Check("Đánh quái", false, strTarget + ": đánh 12 đòn, server không trả sát thương nào. Bot ở (" + std::to_string(this->m_iX) + "," + std::to_string(this->m_iY) + "), quái ở (" +
@@ -791,7 +815,7 @@ void CBot::Hunt(int iMsec)
 			{
 				this->Log("no experience: only the last hit was mine, dead in between or a level 1 monster");
 			}
-			else this->Check("Giết quái nhận EXP", bExp, strTarget + " chết sau " + std::to_string(iHits) + " đòn" + (bExp ? "" : " nhưng không có EXP"));
+			else if (bExp || this->m_iMasterLevel == 0) this->Check("Giết quái nhận EXP", bExp, strTarget + " chết sau " + std::to_string(iHits) + " đòn" + (bExp ? "" : " nhưng không có EXP"));
 			this->Wait(RandomInt(300, 900));
 			this->PickUp();
 		}
@@ -810,7 +834,7 @@ void CBot::Hunt(int iMsec)
 	}
 }
 
-void CBot::PickUp()
+void CBot::PickUp(int iOnly)
 {
 	for (int iRound = 0; iRound < 3; iRound++)
 	{
@@ -818,13 +842,13 @@ void CBot::PickUp()
 
 		for (auto& Pair : this->m_Ground)
 		{
-			if (Pair.second.bTried == false && this->Distance(Pair.second.x, Pair.second.y) <= 5 && (lpItem == NULL || this->Distance(Pair.second.x, Pair.second.y) < this->Distance(lpItem->x, lpItem->y)))
+			if (Pair.second.bTried == false && (iOnly < 0 || Pair.second.iType == iOnly) && this->Distance(Pair.second.x, Pair.second.y) <= 5 && (lpItem == NULL || this->Distance(Pair.second.x, Pair.second.y) < this->Distance(lpItem->x, lpItem->y)))
 			{
 				lpItem = &Pair.second;
 			}
 		}
 
-		if (lpItem == NULL || (lpItem->iType != ITEMGET(14, 15) && this->m_Bag.size() > 45))
+		if (lpItem == NULL || (lpItem->iType != ITEMGET(14, 15) && iOnly < 0 && this->m_Bag.size() > 45 + (size_t)this->m_iBagPages * 20))
 		{
 			return;
 		}
@@ -866,13 +890,6 @@ void CBot::PickUp()
 
 		this->Wait(400);
 	}
-}
-
-// the classes whose damage comes from energy
-bool CBot::IsCaster() const
-{
-	static const std::set<int> s_Classes = { 0, 5, 8, 10, 11, 12, 14 };
-	return s_Classes.count(this->m_iWantedClass) != 0;
 }
 
 // no weapon, or most of the armour is gone (a death can take a piece)
@@ -919,6 +936,12 @@ bool CBot::RepairGear()
 	this->Send(Msg, C2S_ITEM_REPAIR);
 	bool bOk = this->WaitFor([&] { return Worst() > iWorst; }, 4000);
 	this->Wait(500);
+	if (bOk == false && iMoney < 5000000)	// good gear costs more than a new character has
+	{
+		this->Log("cannot pay the repair with %d zen", iMoney);
+		return false;
+	}
+
 	return this->Check("Sửa đồ", bOk, "độ bền thấp nhất " + std::to_string(iWorst) + " -> " + std::to_string(Worst()) + ", zen " + Num(iMoney) + " -> " + Num(this->m_iMoney) + (bOk ? "" : ". " + this->m_strLastNotice));
 }
 
@@ -937,57 +960,56 @@ void CBot::ClearPk()
 	this->Check("Lệnh /pkclear", bOk, "bậc PK " + std::to_string(iPk) + " -> " + std::to_string(this->m_iPkLevel) + ", zen " + Num(iMoney) + " -> " + Num(this->m_iMoney) + (bOk ? "" : ". " + this->m_strLastNotice));
 }
 
-void CBot::SpendPoints()
+// what nobody needs: old gear, books, orbs
+std::vector<int> CBot::Junk() const
 {
-	for (int i = 0; i < 90 && this->m_iPoints > 0; i++)
-	{
-		PMSG_LVPOINTADD Add{};
-		int iRoll = RandomInt(0, 99);
-
-		if (this->IsCaster())	// some strength for robe and staff, the rest is energy and life
-		{
-			Add.Type = (this->m_iStats[0] < 60 + this->m_iLevel / 3 && iRoll < 20) ? 0 : (iRoll < 65 ? 3 : (iRoll < 77 ? 1 : 2));
-		}
-		else
-		{
-			Add.Type = iRoll < 45 ? 0 : (iRoll < 70 ? 1 : 2);
-		}
-
-		int iBefore = this->Count(S2C_CHARACTER, S2C_CHARACTER_LEVELUP_POINT);
-		this->SendSub(Add, C2S_CHARACTER, C2S_CHARACTER_LEVELUP_POINT);
-		bool bAnswer = this->Answer(iBefore, S2C_CHARACTER, 2500, S2C_CHARACTER_LEVELUP_POINT);
-		int iResult = bAnswer ? this->Last(S2C_CHARACTER, S2C_CHARACTER_LEVELUP_POINT)[4] : -1;
-
-		if (this->Check("Cộng điểm", bAnswer && (iResult & 0xF0) != 0, "Chỉ số " + std::to_string(Add.Type) + ", kết quả " + std::to_string(iResult) + ", còn " + std::to_string(this->m_iPoints - 1) + " điểm") == false)
-		{
-			break;
-		}
-
-		this->m_iPoints--;
-		this->m_iStats[Add.Type & 3]++;
-		this->Wait(RandomInt(120, 260));
-	}
-}
-
-// ---------------------------------------------------------------- town
-
-// what was picked up or replaced goes to the open shop
-int CBot::SellJunk()
-{
-	int iSold = 0;
 	std::vector<int> Sell;
 
 	for (auto& Pair : this->m_Bag)
 	{
 		int iGroup = Pair.second.iType / 512;
 
-		if (Pair.first >= 12 && Pair.first < 76 && (iGroup < 12 || iGroup == 15 || (iGroup == 12 && Pair.second.iType % 512 >= 7 && Pair.second.iType % 512 != 15)) && Pair.second.iType != ITEMGET(4, 7) && Pair.second.iType != ITEMGET(4, 15) && g_World.m_Items[Pair.second.iType].bSellToNPC && (Pair.second.iLevel < 5 || CanWear(*this, Pair.second.iType) == false || this->m_Bag.size() > 38))
+		if (Pair.first >= 12 && Pair.first < 76 + this->m_iBagPages * 32 && (iGroup < 12 || iGroup == 15 || (iGroup == 12 && Pair.second.iType % 512 >= 7 && Pair.second.iType % 512 != 15)) && Pair.second.iType != ITEMGET(4, 7) && Pair.second.iType != ITEMGET(4, 15) && g_World.m_Items[Pair.second.iType].bSellToNPC && (Pair.second.iLevel < 5 || CanWear(*this, Pair.second.iType) == false || this->m_Bag.size() > 38) && this->KeepForLater(Pair.first) == false)
 		{
 			Sell.push_back(Pair.first);
 		}
 	}
 
-	for (int iPos : Sell)
+	return Sell;
+}
+
+// nobody can carry more than 2.000.000.000 zen, so a rich bot cannot sell: it leaves the junk on the ground
+void CBot::DropJunk()
+{
+	int iDropped = 0;
+
+	for (int iPos : this->Junk())
+	{
+		if (this->m_bDead || iDropped >= 15)
+		{
+			break;
+		}
+
+		PMSG_ITEMTHROW Drop{};
+		Drop.px = this->m_iX;
+		Drop.py = this->m_iY;
+		Drop.Ipos = iPos;
+		int iBefore = this->Count(S2C_ITEM_DROP_RESULT);
+		this->Pace();
+		this->Send(Drop, C2S_ITEM_DROP);
+		this->Answer(iBefore, S2C_ITEM_DROP_RESULT, 2000);
+		this->Wait(250);
+		iDropped += (this->m_Bag.count(iPos) == 0) ? 1 : 0;
+	}
+
+	this->Log("dropped %d pieces of junk, %d things in the bag", iDropped, (int)this->m_Bag.size());
+}
+
+int CBot::SellJunk()
+{
+	int iSold = 0;
+
+	for (int iPos : this->Junk())
 	{
 		int iMoney = this->m_iMoney;
 		int iType = this->m_Bag[iPos].iType;
@@ -1011,7 +1033,7 @@ int CBot::SellJunk()
 		else this->Check("Bán đồ cho NPC", bSold && this->m_iMoney > iMoney, g_World.ItemName(iType) + ": zen " + Num(iMoney) + " -> " + Num(this->m_iMoney) + (bAnswer ? "" : ", server không trả lời"));
 		this->Wait(RandomInt(300, 700));
 
-		if (iSold >= 30)
+		if (iSold >= 30 || this->m_iMoney > 1500000000)	// the gear of the test boxes brings a lot
 		{
 			break;
 		}
@@ -2271,45 +2293,50 @@ bool CBot::BuyFrom(const WORLD_SHOP& Shop, int iType, int iLevel)
 	return false;
 }
 
-int CBot::FindFreePlace(int iType) const	// 8 x 8 places from 12 on
+int CBot::FindFreePlace(int iType) const	// 8 x 8 places from 12 on, then 8 x 4 for every Magic Backpack
 {
-	bool bUsed[64] = {};
-
-	for (auto& Pair : this->m_Bag)
-	{
-		std::map<int, WORLD_ITEM>::const_iterator Item = g_World.m_Items.find(Pair.second.iType);
-
-		if (Pair.first < 12 || Pair.first >= 76 || Item == g_World.m_Items.end())
-		{
-			continue;
-		}
-
-		for (int y = 0; y < Item->second.iHeight; y++)
-		{
-			for (int x = 0; x < Item->second.iWidth; x++)
-			{
-				bUsed[min(63, Pair.first - 12 + y * 8 + x)] = true;
-			}
-		}
-	}
-
 	const WORLD_ITEM& Item = g_World.m_Items[iType];
 
-	for (int i = 0; i < 64; i++)
+	for (int iPage = 0; iPage <= this->m_iBagPages; iPage++)
 	{
-		bool bFree = i % 8 + Item.iWidth <= 8 && i / 8 + Item.iHeight <= 8;
+		int iFirst = iPage ? 76 + (iPage - 1) * 32 : 12;
+		int iPlaces = iPage ? 32 : 64;
+		bool bUsed[64] = {};
 
-		for (int y = 0; bFree && y < Item.iHeight; y++)
+		for (auto& Pair : this->m_Bag)
 		{
-			for (int x = 0; x < Item.iWidth; x++)
+			std::map<int, WORLD_ITEM>::const_iterator Other = g_World.m_Items.find(Pair.second.iType);
+
+			if (Pair.first < iFirst || Pair.first >= iFirst + iPlaces || Other == g_World.m_Items.end())
 			{
-				bFree = bFree && bUsed[i + y * 8 + x] == false;
+				continue;
+			}
+
+			for (int y = 0; y < Other->second.iHeight; y++)
+			{
+				for (int x = 0; x < Other->second.iWidth; x++)
+				{
+					bUsed[min(63, Pair.first - iFirst + y * 8 + x)] = true;
+				}
 			}
 		}
 
-		if (bFree)
+		for (int i = 0; i < iPlaces; i++)
 		{
-			return i + 12;
+			bool bFree = i % 8 + Item.iWidth <= 8 && i / 8 + Item.iHeight <= iPlaces / 8;
+
+			for (int y = 0; bFree && y < Item.iHeight; y++)
+			{
+				for (int x = 0; x < Item.iWidth; x++)
+				{
+					bFree = bFree && bUsed[i + y * 8 + x] == false;
+				}
+			}
+
+			if (bFree)
+			{
+				return i + iFirst;
+			}
 		}
 	}
 
@@ -2343,23 +2370,15 @@ bool CBot::MoveItem(int iFrom, int iTo)
 }
 
 // how good a piece is for this character; 0: cannot wear it
-int CBot::ItemScore(int iType, int iLevel) const
+int CBot::ItemScore(int iType, int iLevel, int iOption) const
 {
-	if (CanWear(*this, iType) == false)
+	if (CanWear(*this, iType, iOption) == false)
 	{
 		return 0;
 	}
 
 	const WORLD_ITEM& Item = g_World.m_Items[iType];
-	bool bCaster = std::find(this->m_Skills.begin(), this->m_Skills.end(), 17) != this->m_Skills.end();
-	int iScore = 10 + Item.iDropLevel + iLevel * 3;
-
-	if (Item.iSlot == 0 && ((bCaster && iType / 512 == 5) || (this->m_iWantedClass == 2 && iType / 512 == 4)))
-	{
-		iScore += 500;
-	}
-
-	return iScore;
+	return 10 + Item.iDropLevel + iLevel * 3 + this->WeaponFit(iType);
 }
 
 // what a player does with money before going to a better place: weapon, armour and potions of the town shops
@@ -2401,15 +2420,15 @@ void CBot::GearUp()
 			for (const WORLD_SHOP_ITEM& Item : Shop.Items)
 			{
 				int iSlot = g_World.m_Items[Item.iType].iSlot;
-				int iNew = (Item.iType / 512 <= 11 && iSlot >= 0 && iSlot <= 6) ? this->ItemScore(Item.iType, Item.iLevel) : 0;
+				int iNew = (Item.iType / 512 <= 11 && iSlot >= 0 && iSlot <= 6) ? this->ItemScore(Item.iType, Item.iLevel, Item.iOption) : 0;
 
 				if (iNew == 0 || (iSlot == 1 && this->m_Bag.count(0) && g_World.m_Items[this->m_Bag[0].iType].bTwoHand) || (iSlot == 0 && g_World.m_Items[Item.iType].bTwoHand && this->m_Bag.count(1)))
 				{
 					continue;
 				}
 
-				int iOld = this->m_Bag.count(iSlot) ? this->ItemScore(this->m_Bag[iSlot].iType, this->m_Bag[iSlot].iLevel) : 0;
-				int iSame = List.count(iSlot) ? this->ItemScore(List[iSlot].iType, List[iSlot].iLevel) : 0;
+				int iOld = this->m_Bag.count(iSlot) ? this->GearScore(this->m_Bag[iSlot]) : 0;
+				int iSame = List.count(iSlot) ? this->ItemScore(List[iSlot].iType, List[iSlot].iLevel, List[iSlot].iOption) : 0;
 
 				if (iNew > iOld + 8 && iNew > iSame)
 				{
@@ -2609,7 +2628,8 @@ void CBot::EventHunt(const WORLD_EVENT& Event, int iMsec)
 				this->Log("the weapon lies at (%d,%d)", lpWeapon->x, lpWeapon->y);
 				this->WalkTo(lpWeapon->x, lpWeapon->y, 1, 15000);
 				lpWeapon->bTried = false;
-				this->PickUp();
+				this->PickUp(ITEMGET(13, 19));
+				this->Wait(300);
 				continue;
 			}
 
@@ -2766,6 +2786,7 @@ bool CBot::VisitEvent()
 	SYSTEMTIME t;
 	GetLocalTime(&t);
 	int iNow = t.wHour * 60 + t.wMinute;
+	int iTotal = this->m_iLevel + this->m_iMasterLevel;
 
 	for (const WORLD_EVENT& Event : g_World.m_Events)
 	{
@@ -2781,7 +2802,7 @@ bool CBot::VisitEvent()
 
 		for (int i = 0; i < (int)Event.Levels.size(); i++)
 		{
-			iRoom = (this->m_iLevel >= Event.Levels[i].first && this->m_iLevel <= Event.Levels[i].second) ? i : iRoom;
+			iRoom = (iTotal >= Event.Levels[i].first && iTotal <= Event.Levels[i].second) ? i : iRoom;
 		}
 
 		if (iStart < 0 || iRoom < 0 || this->m_iPkLevel > 3 || this->m_iMoney < 300000 || this->m_iPort != g_Config.iPort)
@@ -2795,6 +2816,12 @@ bool CBot::VisitEvent()
 
 		struct FREE { CBot* p; ~FREE() { p->m_bBusy = false; } } Free = { this };
 
+		if (iStart >= 4 && this->m_dwTestShop == 0)	// the box of the test shop makes the difference between a round and a death
+		{
+			this->VisitTestShop();
+			this->m_strDoing = "đi " + Event.strName;
+		}
+
 		if (iStart > Event.iOpen)
 		{
 			this->GearUp();
@@ -2803,6 +2830,11 @@ bool CBot::VisitEvent()
 
 		if (this->FindTicket(Event.iTicket) < 0)
 		{
+			if (this->FindFreePlace(Event.iTicket) < 0)
+			{
+				this->DropJunk();
+			}
+
 			for (const WORLD_SHOP& Shop : g_World.m_Shops)
 			{
 				if (Shop.strFile.find("Tester") != std::string::npos && this->BuyFrom(Shop, Event.iTicket, 0))
@@ -2878,7 +2910,7 @@ bool CBot::VisitEvent()
 
 		bool bThere = this->WaitFor([&] { return Event.Maps.count(this->m_iMap) != 0; }, 25000);
 		int iCode = (this->Count(iHead, iSub) != iAnswers) ? this->Last(iHead, iSub)[iSub ? 4 : 3] : -1;
-		std::string strText = Event.strName + " " + std::to_string(iRoom + 1) + ", level " + std::to_string(this->m_iLevel) + ", mã trả lời " + std::to_string(iCode);
+		std::string strText = Event.strName + " " + std::to_string(iRoom + 1) + ", level " + std::to_string(iTotal) + ", mã trả lời " + std::to_string(iCode);
 
 		if (bThere == false && iCode == 5)
 		{

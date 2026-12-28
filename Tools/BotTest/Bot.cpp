@@ -453,6 +453,8 @@ void CBot::OnPacket(BYTE* p, int iSize)
 					this->m_iStats[1] = lpMsg->Dex;
 					this->m_iStats[2] = lpMsg->Vit;
 					this->m_iStats[3] = lpMsg->Energy;
+					this->m_iStats[4] = lpMsg->Leadership;
+					this->m_iBagPages = lpMsg->InvExpansion;
 					this->m_i64Exp = lpMsg->Exp;
 					this->m_dwAttackKey = lpMsg->AttackKey;
 					this->m_bDead = false;
@@ -1439,6 +1441,11 @@ bool CBot::WarpTo(int iMap, int iIndex)
 	if (lpWarp == NULL)
 	{
 		return false;
+	}
+
+	if (iMap == 7)	// no Dinorant under water
+	{
+		this->Dismount();
 	}
 
 	auto There = [&] { return this->m_iMap == iMap && (iIndex < 0 || this->Distance((lpWarp->x1 + lpWarp->x2) / 2, (lpWarp->y1 + lpWarp->y2) / 2) < 14); };

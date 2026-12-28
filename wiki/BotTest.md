@@ -73,6 +73,42 @@ Mã trong `Skills.cpp`. Cột `Handlers` của `SkillList.xml` cho biết skill 
 
 **Kết quả 27/12 trên server riêng** (hình nộm không thủ, mọi chỉ số 3.000): 16 class, 176 lượt skill thường và 60 loại skill cường hóa bậc 4 đều ra sát thương hoặc buff; mana, AG đúng file. Cùng một class, các skill lệch nhau dưới 15 % mỗi hit, trừ skill nhiều hit cố ý yếu hơn. 16 cây Master cộng được hết ô, trừ ô cần skill của vũ khí hoặc thú cưỡi đang không mang. Combo của Dark Knight và Slayer ra đủ.
 
+## Điểm chỉ số của 16 class (2026-12-28)
+
+Bảng bot dùng để cộng điểm (`s_Share` trong `Tools/BotTest/Builds.cpp`), tính từ `Scripts/Character/CalcCharacter.lua` (sát thương, phòng thủ, tốc độ) và `FormulaData.xml` (`Character` 54-71, 200 và `CombatPower` 26-28, 200-202: phần trăm sát thương của skill). Người chơi cũng dùng được bảng này.
+
+| Class | Sức mạnh | Nhanh nhẹn | Thể lực | Năng lượng | Mệnh lệnh | Vì sao |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| Dark Wizard | theo gậy | 20 | 25 | **55** | - | Sát thương phép = năng lượng / 9 tới / 4; tốc độ phép = nhanh nhẹn / 10 |
+| Dark Knight | **50** | 25 | 25 | - | - | Sức mạnh / 6 tới / 4; phòng thủ = nhanh nhẹn / 3 |
+| Fairy Elf (cung) | 15 | **60** | 25 | - | - | Nhanh nhẹn / 7 tới / 4, sức mạnh chỉ / 14 tới / 8 |
+| Magic Gladiator (kiếm) | **55** | 20 | 25 | - | - | Sức mạnh / 6 tới / 4. Đi đường phép thì chia như Dark Wizard |
+| Dark Lord | **45** | 10 | 20 | - | 25 | Sức mạnh / 6 + mệnh lệnh / 7; skill cộng thêm mệnh lệnh / 20 % |
+| Summoner | theo gậy | 20 | 25 | **55** | - | Năng lượng / 9 tới / 4; sách từ 430 năng lượng |
+| Rage Fighter | **45** | 20 | 35 | - | - | Sức mạnh / 7 + thể lực / 15; thể lực cũng tăng % của một nhóm skill |
+| Grow Lancer | **45** | 30 | 25 | - | - | Sức mạnh / 8 + nhanh nhẹn / 10; một nửa skill theo sức mạnh, một nửa theo nhanh nhẹn |
+| Rune Wizard | theo chùy | 20 | 25 | **55** | - | Phép như Dark Wizard, skill tăng nhanh hơn (năng lượng / 40 %) |
+| Slayer | **45** | 30 | 25 | - | - | Sức mạnh / 9 + nhanh nhẹn / 20; kiếm ngắn đòi tới 433 nhanh nhẹn |
+| Gun Crusher | theo súng | 20 | 25 | **55** | - | Năng lượng / 8 tới / 4 |
+| Light Wizard | theo gậy | 20 | 25 | **55** | - | Năng lượng / 5 tới / 3, cao nhất trong các class phép cùng Lemuria Mage |
+| Lemuria Mage | theo cầu phép | 20 | 25 | **55** | - | Năng lượng / 5 tới / 3 |
+| Illusion Knight | 30 | **45** | 25 | - | - | Nhanh nhẹn / 9 + sức mạnh / 11; phòng thủ = sức mạnh / 5 + nhanh nhẹn / 10 |
+| Alchemist | theo gậy | 30 | 20 | **50** | - | Năng lượng / 4 tới / 3; phòng thủ = nhanh nhẹn / 2 |
+| Crusader | **45** | 30 | 25 | - | - | Sức mạnh / 6 tới / 4; phòng thủ = nhanh nhẹn / 2 |
+
+- "Theo gậy": chỉ cộng tới số sức mạnh mà vũ khí và giáp tốt nhất vừa level đòi (Staff of Destruction +7 cần 218), khi phần vượt quá tỷ lệ của class không quá 25 % tổng điểm.
+- Mỗi điểm vào chỉ số đang thiếu nhiều nhất so với bảng, nên nhân vật cũ cộng sai sẽ tự cân lại dần. `Chia-Lai-Diem-Bot.sql` trả hết điểm để chia lại ngay.
+- **Skill bậc 3** (`Raining Arrow`, `Sword Blow`, `Death Scythe`, `Chaos Blade`, ...) cần trước 10 điểm ở một skill của cây Master (`Skills/SkillRequire.xml`, `CMagicDamage::IsRequireSkill`); thiếu thì server trả `28 FF`, sách vẫn còn.
+
+## Shop test và Kalima (2026-12-28)
+
+- **Mua ở shop test** trừ đúng 1 zen mọi món (hơn 400 lần mua). Gói `FA:A4` giá 1 tới ngay trước danh sách hàng, gói giá thường tới khi đóng shop.
+- **Bán đồ từ hộp `[TEST]` cho NPC được hàng trăm triệu zen**, nên bot (và người chơi) có thể chạm trần 2 tỷ. Trên 1,9 tỷ zen thì server không mở hộp (`D0:F2` mã `FD`). Shop này chỉ để thử, phải gỡ trước khi mở server.
+- **Mở rộng túi:** hai Magic Backpack, mỗi cái thêm 32 ô (vị trí 76-107 và 108-139); số đã dùng nằm ở `InvExpansion` của gói vào game. Lấy đồ khỏi Gremory Case và mở hộp cần ô trống 4x4, tính cả trang mở rộng.
+- **Dây chuyền, nhẫn** đòi level gốc + 4 mỗi cấp, thêm 20 khi là hoàn hảo hoặc đồ thần (`zzzitem.cpp`, dump `1406B3C8A`); cánh cấp 1 thêm 4 mỗi cấp, cánh cấp 2 thêm 5.
+- **Kalima:** thả Lost Map (14,28) +tầng bằng `A2` ở ô không an toàn; đá phép (NPC 152-158) hiện ra cách tối đa vài ô, chỉ đưa chủ và tổ đội của chủ vào (đứng trong 1 ô), tồn tại 3 phút hoặc 5 lượt. Tầng theo level: 40, 131, 181, 231, 281, 331, 350.
+- **Đang cưỡi Horn of Dinorant thì không vào Atlans được** ("You cannot enter this area while riding a horn").
+
 ## Nhiệm vụ lên bậc
 
 Mã trong `Quests.cpp`; bảng nhiệm vụ ở [GameServer_EXE](GameServer_EXE.md#nhiệm-vụ-nâng-bậc-chạy-thử-toàn-bộ-2026-12-26).
@@ -121,6 +157,43 @@ Mã trong `Events.cpp`, chạy bằng `-lab 1 -step 7` trên server riêng (`-sk
 | 27/12 23:23 | Bản sao dữ liệu thật, bot đã đeo cánh Small +7 (`Tools/BotTest/Them-Canh-Bot.sql`, đã chạy trên server thật cho 36 nhân vật bot) | 24 | 742 / 0 |
 | 27/12 20:42-21:49 | Server thật, exe `10030863` (người quản trị chạy) | 24, level 14-290 | 14.032 / 21: 10 lần không tới được Marlon (bot đi tới chỗ đứng cũ, không theo `QuestNPCTeleport.xml`), còn lại là đánh từ khu an toàn, trả giá đúng lúc bị quái giết, người bán nhận một lúc 5 khoản cũ. Bot đã sửa hai chỗ đầu. SQL 0 lỗi, `WSASend 10038` 1 dòng trong 67 phút |
 | 27/12 18:11-18:18 | Bản sao dữ liệu server thật, exe `gsout17` (GameServer_EXE lỗi 27) | 24, level 14-190 | 1.710 lần kiểm; 87 lượt thoát, 0 dòng `WSASend` / `Packet encrypt failed` / `DBInfoLoad flag`, SQL 0 lỗi. Sai do bot: Charon chưa mở cổng vì server riêng khởi động đúng 5 phút trước giờ; đánh quái từ khu an toàn Crywolf vì bot đọc bản đồ `34_Crywolf_Occupied.att` (đã sửa, nay đọc `34_Crywolf.att`) |
+
+| 28/12 07:58-08:55 | Ba cụm server riêng, exe `gsout18` tới `gsout20`, database sao chép | tới 68 cùng lúc | Event, tỷ lệ ép, shop test, điểm theo class: xem hai mục dưới |
+
+**28/12, tỷ lệ ép đo bằng bot (9.655 lần ép các công thức dưới 100 %):** mọi mức đều khớp tỷ lệ đặt trong server, lệch lớn nhất theo nhóm 1,4 độ lệch chuẩn. Lệnh đo: `-lab 1 -step 0 -tries 200`.
+
+| Ép | Tỷ lệ đặt | Số lần | Đo được |
+| :--- | ---: | ---: | ---: |
+| +1 tới +6 bằng Jewel of Bless | 100 % | 235 (server thật) | 100 % |
+| +1 tới +9 bằng Jewel of Soul | 60 % | 1.992 | 59,6 % |
+| +10 | 60 % | 821 | 61,9 % |
+| +11 | 55 % | 823 | 54,6 % |
+| +12 | 50 % | 824 | 51,6 % |
+| +13 | 45 % | 819 | 46,2 % |
+| +14 | 40 % | 827 | 39,8 % |
+| +15 | 30 % | 825 | 29,0 % |
+| Cánh cấp 3, 4, 5 từ mảnh Relic | 24 % | 651 | 24,6 % |
+| Lõi cánh +0 tới +9 | 90 % xuống 65 % | 219 | khớp từng mức |
+| Bông tai | 60-90 % | 1.025 | 75,5 %, chờ đợi 74,9 % |
+| Đồ huyền thoại | 60 % và 70 % | 189 | 60,3 %, chờ đợi 65,1 % |
+| Đồ Ruud | 40 % và 80 % | 205 | 61,0 %, chờ đợi 63,8 % |
+
+- **Toàn bộ 3.332 dòng công thức chạy lại trên bản sửa lỗi 28:** 3.068 lần ép, 2.857 thành công, 204 hỏng theo tỷ lệ, 7 bị từ chối đúng luật (mã `58` client không có tên, `18` chỉ guild giữ thành, `Dominion Lance` / `Imperial Lance` không nhận ngọc và +10 trở lên, option 380 ở +0). 476 dòng không thử được, 240 là mã `501` của Speed Server.
+- Nhẫn và dây chuyền không ép +10 trở lên được (`dump 1404A19C9`), như với Bless và Soul.
+
+**28/12, event trên server riêng, 24 bot chia 7 mức level tổng 300-1.800, 3 vòng mỗi event:**
+
+- **Devil Square, 72 lượt vào:** 36 phần quà ở cả 7 khu, đối chiếu tự động với thiết kế ([Rates_Audit](Rates_Audit_1.21.28.0.md)): 0 sai lệch về class của giáp, số viên ngọc theo khu, số lượt quay theo hạng, Condor Magical Drops, số lượng và loại Mastery Box theo điểm. 13 lượt không có quà vì máy đã đủ số trận trong ngày, 3 lượt vì không đánh trúng quái.
+- **Blood Castle, 3 vòng:** các thành 1, 3, 4, 7 thắng; người nộp vũ khí nhận Jewel of Chaos, phần quà đúng số viên theo thành và Mastery Box (thành 4 một hộp, thành 7 hai hộp), người sống sót nhận 1 Jewel of Chaos. Người nộp vũ khí có dưới 100 điểm thì không có quà, như luật `MinPoint`.
+- **Chaos Castle, 20 lượt vào:** vào, mở đầu, kết thúc đúng giờ, exp trả theo số quái và người hạ được; không ai thắng (rơi khỏi sàn hoặc chết, còn 15 và 21 quái), nên quà của người thắng vẫn chưa thử.
+- **Đồ quyết định sống chết:** chỉ số 30.000 nhưng mặc đồ shop thường thì vòng 1 chết 10/24; mặc hộp `[TEST]` đúng bậc level thì vòng 3 chết 2/24.
+
+**28/12, hai điểm của event cần người quản trị quyết định (chưa sửa):**
+
+- **Devil Square 1 và 2 có quái không hợp level** (`DevilSquare_Classic.xml`, có sẵn trong bộ dữ liệu gốc). Khu 1 cho level 50-399, nhưng từ phút 5 ra Magic Skeleton 4 (`118`, level 530, đánh 10.500-13.800) và Red Skeleton Knight 5 (`123`, level 790, 28.600-31.120), từ phút 12 ra Dark Skull Soldier 5 (`121`, level 770, 26.800-28.360): đó là quái của Blood Castle 4 và 5. Khu 2 có Ballista (`348`) và Soram (`341`) level 470, đánh hơn 10.000, trong khi khu 3-6 chỉ 800-7.000. Đêm 27/12: 79 lượt vào, 79 lần chết. 28/12: 10 nhân vật level 157-340 mặc hộp `[TEST] Gear Lv 1` vào khu 1, cả 10 chết trong 3 phút đầu với quái đợt một (level 96-100, đánh 340-610).
+- **Chaos Castle:** `CChaosCastle::GetUserLevelToEnter` đưa mọi nhân vật từ class bậc 3 vào lâu đài 7 (`ChangeUP >= 2`, luật của Season 9), nên bảng `EntryLevel` của `ChaosCastle.xml` (400-799 vào lâu đài 2, ...) không có tác dụng và lâu đài 2-6 luôn thiếu người. Devil Square và Blood Castle không có luật này. Chưa đối chiếu được với dump (`1403676D0`).
+
+**28/12, 24 nhân vật bot đang có trên server thật (bản sao, đã trả điểm):** 23.277 điểm cộng không lỗi. Trong khoảng 7 phút: 242 trận thắng, chết 1 lần (đêm 27/12: 6.202 lần trong 8 giờ); BotGC07 từ level 135 lên 184, BotGC23 từ 109 lên 157.
 
 **Đêm 27/12, vì sao bot chết 6.202 lần:**
 
