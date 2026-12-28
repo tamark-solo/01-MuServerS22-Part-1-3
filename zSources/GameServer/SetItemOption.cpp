@@ -642,7 +642,7 @@ int CSetItemOption::GenRandomItemNum(int aIndex, bool bMasteryInclude)
 	bool bMasteryAllowed = bMasteryInclude == true && g_ItemDropControl.IsMasteryEquipmentDrop(gObj[aIndex].MapNumber) == true;
 
 	// not in the dump: it draws the section first and gives item 0 (a plain Kris) when nothing of the section is allowed. The spears hold only
-	// the Temple Guard Lance, a mastery item, so every 12th ancient reward was a Kris. Only the sections that have an item left are drawn
+	// mastery items (Temple Guard, Imperial, Dominion Lance), so every 12th ancient reward was a Kris. Only the sections that have an item left are drawn
 	std::vector<int> vtItems[MAX_TYPE_ITEMS];
 	DWORD dwTotalDropRate = 0;
 
