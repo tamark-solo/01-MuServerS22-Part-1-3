@@ -19,7 +19,7 @@ So tĩnh giữa `MuClient/Data` (`Lang.mpr`, `Data/Local/*.bmd`, `World*/*.att`)
 
 ## Đã sửa (28/12, chiều)
 
-Đã thử trên server riêng, chưa cài lên `C:\MuServer`, chưa phát hành client.
+Đã thử trên server riêng. Cài lên `C:\MuServer` 28/12 14:03 (có tác dụng từ lần mở server sau đó); client phát hành bản `20261228140315`.
 
 | Chỗ | Trước | Nay | Đã thử |
 | :--- | :--- | :--- | :--- |
