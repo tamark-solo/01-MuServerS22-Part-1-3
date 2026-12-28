@@ -97,7 +97,7 @@ Bảng bot dùng để cộng điểm (`s_Share` trong `Tools/BotTest/Builds.cpp
 | Crusader | **45** | 30 | 25 | - | - | Sức mạnh / 6 tới / 4; phòng thủ = nhanh nhẹn / 2 |
 
 - "Theo gậy": chỉ cộng tới số sức mạnh mà vũ khí và giáp tốt nhất vừa level đòi (Staff of Destruction +7 cần 218), khi phần vượt quá tỷ lệ của class không quá 25 % tổng điểm.
-- Mỗi điểm vào chỉ số đang thiếu nhiều nhất so với bảng, nên nhân vật cũ cộng sai sẽ tự cân lại dần. `Chia-Lai-Diem-Bot.sql` trả hết điểm để chia lại ngay.
+- Mỗi điểm vào chỉ số đang thiếu nhiều nhất so với bảng, nên nhân vật cũ cộng sai sẽ tự cân lại dần. `Chia-Lai-Diem-Bot.sql` trả hết điểm để chia lại ngay. Đã chạy trên database thật 28/12: 36 nhân vật, 36.166 điểm trả lại, tổng điểm mỗi nhân vật không đổi.
 - **Skill bậc 3** (`Raining Arrow`, `Sword Blow`, `Death Scythe`, `Chaos Blade`, ...) cần trước 10 điểm ở một skill của cây Master (`Skills/SkillRequire.xml`, `CMagicDamage::IsRequireSkill`); thiếu thì server trả `28 FF`, sách vẫn còn.
 
 ## Shop test và Kalima (2026-12-28)
