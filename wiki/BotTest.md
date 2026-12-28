@@ -193,7 +193,7 @@ Mã trong `Events.cpp`, chạy bằng `-lab 1 -step 7` trên server riêng (`-sk
 - **Devil Square 1 và 2 có quái không hợp level** (`DevilSquare_Classic.xml`, có sẵn trong bộ dữ liệu gốc). Khu 1 cho level 50-399, nhưng từ phút 5 ra Magic Skeleton 4 (`118`, level 530, đánh 10.500-13.800) và Red Skeleton Knight 5 (`123`, level 790, 28.600-31.120), từ phút 12 ra Dark Skull Soldier 5 (`121`, level 770, 26.800-28.360): đó là quái của Blood Castle 4 và 5. Khu 2 có Ballista (`348`) và Soram (`341`) level 470, đánh hơn 10.000, trong khi khu 3-6 chỉ 800-7.000. Đêm 27/12: 79 lượt vào, 79 lần chết. 28/12: 10 nhân vật level 157-340 mặc hộp `[TEST] Gear Lv 1` vào khu 1, cả 10 chết trong 3 phút đầu với quái đợt một (level 96-100, đánh 340-610).
 - **Chaos Castle:** `CChaosCastle::GetUserLevelToEnter` đưa mọi nhân vật từ class bậc 3 vào lâu đài 7 (`ChangeUP >= 2`, luật của Season 9), nên bảng `EntryLevel` của `ChaosCastle.xml` (400-799 vào lâu đài 2, ...) không có tác dụng và lâu đài 2-6 luôn thiếu người. Devil Square và Blood Castle không có luật này. Chưa đối chiếu được với dump (`1403676D0`).
 
-**28/12, 24 nhân vật bot đang có trên server thật (bản sao, đã trả điểm):** 23.277 điểm cộng không lỗi. Trong khoảng 7 phút: 242 trận thắng, chết 1 lần (đêm 27/12: 6.202 lần trong 8 giờ); BotGC07 từ level 135 lên 184, BotGC23 từ 109 lên 157.
+**28/12, 24 nhân vật bot đang có trên server thật (bản sao, đã trả điểm):** 23.277 điểm cộng không lỗi. Trong khoảng 7 phút: 242 trận thắng, chết 1 lần (đêm 27/12: 6.202 lần trong 8 giờ); BotGC07 từ level 135 lên 184, BotGC23 từ 109 lên 157. Mười nhân vật này vào Blood Castle 1 lúc 08:59: sau 4 phút còn 8 người sống (dừng thử lúc đó, chưa hết trận).
 
 **Đêm 27/12, vì sao bot chết 6.202 lần:**
 

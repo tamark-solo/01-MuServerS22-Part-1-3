@@ -1135,7 +1135,7 @@ int CBot::ChooseSkill()
 
 		if (It == g_World.m_Skills.end() || iSkill == 17 || iSkill == 40 || this->m_BadSkills.count(iSkill) || (It->second.iUseType != 0 && It->second.iUseType != 4) || (It->second.iDamageType != 1 && It->second.iDamageType != 2) ||
 			(this->m_iWantedClass == 3 && It->second.iDamageType != 1 && RandomInt(0, 3) != 0) ||	// his points are in strength: mostly sword skills
-			It->second.bSiege || It->second.strHandlers == "None" || It->second.strHandlers.empty() || It->second.iDistance < (bCaster ? 5 : 2) || It->second.iDelay > 1500 || It->second.iMana * 4 > this->m_iMana || It->second.iAG * 2 > this->m_iAG)
+			It->second.bSiege || It->second.strHandlers == "None" || It->second.strHandlers.empty() || It->second.iDistance < (bCaster ? 5 : 2) || It->second.iDelay > 1500 || It->second.iMana * 4 > this->m_iMana || It->second.iAG * 2 > this->m_iAG || It->second.iReqEne > this->m_iStats[3])
 		{
 			continue;
 		}
